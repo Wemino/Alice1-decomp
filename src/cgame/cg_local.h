@@ -423,6 +423,7 @@ extern cvar_t *cg_cameranosolid;
 extern cvar_t *cg_freezetype;
 extern cvar_t *cg_particledensity;
 extern cvar_t *cg_particledistanceratio;
+extern cvar_t *cg_letterbox;
 extern cvar_t *developer;
 
 //

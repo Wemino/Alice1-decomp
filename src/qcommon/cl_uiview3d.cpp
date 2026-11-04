@@ -340,7 +340,7 @@ void View3D::DrawLetterbox( void ) {
 	col[3] = 1;
 
 	frac = cl.snap.ps.stats[STAT_LETTERBOX] / (double)MAX_LETTERBOX_SIZE;
-	if ( frac <= 0 ) {
+	if ( frac <= 0 || !ui_letterbox->integer ) {
 		m_letterboxactive = qfalse;
 		return;
 	}

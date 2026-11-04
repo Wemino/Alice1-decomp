@@ -4,6 +4,7 @@
 #include "q_shared.h"
 
 extern cvar_t *ui_skipDepthClear;
+extern cvar_t *ui_letterbox;
 
 extern "C" float UI_GetWidthScale( void );
 extern "C" float UI_GetHeightScale( void );

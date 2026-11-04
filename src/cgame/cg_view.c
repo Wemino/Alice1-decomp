@@ -422,6 +422,10 @@ static int CG_CalcFov( void ) {
 		fov_x = fov_x * 360 / M_PI;
 	}
 
+	if ( !cg_letterbox->integer && cg.predicted_player_state.stats[STAT_CINEMATIC] ) {
+		fov_x /= 1.11f;
+	}
+
 	x = cg.refdef.width / tan( fov_x / 360 * M_PI );
 	fov_y = atan2( cg.refdef.height, x );
 	fov_y = fov_y * 360 / M_PI;

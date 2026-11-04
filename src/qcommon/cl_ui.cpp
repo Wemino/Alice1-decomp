@@ -2154,6 +2154,7 @@ cvar_t          *ui_subtitles;
 cvar_t          *ui_skipDepthClear;
 cvar_t          *ui_crosshair;
 cvar_t          *ui_jumpreticle;
+cvar_t          *ui_letterbox;
 AliceDialogText *alice_dialog_console;
 
 void CL_InitializeUI( void ) {
@@ -2176,6 +2177,7 @@ void CL_InitializeUI( void ) {
 	ui_skipDepthClear = Cvar_Get( "ui_skipDepthClear", "1", 0 );
 	ui_crosshair = Cvar_Get( "ui_crosshair", "1", CVAR_ARCHIVE );
 	ui_jumpreticle = Cvar_Get( "ui_jumpreticle", "1", CVAR_ARCHIVE );
+	ui_letterbox = Cvar_Get( "ui_letterbox", "1", CVAR_ARCHIVE );
 	Cvar_Get( "dlg_badsave", "This save game is invalid", 0 );
 
 	CL_FillUIDef();

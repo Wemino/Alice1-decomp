@@ -41,6 +41,7 @@ cvar_t *developer;
 cvar_t *cg_freezetype;
 cvar_t *cg_particledensity;
 cvar_t *cg_particledistanceratio;
+cvar_t *cg_letterbox;
 
 /*
 =================
@@ -75,6 +76,7 @@ void CG_RegisterCvars( void ) {
 	cg_cameranosolid = cgi.Cvar_Get( "cg_cameranosolid", "0", CVAR_ARCHIVE );
 	cg_traceinfo = cgi.Cvar_Get( "cg_traceinfo", "0", CVAR_ARCHIVE );
 	cg_debugFootsteps = cgi.Cvar_Get( "cg_debugfootsteps", "0", CVAR_CHEAT );
+	cg_letterbox = cgi.Cvar_Get( "ui_letterbox", "1", CVAR_ARCHIVE );
 
 	cg_shadows = cgi.Cvar_Get( "cg_shadows", "1", 0 );
 	developer = cgi.Cvar_Get( "developer", "0", 0 );
