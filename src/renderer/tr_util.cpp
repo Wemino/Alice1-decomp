@@ -135,7 +135,7 @@ int RE_GetShaderWidth( qhandle_t hShader ) {
 		shader = R_GetShaderByHandle( hShader );
 	}
 
-	return shader->stages[0]->bundle[0].image[0]->uploadWidth;
+	return shader->stages[0]->bundle[0].image[0]->width;
 }
 
 int RE_GetShaderHeight( qhandle_t hShader ) {
@@ -147,7 +147,7 @@ int RE_GetShaderHeight( qhandle_t hShader ) {
 		shader = R_GetShaderByHandle( hShader );
 	}
 
-	return shader->stages[0]->bundle[0].image[0]->uploadHeight;
+	return shader->stages[0]->bundle[0].image[0]->height;
 }
 
 //

@@ -145,6 +145,7 @@ void UI_DrawPillarboxes( void ) {
 	float             xscale;
 	float             yscale;
 	float             x;
+	float             w;
 	UIReggedMaterial *mat;
 
 	if ( cls.glconfig.wideScreen ) {
@@ -154,9 +155,10 @@ void UI_DrawPillarboxes( void ) {
 		re.SetColor( colorWhite );
 		mat = uWinMan.RegisterShader( "border1_left.tga" );
 		if ( mat ) {
+			w = yscale * 480.0 * re.GetShaderWidth( mat->hMat ) / re.GetShaderHeight( mat->hMat );
 			re.SetFull2DWindow( qtrue );
-			re.DrawStretchPic( x - xscale * 106.66666f, 0.0 * yscale, xscale * 106.66666f, yscale * 480.0, 0, 0, 1, 1, mat->hMat );
-			re.DrawStretchPic( x + xscale * 640.0, 0.0 * yscale, xscale * 106.66666f, yscale * 480.0, 1, 0, 0, 1, mat->hMat );
+			re.DrawStretchPic( x - w, 0.0 * yscale, w, yscale * 480.0, 0, 0, 1, 1, mat->hMat );
+			re.DrawStretchPic( x + xscale * 640.0, 0.0 * yscale, w, yscale * 480.0, 1, 0, 0, 1, mat->hMat );
 			re.SetFull2DWindow( qfalse );
 		}
 	}
