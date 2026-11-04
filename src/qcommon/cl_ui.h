@@ -7,6 +7,7 @@ extern cvar_t *ui_skipDepthClear;
 
 extern "C" float UI_GetWidthScale( void );
 extern "C" float UI_GetHeightScale( void );
+extern "C" float UI_GetWidthOffset( void );
 
 void UI_FocusMenuIfExists( void );
 

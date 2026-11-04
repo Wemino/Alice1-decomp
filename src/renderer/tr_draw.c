@@ -269,7 +269,17 @@ void RE_Scissor( int x, int y, int width, int height ) {
 }
 
 void SetFull2DWindow( qboolean bEnable ) {
-	Set2DWindow( 0, 0, glConfig.vidWidth, glConfig.vidHeight, 0, glConfig.vidWidth, glConfig.vidHeight, 0, -1, 1 );
+	int x;
+	int w;
+
+	x = 0;
+	w = glConfig.vidWidth;
+	if ( !bEnable && glConfig.wideScreen ) {
+		w = glConfig.vidHeight * 4 / 3;
+		x = ( glConfig.vidWidth - w ) / 2;
+	}
+
+	Set2DWindow( x, 0, w, glConfig.vidHeight, 0, w, glConfig.vidHeight, 0, -1, 1 );
 }
 
 #include "loading_image.h"

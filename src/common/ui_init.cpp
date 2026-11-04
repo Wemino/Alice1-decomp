@@ -94,11 +94,23 @@ void UI_Init( void ) {
 }
 
 extern "C" float UI_GetWidthScale( void ) {
+	if ( uii.wideScreen ) {
+		return uii.vidHeight / 480.0;
+	}
+
 	return uii.vidWidth / 640.0;
 }
 
 extern "C" float UI_GetHeightScale( void ) {
 	return uii.vidHeight / 480.0;
+}
+
+extern "C" float UI_GetWidthOffset( void ) {
+	if ( uii.wideScreen ) {
+		return ( uii.vidWidth - uii.vidHeight * 4 / 3 ) / 2;
+	}
+
+	return 0;
 }
 
 void UI_Shutdown( void ) {

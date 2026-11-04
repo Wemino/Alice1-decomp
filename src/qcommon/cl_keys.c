@@ -745,6 +745,11 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 		}
 	}
 
+	if ( down && UI_TitleMenuActive() ) {
+		UI_MenuEscape( "main" );
+		return;
+	}
+
 	if ( in_guimouse && key >= K_MOUSE1 && key <= K_MOUSE5 ) {
 		return;
 	}

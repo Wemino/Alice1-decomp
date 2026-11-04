@@ -72,7 +72,7 @@ void View3D::DrawFades( void ) {
 		}
 	}
 
-	re.SetFull2DWindow( qfalse );
+	set2D();
 }
 
 void View3D::OnActivate( Event *ev ) {
@@ -142,6 +142,24 @@ void View3D::Pressed( Event *ev ) {
 }
 
 void UI_DrawPillarboxes( void ) {
+	float             xscale;
+	float             yscale;
+	float             x;
+	UIReggedMaterial *mat;
+
+	if ( cls.glconfig.wideScreen ) {
+		xscale = UI_GetWidthScale();
+		yscale = UI_GetHeightScale();
+		x = UI_GetWidthOffset();
+		re.SetColor( colorWhite );
+		mat = uWinMan.RegisterShader( "border1_left.tga" );
+		if ( mat ) {
+			re.SetFull2DWindow( qtrue );
+			re.DrawStretchPic( x - xscale * 106.66666f, 0.0 * yscale, xscale * 106.66666f, yscale * 480.0, 0, 0, 1, 1, mat->hMat );
+			re.DrawStretchPic( x + xscale * 640.0, 0.0 * yscale, xscale * 106.66666f, yscale * 480.0, 1, 0, 0, 1, mat->hMat );
+			re.SetFull2DWindow( qfalse );
+		}
+	}
 }
 
 CLASS_DECLARATION( UIWidget, View3D, NULL ) {
@@ -219,15 +237,15 @@ void View3D::CenterPrint( void ) {
 			color[2] = alpha;
 			color[3] = alpha;
 			re.SetColor( color );
-			w = re.GetShaderWidth( m_print_mat->hMat );
-			h = re.GetShaderHeight( m_print_mat->hMat );
+			w = re.GetShaderWidth( m_print_mat->hMat ) * UI_GetWidthScale();
+			h = re.GetShaderHeight( m_print_mat->hMat ) * UI_GetHeightScale();
 			re.DrawStretchPic( ( m_frame.getMaxX() - w ) * 0.5, ( m_frame.getMaxY() - h ) * 0.5, w, h, 0, 0, 1, 1, m_print_mat->hMat );
 		}
 	} else {
 		m_font->setColor( UColor( 0, 0, 0, alpha ) );
-		m_font->PrintJustified( getClientFrame() + UIPoint2D( 1, 1 ), JUSTIFY_CENTER, JUSTIFY_VCENTER, m_printstring.c_str(), 0, 0, 0, 1, 1 );
+		m_font->PrintJustified( getClientFrame() + UIPoint2D( UI_GetWidthScale(), UI_GetHeightScale() ), JUSTIFY_CENTER, JUSTIFY_VCENTER, m_printstring.c_str(), 0, 0, 0, UI_GetWidthScale(), UI_GetHeightScale() );
 		m_font->setColor( UColor( 1, 1, 1, alpha ) );
-		m_font->PrintJustified( getClientFrame(), JUSTIFY_CENTER, JUSTIFY_VCENTER, m_printstring.c_str(), 0, 0, 0, 1, 1 );
+		m_font->PrintJustified( getClientFrame(), JUSTIFY_CENTER, JUSTIFY_VCENTER, m_printstring.c_str(), 0, 0, 0, UI_GetWidthScale(), UI_GetHeightScale() );
 		m_font->setColor( UBlack );
 	}
 
@@ -262,7 +280,7 @@ void View3D::LocationPrint( void ) {
 			alpha = 0;
 		}
 
-		x = (int)( m_x_coord / 640.0 * m_screenFrame.size.width );
+		x = (int)( m_x_coord * UI_GetWidthScale() + UI_GetWidthOffset() );
 		y = (int)( ( 480 - m_y_coord - m_font->getHeight() ) / 480.0 * m_screenFrame.size.height );
 		if ( m_x_coord == -1 ) {
 			horz = JUSTIFY_CENTER;
@@ -289,15 +307,15 @@ void View3D::LocationPrint( void ) {
 				re.SetColor( color );
 				w = UI_GetWidthScale() * m_print_width;
 				h = UI_GetHeightScale() * m_print_height;
-				px = UI_GetWidthScale() * m_x_coord;
+				px = UI_GetWidthScale() * m_x_coord + UI_GetWidthOffset();
 				py = UI_GetHeightScale() * m_y_coord;
 				re.DrawStretchPic( px, py, w, h, 0, 0, 1, 1, m_print_mat->hMat );
 			}
 		} else {
 			m_font->setColor( UColor( 0, 0, 0, alpha ) );
-			m_font->PrintJustified( getClientFrame() + UIPoint2D( x + 1, y + 1 ), horz, vert, m_printstring.c_str(), 0, 0, 0, 1, 1 );
+			m_font->PrintJustified( getClientFrame() + UIPoint2D( x + UI_GetWidthScale(), y + UI_GetHeightScale() ), horz, vert, m_printstring.c_str(), 0, 0, 0, UI_GetWidthScale(), UI_GetHeightScale() );
 			m_font->setColor( UColor( 1, 1, 1, alpha ) );
-			m_font->PrintJustified( getClientFrame() + UIPoint2D( x, y ), horz, vert, m_printstring.c_str(), 0, 0, 0, 1, 1 );
+			m_font->PrintJustified( getClientFrame() + UIPoint2D( x, y ), horz, vert, m_printstring.c_str(), 0, 0, 0, UI_GetWidthScale(), UI_GetHeightScale() );
 			m_font->setColor( UBlack );
 		}
 
@@ -330,6 +348,6 @@ void View3D::DrawLetterbox( void ) {
 	re.SetColor( col );
 	re.DrawBox( 0, 0, m_screenFrame.size.width, m_screenFrame.size.height * frac );
 	re.DrawBox( 0, m_screenFrame.size.height - frac * m_screenFrame.size.height, m_screenFrame.size.width, m_screenFrame.size.height );
-	re.SetFull2DWindow( qfalse );
+	set2D();
 }
 

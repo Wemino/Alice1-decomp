@@ -332,6 +332,20 @@ void CL_KeyMove( usercmd_t *cmd ) {
 }
 
 void CL_GetMouseState( int *x, int *y, int *buttons ) {
+	int border;
+
+	border = 0;
+	if ( UI_MenuActive() ) {
+		border = (int)UI_GetWidthOffset();
+	}
+
+	if ( cl.guiMouseX < border ) {
+		cl.guiMouseX = border;
+	}
+	if ( cl.guiMouseX > cls.glconfig.vidWidth - border ) {
+		cl.guiMouseX = cls.glconfig.vidWidth - border;
+	}
+
 	if ( x ) {
 		*x = cl.guiMouseX;
 	}

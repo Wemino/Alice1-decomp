@@ -229,6 +229,7 @@ void CL_FillUIImports( void ) {
 	uii.RefreshShaderNoMip = re.RefreshShaderNoMip;
 	uii.Scissor = re.Scissor;
 	uii.Set2DWindow = re.Set2DWindow;
+	uii.SetFull2DWindow = re.SetFull2DWindow;
 	uii.SetColor = re.SetColor;
 	uii.GetHandle = re.GetHandle;
 	uii.ClearScene = re.ClearScene;
@@ -481,6 +482,9 @@ void UI_DrawIntro( void ) {
 		right = view3d->getFrame().getMaxX(), bottom = view3d->getFrame().getMaxY();
 
 		scale = intro_stage.scale ? intro_stage.scale : 1;
+		if ( cls.glconfig.vidHeight > 720 ) {
+			scale *= cls.glconfig.vidHeight / 720.0;
+		}
 
 		w = re.GetShaderWidth( intro_stage.material->hMat ) * scale;
 		h = re.GetShaderHeight( intro_stage.material->hMat ) * scale;
@@ -1248,7 +1252,7 @@ void UI_DrawMessageBox( void ) {
 		h = 60;
 	}
 
-	re.Set2DWindow( 0, 0, cls.glconfig.vidWidth, cls.glconfig.vidHeight, 0, cls.glconfig.vidWidth, cls.glconfig.vidHeight, 0, -1, 1 );
+	re.SetFull2DWindow( qfalse );
 	re.Scissor( 0, 0, cls.glconfig.vidWidth, cls.glconfig.vidHeight );
 
 	mat = uWinMan.RegisterShader( "notification_dialog.tga" );
@@ -1351,29 +1355,31 @@ void UI_DrawMessageBox( void ) {
 }
 
 void UI_DrawTitleBackground( void ) {
-	float             xscale;
-	float             yscale;
+	float             scale;
+	float             w;
+	float             h;
 	UIReggedMaterial *mat;
 
 	if ( !menuManager.FindMenu( "title" ) || !menuManager.FindMenu( "title" )->isVisible() ) {
 		return;
 	}
 
-	xscale = UI_GetWidthScale();
-	yscale = UI_GetHeightScale();
+	scale = UI_GetHeightScale();
+	if ( cls.glconfig.vidWidth > scale * 853.33331f ) {
+		scale = cls.glconfig.vidWidth / 853.33331f;
+	}
+
 	mat = uWinMan.RegisterShader( "title_bg.tga" );
 	if ( !mat ) {
 		return;
 	}
 
+	w = scale * 853.33331f;
+	h = scale * 480.0;
 	re.SetColor( colorWhite );
-	if ( uii.wideScreen ) {
-		re.SetFull2DWindow( qtrue );
-		re.DrawStretchPic( 0, 0, xscale * 853.33331f, yscale * 480.0, 0, 0, 1, 1, mat->hMat );
-		re.SetFull2DWindow( qfalse );
-	} else {
-		re.DrawStretchPic( 640 - 853.33331f, 0, xscale * 853.33331f, yscale * 480.0, 0, 0, 1, 1, mat->hMat );
-	}
+	re.SetFull2DWindow( qtrue );
+	re.DrawStretchPic( ( cls.glconfig.vidWidth - w ) * 0.5, ( cls.glconfig.vidHeight - h ) * 0.5, w, h, 0, 0, 1, 1, mat->hMat );
+	re.SetFull2DWindow( qfalse );
 }
 
 extern "C" char sv_worldmapName[];
@@ -1381,11 +1387,9 @@ extern "C" char sv_worldmapName[];
 static int alicehudCycle;
 
 void UI_Update( void ) {
-	Menu    *currentMenu;
-	int      map;
-	qboolean menuactive;
+	Menu *currentMenu;
+	int   map;
 
-	menuactive = qfalse;
 	re.SetRenderTime( cls.realtime );
 	CL_FillUIDef();
 	if ( cl.snap.ps.stats[STAT_CINEMATIC] & 1 ) {
@@ -1435,7 +1439,6 @@ void UI_Update( void ) {
 
 		view3d->setShow( false );
 		S_Respatialize( 0, vec3_origin, axisDefault );
-		menuactive = qtrue;
 	} else if ( cls.state < CA_ACTIVE ) {
 		view3d->setShow( false );
 		UI_ClearBackground();
@@ -1479,14 +1482,9 @@ void UI_Update( void ) {
 		alicehud->setShow( false );
 	}
 
+	uWinMan.showCursor( !menuManager.FindMenu( "title" )->isVisible() );
 	UI_DrawTitleBackground();
 	uWinMan.UpdateViews();
-	if ( menuactive || menuManager.FindMenu( "main" )->isVisible() ) {
-		if ( !menuManager.FindMenu( "title" ) || !menuManager.FindMenu( "title" )->isVisible() ) {
-			UI_DrawPillarboxes();
-		}
-	}
-
 	UI_DrawMessageBox();
 }
 
@@ -1557,6 +1555,11 @@ void UI_RestoreMenuCvars( qboolean restore_cvars ) {
 static Menu *mainmenu;
 
 void UI_MenuEscape( const char *name ) {
+	if ( UI_TitleMenuActive() ) {
+		UI_PushMenu( name );
+		return;
+	}
+
 	if ( uWinMan.BindActive() ) {
 		UI_KeyEvent( K_ESCAPE, 0 );
 		return;
@@ -1811,7 +1814,7 @@ void UI_DoIntro_f( void ) {
 
 	case 6:
 	case 100:
-		UI_PushMenu( s_mainmenuname );
+		UI_PushMenu( "title" );
 
 	case -1:
 		MUSIC_NewSoundtrack( "sound/music/intro" );
@@ -2290,6 +2293,24 @@ void CL_InitializeUI( void ) {
 	for ( i = 0; i < numfiles; i++ ) {
 		Com_sprintf( filename, sizeof( filename ), "ui/%s", filelist[i] );
 		new UILayout( filename );
+	}
+
+	switch ( g_eLanguage ) {
+	case LANGUAGE_GERMAN:
+		new UILayout( "DEU/title.urc" );
+		break;
+
+	case LANGUAGE_FRENCH:
+		new UILayout( "FRA/title.urc" );
+		break;
+
+	case LANGUAGE_SPANISH:
+		new UILayout( "ESN/title.urc" );
+		break;
+
+	default:
+		new UILayout( "INT/title.urc" );
+		break;
 	}
 
 	FS_FreeFileList( filelist );

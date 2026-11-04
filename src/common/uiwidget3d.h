@@ -14,6 +14,7 @@ typedef struct
 	qhandle_t ( *RegisterShaderNoMip )( const char *name );
 	qhandle_t ( *RefreshShaderNoMip )( const char *name );
 	void ( *Set2DWindow )( int x, int y, int w, int h, float left, float right, float bottom, float top, float n, float f );
+	void ( *SetFull2DWindow )( qboolean bEnable );
 	void ( *SetColor )( const float *rgba );
 	void ( *Scissor )( int x, int y, int w, int h );
 	void ( *DrawPicStretched )( float x, float y, float w, float h, float s1, float t1, float s2, float t2, qhandle_t hShader, bool nonscaled );

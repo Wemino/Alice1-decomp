@@ -392,11 +392,11 @@ void UIWidget::set2D( void ) {
 	UIPoint2D origin = m_clippedOrigin;
 
 	if ( !m_nonScaled ) {
-		frame.pos.x *= vWidth;
+		frame.pos.x = frame.pos.x * vWidth + UI_GetWidthOffset();
 		frame.pos.y *= vHeight;
 		frame.size.width *= vWidth;
 		frame.size.height *= vHeight;
-		clip.pos.x *= vWidth;
+		clip.pos.x = clip.pos.x * vWidth + UI_GetWidthOffset();
 		clip.pos.y *= vHeight;
 		clip.size.width *= vWidth;
 		clip.size.height *= vHeight;
@@ -404,7 +404,7 @@ void UIWidget::set2D( void ) {
 		origin.y *= vHeight;
 
 		if ( !m_forceScissor ) {
-			uii.Set2DWindow( 0, 0, uii.vidWidth, uii.vidHeight, 0, uii.vidWidth, uii.vidHeight, 0, -1, 0 );
+			uii.SetFull2DWindow( qfalse );
 			return;
 		}
 	}
@@ -512,6 +512,7 @@ void UIWidgetContainer::Draw( void ) {
 
 	if ( m_bgFill.a != 0 ) {
 		DrawBox( 0, 0, uii.vidWidth, uii.vidHeight, m_bgFill, m_screenAlpha );
+		UI_DrawPillarboxes();
 	}
 
 	set2D();
@@ -538,7 +539,7 @@ bool UIWidget::getNoRescale( void ) {
 }
 
 float UIWidget::TransformPtX( float x ) {
-	return getNoRescale() ? x : x / UI_GetWidthScale();
+	return getNoRescale() ? x : ( x - UI_GetWidthOffset() ) / UI_GetWidthScale();
 }
 
 float UIWidget::TransformPtY( float y ) {

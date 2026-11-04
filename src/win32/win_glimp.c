@@ -817,6 +817,7 @@ static rserr_t GLW_SetMode( const char *drivername,
 		ri.Printf( PRINT_ALL, " invalid mode\n" );
 		return RSERR_INVALID_MODE;
 	}
+	glConfig.wideScreen = glConfig.vidWidth * 3 > glConfig.vidHeight * 4;
 	ri.Printf( PRINT_ALL, " %d %d %s\n", glConfig.vidWidth, glConfig.vidHeight, win_fs[cdsFullscreen] );
 
 	//
@@ -1784,6 +1785,7 @@ qboolean GLimp_ChangeMode( int mode ) {
 	if ( !GLW_GetModeInfo( &glConfig.vidWidth, &glConfig.vidHeight, &glConfig.windowAspect, mode ) ) {
 		return qfalse;
 	}
+	glConfig.wideScreen = glConfig.vidWidth * 3 > glConfig.vidHeight * 4;
 
 	r.left = 0;
 	r.top = 0;

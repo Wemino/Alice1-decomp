@@ -1,4 +1,5 @@
 #include "uiwindowmanager.h"
+#include "cl_ui.h"
 #include "ui_init.h"
 #include "keycodes.h"
 #include "uiwidget3d.h"
@@ -752,10 +753,10 @@ void UIWindowManager::UpdateViews( void ) {
 		uii.SetColor( color );
 		x = uii.mouseX;
 		y = uii.mouseY;
-		DrawPicStretched( x, y, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, m_cursor->hMat );
+		DrawPicStretched( x, y, uii.GetShaderWidth( m_cursor->hMat ) * UI_GetWidthScale(), uii.GetShaderHeight( m_cursor->hMat ) * UI_GetHeightScale(), 0.0f, 0.0f, 1.0f, 1.0f, m_cursor->hMat );
 		m_font->setColor( UWhite );
 		if ( UI_GetCvarInt( "ui_drawcoords", 0 ) ) {
-			Print( m_font, x + 10, y - 10, va( "%d:%d", x, y ), -1, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f );
+			Print( m_font, x + UI_GetWidthScale() * 10, y - UI_GetHeightScale() * 10, va( "%d:%d", (int)( ( x - UI_GetWidthOffset() ) / UI_GetWidthScale() ), (int)( y / UI_GetHeightScale() ) ), -1, 0.0f, 0.0f, 0.0f, UI_GetWidthScale(), UI_GetHeightScale() );
 		}
 	}
 }

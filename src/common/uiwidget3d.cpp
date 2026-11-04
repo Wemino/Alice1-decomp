@@ -1,4 +1,5 @@
 #include "uiwidget3d.h"
+#include "cl_ui.h"
 #include "qfiles.h"
 #include "uiwindowmanager.h"
 static refdef_t setupRefdef( float x, float y, float w, float h, float fov ) {
@@ -116,6 +117,7 @@ int UIWidget3D::DrawModel( float *offset, float *angles, const char *animname, i
 	vec3_t mins, maxs;
 	vec3_t pos;
 	float  size;
+	float  x;
 
 	hmodel = uii.RegisterModel( m_modelname.c_str() );
 	uii.ModelBounds( hmodel, mins, maxs );
@@ -128,8 +130,15 @@ int UIWidget3D::DrawModel( float *offset, float *angles, const char *animname, i
 
 	pos[0] = 0.5 * m_scale * size / tanHalfFov;
 
-	return uii.DrawModel( uii.vidWidth / 640.0 * m_posX, uii.vidHeight / 480.0 * m_posY,
-		uii.vidWidth, uii.vidHeight, hmodel, pos, offset, vec3_origin,
+	x = UI_GetWidthScale() * m_posX;
+	if ( m_posX > 0 ) {
+		x += UI_GetWidthOffset() * 2;
+	} else if ( !m_posX ) {
+		x += UI_GetWidthOffset();
+	}
+
+	return uii.DrawModel( x, uii.vidHeight / 480.0 * m_posY,
+		UI_GetWidthScale() * 640.0, uii.vidHeight, hmodel, pos, offset, vec3_origin,
 		angles, animname, animframe, lightoffset, lightcolor, intensity, 1.0, fov );
 }
 
@@ -195,7 +204,7 @@ void UIAlice3D::Draw( void ) {
 		}
 	}
 
-	refdef = setupRefdef( 0, 0, uii.vidWidth, uii.vidHeight, 30.0 );
+	refdef = setupRefdef( UI_GetWidthOffset(), 0, UI_GetWidthScale() * 640.0, uii.vidHeight, 30.0 );
 
 	lightorg[0] = origin[0] + 250.0;
 	lightorg[1] = origin[1] - 300.0;

@@ -393,6 +393,7 @@ void	UI_CharEvent( int ch );
 void	UI_ActivateView3D( void );
 qboolean	UI_MenuUp( void );
 qboolean	UI_BindActive( void );
+qboolean	UI_TitleMenuActive( void );
 void	UI_UpdateCenterPrint( const char *s, float alpha );
 void	UI_UpdateLocationPrint( int x, int y, const char *s, float alpha, int width, int height );
 void	UI_ClearState( void );
@@ -407,5 +408,6 @@ void	UI_WidgetPrint( const char *name, const char *text );
 
 float	UI_GetWidthScale( void );
 float	UI_GetHeightScale( void );
+float	UI_GetWidthOffset( void );
 
 #endif

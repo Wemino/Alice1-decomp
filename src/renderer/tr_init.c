@@ -375,8 +375,14 @@ void R_SepiaScreenShot( char *filename, int destwidth, int destheight ) {
 	int			xx, yy;
 	float		lum;
 	int			i;
+	int			width;
 
-	source = ri.Hunk_AllocateTempMemory( glConfig.vidWidth * glConfig.vidHeight * 3 );
+	width = glConfig.vidWidth;
+	if ( glConfig.wideScreen ) {
+		width = glConfig.vidHeight * 4 / 3;
+	}
+
+	source = ri.Hunk_AllocateTempMemory( width * glConfig.vidHeight * 3 );
 
 	buffer = ri.Hunk_AllocateTempMemory( destwidth * destheight * 3 + 18 );
 	memset (buffer, 0, 18);
@@ -387,17 +393,17 @@ void R_SepiaScreenShot( char *filename, int destwidth, int destheight ) {
 	buffer[15] = destheight >> 8;
 	buffer[16] = 24;	// pixel size
 
-	qglReadPixels( 0, 0, glConfig.vidWidth, glConfig.vidHeight, GL_RGB, GL_UNSIGNED_BYTE, source );
+	qglReadPixels( ( glConfig.vidWidth - width ) / 2, 0, width, glConfig.vidHeight, GL_RGB, GL_UNSIGNED_BYTE, source );
 
 	// resample from source
-	xScale = ( float )glConfig.vidWidth / ( destwidth * 4 );
+	xScale = ( float )width / ( destwidth * 4 );
 	yScale = ( float )glConfig.vidHeight / ( destheight * 3 );
 	for ( y = 0 ; y < destheight ; y++ ) {
 		for ( x = 0 ; x < destwidth ; x++ ) {
 			r = g = b = 0;
 			for ( yy = 0 ; yy < 3 ; yy++ ) {
 				for ( xx = 0 ; xx < 4 ; xx++ ) {
-					src = source + 3 * ( glConfig.vidWidth * (int)( (y*3+yy)*yScale ) + (int)( (x*4+xx)*xScale ) );
+					src = source + 3 * ( width * (int)( (y*3+yy)*yScale ) + (int)( (x*4+xx)*xScale ) );
 					r += src[0];
 					g += src[1];
 					b += src[2];

@@ -1298,10 +1298,10 @@ void SCR_AdjustFrom640( float *x, float *y, float *w, float *h ) {
 	xscale = UI_GetWidthScale();
 	yscale = UI_GetHeightScale();
 	if ( x ) {
-		*x *= xscale;
+		*x = *x * xscale + UI_GetWidthOffset();
 	}
 	if ( y ) {
-		*y = yscale;
+		*y *= yscale;
 	}
 	if ( w ) {
 		*w *= xscale;
