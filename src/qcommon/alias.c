@@ -403,6 +403,7 @@ void Alias_ListFindRandomRange( AliasList_t *list, const char *alias, int *min_i
 			break;
 		}
 		if ( ( *ptr )->alias_name[len] != '_' ) {
+			numfound++;
 			totalweight += ( *ptr )->weight;
 			*min_index = i;
 		}
@@ -416,6 +417,7 @@ void Alias_ListFindRandomRange( AliasList_t *list, const char *alias, int *min_i
 			break;
 		}
 		if ( ( *ptr )->alias_name[len] != '_' ) {
+			numfound++;
 			totalweight += ( *ptr )->weight;
 			*max_index = i;
 		}
