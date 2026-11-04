@@ -420,6 +420,10 @@ qboolean UI_IsServerLoading( void ) {
 	return (qboolean)( server_loading != 0 );
 }
 
+qboolean UI_ConsoleActive( void ) {
+	return (qboolean)( fakk_console && fakk_console->getShow() );
+}
+
 void UI_OpenConsole( void ) {
 	if ( fakk_console ) {
 		fakk_console->setShow( true );

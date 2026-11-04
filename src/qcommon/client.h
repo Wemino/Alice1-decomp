@@ -385,6 +385,7 @@ void	UI_ServerLoaded( void );
 void	UI_DrawConnect( void );
 void	UI_UpdateMenus( void );
 qboolean	UI_MenuActive( void );
+qboolean	UI_ConsoleActive( void );
 void	UI_OpenConsole( void );
 void	UI_CloseConsole( void );
 void	UI_ToggleConsole( void );

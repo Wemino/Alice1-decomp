@@ -335,7 +335,7 @@ void CL_GetMouseState( int *x, int *y, int *buttons ) {
 	int border;
 
 	border = 0;
-	if ( UI_MenuActive() ) {
+	if ( UI_MenuActive() && !UI_ConsoleActive() ) {
 		border = (int)UI_GetWidthOffset();
 	}
 
