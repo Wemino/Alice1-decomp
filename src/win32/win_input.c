@@ -865,7 +865,7 @@ void IN_Frame( void ) {
 		return;
 	}
 
-	if ( !in_appactive ) {
+	if ( !in_appactive || GetForegroundWindow() != g_wv.hWnd ) {
 		IN_DeactivateMouse();
 		return;
 	}
