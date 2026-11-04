@@ -848,7 +848,7 @@ void Com_InitGameCvars( void ) {
 	Cvar_Get( "g_vspawnNewAngles", "0", 0 );
 	Cvar_Get( "cg_freezetype", "2", CVAR_ARCHIVE );
 	Cvar_Get( "cg_particledensity", "1", CVAR_ARCHIVE );
-	Cvar_Get( "cg_particledistanceratio", "150", CVAR_ARCHIVE );
+	Cvar_Get( "cg_particledistanceratio", "0", CVAR_ARCHIVE );
 	Cvar_Get( "viewsize", "100", CVAR_ARCHIVE );
 	Cvar_Get( "cg_marks", "1", CVAR_ARCHIVE );
 	Cvar_Get( "cg_animspeed", "1", CVAR_CHEAT );
