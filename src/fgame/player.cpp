@@ -1293,6 +1293,10 @@ qboolean Player::checkrise( Conditional &condition ) {
 }
 
 qboolean Player::checkjump( Conditional &condition ) {
+	if ( level.playerfrozen || level.cinematic || ( flags & FL_IMMOBILE ) ) {
+		return qfalse;
+	}
+
 	return (qboolean)( last_ucmd.upmove > 0 );
 }
 
