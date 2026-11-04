@@ -72,7 +72,7 @@ void CG_RegisterCvars( void ) {
 	cg_cameraheight = cgi.Cvar_Get( "cg_cameraheight", "16", CVAR_ARCHIVE );
 	cg_cameradist = cgi.Cvar_Get( "cg_cameradist", "128", CVAR_ARCHIVE );
 	cg_cameraverticaldisplacement = cgi.Cvar_Get( "cg_cameraverticaldisplacement", "16", CVAR_ARCHIVE );
-	cg_camerascale = cgi.Cvar_Get( "cg_camerascale", "0.2", CVAR_ARCHIVE );
+	cg_camerascale = cgi.Cvar_Get( "cg_camerascale", "0.315", CVAR_ARCHIVE );
 	cg_cameranosolid = cgi.Cvar_Get( "cg_cameranosolid", "0", CVAR_ARCHIVE );
 	cg_traceinfo = cgi.Cvar_Get( "cg_traceinfo", "0", CVAR_ARCHIVE );
 	cg_debugFootsteps = cgi.Cvar_Get( "cg_debugfootsteps", "0", CVAR_CHEAT );
