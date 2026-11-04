@@ -1968,7 +1968,7 @@ void UI_ToggleMenu( str name ) {
 	currentMenu = menuManager.CurrentMenu();
 	if ( currentMenu ) {
 		if ( currentMenu->m_name == name ) {
-			UI_ForceMenuOff( qfalse );
+			UI_ForceMenuOff( (qboolean)menuManager.isLocked() );
 		} else {
 			UI_ForceMenuOff( qfalse );
 			UI_PushMenu( name.c_str() );

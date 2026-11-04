@@ -346,6 +346,7 @@ bool MenuManager::ClearMenus( unsigned char force ) {
 		while ( !m_pushMenuStack.Empty() ) {
 			menu = m_pushMenuStack.Pop();
 			if ( force ) {
+				menu->CancelEventsOfType( EV_ShowMenu );
 				menu->ForceHide();
 			} else {
 				ev = new Event( "hidemenu" );

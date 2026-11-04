@@ -758,7 +758,7 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 	if ( key == K_ESCAPE && down ) {
 		menuUp = UI_MenuUp();
 		cinematic = cl.snap.ps.stats[ STAT_CINEMATIC ] & 1;
-		if ( developer->integer || GetIntroStage() == -1 || Sys_Milliseconds() >= 10000 ) {
+		if ( developer->integer || GetIntroStage() == -1 || Sys_Milliseconds() >= 12800 ) {
 			if ( menuUp && msgBoxActive ) {
 				return;
 			}
