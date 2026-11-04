@@ -562,10 +562,8 @@ void Cvar_WriteVariables( fileHandle_t f ) {
 			} else {
 				s = var->string;
 			}
-			if ( strcmp( var->resetString, s ) ) {
-				Com_sprintf (buffer, sizeof(buffer), "seta %s \"%s\"\n", var->name, s);
-				FS_Printf (f, "%s", buffer);
-			}
+			Com_sprintf (buffer, sizeof(buffer), "seta %s \"%s\"\n", var->name, s);
+			FS_Printf (f, "%s", buffer);
 		}
 	}
 }
