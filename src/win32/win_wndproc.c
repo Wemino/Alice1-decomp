@@ -475,6 +475,10 @@ LONG WINAPI MainWndProc(
 			}
 			return 0;
 		}
+		if ( wParam == VK_F4 ) {
+			Cbuf_ExecuteText( EXEC_NOW, "quit" );
+			return 0;
+		}
 		// fall through
 	case WM_KEYDOWN:
 		key = MapKey( wParam );
