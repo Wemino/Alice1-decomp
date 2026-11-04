@@ -8,6 +8,7 @@
 #include "q_shared.h"
 #include "qcommon.h"
 #include "keycodes.h"
+#include "keys.h"
 #include "win_local.h"
 
 typedef struct {
@@ -994,7 +995,12 @@ int IN_XInputMove( void ) {
 				oldb = xinputOldState.Gamepad.wButtons & xinputButtons[i];
 				newb = state.Gamepad.wButtons & xinputButtons[i];
 				if ( !oldb && newb ) {
-					Sys_QueEvent( 0, SE_KEY, K_JOY1 + i, qtrue, 0, NULL );
+					if ( i >= 4 && i <= 7 && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_LEFT_THUMB ) && !UI_MenuUp() ) {
+						Cbuf_AddText( va( "saveweaps %d\n", i - 3 ) );
+						Key_SetBinding( K_JOY1 + i, va( "weapgroup%d", i - 3 ) );
+					} else {
+						Sys_QueEvent( 0, SE_KEY, K_JOY1 + i, qtrue, 0, NULL );
+					}
 				}
 				if ( oldb && !newb ) {
 					Sys_QueEvent( 0, SE_KEY, K_JOY1 + i, qfalse, 0, NULL );
@@ -1045,6 +1051,10 @@ int IN_XInputMove( void ) {
 
 			if ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_START ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_START ) ) {
 				Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qtrue, 0, NULL );
+			}
+
+			if ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) ) {
+				Cbuf_AddText( "centerview\n" );
 			}
 
 			xinputOldState = state;

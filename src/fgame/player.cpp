@@ -6476,8 +6476,11 @@ void Player::UpdateStats( void ) {
 
 	Weapon *rightweapon = GetActiveWeapon( WEAPON_RIGHT );
 
+	client->ps.activeItems[ITEM_NAME_AMMO_LEFT] = -1;
 	client->ps.activeItems[ITEM_NAME_AMMO_RIGHT] = -1;
+	client->ps.activeItems[ITEM_NAME_WEAPON_LEFT] = -1;
 	client->ps.activeItems[ITEM_NAME_WEAPON_RIGHT] = -1;
+	client->ps.activeItems[ITEM_NAME_WEAPON_DUAL] = -1;
 
 	if ( rightweapon ) {
 		client->ps.activeItems[ITEM_NAME_AMMO_RIGHT] = AmmoIndex( rightweapon->GetAmmoType( FIRE_PRIMARY ) );
