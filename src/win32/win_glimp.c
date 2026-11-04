@@ -136,6 +136,20 @@ void GLW_GetValidModes( void )
 			g_NumValidRes++;
 		}
 	}
+
+	if ( r_mode->integer >= g_NumValidRes )
+	{
+		width = curMode.dmPelsWidth;
+		height = curMode.dmPelsHeight;
+		for ( i = 0; i < g_NumValidRes; i++ )
+		{
+			if ( width == g_ValidResolutions[i].width && height == g_ValidResolutions[i].height )
+			{
+				ri.Cvar_Set( "r_mode", va( "%d", i ) );
+				break;
+			}
+		}
+	}
 }
 
 
@@ -143,7 +157,7 @@ qboolean GLW_GetModeInfo( int *width, int *height, float *windowAspect, int mode
     if ( mode < -1 ) {
         return qfalse;
 	}
-	if ( mode >= g_NumDeviceModes ) {
+	if ( mode >= g_NumValidRes ) {
 		return qfalse;
 	}
 	if ( mode == -1 ) {
@@ -1767,7 +1781,9 @@ qboolean GLimp_ChangeMode( int mode ) {
 
 	oldconfig = glConfig;
 
-	GLW_GetModeInfo( &glConfig.vidWidth, &glConfig.vidHeight, &glConfig.windowAspect, mode );
+	if ( !GLW_GetModeInfo( &glConfig.vidWidth, &glConfig.vidHeight, &glConfig.windowAspect, mode ) ) {
+		return qfalse;
+	}
 
 	r.left = 0;
 	r.top = 0;
