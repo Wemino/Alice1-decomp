@@ -2256,6 +2256,7 @@ void FS_DeleteFile( const char *filename ) {
 }
 
 int FS_FreeDiskSpaceKB( void ) {
+	const char		*path;
 	char			drive[4];
 	ULARGE_INTEGER	freeBytesAvailable;
 	ULARGE_INTEGER	totalNumberOfBytes;
@@ -2269,9 +2270,10 @@ int FS_FreeDiskSpaceKB( void ) {
 	BOOL ( WINAPI *pGetDiskFreeSpaceEx )( LPCSTR, PULARGE_INTEGER, PULARGE_INTEGER, PULARGE_INTEGER );
 
 	result = 2048;
-	if ( fs_basepath->string[1] == ':' ) {
-		drive[0] = fs_basepath->string[0];
-		drive[1] = fs_basepath->string[1];
+	path = Com_GetMyGamesPath();
+	if ( path[1] == ':' ) {
+		drive[0] = path[0];
+		drive[1] = path[1];
 		drive[2] = '\\';
 		drive[3] = 0;
 	}
@@ -2283,10 +2285,10 @@ int FS_FreeDiskSpaceKB( void ) {
 	pGetDiskFreeSpaceEx = ( BOOL ( WINAPI * )( LPCSTR, PULARGE_INTEGER, PULARGE_INTEGER, PULARGE_INTEGER ) )
 		GetProcAddress( GetModuleHandleA( "kernel32.dll" ), "GetDiskFreeSpaceExA" );
 	if ( pGetDiskFreeSpaceEx ) {
-		if ( pGetDiskFreeSpaceEx( drive, &freeBytesAvailable, &totalNumberOfBytes, &totalNumberOfFreeBytes ) ) {
+		if ( pGetDiskFreeSpaceEx( path, &freeBytesAvailable, &totalNumberOfBytes, &totalNumberOfFreeBytes ) ) {
 			kb = freeBytesAvailable.QuadPart >> 10;
-			if ( kb > 0x80000000 ) {
-				result = 0x80000000;
+			if ( kb > 0x7fffffff ) {
+				result = 0x7fffffff;
 			} else {
 				result = ( int )kb;
 			}
@@ -2294,8 +2296,8 @@ int FS_FreeDiskSpaceKB( void ) {
 	} else {
 		if ( GetDiskFreeSpaceA( drive, &sectorsPerCluster, &bytesPerSector, &numberOfFreeClusters, &totalNumberOfClusters ) ) {
 			kb = ( ( unsigned __int64 )sectorsPerCluster * bytesPerSector * numberOfFreeClusters ) >> 10;
-			if ( kb > 0x80000000 ) {
-				result = 0x80000000;
+			if ( kb > 0x7fffffff ) {
+				result = 0x7fffffff;
 			} else {
 				result = ( int )kb;
 			}
