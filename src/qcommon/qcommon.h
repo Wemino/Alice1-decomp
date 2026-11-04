@@ -378,6 +378,7 @@ issues.
 
 void FS_InitFilesystem( void );
 void FS_Shutdown( void );
+void FS_Restart( void );
 
 qboolean FS_Initialized( void );
 char    *FS_Gamedir( void );

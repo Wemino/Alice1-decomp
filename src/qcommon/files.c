@@ -83,6 +83,7 @@ static	cvar_t		*fs_basepath;
 static	cvar_t		*fs_cdpath;
 static	cvar_t		*fs_copyfiles;
 static	cvar_t		*fs_restrict;
+static	cvar_t		*fs_remasteredmodels;
 static	searchpath_t	*fs_searchpaths;
 static	cvar_t		*fs_gamedirvar;
 static	int			fs_readCount;					// total bytes read
@@ -2022,6 +2023,9 @@ static void FS_AddGameDirectory( const char *path, const char *dir ) {
 	}
 
 	for ( i = 0 ; i < numfiles ; i++ ) {
+		if ( !fs_remasteredmodels->integer && !Q_stricmp( sorted[i], "pak5_mod.pk3" ) ) {
+			continue;
+		}
 		pakfile = FS_BuildOSPath( path, dir, sorted[i] );
 		if ( ( pak = FS_LoadZipFile( pakfile ) ) == 0 )
 			continue;
@@ -2109,6 +2113,7 @@ static void FS_Startup( const char *gameName ) {
 	fs_basepath = Cvar_Get ("fs_basepath", Sys_DefaultBasePath(), CVAR_INIT );
 	fs_gamedirvar = Cvar_Get ("fs_game", "", CVAR_INIT|CVAR_SERVERINFO );
 	fs_restrict = Cvar_Get ("fs_restrict", "", CVAR_INIT );
+	fs_remasteredmodels = Cvar_Get ("fs_remasteredmodels", "1", CVAR_ARCHIVE );
 
 	// add search path elements in reverse priority order
 	if (fs_cdpath->string[0]) {

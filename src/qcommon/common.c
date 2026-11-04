@@ -1279,6 +1279,10 @@ void Com_Init( char *commandLine ) {
 	// override anything from the config files with command line args
 	Com_StartupVariable( NULL );
 
+	if ( !Cvar_VariableIntegerValue( "fs_remasteredmodels" ) ) {
+		FS_Restart();
+	}
+
 	// if any archived cvars are modified after this, we will trigger a writing
 	// of the config file
 	cvar_modifiedFlags &= ~CVAR_ARCHIVE;
