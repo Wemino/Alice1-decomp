@@ -15,6 +15,13 @@ const char *languagePaks[] = {
 	"loc/base_s.pk3"
 };
 
+const char *languageDirs[] = {
+	"loc/INT",
+	"loc/DEU",
+	"loc/FRA",
+	"loc/ESN"
+};
+
 localizedString_t localizedStrings[MAX_LOCALIZED_STRINGS];
 
 int g_eLanguage;
@@ -23,6 +30,10 @@ void Str_Init( void );
 
 const char *Loc_GetLanguagePak( void ) {
 	return languagePaks[g_eLanguage];
+}
+
+const char *Loc_GetLanguageDir( void ) {
+	return languageDirs[g_eLanguage];
 }
 
 const char *Loc_GetString( unsigned int index ) {

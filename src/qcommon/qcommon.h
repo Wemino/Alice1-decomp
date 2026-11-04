@@ -764,6 +764,7 @@ extern int          g_NumValidRes;
 
 extern int  g_eLanguage;
 const char *Loc_GetLanguagePak( void );
+const char *Loc_GetLanguageDir( void );
 void        Loc_Init( void );
 
 unsigned short CRC_Block( byte *start, int count );

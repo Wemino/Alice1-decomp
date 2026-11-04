@@ -2031,6 +2031,30 @@ static void FS_AddGameDirectory( const char *path, const char *dir ) {
 		fs_searchpaths = search;
 	}
 
+	Sys_FreeFileList( pakfiles );
+
+	pakfile = FS_BuildOSPath( path, dir, Loc_GetLanguageDir() );
+	pakfiles = Sys_ListFiles( pakfile, ".pk3", &numfiles );
+
+	if ( numfiles > MAX_PAKFILES ) {
+		numfiles = MAX_PAKFILES;
+	}
+	for ( i = 0 ; i < numfiles ; i++ ) {
+		sorted[i] = pakfiles[i];
+	}
+
+	qsort( sorted, numfiles, 4, paksort );
+
+	for ( i = 0 ; i < numfiles ; i++ ) {
+		pakfile = FS_BuildOSPath( path, dir, va( "%s/%s", Loc_GetLanguageDir(), sorted[i] ) );
+		if ( ( pak = FS_LoadZipFile( pakfile ) ) == 0 )
+			continue;
+		search = Z_Malloc (sizeof(searchpath_t));
+		search->pack = pak;
+		search->next = fs_searchpaths;
+		fs_searchpaths = search;
+	}
+
 	// done
 	Sys_FreeFileList( pakfiles );
 }
