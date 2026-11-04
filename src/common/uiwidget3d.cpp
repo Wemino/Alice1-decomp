@@ -249,7 +249,6 @@ int UIAlice3D::Draw3DModel( float *origin, int hmodel, float *offset, float *del
 	float       ratio;
 	float       yaw;
 	float       pitch;
-	static int  toggle;
 
 	memset( &ent, 0, sizeof( ent ) );
 	tiki = uii.GetHandle( hmodel );
@@ -305,12 +304,8 @@ int UIAlice3D::Draw3DModel( float *origin, int hmodel, float *offset, float *del
 	ent.bonemod[0].scale = 1.0;
 
 	surfnum = uii.TIKI_Surface_NameToNum( tiki, "material1" );
-	toggle++;
-	if ( toggle > 100 ) {
-		toggle = 0;
-	}
 
-	if ( toggle % 100 < 4 ) {
+	if ( uii.GetRealTime() % 5000 < 100 ) {
 		ent.surfaces[surfnum] |= MDL_SURFACE_SKINOFFSET_BIT0;
 	} else {
 		ent.surfaces[surfnum] &= ~MDL_SURFACE_SKINOFFSET_BIT0;
