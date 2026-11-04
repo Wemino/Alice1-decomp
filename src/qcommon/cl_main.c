@@ -2291,7 +2291,7 @@ void CL_Init( void ) {
 
 	cl_run = Cvar_Get ("cl_run", "1", CVAR_ARCHIVE);
 	cl_freelook = Cvar_Get( "freelook", "1", CVAR_ARCHIVE );
-	cl_sensitivity = Cvar_Get ("sensitivity", "5", CVAR_ARCHIVE);
+	cl_sensitivity = Cvar_Get ("sensitivity", "6.459604", CVAR_ARCHIVE);
 	cl_mouseAccel = Cvar_Get ("cl_mouseAccel", "0", CVAR_ARCHIVE);
 	cl_showMouseRate = Cvar_Get ("cl_showmouserate", "0", 0);
 	cl_altbindings = Cvar_Get ("cl_altbindings", "0", CVAR_ARCHIVE);
@@ -2319,14 +2319,14 @@ void CL_Init( void ) {
 	}
 
 	// userinfo
-	Cvar_Get ("name", "UnnamedPlayer", CVAR_USERINFO | CVAR_ARCHIVE );
+	Cvar_Get ("name", "Player", CVAR_USERINFO | CVAR_ARCHIVE );
 	Cvar_Get ("rate", "3000", CVAR_USERINFO | CVAR_ARCHIVE );
 	Cvar_Get ("snaps", "20", CVAR_USERINFO | CVAR_ARCHIVE );
 	Cvar_Get ("password", "", CVAR_USERINFO);
 	Cvar_Get ("cg_predictItems", "1", CVAR_USERINFO | CVAR_ARCHIVE );
 	Cvar_Get ("com_blood", "1", CVAR_USERINFO | CVAR_ARCHIVE | CVAR_SERVERINFO );
 
-	Cvar_Get ("s_milesdriver", "auto", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
+	Cvar_Get ("s_milesdriver", "software", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
 	Cvar_Get ("s_reverb", "0", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
 	Cvar_Get ("s_speaker_type", "0", CVAR_ARCHIVE );
 

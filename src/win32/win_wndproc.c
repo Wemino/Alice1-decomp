@@ -347,7 +347,7 @@ LONG WINAPI MainWndProc(
 
 		vid_xpos = Cvar_Get( "vid_xpos", "3", CVAR_ARCHIVE );
 		vid_ypos = Cvar_Get( "vid_ypos", "22", CVAR_ARCHIVE );
-		r_fullscreen = Cvar_Get( "r_fullscreen", "1", CVAR_ARCHIVE | CVAR_LATCH );
+		r_fullscreen = Cvar_Get( "r_fullscreen", "0", CVAR_ARCHIVE | CVAR_LATCH );
 		r_stipplelines = Cvar_Get( "r_stipplelines", "1", CVAR_ARCHIVE );
 		s_Alice2URL = Cvar_Get( "s_Alice2URL", "..\\..\\Alice2\\Binaries\\Win32\\AliceMadnessReturns.exe", CVAR_ARCHIVE );
 

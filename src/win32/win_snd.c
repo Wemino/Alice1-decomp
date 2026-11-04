@@ -2540,7 +2540,7 @@ qboolean SNDDMA_Init(void) {
 	if ( USE_MILES ) {
 		setup_MILES_sound_interface();
 
-		s_milesdriver = Cvar_Get( "s_milesdriver", "auto", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
+		s_milesdriver = Cvar_Get( "s_milesdriver", "software", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
 		s_reverb = Cvar_Get( "s_reverb", "0", CVAR_ARCHIVE | CVAR_SOUND_LATCH );
 		s_show_cpu = Cvar_Get( "s_show_cpu", "0", 0 );
 		s_show_num_active_sounds = Cvar_Get( "s_show_num_active_sounds", "0", 0 );
