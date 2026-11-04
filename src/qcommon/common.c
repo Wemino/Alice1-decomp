@@ -1340,6 +1340,8 @@ void Com_Init( char *commandLine ) {
 	if ( !com_dedicated->integer ) {
 		CL_Init();
 		Sys_ShowConsole( com_viewlog->integer, qfalse );
+	} else {
+		Sys_ShowConsole( 1, qtrue );
 	}
 
 	// set com_frameTime so that if a map is started on the

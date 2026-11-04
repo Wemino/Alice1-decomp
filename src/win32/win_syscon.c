@@ -375,12 +375,12 @@ void Sys_CreateConsole( void )
 	s_wcd.SysInputLineWndProc = ( WNDPROC ) SetWindowLong( s_wcd.hwndInputLine, GWL_WNDPROC, ( long ) InputLineWndProc );
 	SendMessage( s_wcd.hwndInputLine, WM_SETFONT, ( WPARAM ) s_wcd.hfBufferFont, 0 );
 
-	ShowWindow( s_wcd.hWnd, SW_SHOWDEFAULT);
+	ShowWindow( s_wcd.hWnd, SW_HIDE);
 	UpdateWindow( s_wcd.hWnd );
 	SetForegroundWindow( s_wcd.hWnd );
 	SetFocus( s_wcd.hwndInputLine );
 
-	s_wcd.visLevel = 1;
+	s_wcd.visLevel = 0;
 }
 
 /*
