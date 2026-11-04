@@ -200,6 +200,14 @@ void Com_DebugPrintf( const char *fmt, ...) {
 }
 
 void Com_OpenAlice2URL( void ) {
+	FILE	*f;
+
+	f = fopen( s_Alice2URL->string, "rb" );
+	if ( !f ) {
+		return;
+	}
+
+	fclose( f );
 	Sys_ShellOpen( s_Alice2URL->string, NULL );
 }
 
