@@ -98,6 +98,9 @@ void GLW_GetValidModes( void )
 	int		width, height;
 	int		i, j;
 
+	g_NumDeviceModes = 0;
+	g_NumValidRes = 0;
+
 	while ( EnumDisplaySettings( NULL, g_NumDeviceModes, &g_DeviceModes[g_NumDeviceModes] ) )
 	{
 		g_NumDeviceModes++;
