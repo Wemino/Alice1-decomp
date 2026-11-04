@@ -311,6 +311,7 @@ LONG WINAPI MainWndProc(
 	WPARAM wParam,
 	LPARAM lParam ) {
 	static UINT uQueryCancelAutoPlay;
+	static int  wheelDelta;
 	int         key;
 
 	if ( !uQueryCancelAutoPlay ) {
@@ -332,10 +333,15 @@ LONG WINAPI MainWndProc(
 
 	switch ( uMsg ) {
 	case WM_MOUSEWHEEL:
-		if ( (short)HIWORD( wParam ) > 0 ) {
+		if ( ( (short)HIWORD( wParam ) > 0 ) != ( wheelDelta > 0 ) ) {
+			wheelDelta = 0;
+		}
+		wheelDelta += (short)HIWORD( wParam );
+		for ( ; wheelDelta >= WHEEL_DELTA; wheelDelta -= WHEEL_DELTA ) {
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELUP, qtrue, 0, NULL );
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELUP, qfalse, 0, NULL );
-		} else {
+		}
+		for ( ; wheelDelta <= -WHEEL_DELTA; wheelDelta += WHEEL_DELTA ) {
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELDOWN, qtrue, 0, NULL );
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELDOWN, qfalse, 0, NULL );
 		}
