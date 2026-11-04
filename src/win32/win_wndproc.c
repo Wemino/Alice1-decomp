@@ -291,6 +291,10 @@ static int MapKey( int key ) {
 		return K_KP_NUMLOCK;
 	}
 
+	if ( MapVirtualKey( key, MAPVK_VK_TO_VSC ) == 0x29 ) {
+		return '`';
+	}
+
 	return 0;
 }
 
@@ -470,7 +474,9 @@ LONG WINAPI MainWndProc(
 		break;
 
 	case WM_CHAR:
-		Sys_QueEvent( g_wv.sysMsgTime, SE_CHAR, wParam, 0, 0, NULL );
+		if ( ( ( lParam >> 16 ) & 0xff ) != 0x29 ) {
+			Sys_QueEvent( g_wv.sysMsgTime, SE_CHAR, wParam, 0, 0, NULL );
+		}
 		break;
 	}
 
