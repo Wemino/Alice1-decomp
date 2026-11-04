@@ -2,6 +2,7 @@
 #include "uiwindowmanager.h"
 #include "script.h"
 #include "uiwidget3d.h"
+#include "menumanager.h"
 extern "C" {
 #include "client.h"
 }
@@ -469,7 +470,7 @@ void AliceDialogText::Draw( void ) {
 		return;
 	}
 
-	if ( UI_MenuActive() ) {
+	if ( UI_MenuActive() || menuManager.isLocked() ) {
 		return;
 	}
 
@@ -636,7 +637,7 @@ void AliceDialogText::Print( const char *text ) {
 	m_lines.ClearObjectList();
 	m_lines.AddObject( str( "" ) );
 
-	if ( text[strlen( text )] == '\n' ) {
+	if ( *text && text[strlen( text ) - 1] == '\n' ) {
 		buf = (char *)malloc( strlen( text ) + 1 );
 		strcpy( buf, text );
 	} else {

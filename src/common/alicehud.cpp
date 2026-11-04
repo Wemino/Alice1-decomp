@@ -341,7 +341,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_healthBack = new UIWidget3D;
 	m_healthBack->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_healthBack->setName( "hud_health_back" );
-	m_healthBack->setPos( -312, -25 );
+	m_healthBack->setPos( -311.85f, -25 );
 	m_healthBack->setSize( 640, 480 );
 	m_healthBack->setScale( 2.45f );
 	m_healthBack->setModelName( "models/hud_health_back.tik" );
@@ -351,7 +351,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_healthRiser = new HUD_Riser;
 	m_healthRiser->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_healthRiser->setName( "hud_health_riser" );
-	m_healthRiser->setPos( -312, -25 );
+	m_healthRiser->setPos( -311.85f, -25 );
 	m_healthRiser->setSize( 640, 480 );
 	m_healthRiser->setScale( 2.45f );
 	m_healthRiser->setModelName( "models/hud_health_riser.tik" );
@@ -363,7 +363,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_weaponFoldout = new HUD_WeaponFoldout;
 	m_weaponFoldout->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_weaponFoldout->setName( "hud_weapon_foldout" );
-	m_weaponFoldout->setPos( -275, 182 );
+	m_weaponFoldout->setPos( -258.6f, 182 );
 	m_weaponFoldout->setSize( 640, 480 );
 	m_weaponFoldout->setScale( 6 );
 	m_weaponFoldout->setModelName( "models/hud_foldout_knife.tik" );
@@ -373,7 +373,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_healthBar = new UIWidget3D;
 	m_healthBar->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_healthBar->setName( "hud_health_bar" );
-	m_healthBar->setPos( -312, 42 );
+	m_healthBar->setPos( -311.85f, 42 );
 	m_healthBar->setSize( 640, 480 );
 	m_healthBar->setScale( 1.2f );
 	m_healthBar->setModelName( "models/hud_health_bar.tik" );
@@ -383,7 +383,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_itemFoldout = new HUD_ItemFoldout;
 	m_itemFoldout->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_itemFoldout->setName( "hud_item_foldout" );
-	m_itemFoldout->setPos( 275, 182 );
+	m_itemFoldout->setPos( 258.6f, 182 );
 	m_itemFoldout->setSize( 640, 480 );
 	m_itemFoldout->setScale( 6 );
 	m_itemFoldout->setModelName( "models/hud_itemfoldout.tik" );
@@ -393,7 +393,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_manaBack = new UIWidget3D;
 	m_manaBack->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_manaBack->setName( "hud_mana_back" );
-	m_manaBack->setPos( 312, -25 );
+	m_manaBack->setPos( 311.85f, -25 );
 	m_manaBack->setSize( 640, 480 );
 	m_manaBack->setScale( 2.45f );
 	m_manaBack->setModelName( "models/hud_mana_back.tik" );
@@ -403,7 +403,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_manaRiser = new HUD_Riser;
 	m_manaRiser->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_manaRiser->setName( "hud_mana_riser" );
-	m_manaRiser->setPos( 312, -25 );
+	m_manaRiser->setPos( 311.85f, -25 );
 	m_manaRiser->setSize( 640, 480 );
 	m_manaRiser->setScale( 2.45f );
 	m_manaRiser->setModelName( "models/hud_mana_riser.tik" );
@@ -415,7 +415,7 @@ void AliceHud::Create( const UISize2D &size, const UColor &fgColor, const UColor
 	m_manaBar = new UIWidget3D;
 	m_manaBar->InitFrame( this, 0, 0, uii.vidWidth, uii.vidHeight, BORDER_NONE, "courier-14" );
 	m_manaBar->setName( "hud_mana_bar" );
-	m_manaBar->setPos( 312, 42 );
+	m_manaBar->setPos( 311.85f, 42 );
 	m_manaBar->setSize( 640, 480 );
 	m_manaBar->setScale( 1.2f );
 	m_manaBar->setModelName( "models/hud_mana_bar.tik" );
