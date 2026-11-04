@@ -1,0 +1,325 @@
+//-----------------------------------------------------------------------------
+//
+// Copyright (C) 1997 by Ritual Entertainment, Inc.
+// All rights reserved.
+//
+// DESCRIPTION:
+// Base class that all classes that are used in conjunction with Sin should
+// be based off of.  Class gives run-time type information about any class
+// derived from it.  This is really handy when you have a pointer to an object
+// that you need to know if it supports certain behaviour.
+//
+
+#ifndef __CLASS_H__
+#define __CLASS_H__
+
+#include "q_shared.h"
+#include "linklist.h"
+
+class Archiver;
+class Class;
+class Event;
+
+typedef void ( Class::*Response )( Event *event );
+
+template <class Type>
+struct ResponseDef {
+	Event *event;
+	void ( Type::*response )( Event *event );
+};
+
+/***********************************************************************
+
+  ClassDef
+
+***********************************************************************/
+
+class ClassDef {
+public:
+	const char *classname;
+	const char *classID;
+	const char *superclass;
+	void *( *newInstance )( void );
+	int                 classSize;
+	ResponseDef<Class> *responses;
+	int                 numEvents;
+	Response          **responseLookup;
+	ClassDef           *super;
+	ClassDef           *next;
+	ClassDef           *prev;
+
+	ClassDef();
+	~ClassDef();
+	ClassDef( const char *classname, const char *classID, const char *superclass,
+		ResponseDef<Class> *responses, void *( *newInstance )( void ), int classSize );
+	void BuildResponseList( void );
+	void Shutdown( void );
+};
+
+/***********************************************************************
+
+  SafePtr
+
+***********************************************************************/
+
+class SafePtrBase {
+private:
+	void AddReference( Class *ptr );
+	void RemoveReference( Class *ptr );
+
+protected:
+	SafePtrBase *prevSafePtr;
+	SafePtrBase *nextSafePtr;
+	Class       *ptr;
+
+public:
+	SafePtrBase();
+	virtual ~SafePtrBase();
+	void   InitSafePtr( Class *newptr );
+	Class *Pointer( void );
+	void   Clear( void );
+};
+
+/***********************************************************************
+
+  Class
+
+***********************************************************************/
+
+#define CLASS_DECLARATION( nameofsuperclass, nameofclass, classid )	\
+	ClassDef nameofclass::ClassInfo												\
+		(																					\
+		#nameofclass, classid, #nameofsuperclass,								\
+		( ResponseDef<Class> * )nameofclass::Responses,                \
+      ( void *( * )( void ) )nameofclass::_newInstance,	sizeof( nameofclass )					\
+		);																					\
+	Class *nameofclass::_newInstance( void )				               \
+		{																					\
+		return new nameofclass;										\
+		}																					\
+	ClassDef *nameofclass::classinfo( void )								   \
+		{																					\
+		return &( nameofclass::ClassInfo );										\
+		}																					\
+   ResponseDef<nameofclass> nameofclass::Responses[] =
+
+#define CLASS_PROTOTYPE( nameofclass )											\
+	public:																				\
+	static	ClassDef			ClassInfo;											\
+	static	Class				*_newInstance( void );			            \
+	virtual	ClassDef			*classinfo( void );			               \
+	static	ResponseDef<nameofclass>	Responses[]
+
+class Class {
+private:
+	SafePtrBase *SafePtrList;
+	friend class SafePtrBase;
+
+protected:
+	void ClearSafePointers( void );
+
+public:
+	bool allow_deadtime;
+
+	CLASS_PROTOTYPE( Class );
+
+	const char *getClassname( void );
+	void       *newInstance( void );
+	const char *getClassID( void );
+	const char *getSuperclass( void );
+	qboolean    inheritsFrom( ClassDef *c );
+	qboolean    inheritsFrom( const char *name );
+	qboolean    isInheritedBy( const char *name );
+	void       *operator new( size_t s ) throw();
+	void        operator delete( void *ptr );
+
+	Class();
+	virtual ~Class();
+	void warning( const char *function, const char *fmt, ... );
+	void error( const char *function, const char *fmt, ... );
+
+#ifdef GAME_DLL
+	virtual void Archive( Archiver &arc );
+#endif
+};
+
+void      BuildEventResponses( void );
+ClassDef *getClassForID( const char *name );
+ClassDef *getClass( const char *name );
+ClassDef *getClassList( void );
+void      listAllClasses( void );
+void      listInheritanceOrder( const char *classname );
+qboolean  checkInheritance( ClassDef *superclass, ClassDef *subclass );
+qboolean  checkInheritance( ClassDef *superclass, const char *subclass );
+qboolean  checkInheritance( const char *superclass, const char *subclass );
+void      DisplayMemoryUsage( void );
+void      ClassEvents( const char *classname, qboolean dump = qfalse );
+void      DumpAllClasses( void );
+
+inline qboolean Class::inheritsFrom( ClassDef *c ) {
+	return checkInheritance( c, classinfo() );
+}
+
+// The lack of a space between the ")" and "inheritsFrom" is intentional.
+// It allows the macro to compile like a function call.  However, this
+// may cause problems in some compilers (like gcc), so we may have to
+// change this to work like a normal macro with the object passed in
+// as a parameter to the macro.
+#define isSubclassOf( classname )inheritsFrom( &classname::ClassInfo )
+
+/***********************************************************************
+
+  SafePtr
+
+***********************************************************************/
+
+inline void SafePtrBase::AddReference( Class *ptr ) {
+	if ( !ptr->SafePtrList ) {
+		ptr->SafePtrList = this;
+		LL_Reset( this, nextSafePtr, prevSafePtr );
+	} else {
+		LL_Add( ptr->SafePtrList, this, nextSafePtr, prevSafePtr );
+	}
+}
+
+inline void SafePtrBase::RemoveReference( Class *ptr ) {
+	if ( ptr->SafePtrList == this ) {
+		if ( ptr->SafePtrList->nextSafePtr == this ) {
+			ptr->SafePtrList = NULL;
+		} else {
+			ptr->SafePtrList = nextSafePtr;
+			LL_Remove( this, nextSafePtr, prevSafePtr );
+		}
+	} else {
+		LL_Remove( this, nextSafePtr, prevSafePtr );
+	}
+}
+
+inline void SafePtrBase::Clear( void ) {
+	if ( ptr ) {
+		RemoveReference( ptr );
+		ptr = NULL;
+	}
+}
+
+inline SafePtrBase::SafePtrBase() {
+	prevSafePtr = NULL;
+	nextSafePtr = NULL;
+	ptr = NULL;
+}
+
+inline SafePtrBase::~SafePtrBase() {
+	Clear();
+}
+
+inline Class *SafePtrBase::Pointer( void ) {
+	return ptr;
+}
+
+inline void SafePtrBase::InitSafePtr( Class *newptr ) {
+	if ( ptr != newptr ) {
+		if ( ptr ) {
+			RemoveReference( ptr );
+		}
+
+		ptr = newptr;
+		if ( ptr == NULL ) {
+			return;
+		}
+
+		AddReference( ptr );
+	}
+}
+
+template <class T> class SafePtr;
+template <class T> int operator==( SafePtr<T> a, T *b );
+template <class T> int operator!=( SafePtr<T> a, T *b );
+template <class T> int operator==( T *a, SafePtr<T> b );
+template <class T> int operator!=( T *a, SafePtr<T> b );
+
+template <class T>
+class SafePtr : public SafePtrBase {
+public:
+	SafePtr( T *objptr = 0 );
+	SafePtr( const SafePtr &obj );
+
+	SafePtr &operator=( const SafePtr &obj );
+	SafePtr &operator=( T *const obj );
+
+	friend int operator== <>( SafePtr<T> a, T *b );
+	friend int operator!= <>( SafePtr<T> a, T *b );
+	friend int operator== <>( T *a, SafePtr<T> b );
+	friend int operator!= <>( T *a, SafePtr<T> b );
+
+	operator T *() const;
+	T *operator->() const;
+	T &operator*() const;
+};
+
+template <class T>
+inline SafePtr<T>::SafePtr( T *objptr ) {
+	InitSafePtr( objptr );
+}
+
+template <class T>
+inline SafePtr<T>::SafePtr( const SafePtr &obj ) {
+	InitSafePtr( obj.ptr );
+}
+
+template <class T>
+inline SafePtr<T> &SafePtr<T>::operator=( const SafePtr &obj ) {
+	InitSafePtr( obj.ptr );
+	return *this;
+}
+
+template <class T>
+inline SafePtr<T> &SafePtr<T>::operator=( T *const obj ) {
+	InitSafePtr( obj );
+	return *this;
+}
+
+template <class T>
+int operator==( SafePtr<T> a, T *b ) {
+	return a.ptr == b;
+}
+
+template <class T>
+int operator!=( SafePtr<T> a, T *b ) {
+	return a.ptr != b;
+}
+
+template <class T>
+int operator==( T *a, SafePtr<T> b ) {
+	return a == b.ptr;
+}
+
+template <class T>
+int operator!=( T *a, SafePtr<T> b ) {
+	return a != b.ptr;
+}
+
+template <class T>
+inline SafePtr<T>::operator T *() const {
+	return (T *)ptr;
+}
+
+template <class T>
+inline T *SafePtr<T>::operator->() const {
+	return (T *)ptr;
+}
+
+template <class T>
+inline T &SafePtr<T>::operator*() const {
+	return *(T *)ptr;
+}
+
+typedef SafePtr<Class> ClassPtr;
+
+#if !defined( GAME_DLL ) && !defined( CGAME_DLL )
+extern "C" {
+// interface functions
+void ShutdownClasses( void );
+}
+#endif
+
+#endif /* class.h */

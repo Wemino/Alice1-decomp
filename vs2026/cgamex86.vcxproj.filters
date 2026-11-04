@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="cgame">
+      <UniqueIdentifier>{13ff1cc9-467e-436f-888a-d091cb666c84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="common">
+      <UniqueIdentifier>{8ecc09d0-f6bb-491b-ba95-93184c003d1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fgame">
+      <UniqueIdentifier>{c9b4a497-4f6f-47eb-abb1-6aaa1738b897}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{f0db0128-1bf9-4eee-a8a8-6d7891461f27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="win32">
+      <UniqueIdentifier>{0ddc19cc-7131-4acf-927a-2f0f640d4a7b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\fgame\bg_misc.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\bg_pmove.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_math.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_mathsys.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_beam.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_commands.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_consolecmds.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_drawtools.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_ents.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_lightstyles.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_main.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_marks.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_modelanim.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_player.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_playerstate.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_predict.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_servercmds.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_snapshot.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_sound.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_specialfx.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_swipe.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_testemitter.cpp">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\cgame\cg_view.c">
+      <Filter>cgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\q_shared.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\script.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\class.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\listener.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\str.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\container.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_bounds.cpp">
+      <Filter>win32</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\cgame\cg_commands.h">
+      <Filter>cgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\cgame\cg_local.h">
+      <Filter>cgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\cgame\cg_public.h">
+      <Filter>cgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\cgame\tr_types.h">
+      <Filter>cgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\class.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\container.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\listener.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\script.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\str.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\q_shared.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\src\cgame\cgame.def">
+      <Filter>cgame</Filter>
+    </None>
+  </ItemGroup>
+</Project>

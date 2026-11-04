@@ -1,0 +1,179 @@
+#include "tr_local.h"
+
+int CullSprite( vec3_t points[4] ) {
+	int			i, j;
+	int			anyBack;
+	int			front, back;
+	float		dists[8];
+	cplane_t	*frust;
+
+	anyBack = 0;
+	for ( i = 0 ; i < backEnd.viewParms.extraFrustumPlanes + 4 ; i++ ) {
+		frust = &backEnd.viewParms.frustum[i];
+
+		front = back = 0;
+		for (j=0 ; j<4 ; j++) {
+			dists[j] = DotProduct(points[j], frust->normal);
+			if ( dists[j] > frust->dist ) {
+				front = 1;
+				if ( back ) {
+					break;		// a point is in front
+				}
+			} else {
+				back = 1;
+			}
+		}
+		if ( !front ) {
+			// all points were behind one of the planes
+			return CULL_OUT;
+		}
+		anyBack |= back;
+	}
+
+	if ( !anyBack ) {
+		return CULL_IN;		// completely inside frustum
+	}
+
+	return CULL_CLIP;		// partially clipped
+}
+
+void RB_DrawSprite( refSprite_t *spr ) {
+	model_t		*model;
+	float		org_x, org_y;
+	float		scale;
+	float		roll, sr, cr;
+	vec3_t		norm, right, up;
+	vec3_t		points[4];
+	int			i;
+
+	if ( !spr->hModel ) {
+		ri.Printf( PRINT_WARNING, "No model found for Sprite\n" );
+		return;
+	}
+
+	model = R_GetModelByHandle( spr->hModel );
+	org_x = model->sprite->origin_x;
+	org_y = model->sprite->origin_y;
+	scale = model->sprite->scale * spr->scale;
+
+	if ( model->sprite->shader->sprite.type == SPRITE_PARALLEL ) {
+		VectorCopy( backEnd.viewParms.or.axis[2], up );
+		if ( backEnd.viewParms.isMirror ) {
+			VectorCopy( backEnd.viewParms.or.axis[1], right );
+		} else {
+			VectorScale( backEnd.viewParms.or.axis[1], -1, right );
+		}
+	} else if ( model->sprite->shader->sprite.type == SPRITE_ORIENTED ) {
+		VectorCopy( spr->axis[1], right );
+		VectorCopy( spr->axis[2], up );
+	} else if ( model->sprite->shader->sprite.type == SPRITE_PARALLEL_UPRIGHT ) {
+		VectorCopy( backEnd.viewParms.or.axis[0], norm );
+		VectorCopy( backEnd.viewParms.or.axis[1], right );
+		if ( norm[2] > 0.999848 || norm[2] < -0.999848 ) {
+			return;
+		}
+		up[0] = 0;
+		up[1] = 0;
+		up[2] = 1;
+		right[0] = norm[1];
+		right[1] = -norm[0];
+		right[2] = 0;
+		VectorNormalize( right );
+	} else if ( model->sprite->shader->sprite.type == SPRITE_PARALLEL_ORIENTED ) {
+		roll = atan2( spr->axis[1][2], spr->axis[1][1] );
+		sr = sin( roll );
+		cr = cos( roll );
+		for ( i = 0 ; i < 3 ; i++ ) {
+			right[i] = cr * backEnd.viewParms.or.axis[1][i] + sr * backEnd.viewParms.or.axis[2][i];
+			up[i] = cr * backEnd.viewParms.or.axis[2][i] - sr * backEnd.viewParms.or.axis[1][i];
+		}
+	}
+
+	VectorScale( up, scale, up );
+	VectorScale( right, scale, right );
+
+	VectorMA( spr->origin, org_y, up, points[0] );
+	VectorMA( points[0], -org_x, right, points[0] );
+	VectorMA( spr->origin, org_y, up, points[1] );
+	VectorMA( points[1], org_x, right, points[1] );
+	VectorMA( spr->origin, -org_y, up, points[2] );
+	VectorMA( points[2], -org_x, right, points[2] );
+	VectorMA( spr->origin, -org_y, up, points[3] );
+	VectorMA( points[3], org_x, right, points[3] );
+
+	if ( CullSprite( points ) == CULL_OUT ) {
+		return;
+	}
+
+	RB_CheckOverflow( 4, 6 );
+
+	*( int * )tess.vertexColors[ tess.numVertexes ] =
+		*( int * )tess.vertexColors[ tess.numVertexes + 1 ] =
+		*( int * )tess.vertexColors[ tess.numVertexes + 2 ] =
+		*( int * )tess.vertexColors[ tess.numVertexes + 3 ] = *( int * )spr->shaderRGBA;
+
+	tess.vertexColorValid = 1;
+
+	tess.texCoords[ tess.numVertexes ][0][0] = 0;
+	tess.texCoords[ tess.numVertexes ][0][1] = 0;
+	tess.texCoords[ tess.numVertexes + 1 ][0][0] = 1;
+	tess.texCoords[ tess.numVertexes + 1 ][0][1] = 0;
+	tess.texCoords[ tess.numVertexes + 2 ][0][0] = 0;
+	tess.texCoords[ tess.numVertexes + 2 ][0][1] = 1;
+	tess.texCoords[ tess.numVertexes + 3 ][0][0] = 1;
+	tess.texCoords[ tess.numVertexes + 3 ][0][1] = 1;
+
+	VectorCopy( points[0], tess.xyz[ tess.numVertexes ] );
+	VectorCopy( points[1], tess.xyz[ tess.numVertexes + 1 ] );
+	VectorCopy( points[2], tess.xyz[ tess.numVertexes + 2 ] );
+	VectorCopy( points[3], tess.xyz[ tess.numVertexes + 3 ] );
+
+	tess.indexes[ tess.numIndexes ] = tess.numVertexes + 2;
+	tess.indexes[ tess.numIndexes + 1 ] = tess.numVertexes + 1;
+	tess.indexes[ tess.numIndexes + 2 ] = tess.numVertexes;
+	tess.indexes[ tess.numIndexes + 3 ] = tess.numVertexes + 2;
+	tess.indexes[ tess.numIndexes + 4 ] = tess.numVertexes + 3;
+	tess.indexes[ tess.numIndexes + 5 ] = tess.numVertexes + 1;
+
+	tess.spriteFrame = spr->frame;
+	tess.numVertexes += 4;
+	tess.numIndexes += 6;
+}
+
+sprite_t *SPR_RegisterSprite( const char *name ) {
+	char		shadername[ MAX_OSPATH ];
+	shader_t	*shader;
+	sprite_t	*spr;
+	image_t		*image = NULL;
+
+	COM_StripExtension( name, shadername );
+	shader = R_FindShader( shadername, LIGHTMAP_NONE, qfalse, qfalse, qfalse );
+	if ( !shader ) {
+		return NULL;
+	}
+
+	spr = ri.Hunk_Alloc( sizeof( sprite_t ) );
+	if ( !spr ) {
+		ri.Error( ERR_DROP, "Could not allocate memory for sprite %s\n", name );
+	}
+
+	spr->shader = shader;
+
+	if ( spr->shader->stages[0] && spr->shader->stages[0]->bundle[0].image[0] ) {
+		image = spr->shader->stages[0]->bundle[0].image[0];
+	} else if ( spr->shader->fogStages[0] && spr->shader->fogStages[0]->bundle[0].image[0] ) {
+		image = spr->shader->fogStages[0]->bundle[0].image[0];
+	}
+
+	if ( !image ) {
+		ri.Error( ERR_DROP, "Could not find image for sprite in shader %s\n", name );
+	}
+
+	spr->width = image->width;
+	spr->height = image->height;
+	spr->origin_x = spr->width * 0.5;
+	spr->origin_y = spr->height * 0.5;
+	spr->scale = spr->shader->sprite.scale;
+
+	return spr;
+}

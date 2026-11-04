@@ -1,0 +1,19 @@
+# build output
+Debug/
+Release/
+
+# visual studio
+.vs/
+*.ncb
+*.suo
+*.user
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+ipch/
+
+# written by extract_assets.py from the original alice.exe
+src/renderer/loading_*.h
+src/win32/background.bmp
+src/win32/qe3.ico

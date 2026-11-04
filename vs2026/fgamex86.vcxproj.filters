@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="common">
+      <UniqueIdentifier>{0953bdca-70e2-460d-9608-1aba00af330a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fgame">
+      <UniqueIdentifier>{8be2bc4d-193e-48b4-91de-b4f7cf399b29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{9eb235a1-da83-4a18-96b6-626d5326ab0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="win32">
+      <UniqueIdentifier>{ca5aee37-a706-4c61-a84e-feecb435f0d5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\fgame\actor.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\ammo.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\animate.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\archive.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\armor.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\beam.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\behavior.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\bg_misc.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\bg_pmove.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\bspline.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\bubbles.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\camera.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\cannonball.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\characterstate.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\compiler.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\crossbow.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\debuglines.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\decals.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\demondice.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\doors.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\earthquake.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\entity.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\explosion.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\eyestaff.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\flashbang.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\g_main.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\g_phys.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\g_spawn.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\g_utils.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\game.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\gamecmds.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\gamecvars.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\gamescript.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\gibs.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\globalcmd.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\gravpath.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\health.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\interpreter.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\inventoryitem.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\ipfilter.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\item.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\jacks.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\level.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\levelmarks.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\lexer.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\light.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\magmaman.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\misc.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\mover.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\nature.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\navigate.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\object.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\path.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\player.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\player_combat.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\player_util.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\PlayerStart.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\portal.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\program.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_math.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_mathsys.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\dialog.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\rope.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\scriptmaster.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\scriptslave.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\sentient.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\shield.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\soundman.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\spawners.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\specialfx.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\steering.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\trigger.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\viewthing.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\weapon.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\weaputils.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\worldspawn.cpp">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\container.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\script.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\class.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\listener.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\str.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\q_shared.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_bounds.cpp">
+      <Filter>win32</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\common\class.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\container.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\listener.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\script.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\str.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\PlayerStart.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\actor.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\ammo.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\animate.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\archive.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\armor.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\beam.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\behavior.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\bg_public.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\bspline.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\camera.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\characterstate.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\compiler.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\crossbow.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\debuglines.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\decals.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\demondice.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\dialog.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\doors.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\earthquake.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\entity.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\explosion.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\eyestaff.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\flashbang.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_local.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_main.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_phys.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_public.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_spawn.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\g_utils.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\game.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\gamecmds.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\gamecvars.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\gamescript.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\gibs.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\globalcmd.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\gravpath.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\health.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\interpreter.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\inventoryitem.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\ipfilter.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\item.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\jacks.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\level.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\levelmarks.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\lexer.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\light.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\magmaman.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\misc.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\mover.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\nature.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\navigate.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\object.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\path.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\player.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\portal.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\program.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\rope.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\scriptmaster.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\scriptslave.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\sentient.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\shield.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\soundman.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\spawners.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\specialfx.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\stack.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\steering.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\trigger.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\viewthing.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\weapon.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\weaputils.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\fgame\worldspawn.h">
+      <Filter>fgame</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\q_shared.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\src\fgame\game.def">
+      <Filter>fgame</Filter>
+    </None>
+  </ItemGroup>
+</Project>

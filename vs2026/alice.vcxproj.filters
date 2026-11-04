@@ -1,0 +1,688 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="common">
+      <UniqueIdentifier>{b2031024-f27a-46f7-850d-73e138224acd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fgame">
+      <UniqueIdentifier>{3d3eee7d-f89f-4557-8d20-fa55d2f11aa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{4cb7e6e1-09ab-4d37-bd03-e7d7dd84420e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderer">
+      <UniqueIdentifier>{81a3f0fb-d249-4b5e-91ae-c3c6a607743a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="win32">
+      <UniqueIdentifier>{995904ca-81eb-4367-9f22-569a8e1c5f72}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\qcommon\alias.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_cgame.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_cin.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_consolecmds.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_input.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_keys.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_main.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_parse.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_scrn.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_load.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_marks.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_patch.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_polylib.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_test.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cm_trace.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cmd.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\common.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\crc.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cvar.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\files.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\lip.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\md4.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\memory.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\msg.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\net_chan.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\q_shared.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\snd_dma.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\snd_info.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\snd_mem.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\snd_mix.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\snd_music.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_ccmds.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_client.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_game.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_init.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_main.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_snapshot.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\sv_world.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\tiki_main.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\tiki_script.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\unzip.c">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_ui.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_uibind.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\cl_uiview3d.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\qcommon\localization.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_math.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fgame\q_mathsys.c">
+      <Filter>fgame</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\invlistener.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\fakkinventory.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\alicehud.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\filepickerclass.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifakkloadgameclass.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\maprunnerclass.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\fakkminiconsole.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\soundpickerclass.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifakklabel.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\script.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\usignal.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\class.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\listener.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\str.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\ui_init.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uiwindowmanager.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uiwidget.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifloatingwindow.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\menu.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\menumanager.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uinotepad.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uiconsole.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\ucolor.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uibutton.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifont.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uilayout.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uidialog.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uilistctrl.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uilist.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uibindbutton.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uiwidget3d.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uilistbase.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uilabel.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uipulldownmenucontainer.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uivertscroll.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uislider.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uimultilineedit.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifield.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uicheckbox.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uipulldownmenu.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uistatusbar.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uifakkbindlist.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\uipopupmenu.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\common\container.cpp">
+      <Filter>common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_bounds.cpp">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_input.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_main.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_net.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_shared.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_snd.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_syscon.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_wndproc.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_gamma.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_glimp.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\win32\win_qgl.c">
+      <Filter>win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_init.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_main.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_image.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_backend.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_model.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_shader.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_cmds.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_ghost.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_scene.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_sky_portal.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_noise.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_shade.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_util.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_swipe.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_font.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_draw.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_marks.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_bsp.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_shade_calc.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_mesh.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_world.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_animation.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_sun_flare.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_flares.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_shadows.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_sphere_shade.cpp">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_light.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_surface.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_sprite.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_sky.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\surfaceflags.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\renderer\tr_curve.c">
+      <Filter>renderer</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\common\alicehud.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\class.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\container.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\fakkminiconsole.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\filepickerclass.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\inventory.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\linklist.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\listener.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\maprunnerclass.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\menu.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\menumanager.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\script.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\soundpickerclass.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\stack.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\str.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\ucolor.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\ui_init.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uiautoscroll.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uibindbutton.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uibutton.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uicheckbox.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uiconsole.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uidialog.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifakklabel.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifakkloadgameclass.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifield.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifloatingconsole.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifloatingwindow.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uifont.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilabel.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilayout.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilist.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilistbase.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilistbox.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uilistctrl.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uimultilineedit.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uinotepad.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uipickfileclass.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uipopupmenu.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uipulldownmenu.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uislider.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uistatusbar.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uivertscroll.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uiwidget.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uiwidget3d.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\uiwindowmanager.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\ulist.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\common\vector.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\alias.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cdapfn.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cl_ui.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cl_uibind.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cl_uiview3d.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\client.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cm_local.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cm_patch.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cm_polylib.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\cm_public.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\keycodes.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\keys.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\q_shared.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\qcommon.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\qfiles.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\server.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\snd_local.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\snd_public.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\tiki.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\tiki_script.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\qcommon\unzip.h">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\loading_de.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\loading_en.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\loading_es.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\loading_fr.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\loading_image.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\qgl.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\tr_container.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\tr_ghost.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\tr_local.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\renderer\tr_public.h">
+      <Filter>renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\win32\glw_win.h">
+      <Filter>win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\win32\mss.h">
+      <Filter>win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\win32\resource.h">
+      <Filter>win32</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\win32\win_local.h">
+      <Filter>win32</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\src\win32\winquake.rc">
+      <Filter>win32</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\src\win32\background.bmp">
+      <Filter>win32</Filter>
+    </Image>
+    <Image Include="..\src\win32\qe3.ico">
+      <Filter>win32</Filter>
+    </Image>
+  </ItemGroup>
+</Project>
