@@ -1779,6 +1779,8 @@ void UI_SetInvertPitch( qboolean invert ) {
 	}
 }
 
+cvar_t *ui_introvideos;
+
 void UI_DoIntro_f( void ) {
 	char command[64];
 	int  wait;
@@ -1814,6 +1816,26 @@ void UI_DoIntro_f( void ) {
 		intro_stage.fadetime = 1000;
 		intro_stage.fadestart = cls.realtime;
 		intro_stage.material = ui_static_materials[21];
+		break;
+
+	case 4:
+		if ( ui_introvideos->integer ) {
+			Cvar_Set( "nextmap", "" );
+			CL_PlayCinematic( "ealogo.roq", "25" );
+			if ( cls.state == CA_CINEMATIC ) {
+				return;
+			}
+		}
+		break;
+
+	case 5:
+		if ( ui_introvideos->integer ) {
+			Cvar_Set( "nextmap", "" );
+			CL_PlayCinematic( "roguelogo.roq", "26" );
+			if ( cls.state == CA_CINEMATIC ) {
+				return;
+			}
+		}
 		break;
 
 	case 6:
@@ -2178,6 +2200,7 @@ void CL_InitializeUI( void ) {
 	ui_crosshair = Cvar_Get( "ui_crosshair", "1", CVAR_ARCHIVE );
 	ui_jumpreticle = Cvar_Get( "ui_jumpreticle", "1", CVAR_ARCHIVE );
 	ui_letterbox = Cvar_Get( "ui_letterbox", "1", CVAR_ARCHIVE );
+	ui_introvideos = Cvar_Get( "ui_introvideos", "0", CVAR_ARCHIVE );
 	Cvar_Get( "dlg_badsave", "This save game is invalid", 0 );
 
 	CL_FillUIDef();

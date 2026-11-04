@@ -350,6 +350,7 @@ void	SCR_DrawDebugGraph( void );
 //
 
 void	CL_PlayCinematic_f( void );
+void	CL_PlayCinematic( const char *arg, const char *s );
 void	SCR_DrawCinematic( void );
 void	SCR_RunCinematic( void );
 void	SCR_StopCinematic( void );
