@@ -621,6 +621,7 @@ void GL_SetDefaultState( void )
 
 	qglShadeModel( GL_SMOOTH );
 	qglDepthFunc( GL_LEQUAL );
+	qglPixelStorei( GL_PACK_ALIGNMENT, 1 );
 
 	// the vertex array is always enabled, but the color and texture
 	// arrays are enabled and disabled around the compiled vertex array call
