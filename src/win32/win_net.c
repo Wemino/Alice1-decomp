@@ -772,12 +772,12 @@ static qboolean NET_GetCvars( void ) {
 	if( net_noudp && net_noudp->modified ) {
 		modified = qtrue;
 	}
-	net_noudp = Cvar_Get( "net_noudp", "0", CVAR_LATCH | CVAR_ARCHIVE );
+	net_noudp = Cvar_Get( "net_noudp", "1", CVAR_LATCH | CVAR_ARCHIVE );
 
 	if( net_noipx && net_noipx->modified ) {
 		modified = qtrue;
 	}
-	net_noipx = Cvar_Get( "net_noipx", "0", CVAR_LATCH | CVAR_ARCHIVE );
+	net_noipx = Cvar_Get( "net_noipx", "1", CVAR_LATCH | CVAR_ARCHIVE );
 
 
 	if( net_socksEnabled && net_socksEnabled->modified ) {
