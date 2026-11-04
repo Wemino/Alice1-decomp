@@ -379,7 +379,7 @@ void Key_GetKeysForCommand( const char *command, int *key1, int *key2 ) {
 	*key1 = -1;
 	*key2 = -1;
 
-	for ( i = 0 ; i < MAX_KEYS ; i++ ) {
+	for ( i = 0 ; i < K_JOY1 ; i++ ) {
 		if ( keys[i].binding && !Q_stricmp( command, keys[i].binding ) ) {
 			if ( *key1 != -1 ) {
 				*key2 = i;
