@@ -1974,13 +1974,13 @@ void UIWidget::ResetMotion( int type ) {
 	m_motionType = type;
 	if ( type == MOTION_IN ) {
 		if ( m_direction == D_FROM_BOTTOM ) {
-			setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, uii.vidHeight ), m_frame.size ) );
+			setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, 480.0 ), m_frame.size ) );
 		} else if ( m_direction == D_FROM_TOP ) {
 			setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, -m_frame.size.height - m_parent->m_screenOrigin.y ), m_frame.size ) );
 		} else if ( m_direction == D_FROM_LEFT ) {
 			setFrame( UIRect2D( UIPoint2D( -m_frame.size.width - m_parent->m_screenOrigin.x, m_frame.pos.y ), m_frame.size ) );
 		} else if ( m_direction == D_FROM_RIGHT ) {
-			setFrame( UIRect2D( UIPoint2D( uii.vidWidth, m_frame.pos.y ), m_frame.size ) );
+			setFrame( UIRect2D( UIPoint2D( 640.0, m_frame.pos.y ), m_frame.size ) );
 		} else {
 			setFrame( m_frame );
 			FrameInitialized();
@@ -2027,13 +2027,13 @@ void UIWidget::Motion( void ) {
 		frac = 1.0 - frac;
 		if ( frac <= 0.0 ) {
 			if ( m_direction == D_FROM_BOTTOM ) {
-				setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, uii.vidHeight ), m_frame.size ) );
+				setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, 480.0 ), m_frame.size ) );
 			} else if ( m_direction == D_FROM_TOP ) {
 				setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, -m_frame.size.height - m_parent->m_screenOrigin.y ), m_frame.size ) );
 			} else if ( m_direction == D_FROM_LEFT ) {
 				setFrame( UIRect2D( UIPoint2D( -m_frame.size.width - m_parent->m_screenOrigin.x, m_frame.pos.y ), m_frame.size ) );
 			} else if ( m_direction == D_FROM_RIGHT ) {
-				setFrame( UIRect2D( UIPoint2D( uii.vidWidth, m_frame.pos.y ), m_frame.size ) );
+				setFrame( UIRect2D( UIPoint2D( 640.0, m_frame.pos.y ), m_frame.size ) );
 			} else if ( m_direction == D_FROM_POINT ) {
 				setFrame( UIRect2D( UIPoint2D( m_motionOrigin.x, m_motionOrigin.y ), m_frame.size ) );
 			} else {
@@ -2063,8 +2063,8 @@ void UIWidget::Motion( void ) {
 
 	switch ( m_direction ) {
 	case D_FROM_BOTTOM:
-		step = frac * ( uii.vidHeight - m_startingPos.y );
-		setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, uii.vidHeight - step ), m_frame.size ) );
+		step = frac * ( 480.0 - m_startingPos.y );
+		setFrame( UIRect2D( UIPoint2D( m_frame.pos.x, 480.0 - step ), m_frame.size ) );
 		break;
 	case D_FROM_TOP:
 		edge = 0;
@@ -2085,8 +2085,8 @@ void UIWidget::Motion( void ) {
 		setFrame( UIRect2D( UIPoint2D( step - edge, m_frame.pos.y ), m_frame.size ) );
 		break;
 	case D_FROM_RIGHT:
-		step = frac * ( uii.vidWidth - m_startingPos.x );
-		setFrame( UIRect2D( UIPoint2D( uii.vidWidth - step, m_frame.pos.y ), m_frame.size ) );
+		step = frac * ( 640.0 - m_startingPos.x );
+		setFrame( UIRect2D( UIPoint2D( 640.0 - step, m_frame.pos.y ), m_frame.size ) );
 		break;
 	case D_FROM_POINT:
 		setFrame( UIRect2D( UIPoint2D( m_startingPos.x * frac + m_motionOrigin.x * ( 1.0 - frac ), frac * m_startingPos.y + ( 1.0 - frac ) * m_motionOrigin.y ), m_frame.size ) );
