@@ -416,6 +416,12 @@ static int CG_CalcFov( void ) {
 	int   inwater;
 
 	fov_x = cg.camera_fov;
+	if ( cg.refdef.width * 3 > cg.refdef.height * 4 ) {
+		x = cg.refdef.height * 4.0 / 3.0 / tan( fov_x / 360 * M_PI );
+		fov_x = atan2( cg.refdef.width, x );
+		fov_x = fov_x * 360 / M_PI;
+	}
+
 	x = cg.refdef.width / tan( fov_x / 360 * M_PI );
 	fov_y = atan2( cg.refdef.height, x );
 	fov_y = fov_y * 360 / M_PI;
