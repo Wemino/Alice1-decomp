@@ -346,7 +346,15 @@ static void CG_InterpolateView( void ) {
 
 	if ( cg.lerpCameraTime || ( !( cg.predicted_player_state.pm_flags & PMF_CAMERA_VIEW ) ) ) {
 		// interpolate the camera
-		AnglesSubtract( target_angles, cg.currentViewAngles, delta_angles );
+		if ( cg.lerpCameraTime ) {
+			AnglesSubtract( target_angles, cg.currentViewAngles, delta_angles );
+			VectorClear( cg.currentViewDelta );
+		} else {
+			VectorAdd( cg.currentViewAngles, cg.currentViewDelta, delta_angles );
+			AnglesSubtract( target_angles, delta_angles, delta_angles );
+			VectorAdd( cg.currentViewDelta, delta_angles, delta_angles );
+			VectorScale( delta_angles, 1.0f - scale, cg.currentViewDelta );
+		}
 		VectorSubtract( target_position, cg.currentViewPos, delta_position );
 
 		VectorMA( cg.currentViewAngles, scale, delta_angles, cg.refdefViewAngles );
@@ -387,6 +395,7 @@ static void CG_InterpolateView( void ) {
 		// just a normal camera view
 		VectorCopy( cg.camera_origin, cg.refdef.vieworg );
 		VectorCopy( cg.camera_angles, cg.refdefViewAngles );
+		VectorClear( cg.currentViewDelta );
 	}
 
 	if ( !cg.lerpCameraTime ) {

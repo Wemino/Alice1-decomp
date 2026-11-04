@@ -216,6 +216,7 @@ typedef struct {
 	vec3_t   refdefViewAngles;  // will be converted to refdef.viewaxis
 	vec3_t   currentViewPos;    // current position of the camera
 	vec3_t   currentViewAngles; // current angles of the camera
+	vec3_t   currentViewDelta;
 
 	float  SoundOrg[3];  // position from where sound should be played
 	vec3_t SoundAxis[3]; // axis from where sound should be played
