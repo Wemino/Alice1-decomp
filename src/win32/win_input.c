@@ -65,6 +65,7 @@ cvar_t *in_midichannel;
 cvar_t *in_mididevice;
 
 cvar_t *in_mouse;
+cvar_t *in_rawinput;
 cvar_t *in_joystick;
 cvar_t *in_joyBallScale;
 cvar_t *in_debugJoystick;
@@ -556,6 +557,72 @@ void IN_DIMouse( int *mx, int *my ) {
 	}
 }
 
+static qboolean g_rawMouse;
+static int      raw_mouse_x, raw_mouse_y;
+
+qboolean IN_InitRawMouse( void ) {
+	RAWINPUTDEVICE rid;
+
+	Com_Printf( "Initializing raw input...\n" );
+
+	rid.usUsagePage = 1;
+	rid.usUsage = 2;
+	rid.dwFlags = 0;
+	rid.hwndTarget = NULL;
+	if ( !RegisterRawInputDevices( &rid, 1, sizeof( rid ) ) ) {
+		Com_Printf( "Couldn't register raw input mouse.\n" );
+		return qfalse;
+	}
+
+	g_rawMouse = qtrue;
+	raw_mouse_x = 0;
+	raw_mouse_y = 0;
+
+	Com_Printf( "raw input initialized.\n" );
+	return qtrue;
+}
+
+void IN_ShutdownRawMouse( void ) {
+	RAWINPUTDEVICE rid;
+
+	if ( !g_rawMouse ) {
+		return;
+	}
+
+	rid.usUsagePage = 1;
+	rid.usUsage = 2;
+	rid.dwFlags = RIDEV_REMOVE;
+	rid.hwndTarget = NULL;
+	RegisterRawInputDevices( &rid, 1, sizeof( rid ) );
+	g_rawMouse = qfalse;
+}
+
+void IN_RawMouseEvent( HRAWINPUT hRawInput ) {
+	RAWINPUT raw;
+	UINT     size;
+
+	if ( !g_rawMouse || !s_wmv.mouseActive ) {
+		return;
+	}
+
+	size = sizeof( raw );
+	if ( GetRawInputData( hRawInput, RID_INPUT, &raw, &size, sizeof( RAWINPUTHEADER ) ) == (UINT)-1 ) {
+		return;
+	}
+
+	if ( raw.header.dwType == RIM_TYPEMOUSE && !( raw.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE ) ) {
+		raw_mouse_x += raw.data.mouse.lLastX;
+		raw_mouse_y += raw.data.mouse.lLastY;
+	}
+}
+
+void IN_RawMouse( int *mx, int *my ) {
+	*mx = raw_mouse_x;
+	*my = raw_mouse_y;
+	raw_mouse_x = 0;
+	raw_mouse_y = 0;
+}
+
 /*
 ============================================================
 
@@ -638,6 +705,10 @@ void IN_StartupMouse( void ) {
 
 	s_wmv.mouseInitialized = qtrue;
 
+	if ( in_rawinput->integer && IN_InitRawMouse() ) {
+		return;
+	}
+
 	if ( in_mouse->integer == -1 ) {
 		Com_Printf( "Skipping check for DirectInput\n" );
 		return;
@@ -684,7 +755,9 @@ IN_MouseMove
 void IN_MouseMove( void ) {
 	int mx, my;
 
-	if ( g_pMouse ) {
+	if ( g_rawMouse ) {
+		IN_RawMouse( &mx, &my );
+	} else if ( g_pMouse ) {
 		IN_DIMouse( &mx, &my );
 	} else {
 		IN_Win32Mouse( &mx, &my );
@@ -726,6 +799,7 @@ IN_Shutdown
 */
 void IN_Shutdown( void ) {
 	IN_DeactivateMouse();
+	IN_ShutdownRawMouse();
 	IN_ShutdownDIMouse();
 	IN_ShutdownMIDI();
 	Cmd_RemoveCommand( "midiinfo" );
@@ -747,6 +821,7 @@ void IN_Init( void ) {
 
 	// mouse variables
 	in_mouse = Cvar_Get( "in_mouse", "1", CVAR_ARCHIVE | CVAR_LATCH );
+	in_rawinput = Cvar_Get( "in_rawinput", "1", CVAR_ARCHIVE | CVAR_LATCH );
 
 	// joystick variables
 	in_joystick = Cvar_Get( "in_joystick", "0", CVAR_ARCHIVE | CVAR_LATCH );

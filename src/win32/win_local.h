@@ -4,6 +4,7 @@
 #define __WIN_LOCAL_H__
 
 void	IN_MouseEvent( int mstate );
+void	IN_RawMouseEvent( HRAWINPUT hRawInput );
 
 void	Sys_QueEvent( int time, sysEventType_t type, int value, int value2, int ptrLength, void *ptr );
 

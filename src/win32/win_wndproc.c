@@ -444,6 +444,10 @@ LONG WINAPI MainWndProc(
 	}
 		break;
 
+	case WM_INPUT:
+		IN_RawMouseEvent( (HRAWINPUT)lParam );
+		break;
+
 	case WM_SYSCOMMAND:
 		if ( wParam == SC_SCREENSAVE || wParam == SC_KEYMENU )
 			return 0;
