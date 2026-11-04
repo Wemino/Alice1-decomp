@@ -867,7 +867,7 @@ void Com_InitGameCvars( void ) {
 	Cvar_Get( "cg_cameraheight", "16", CVAR_ARCHIVE );
 	Cvar_Get( "cg_cameradist", "128", CVAR_ARCHIVE );
 	Cvar_Get( "cg_cameraverticaldisplacement", "16", CVAR_ARCHIVE );
-	Cvar_Get( "cg_camerascale", "0.2", CVAR_ARCHIVE );
+	Cvar_Get( "cg_camerascale", "0.315", CVAR_ARCHIVE );
 	Cvar_Get( "cg_cameranosolid", "0", CVAR_ARCHIVE );
 	Cvar_Get( "cg_traceinfo", "0", CVAR_ARCHIVE );
 	Cvar_Get( "cg_debugfootsteps", "0", CVAR_CHEAT );
