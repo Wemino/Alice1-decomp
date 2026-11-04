@@ -985,9 +985,9 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			g_eLanguage = LANGUAGE_GERMAN;
 		}
 
-		if ( !strstr( sys_cmdline, "-RunningFromAlice2" ) ) {
-			ExitProcess( 1 );
-		}
+		//if ( !strstr( sys_cmdline, "-RunningFromAlice2" ) ) {
+		//	ExitProcess( 1 );
+		//}
 
 		// done before Com/Sys_Init since we need this for error output
 		Sys_CreateConsole();
