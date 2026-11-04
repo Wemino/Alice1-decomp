@@ -905,6 +905,11 @@ void IN_StartupJoystick( void ) {
 	// assume no joystick
 	joy.avail = qfalse;
 
+	if ( !in_joystick->integer ) {
+		Com_Printf( "Joystick is not active.\n" );
+		return;
+	}
+
 	// verify joystick driver is present
 	if ( ( numdevs = joyGetNumDevs() ) == 0 ) {
 		Com_Printf( "joystick not found -- driver not present\n" );
