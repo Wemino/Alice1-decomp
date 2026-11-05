@@ -138,7 +138,7 @@ void GLW_GetValidModes( void )
 		}
 	}
 
-	if ( r_mode->integer >= g_NumValidRes )
+	if ( r_mode->integer < 0 || r_mode->integer >= g_NumValidRes )
 	{
 		width = curMode.dmPelsWidth;
 		height = curMode.dmPelsHeight;

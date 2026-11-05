@@ -1266,6 +1266,11 @@ void Com_Init( char *commandLine ) {
 	}
 	Cvar_Set( "config", configName );
 
+	if ( FS_ReadFile( configName, NULL ) <= 0 ) {
+		Cbuf_AddText( "seta r_fullscreen 1\n" );
+		Cbuf_AddText( "seta r_mode -1\n" );
+	}
+
 	// skip the q3config.cfg if "safe" is on the command line
 	if ( !Com_SafeMode() ) {
 		Cbuf_AddText( va( "exec %s\n", configName ) );
