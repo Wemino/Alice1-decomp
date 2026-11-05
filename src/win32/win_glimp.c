@@ -375,6 +375,80 @@ static int GLW_ChoosePFD( HDC hDC, PIXELFORMATDESCRIPTOR *pPFD )
 }
 
 /*
+** GLW_ChooseMultisamplePFD
+*/
+static int GLW_ChooseMultisamplePFD( PIXELFORMATDESCRIPTOR *pPFD )
+{
+	BOOL ( WINAPI *qwglChoosePixelFormatARB )( HDC, const int *, const FLOAT *, UINT, int *, UINT * );
+	int		attribs[24];
+	int		i;
+	HWND	hWnd;
+	HDC		hDC;
+	HGLRC	hGLRC;
+	int		pixelformat;
+	UINT	numFormats;
+
+	if ( r_multisamples->integer < 2 || glConfig.driverType != GLDRV_ICD )
+	{
+		return 0;
+	}
+
+	i = 0;
+	attribs[i++] = WGL_DRAW_TO_WINDOW_ARB;	attribs[i++] = GL_TRUE;
+	attribs[i++] = WGL_SUPPORT_OPENGL_ARB;	attribs[i++] = GL_TRUE;
+	attribs[i++] = WGL_DOUBLE_BUFFER_ARB;	attribs[i++] = GL_TRUE;
+	attribs[i++] = WGL_ACCELERATION_ARB;	attribs[i++] = WGL_FULL_ACCELERATION_ARB;
+	attribs[i++] = WGL_PIXEL_TYPE_ARB;		attribs[i++] = WGL_TYPE_RGBA_ARB;
+	attribs[i++] = WGL_STEREO_ARB;			attribs[i++] = ( pPFD->dwFlags & PFD_STEREO ) != 0;
+	attribs[i++] = WGL_COLOR_BITS_ARB;		attribs[i++] = pPFD->cColorBits;
+	attribs[i++] = WGL_DEPTH_BITS_ARB;		attribs[i++] = pPFD->cDepthBits;
+	attribs[i++] = WGL_STENCIL_BITS_ARB;	attribs[i++] = pPFD->cStencilBits;
+	attribs[i++] = WGL_SAMPLE_BUFFERS_ARB;	attribs[i++] = GL_TRUE;
+	attribs[i++] = WGL_SAMPLES_ARB;			attribs[i++] = r_multisamples->integer;
+	attribs[i++] = 0;
+
+	if ( ( hWnd = CreateWindow( "STATIC", "", 0, 0, 0, 1, 1, NULL, NULL, g_wv.hInstance, NULL ) ) == NULL )
+	{
+		return 0;
+	}
+
+	qwglChoosePixelFormatARB = NULL;
+
+	hDC = GetDC( hWnd );
+	pixelformat = ChoosePixelFormat( hDC, pPFD );
+	if ( pixelformat && SetPixelFormat( hDC, pixelformat, pPFD ) )
+	{
+		if ( ( hGLRC = qwglCreateContext( hDC ) ) != NULL )
+		{
+			if ( qwglMakeCurrent( hDC, hGLRC ) )
+			{
+				qwglChoosePixelFormatARB = ( BOOL ( WINAPI * )( HDC, const int *, const FLOAT *, UINT, int *, UINT * ) ) qwglGetProcAddress( "wglChoosePixelFormatARB" );
+				qwglMakeCurrent( NULL, NULL );
+			}
+			qwglDeleteContext( hGLRC );
+		}
+	}
+	ReleaseDC( hWnd, hDC );
+	DestroyWindow( hWnd );
+
+	if ( !qwglChoosePixelFormatARB )
+	{
+		ri.Printf( PRINT_ALL, "...WGL_ARB_pixel_format not found\n" );
+		return 0;
+	}
+
+	if ( !qwglChoosePixelFormatARB( glw_state.hDC, attribs, NULL, 1, &pixelformat, &numFormats ) || !numFormats )
+	{
+		ri.Printf( PRINT_ALL, "...no %dx multisample PIXELFORMAT found\n", r_multisamples->integer );
+		return 0;
+	}
+
+	ri.Printf( PRINT_ALL, "...using %dx multisampling\n", r_multisamples->integer );
+
+	return pixelformat;
+}
+
+/*
 ** void GLW_CreatePFD
 **
 ** Helper function zeros out then fills in a PFD
@@ -439,7 +513,8 @@ static int GLW_MakeContext( PIXELFORMATDESCRIPTOR *pPFD )
 		// using a minidriver then we need to bypass the GDI functions,
 		// otherwise use the GDI functions.
 		//
-		if ( ( pixelformat = GLW_ChoosePFD( glw_state.hDC, pPFD ) ) == 0 )
+		if ( ( pixelformat = GLW_ChooseMultisamplePFD( pPFD ) ) == 0 &&
+			 ( pixelformat = GLW_ChoosePFD( glw_state.hDC, pPFD ) ) == 0 )
 		{
 			ri.Printf( PRINT_ALL, "...GLW_ChoosePFD failed\n");
 			return TRY_PFD_FAIL_SOFT;
