@@ -709,10 +709,8 @@ void SinkObject::Touched( Event *ev ) {
 
 	velocity.z -= speed;
 
-	if ( origin.z < ( startpos.z - limit ) ) {
-		origin.z = startpos.z - limit;
-		setOrigin( origin );
-		velocity = vec_zero;
+	if ( ( origin.z + velocity.z * level.frametime ) < ( startpos.z - limit ) ) {
+		velocity.z = ( startpos.z - limit - origin.z ) / level.frametime;
 	}
 
 	touched = qtrue;
