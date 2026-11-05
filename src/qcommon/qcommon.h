@@ -719,6 +719,8 @@ void Sys_DebugPrint( const char *msg );
 // any game related timing information should come from event timestamps
 int Sys_Milliseconds( void );
 
+void Sys_Sleep( int msec );
+
 int Sys_GetProcessorId( void );
 
 void Sys_BeginStreamedFile( fileHandle_t f, int readahead );

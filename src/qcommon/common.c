@@ -1367,6 +1367,7 @@ void Com_Frame( void ) {
 
 	int		msec, minMsec;
 	static int	lastTime = 0x7fffffff;
+	static int	frameRemainder;
 	static int	timeBeforeFirstEvents;
 	static int	timeBeforeServer;
 	static int	timeBeforeEvents;
@@ -1398,6 +1399,11 @@ void Com_Frame( void ) {
 	// we may want to spin here if things are going too fast
 	if ( !com_dedicated->integer && com_maxfps->integer > 0 && !com_timedemo->integer ) {
 		minMsec = 1000 / com_maxfps->integer;
+		frameRemainder += 1000 % com_maxfps->integer;
+		if ( frameRemainder >= com_maxfps->integer ) {
+			frameRemainder -= com_maxfps->integer;
+			minMsec++;
+		}
 	} else {
 		minMsec = 1;
 	}
@@ -1407,6 +1413,9 @@ void Com_Frame( void ) {
 			lastTime = com_frameTime;		// possible on first frame
 		}
 		msec = com_frameTime - lastTime;
+		if ( minMsec - msec > 1 ) {
+			Sys_Sleep( 1 );
+		}
 	} while ( msec < minMsec );
 	Cbuf_Execute ( 0 );
 

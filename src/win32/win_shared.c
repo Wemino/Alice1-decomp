@@ -23,6 +23,16 @@ int Sys_Milliseconds (void)
 }
 
 /*
+================
+Sys_Sleep
+================
+*/
+void Sys_Sleep( int msec )
+{
+	Sleep( msec );
+}
+
+/*
 **
 ** Disable all optimizations temporarily so this code works correctly!
 **
