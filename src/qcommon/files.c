@@ -398,6 +398,12 @@ void FS_FCloseFile( fileHandle_t f ) {
 		Com_Error( ERR_FATAL, "Filesystem call made without initialization\n" );
 	}
 
+	if ( fsh[f].memoryFile == 1 && fsh[f].handleFiles.file.o ) {
+		fsh[f].memoryFile = 0;
+		FS_Write( fsh[f].memoryBuffer, fsh[f].memoryLength, f );
+		free( fsh[f].memoryBuffer );
+	}
+
 	if ( fsh[f].memoryFile == 1 ) {
 		if ( !strcmp( fsh[f].name, "config.cfg" ) ) {
 			Sys_SaveConfigFile( fsh[f].memoryBuffer, fsh[f].memoryLength );
@@ -445,7 +451,7 @@ fileHandle_t FS_FOpenFileWrite( const char *filename ) {
 		Com_Printf( "FS_FOpenFileWrite: %s\n", ospath );
 	}
 
-	FS_ResetMemoryFile( &fsh[f], 0 );
+	FS_ResetMemoryFile( &fsh[f], strstr( filename, SAVEGAME_DIRECTORY "/" ) != NULL );
 	FS_CreatePath( ospath );
 
 	// enabling the following line causes a recursive function call loop
@@ -2222,7 +2228,7 @@ int		FS_FOpenFileByMode( const char *qpath, fileHandle_t *f, fsMode_t mode ) {
 
 int		FS_FTell( fileHandle_t f ) {
 	if ( fsh[f].memoryFile == 1 ) {
-		return fsh[f].memoryLength;
+		return fsh[f].memoryPos;
 	}
 	if (fsh[f].zipFile == qtrue) {
 		if ( !unzIsCurrentFileOpen( fsh[f].handleFiles.file.z ) ) {
