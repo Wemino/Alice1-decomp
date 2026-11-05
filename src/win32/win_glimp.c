@@ -389,7 +389,7 @@ static int GLW_ChooseMultisamplePFD( PIXELFORMATDESCRIPTOR *pPFD )
 	int		pixelformat;
 	UINT	numFormats;
 
-	if ( r_multisamples->integer < 2 || glConfig.driverType != GLDRV_ICD )
+	if ( r_multisamples->integer < 2 || r_supersample->integer > 1 || glConfig.driverType != GLDRV_ICD )
 	{
 		return 0;
 	}
@@ -713,6 +713,7 @@ static qboolean GLW_InitDriver( const char *drivername, int colorbits )
 static qboolean GLW_CreateWindow( const char *drivername, int width, int height, int colorbits, qboolean cdsFullscreen )
 {
 	RECT			r;
+	MONITORINFO		mi;
 	cvar_t			*vid_xpos, *vid_ypos;
 	int				stylebits;
 	int				x, y, w, h;
@@ -788,18 +789,25 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 
 			// adjust window coordinates if necessary
 			// so that the window is completely on screen
-			if ( x < 0 )
-				x = 0;
-			if ( y < 0 )
-				y = 0;
+			r.left = x;
+			r.top = y;
+			r.right = x + w;
+			r.bottom = y + h;
+			mi.cbSize = sizeof( mi );
+			GetMonitorInfo( MonitorFromRect( &r, MONITOR_DEFAULTTOPRIMARY ), &mi );
 
-			if ( w < glw_state.desktopWidth &&
-				 h < glw_state.desktopHeight )
+			if ( x < mi.rcMonitor.left )
+				x = mi.rcMonitor.left;
+			if ( y < mi.rcMonitor.top )
+				y = mi.rcMonitor.top;
+
+			if ( w < mi.rcMonitor.right - mi.rcMonitor.left &&
+				 h < mi.rcMonitor.bottom - mi.rcMonitor.top )
 			{
-				if ( x + w > glw_state.desktopWidth )
-					x = ( glw_state.desktopWidth - w );
-				if ( y + h > glw_state.desktopHeight )
-					y = ( glw_state.desktopHeight - h );
+				if ( x + w > mi.rcMonitor.right )
+					x = ( mi.rcMonitor.right - w );
+				if ( y + h > mi.rcMonitor.bottom )
+					y = ( mi.rcMonitor.bottom - h );
 			}
 		}
 
@@ -1246,6 +1254,34 @@ static void GLW_InitExtensions( void )
 	else
 	{
 		ri.Printf( PRINT_ALL, "...GL_EXT_compiled_vertex_array not found\n" );
+	}
+
+	// GL_ARB_framebuffer_object
+	qglGenFramebuffers = NULL;
+	qglBindFramebuffer = NULL;
+	qglFramebufferTexture2D = NULL;
+	qglFramebufferRenderbuffer = NULL;
+	qglCheckFramebufferStatus = NULL;
+	qglGenRenderbuffers = NULL;
+	qglBindRenderbuffer = NULL;
+	qglRenderbufferStorage = NULL;
+	qglBlitFramebuffer = NULL;
+	if ( strstr( extensions, "GL_ARB_framebuffer_object" ) )
+	{
+		qglGenFramebuffers = ( void ( APIENTRY * )( GLsizei, GLuint * ) ) qwglGetProcAddress( "glGenFramebuffers" );
+		qglBindFramebuffer = ( void ( APIENTRY * )( GLenum, GLuint ) ) qwglGetProcAddress( "glBindFramebuffer" );
+		qglFramebufferTexture2D = ( void ( APIENTRY * )( GLenum, GLenum, GLenum, GLuint, GLint ) ) qwglGetProcAddress( "glFramebufferTexture2D" );
+		qglFramebufferRenderbuffer = ( void ( APIENTRY * )( GLenum, GLenum, GLenum, GLuint ) ) qwglGetProcAddress( "glFramebufferRenderbuffer" );
+		qglCheckFramebufferStatus = ( GLenum ( APIENTRY * )( GLenum ) ) qwglGetProcAddress( "glCheckFramebufferStatus" );
+		qglGenRenderbuffers = ( void ( APIENTRY * )( GLsizei, GLuint * ) ) qwglGetProcAddress( "glGenRenderbuffers" );
+		qglBindRenderbuffer = ( void ( APIENTRY * )( GLenum, GLuint ) ) qwglGetProcAddress( "glBindRenderbuffer" );
+		qglRenderbufferStorage = ( void ( APIENTRY * )( GLenum, GLenum, GLsizei, GLsizei ) ) qwglGetProcAddress( "glRenderbufferStorage" );
+		qglBlitFramebuffer = ( void ( APIENTRY * )( GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum ) ) qwglGetProcAddress( "glBlitFramebuffer" );
+		ri.Printf( PRINT_ALL, "...using GL_ARB_framebuffer_object\n" );
+	}
+	else
+	{
+		ri.Printf( PRINT_ALL, "...GL_ARB_framebuffer_object not found\n" );
 	}
 
 	// GL_EXT_texture_filter_anisotropic
@@ -1989,4 +2025,33 @@ qboolean GLimp_ChangeFullscreen( qboolean fullscreen ) {
 	IN_ChangeResolution();
 
 	return qtrue;
+}
+
+void GLimp_Activate( qboolean active ) {
+	DEVMODE		dm;
+
+	if ( !active ) {
+		if ( glw_state.cdsFullscreen ) {
+			ChangeDisplaySettings( 0, 0 );
+			glw_state.cdsFullscreen = qfalse;
+		}
+	} else if ( glConfig.isFullscreen && !glw_state.cdsFullscreen ) {
+		memset( &dm, 0, sizeof( dm ) );
+
+		dm.dmSize = sizeof( dm );
+
+		dm.dmPelsWidth  = glConfig.vidWidth;
+		dm.dmPelsHeight = glConfig.vidHeight;
+		dm.dmFields     = DM_PELSWIDTH | DM_PELSHEIGHT;
+
+		if ( r_displayRefresh->integer != 0 )
+		{
+			dm.dmDisplayFrequency = r_displayRefresh->integer;
+			dm.dmFields |= DM_DISPLAYFREQUENCY;
+		}
+
+		if ( ChangeDisplaySettings( &dm, CDS_FULLSCREEN ) == DISP_CHANGE_SUCCESSFUL ) {
+			glw_state.cdsFullscreen = qtrue;
+		}
+	}
 }

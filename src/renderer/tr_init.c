@@ -65,6 +65,7 @@ cvar_t	*r_logFile;
 cvar_t	*r_stencilbits;
 cvar_t	*r_depthbits;
 cvar_t	*r_multisamples;
+cvar_t	*r_supersample;
 cvar_t	*r_colorbits;
 cvar_t	*r_stereo;
 cvar_t	*r_primitives;
@@ -161,6 +162,16 @@ void ( APIENTRY * qglClientActiveTextureARB )( GLenum texture );
 
 void ( APIENTRY * qglLockArraysEXT)( GLint, GLint);
 void ( APIENTRY * qglUnlockArraysEXT) ( void );
+
+void ( APIENTRY * qglGenFramebuffers )( GLsizei, GLuint * );
+void ( APIENTRY * qglBindFramebuffer )( GLenum, GLuint );
+void ( APIENTRY * qglFramebufferTexture2D )( GLenum, GLenum, GLenum, GLuint, GLint );
+void ( APIENTRY * qglFramebufferRenderbuffer )( GLenum, GLenum, GLenum, GLuint );
+GLenum ( APIENTRY * qglCheckFramebufferStatus )( GLenum );
+void ( APIENTRY * qglGenRenderbuffers )( GLsizei, GLuint * );
+void ( APIENTRY * qglBindRenderbuffer )( GLenum, GLuint );
+void ( APIENTRY * qglRenderbufferStorage )( GLenum, GLenum, GLsizei, GLsizei );
+void ( APIENTRY * qglBlitFramebuffer )( GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum );
 
 int		qglTextureEnvCombineExists = 0;
 float	qglMaxTextureAnisotropy = 0;
@@ -306,6 +317,23 @@ static void R_ModeList_f( void )
 
 /*
 ==================
+R_ReadPixels
+==================
+*/
+static void R_ReadPixels( int x, int y, int width, int height, byte *buffer ) {
+	if ( glState.supersampleFramebuffer ) {
+		RB_ResolveSupersample();
+	}
+
+	qglReadPixels( x, y, width, height, GL_RGB, GL_UNSIGNED_BYTE, buffer );
+
+	if ( glState.supersampleFramebuffer ) {
+		qglBindFramebuffer( GL_FRAMEBUFFER, glState.supersampleFramebuffer );
+	}
+}
+
+/*
+==================
 R_TakeScreenshot
 ==================
 */
@@ -323,7 +351,7 @@ void R_TakeScreenshot( int x, int y, int width, int height, char *fileName ) {
 	buffer[15] = height >> 8;
 	buffer[16] = 24;	// pixel size
 
-	qglReadPixels( x, y, width, height, GL_RGB, GL_UNSIGNED_BYTE, buffer+18 );
+	R_ReadPixels( x, y, width, height, buffer+18 );
 
 	// swap rgb to bgr
 	c = 18 + width * height * 3;
@@ -396,7 +424,7 @@ void R_SepiaScreenShot( char *filename, int destwidth, int destheight ) {
 	buffer[15] = destheight >> 8;
 	buffer[16] = 24;	// pixel size
 
-	qglReadPixels( ( glConfig.vidWidth - width ) / 2, 0, width, glConfig.vidHeight, GL_RGB, GL_UNSIGNED_BYTE, source );
+	R_ReadPixels( ( glConfig.vidWidth - width ) / 2, 0, width, glConfig.vidHeight, source );
 
 	// resample from source
 	xScale = ( float )width / ( destwidth * 4 );
@@ -465,7 +493,7 @@ void R_ResampledScreenShot( char *filename, int destwidth, int destheight ) {
 	buffer[15] = destheight >> 8;
 	buffer[16] = 24;	// pixel size
 
-	qglReadPixels( 0, 0, glConfig.vidWidth, glConfig.vidHeight, GL_RGB, GL_UNSIGNED_BYTE, source );
+	R_ReadPixels( 0, 0, glConfig.vidWidth, glConfig.vidHeight, source );
 
 	// resample from source
 	xScale = ( float )glConfig.vidWidth / ( destwidth * 4 );
@@ -834,6 +862,7 @@ void R_Register( void )
 	r_stencilbits = ri.Cvar_Get( "r_stencilbits", "8", CVAR_ARCHIVE | CVAR_LATCH );
 	r_depthbits = ri.Cvar_Get( "r_depthbits", "0", CVAR_ARCHIVE | CVAR_LATCH );
 	r_multisamples = ri.Cvar_Get( "r_multisamples", "4", CVAR_ARCHIVE | CVAR_LATCH );
+	r_supersample = ri.Cvar_Get( "r_supersample", "1", CVAR_ARCHIVE | CVAR_LATCH );
 	r_overBrightBits = ri.Cvar_Get( "r_overBrightBits", "0", CVAR_ARCHIVE | CVAR_LATCH );
 	r_ignorehwgamma = ri.Cvar_Get( "r_ignorehwgamma", "0", CVAR_ARCHIVE | CVAR_LATCH );
 	r_mode = ri.Cvar_Get( "r_mode", "0", CVAR_ARCHIVE | CVAR_LATCH );
@@ -1042,6 +1071,86 @@ void RE_GetRenderTime( int *time, int *floatTime ) {
 }
 
 /*
+** R_CreateFramebuffer
+*/
+static GLuint R_CreateFramebuffer( int width, int height, qboolean depthStencil )
+{
+	GLuint	framebuffer;
+	GLuint	renderbuffer;
+
+	qglGenFramebuffers( 1, &framebuffer );
+	qglBindFramebuffer( GL_FRAMEBUFFER, framebuffer );
+
+	qglGenRenderbuffers( 1, &renderbuffer );
+	qglBindRenderbuffer( GL_RENDERBUFFER, renderbuffer );
+	qglRenderbufferStorage( GL_RENDERBUFFER, GL_RGB8, width, height );
+	qglFramebufferRenderbuffer( GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, renderbuffer );
+
+	if ( depthStencil )
+	{
+		qglGenRenderbuffers( 1, &renderbuffer );
+		qglBindRenderbuffer( GL_RENDERBUFFER, renderbuffer );
+		qglRenderbufferStorage( GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height );
+		qglFramebufferRenderbuffer( GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderbuffer );
+	}
+
+	qglBindRenderbuffer( GL_RENDERBUFFER, 0 );
+
+	if ( qglCheckFramebufferStatus( GL_FRAMEBUFFER ) != GL_FRAMEBUFFER_COMPLETE )
+	{
+		return 0;
+	}
+
+	return framebuffer;
+}
+
+/*
+** R_InitSupersample
+*/
+static void R_InitSupersample( void )
+{
+	GLint	maxSize;
+
+	glState.supersample = 1;
+	glState.supersampleFramebuffer = 0;
+	glState.supersampleHalfFramebuffer = 0;
+
+	if ( r_supersample->integer < 2 || !qglBindFramebuffer )
+	{
+		return;
+	}
+
+	qglGetIntegerv( GL_MAX_RENDERBUFFER_SIZE, &maxSize );
+
+	glState.supersample = ( r_supersample->integer < 4 ) ? 2 : 4;
+	while ( glState.supersample > 1 && ( glConfig.vidWidth * glState.supersample > maxSize || glConfig.vidHeight * glState.supersample > maxSize ) )
+	{
+		glState.supersample /= 2;
+	}
+
+	if ( glState.supersample == 4 )
+	{
+		glState.supersampleHalfFramebuffer = R_CreateFramebuffer( glConfig.vidWidth * 2, glConfig.vidHeight * 2, qfalse );
+	}
+	if ( glState.supersample > 1 )
+	{
+		glState.supersampleFramebuffer = R_CreateFramebuffer( glConfig.vidWidth * glState.supersample, glConfig.vidHeight * glState.supersample, qtrue );
+	}
+
+	if ( !glState.supersampleFramebuffer || ( glState.supersample == 4 && !glState.supersampleHalfFramebuffer ) )
+	{
+		qglBindFramebuffer( GL_FRAMEBUFFER, 0 );
+		glState.supersample = 1;
+		glState.supersampleFramebuffer = 0;
+		glState.supersampleHalfFramebuffer = 0;
+		ri.Printf( PRINT_ALL, "...not using supersampling\n" );
+		return;
+	}
+
+	ri.Printf( PRINT_ALL, "...using %ix supersampling\n", glState.supersample );
+}
+
+/*
 ** InitOpenGL
 **
 ** This function is responsible for initializing a valid OpenGL subsystem.  This
@@ -1066,6 +1175,7 @@ static void InitOpenGL( void )
 	if ( glConfig.vidWidth == 0 )
 	{
 		GLimp_Init();
+		R_InitSupersample();
 	}
 
 	if ( glConfig.maxTextureSize <= 0 )

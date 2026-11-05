@@ -61,9 +61,13 @@ static void VID_AppActivate( BOOL fActive, BOOL minimize ) {
 		if ( r_fullscreen->integer ) {
 			ShowWindow( g_wv.hWnd, SW_MINIMIZE );
 		}
+		GLimp_Activate( qfalse );
+		SetThreadExecutionState( ES_CONTINUOUS );
 	} else {
 		IN_Activate( qtrue );
 		S_MILES_Activate( qtrue );
+		GLimp_Activate( qtrue );
+		SetThreadExecutionState( ES_CONTINUOUS | ES_DISPLAY_REQUIRED );
 		SetForegroundWindow( g_wv.hWnd );
 		ShowWindow( g_wv.hWnd, SW_RESTORE );
 	}

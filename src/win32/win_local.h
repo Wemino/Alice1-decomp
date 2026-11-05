@@ -33,6 +33,8 @@ void	Conbuf_AppendText( const char *msg );
 
 void	S_MILES_Activate( int value );
 
+void	GLimp_Activate( qboolean active );
+
 typedef struct
 {
 	

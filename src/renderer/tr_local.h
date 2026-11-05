@@ -418,6 +418,9 @@ typedef struct {
 	int           multitextureEnv;
 	unsigned long glStateBits;
 	int           forcedStateBits;
+	int           supersample;
+	GLuint        supersampleFramebuffer;
+	GLuint        supersampleHalfFramebuffer;
 } glstate_t;
 
 /*
@@ -984,6 +987,7 @@ extern cvar_t *r_znear; // near Z clip plane
 extern cvar_t *r_stencilbits; // number of desired stencil bits
 extern cvar_t *r_depthbits;   // number of desired depth bits
 extern cvar_t *r_multisamples;
+extern cvar_t *r_supersample;
 extern cvar_t *r_colorbits;
 extern cvar_t *r_stereo;      // desired pixelformat stereo flag
 extern cvar_t *r_texturebits; // number of desired texture bits
@@ -1581,6 +1585,7 @@ void RB_RenderSpriteSurfList( drawSurf_t *drawSurfs, int numDrawSurfs );
 void Set2DWindow( int x, int y, int w, int h, float left, float right, float bottom, float top, float n, float f );
 void RB_RenderThread( void );
 void RB_ExecuteRenderCommands( const void *data );
+void RB_ResolveSupersample( void );
 
 /*
 =============================================================

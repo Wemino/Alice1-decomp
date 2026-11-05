@@ -218,10 +218,11 @@ void DrawLineLoop( const vec2_t *points, int count, int stipple_factor, int stip
 
 	R_SyncRenderThread();
 	qglDisable( GL_TEXTURE_2D );
+	qglLineWidth( glState.supersample );
 
 	if ( stipple_factor ) {
 		qglEnable( GL_LINE_STIPPLE );
-		qglLineStipple( stipple_factor, stipple_mask );
+		qglLineStipple( stipple_factor * glState.supersample, stipple_mask );
 	}
 
 	qglBegin( GL_LINE_LOOP );
@@ -230,6 +231,7 @@ void DrawLineLoop( const vec2_t *points, int count, int stipple_factor, int stip
 	}
 	qglEnd();
 
+	qglLineWidth( 1 );
 	qglEnable( GL_TEXTURE_2D );
 
 	if ( stipple_factor ) {
@@ -241,8 +243,8 @@ void DrawLineLoop( const vec2_t *points, int count, int stipple_factor, int stip
 
 void Set2DWindow( int x, int y, int w, int h, float left, float right, float bottom, float top, float n, float f ) {
 	R_SyncRenderThread();
-	qglViewport( x, y, w, h );
-	qglScissor( x, y, w, h );
+	qglViewport( x * glState.supersample, y * glState.supersample, w * glState.supersample, h * glState.supersample );
+	qglScissor( x * glState.supersample, y * glState.supersample, w * glState.supersample, h * glState.supersample );
 	qglMatrixMode( GL_PROJECTION );
 	qglLoadIdentity();
 	qglOrtho( left, right, bottom, top, n, f );
@@ -264,7 +266,7 @@ void Set2DWindow( int x, int y, int w, int h, float left, float right, float bot
 void RE_Scissor( int x, int y, int width, int height ) {
 	R_SyncRenderThread();
 	qglEnable( GL_SCISSOR_TEST );
-	qglScissor( x, y, width, height );
+	qglScissor( x * glState.supersample, y * glState.supersample, width * glState.supersample, height * glState.supersample );
 	GLimp_Suspend();
 }
 

@@ -517,10 +517,10 @@ static void SetViewportAndScissor( void ) {
 	qglMatrixMode(GL_MODELVIEW);
 
 	// set the window clipping
-	qglViewport( backEnd.viewParms.viewportX, backEnd.viewParms.viewportY,
-		backEnd.viewParms.viewportWidth, backEnd.viewParms.viewportHeight );
-	qglScissor( backEnd.viewParms.viewportX, backEnd.viewParms.viewportY,
-		backEnd.viewParms.viewportWidth, backEnd.viewParms.viewportHeight );
+	qglViewport( backEnd.viewParms.viewportX * glState.supersample, backEnd.viewParms.viewportY * glState.supersample,
+		backEnd.viewParms.viewportWidth * glState.supersample, backEnd.viewParms.viewportHeight * glState.supersample );
+	qglScissor( backEnd.viewParms.viewportX * glState.supersample, backEnd.viewParms.viewportY * glState.supersample,
+		backEnd.viewParms.viewportWidth * glState.supersample, backEnd.viewParms.viewportHeight * glState.supersample );
 }
 
 /*
@@ -867,7 +867,9 @@ const void	*RB_DrawBuffer( const void *data ) {
 
 	cmd = (const drawBufferCommand_t *)data;
 
-	qglDrawBuffer( cmd->buffer );
+	if ( !glState.supersampleFramebuffer ) {
+		qglDrawBuffer( cmd->buffer );
+	}
 
 	// clear screen for debugging
 	if ( r_clear->integer ) {
@@ -948,6 +950,35 @@ void RB_ShowImages( int quiet ) {
 
 /*
 =============
+RB_ResolveSupersample
+
+=============
+*/
+void RB_ResolveSupersample( void ) {
+	int		width, height;
+
+	width = glConfig.vidWidth * glState.supersample;
+	height = glConfig.vidHeight * glState.supersample;
+
+	qglDisable( GL_SCISSOR_TEST );
+	qglBindFramebuffer( GL_READ_FRAMEBUFFER, glState.supersampleFramebuffer );
+
+	if ( glState.supersampleHalfFramebuffer ) {
+		qglBindFramebuffer( GL_DRAW_FRAMEBUFFER, glState.supersampleHalfFramebuffer );
+		qglBlitFramebuffer( 0, 0, width, height, 0, 0, width / 2, height / 2, GL_COLOR_BUFFER_BIT, GL_LINEAR );
+		qglBindFramebuffer( GL_READ_FRAMEBUFFER, glState.supersampleHalfFramebuffer );
+		width /= 2;
+		height /= 2;
+	}
+
+	qglBindFramebuffer( GL_DRAW_FRAMEBUFFER, 0 );
+	qglBlitFramebuffer( 0, 0, width, height, 0, 0, glConfig.vidWidth, glConfig.vidHeight, GL_COLOR_BUFFER_BIT, GL_LINEAR );
+	qglBindFramebuffer( GL_FRAMEBUFFER, 0 );
+	qglEnable( GL_SCISSOR_TEST );
+}
+
+/*
+=============
 RB_SwapBuffers
 
 =============
@@ -986,6 +1017,10 @@ const void	*RB_SwapBuffers( const void *data ) {
 	}
 
 
+	if ( glState.supersampleFramebuffer ) {
+		RB_ResolveSupersample();
+	}
+
 	if ( !glState.finishCalled ) {
 		qglFinish();
 	}
@@ -993,6 +1028,10 @@ const void	*RB_SwapBuffers( const void *data ) {
 	GLimp_LogComment( "***************** RB_SwapBuffers *****************\n\n\n" );
 
 	GLimp_EndFrame();
+
+	if ( glState.supersampleFramebuffer ) {
+		qglBindFramebuffer( GL_FRAMEBUFFER, glState.supersampleFramebuffer );
+	}
 
 	backEnd.projection2D = qfalse;
 

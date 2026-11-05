@@ -24,11 +24,6 @@ static const char s_gammaProgramText[] =
 	"MOV result.color.w, frame.w;\n"
 	"END\n";
 
-static void ( APIENTRY * qglGenFramebuffers )( GLsizei n, GLuint *framebuffers );
-static void ( APIENTRY * qglBindFramebuffer )( GLenum target, GLuint framebuffer );
-static void ( APIENTRY * qglFramebufferTexture2D )( GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level );
-static GLenum ( APIENTRY * qglCheckFramebufferStatus )( GLenum target );
-static void ( APIENTRY * qglBlitFramebuffer )( GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter );
 static void ( APIENTRY * qglGenProgramsARB )( GLsizei n, GLuint *programs );
 static void ( APIENTRY * qglBindProgramARB )( GLenum target, GLuint program );
 static void ( APIENTRY * qglProgramStringARB )( GLenum target, GLenum format, GLsizei len, const GLvoid *string );
@@ -44,16 +39,11 @@ static qboolean WG_InitGammaProgram( void )
 	s_gammaProgram = 0;
 
 	extensions = qglGetString( GL_EXTENSIONS );
-	if ( !qglActiveTextureARB || !strstr( extensions, "GL_ARB_framebuffer_object" ) || !strstr( extensions, "GL_ARB_fragment_program" ) )
+	if ( !qglActiveTextureARB || !qglBindFramebuffer || !strstr( extensions, "GL_ARB_fragment_program" ) )
 	{
 		return qfalse;
 	}
 
-	qglGenFramebuffers = ( void ( APIENTRY * )( GLsizei, GLuint * ) ) qwglGetProcAddress( "glGenFramebuffers" );
-	qglBindFramebuffer = ( void ( APIENTRY * )( GLenum, GLuint ) ) qwglGetProcAddress( "glBindFramebuffer" );
-	qglFramebufferTexture2D = ( void ( APIENTRY * )( GLenum, GLenum, GLenum, GLuint, GLint ) ) qwglGetProcAddress( "glFramebufferTexture2D" );
-	qglCheckFramebufferStatus = ( GLenum ( APIENTRY * )( GLenum ) ) qwglGetProcAddress( "glCheckFramebufferStatus" );
-	qglBlitFramebuffer = ( void ( APIENTRY * )( GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum ) ) qwglGetProcAddress( "glBlitFramebuffer" );
 	qglGenProgramsARB = ( void ( APIENTRY * )( GLsizei, GLuint * ) ) qwglGetProcAddress( "glGenProgramsARB" );
 	qglBindProgramARB = ( void ( APIENTRY * )( GLenum, GLuint ) ) qwglGetProcAddress( "glBindProgramARB" );
 	qglProgramStringARB = ( void ( APIENTRY * )( GLenum, GLenum, GLsizei, const GLvoid * ) ) qwglGetProcAddress( "glProgramStringARB" );

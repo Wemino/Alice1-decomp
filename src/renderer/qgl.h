@@ -29,6 +29,11 @@
 #define GL_DRAW_FRAMEBUFFER				0x8CA9
 #define GL_COLOR_ATTACHMENT0			0x8CE0
 #define GL_FRAMEBUFFER_COMPLETE			0x8CD5
+#define GL_READ_FRAMEBUFFER				0x8CA8
+#define GL_RENDERBUFFER					0x8D41
+#define GL_DEPTH_STENCIL_ATTACHMENT		0x821A
+#define GL_DEPTH24_STENCIL8				0x88F0
+#define GL_MAX_RENDERBUFFER_SIZE		0x84E8
 
 #define WGL_DRAW_TO_WINDOW_ARB			0x2001
 #define WGL_ACCELERATION_ARB			0x2003
@@ -68,6 +73,16 @@ extern	void ( APIENTRY * qglClientActiveTextureARB )( GLenum texture );
 
 extern	void ( APIENTRY * qglLockArraysEXT) (GLint, GLint);
 extern	void ( APIENTRY * qglUnlockArraysEXT) (void);
+
+extern	void ( APIENTRY * qglGenFramebuffers )( GLsizei n, GLuint *framebuffers );
+extern	void ( APIENTRY * qglBindFramebuffer )( GLenum target, GLuint framebuffer );
+extern	void ( APIENTRY * qglFramebufferTexture2D )( GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level );
+extern	void ( APIENTRY * qglFramebufferRenderbuffer )( GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer );
+extern	GLenum ( APIENTRY * qglCheckFramebufferStatus )( GLenum target );
+extern	void ( APIENTRY * qglGenRenderbuffers )( GLsizei n, GLuint *renderbuffers );
+extern	void ( APIENTRY * qglBindRenderbuffer )( GLenum target, GLuint renderbuffer );
+extern	void ( APIENTRY * qglRenderbufferStorage )( GLenum target, GLenum internalformat, GLsizei width, GLsizei height );
+extern	void ( APIENTRY * qglBlitFramebuffer )( GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter );
 
 extern	int	qglTextureEnvCombineExists;
 extern	float	qglMaxTextureAnisotropy;
