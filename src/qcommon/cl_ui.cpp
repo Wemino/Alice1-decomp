@@ -2203,6 +2203,7 @@ void CL_InitializeUI( void ) {
 	ui_introvideos = Cvar_Get( "ui_introvideos", "0", CVAR_ARCHIVE );
 	Cvar_Get( "dlg_badsave", "This save game is invalid", 0 );
 	Cvar_Get( "ui_consolehud", "0", CVAR_ARCHIVE );
+	Cvar_Get( "ui_scalecursor", "1", CVAR_ARCHIVE );
 
 	CL_FillUIDef();
 	CL_FillUIImports();
