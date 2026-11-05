@@ -177,7 +177,7 @@ static	void R_LoadLightmaps( gamelump_t *lump ) {
 		}
 		Com_sprintf( filename, sizeof( filename ), "*lightmap%d", i );
 		tr.lightmaps[i] = R_CreateImage( filename, image,
-			LIGHTMAP_SIZE, LIGHTMAP_SIZE, qfalse, qfalse, qfalse, qfalse, GL_CLAMP );
+			LIGHTMAP_SIZE, LIGHTMAP_SIZE, qfalse, qfalse, qfalse, qfalse, GL_CLAMP_TO_EDGE );
 	}
 
 	if ( r_lightmap->integer == 2 )	{

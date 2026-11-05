@@ -180,7 +180,7 @@ void R_ImageList_f( void ) {
 		case GL_REPEAT:
 			ri.Printf( PRINT_ALL, "rept " );
 			break;
-		case GL_CLAMP:
+		case GL_CLAMP_TO_EDGE:
 			ri.Printf( PRINT_ALL, "clmp " );
 			break;
 		default:
@@ -1164,7 +1164,7 @@ R_CreateDlightImage
 ================
 */
 static void R_CreateDlightImage( void ) {
-	tr.dlightImage = R_FindImageFile( "gfx/2d/proj_lobe.tga", qfalse, qfalse, qtrue, GL_CLAMP );
+	tr.dlightImage = R_FindImageFile( "gfx/2d/proj_lobe.tga", qfalse, qfalse, qtrue, GL_CLAMP_TO_EDGE );
 	if ( tr.dlightImage ) {
 		tr.dlightImage->r_sequence = -1;
 	} else {
@@ -1258,7 +1258,7 @@ static void R_CreateFogImage( void ) {
 	// standard openGL clamping doesn't really do what we want -- it includes
 	// the border color at the edges.  OpenGL 1.2 has clamp-to-edge, which does
 	// what we want.
-	tr.fogImage = R_CreateImage("*fog", (byte *)data, FOG_S, FOG_T, qfalse, qfalse, qfalse, qtrue, GL_CLAMP );
+	tr.fogImage = R_CreateImage("*fog", (byte *)data, FOG_S, FOG_T, qfalse, qfalse, qfalse, qtrue, GL_CLAMP_TO_EDGE );
 	tr.fogImage->r_sequence = -1;
 	ri.Hunk_FreeTempMemory( data );
 
@@ -1338,7 +1338,7 @@ void R_CreateBuiltinImages( void ) {
 	tr.identityLightImage->r_sequence = -1;
 
 	// scratchimage is usually used for cinematic drawing
-	tr.scratchImage = R_CreateImage("*scratch", (byte *)data, DEFAULT_SIZE, DEFAULT_SIZE, qfalse, qtrue, qfalse, qfalse, GL_CLAMP );
+	tr.scratchImage = R_CreateImage("*scratch", (byte *)data, DEFAULT_SIZE, DEFAULT_SIZE, qfalse, qtrue, qfalse, qfalse, GL_CLAMP_TO_EDGE );
 	tr.scratchImage->r_sequence = -1;
 
 	R_CreateDlightImage();
