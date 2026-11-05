@@ -5524,15 +5524,19 @@ void Player::SetPlayerView( Camera *camera, Vector position, float cameraoffset,
 						currentState_Torso->bulletcamSpeed = v2.length() / ( currentState_Torso->bulletcamTime * 20.0f );
 					} else if ( mode == BULLETCAM_MODE_ANIMATE ) {
 						Event *ev;
+						Vector org;
 
 						if ( !bulletcam_ent ) {
 							bulletcam_ent = new Animate;
 							bulletcam_ent->setModel( "fx_bulletcam.tik" );
-							bulletcam_ent->attach( entnum, gi.Tag_NumForName( edict->s.modelindex, "origin" ), qtrue, vec_zero );
 						}
 						ev = new Event( EV_Anim );
 						ev->AddString( currentState_Torso->bulletcamAnim );
 						bulletcam_ent->ProcessEvent( ev );
+						if ( bulletcam_ent->edict->s.parent == ENTITYNUM_NONE && !bulletcam_ent->attach( entnum, gi.Tag_NumForName( edict->s.modelindex, "origin" ), qtrue, vec_zero ) ) {
+							GetTag( gi.Tag_NumForName( edict->s.modelindex, "origin" ), &org, NULL, NULL, NULL );
+							bulletcam_ent->setOrigin( org );
+						}
 						bulletcam_ent->GetTag( gi.Tag_NumForName( bulletcam_ent->edict->s.modelindex, "tag_target" ), &bulletcam_target, NULL, NULL, NULL );
 						bulletcam_ent->GetTag( gi.Tag_NumForName( bulletcam_ent->edict->s.modelindex, "tag_camera" ), &bulletcam_dest, NULL, NULL, NULL );
 					}
@@ -5544,6 +5548,11 @@ void Player::SetPlayerView( Camera *camera, Vector position, float cameraoffset,
 					client->ps.camera_offset[YAW] = 0;
 					client->ps.camera_offset[PITCH] = 0;
 					break;
+				}
+				if ( ( camera_type != CAMERA_BULLETCAM ) && bulletcam_ent ) {
+					bulletcam_ent->ProcessEvent( EV_Detach );
+					bulletcam_ent->ProcessEvent( EV_Remove );
+					bulletcam_ent = NULL;
 				}
 				last_camera_type = camera_type;
 				if ( do_cut )
@@ -5634,10 +5643,13 @@ void Player::SetPlayerView( Camera *camera, Vector position, float cameraoffset,
 
 						bulletcam_ent = new Animate;
 						bulletcam_ent->setModel( "fx_bulletcam.tik" );
-						bulletcam_ent->attach( entnum, gi.Tag_NumForName( edict->s.modelindex, "origin" ), qtrue, vec_zero );
 						ev = new Event( EV_Anim );
 						ev->AddString( currentState_Torso->bulletcamAnim );
 						bulletcam_ent->ProcessEvent( ev );
+					}
+					if ( bulletcam_ent->edict->s.parent == ENTITYNUM_NONE && !bulletcam_ent->attach( entnum, gi.Tag_NumForName( edict->s.modelindex, "origin" ), qtrue, vec_zero ) ) {
+						GetTag( gi.Tag_NumForName( edict->s.modelindex, "origin" ), &tmpb, NULL, NULL, NULL );
+						bulletcam_ent->setOrigin( tmpb );
 					}
 					bulletcam_ent->GetTag( gi.Tag_NumForName( bulletcam_ent->edict->s.modelindex, "tag_target" ), &bulletcam_target, NULL, NULL, NULL );
 					bulletcam_ent->GetTag( gi.Tag_NumForName( bulletcam_ent->edict->s.modelindex, "tag_camera" ), &bulletcam_dest, NULL, NULL, NULL );
