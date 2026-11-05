@@ -4849,6 +4849,10 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 
 			count = dtime / ( m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value ) );
 
+			if ( !count && !et->lerp_emitter ) {
+				count = 1;
+			}
+
 			// This is kind of a nasty bit of code.  If the count is 1, just spawn
 			// a single tempmodel, if it's greater than 1, then spawn the number
 			// of tempmodels over a period of time, and adjust their create times
