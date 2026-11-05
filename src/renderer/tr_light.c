@@ -170,6 +170,42 @@ static void R_SetupEntityLightingGrid( trRefEntity_t *ent, vec3_t lightOrigin ) 
 		VectorMA( direction, factor, normal, direction );
 	}
 
+	if ( totalFactor == 0 ) {
+		int		x, y, z;
+		byte	*data;
+		float	d, nearestDist;
+		vec3_t	point, dir, nearest;
+
+		nearestDist = -1;
+		for ( z = pos[2] - 2 ; z <= pos[2] + 3 ; z++ ) {
+			for ( y = pos[1] - 2 ; y <= pos[1] + 3 ; y++ ) {
+				for ( x = pos[0] - 2 ; x <= pos[0] + 3 ; x++ ) {
+					if ( x < 0 || y < 0 || z < 0 || x >= tr.world->lightGridBounds[0]
+						|| y >= tr.world->lightGridBounds[1] || z >= tr.world->lightGridBounds[2] ) {
+						continue;
+					}
+					data = tr.world->lightGridData + x * gridStep[0] + y * gridStep[1] + z * gridStep[2];
+					if ( !(data[0]+data[1]+data[2]) ) {
+						continue;
+					}
+					point[0] = x * tr.world->lightGridSize[0];
+					point[1] = y * tr.world->lightGridSize[1];
+					point[2] = z * tr.world->lightGridSize[2];
+					VectorSubtract( point, lightOrigin, dir );
+					d = DotProduct( dir, dir );
+					if ( nearestDist < 0 || d < nearestDist ) {
+						nearestDist = d;
+						VectorAdd( point, tr.world->lightGridOrigin, nearest );
+					}
+				}
+			}
+		}
+		if ( nearestDist >= 0 ) {
+			R_SetupEntityLightingGrid( ent, nearest );
+			return;
+		}
+	}
+
 	if ( totalFactor > 0 && totalFactor < 0.99 ) {
 		totalFactor = 1.0f / totalFactor;
 		VectorScale( ent->ambientLight, totalFactor, ent->ambientLight );
