@@ -1,5 +1,6 @@
 #include "uiwidget3d.h"
 #include "cl_ui.h"
+#include "ui_init.h"
 #include "qfiles.h"
 #include "uiwindowmanager.h"
 static refdef_t setupRefdef( float x, float y, float w, float h, float fov ) {
@@ -118,6 +119,7 @@ int UIWidget3D::DrawModel( float *offset, float *angles, const char *animname, i
 	vec3_t pos;
 	float  size;
 	float  x;
+	float  y;
 
 	hmodel = uii.RegisterModel( m_modelname.c_str() );
 	uii.ModelBounds( hmodel, mins, maxs );
@@ -131,13 +133,23 @@ int UIWidget3D::DrawModel( float *offset, float *angles, const char *animname, i
 	pos[0] = 0.5 * m_scale * size / tanHalfFov;
 
 	x = UI_GetWidthScale() * m_posX;
+	y = uii.vidHeight / 480.0 * m_posY;
 	if ( m_posX > 0 ) {
 		x += UI_GetWidthOffset() * 2;
 	} else if ( !m_posX ) {
 		x += UI_GetWidthOffset();
 	}
 
-	return uii.DrawModel( x, uii.vidHeight / 480.0 * m_posY,
+	if ( uii.wideScreen && UI_GetCvarInt( "ui_consolehud", 0 ) ) {
+		if ( m_posX > 0 ) {
+			x -= uii.vidWidth / 17.0 * uii.vidWidth * 9.0 / ( uii.vidHeight * 16.0 );
+		} else if ( m_posX < 0 ) {
+			x += uii.vidWidth / 17.0 * uii.vidWidth * 9.0 / ( uii.vidHeight * 16.0 );
+		}
+		y -= uii.vidHeight / 10.0;
+	}
+
+	return uii.DrawModel( x, y,
 		UI_GetWidthScale() * 640.0, uii.vidHeight, hmodel, pos, offset, vec3_origin,
 		angles, animname, animframe, lightoffset, lightcolor, intensity, 1.0, fov );
 }
