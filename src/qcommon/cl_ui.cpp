@@ -1780,6 +1780,7 @@ void UI_SetInvertPitch( qboolean invert ) {
 }
 
 cvar_t *ui_introvideos;
+cvar_t *ui_skiptitle;
 
 void UI_DoIntro_f( void ) {
 	char command[64];
@@ -1840,7 +1841,11 @@ void UI_DoIntro_f( void ) {
 
 	case 6:
 	case 100:
-		UI_PushMenu( "title" );
+		if ( ui_skiptitle->integer || cls.glconfig.vidWidth > cls.glconfig.vidHeight * 2 ) {
+			UI_PushMenu( s_mainmenuname );
+		} else {
+			UI_PushMenu( "title" );
+		}
 
 	case -1:
 		MUSIC_NewSoundtrack( "sound/music/intro" );
@@ -2201,6 +2206,7 @@ void CL_InitializeUI( void ) {
 	ui_jumpreticle = Cvar_Get( "ui_jumpreticle", "1", CVAR_ARCHIVE );
 	ui_letterbox = Cvar_Get( "ui_letterbox", "1", CVAR_ARCHIVE );
 	ui_introvideos = Cvar_Get( "ui_introvideos", "0", CVAR_ARCHIVE );
+	ui_skiptitle = Cvar_Get( "ui_skiptitle", "0", CVAR_ARCHIVE );
 	Cvar_Get( "dlg_badsave", "This save game is invalid", 0 );
 	Cvar_Get( "ui_consolehud", "0", CVAR_ARCHIVE );
 	Cvar_Get( "ui_scalecursor", "1", CVAR_ARCHIVE );
