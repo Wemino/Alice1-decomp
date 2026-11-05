@@ -224,11 +224,11 @@ static void ResampleTexture( unsigned *in, int inwidth, int inheight, unsigned *
 	int		i, j;
 	unsigned	*inrow, *inrow2;
 	unsigned	frac, fracstep;
-	unsigned	p1[2048], p2[2048];
+	unsigned	*p1, *p2;
 	byte		*pix1, *pix2, *pix3, *pix4;
 
-	if (outwidth>2048)
-		ri.Error(ERR_DROP, "ResampleTexture: max width");
+	p1 = ri.Hunk_AllocateTempMemory( outwidth * 2 * sizeof( unsigned ) );
+	p2 = p1 + outwidth;
 
 	fracstep = inwidth*0x10000/outwidth;
 
@@ -258,6 +258,8 @@ static void ResampleTexture( unsigned *in, int inwidth, int inheight, unsigned *
 			((byte *)(out+j))[3] = (pix1[3] + pix2[3] + pix3[3] + pix4[3])>>2;
 		}
 	}
+
+	ri.Hunk_FreeTempMemory( p1 );
 }
 
 /*
