@@ -38,7 +38,7 @@ cvar_t	*fps;
 cvar_t	*s_Alice2URL;
 
 double	fpstimes[16] = { 0.01 };
-int		com_launchAlice2 = 1;
+int		com_launchAlice2 = 0;
 int		fpsindex;
 double	fpstotal;
 double	fpslasttime;
