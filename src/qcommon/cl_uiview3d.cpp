@@ -311,6 +311,13 @@ void View3D::LocationPrint( void ) {
 				h = UI_GetHeightScale() * m_print_height;
 				px = UI_GetWidthScale() * m_x_coord + UI_GetWidthOffset();
 				py = UI_GetHeightScale() * m_y_coord;
+				if ( m_printstring == "@ui/quicksavecam/quicksavecam" ) {
+					px = UI_GetWidthScale() * m_x_coord;
+					if ( cls.glconfig.wideScreen && Cvar_VariableIntegerValue( "ui_consolehud" ) ) {
+						px = cls.glconfig.vidWidth / 6.0;
+						py = cls.glconfig.vidHeight / 14.25;
+					}
+				}
 				re.DrawStretchPic( px, py, w, h, 0, 0, 1, 1, m_print_mat->hMat );
 			}
 		} else {
