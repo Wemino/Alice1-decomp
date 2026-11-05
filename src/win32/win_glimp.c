@@ -1027,17 +1027,21 @@ static rserr_t GLW_SetMode( const char *drivername,
 */
 static void GLW_InitExtensions( void )
 {
+	const char	*extensions;
+
 	if ( !r_allowExtensions->integer )
 	{
 		ri.Printf( PRINT_ALL, "*** IGNORING OPENGL EXTENSIONS ***\n" );
 		return;
 	}
 
+	extensions = qglGetString( GL_EXTENSIONS );
+
 	ri.Printf( PRINT_ALL, "Initializing OpenGL extensions\n" );
 
 	// GL_S3_s3tc
 	glConfig.textureCompression = TC_NONE;
-	if ( strstr( glConfig.extensions_string, "GL_S3_s3tc" ) )
+	if ( strstr( extensions, "GL_S3_s3tc" ) )
 	{
 		if ( r_ext_compressed_textures->integer )
 		{
@@ -1057,7 +1061,7 @@ static void GLW_InitExtensions( void )
 
 	// GL_EXT_texture_env_add
 	glConfig.textureEnvAddAvailable = qfalse;
-	if ( strstr( glConfig.extensions_string, "EXT_texture_env_add" ) )
+	if ( strstr( extensions, "EXT_texture_env_add" ) )
 	{
 		if ( r_ext_texture_env_add->integer )
 		{
@@ -1091,7 +1095,7 @@ static void GLW_InitExtensions( void )
 	qglMultiTexCoord2fARB = NULL;
 	qglActiveTextureARB = NULL;
 	qglClientActiveTextureARB = NULL;
-	if ( strstr( glConfig.extensions_string, "GL_ARB_multitexture" )  )
+	if ( strstr( extensions, "GL_ARB_multitexture" )  )
 	{
 		if ( r_ext_multitexture->integer )
 		{
@@ -1127,7 +1131,7 @@ static void GLW_InitExtensions( void )
 	}
 
 	qglTextureEnvCombineExists = qfalse;
-	if ( strstr( glConfig.extensions_string, "GL_EXT_texture_env_combine" ) && strstr( glConfig.extensions_string, "GL_NV_texture_env_combine4" ) )
+	if ( strstr( extensions, "GL_EXT_texture_env_combine" ) && strstr( extensions, "GL_NV_texture_env_combine4" ) )
 	{
 		if ( r_ext_texture_env_combine->value && qglActiveTextureARB )
 		{
@@ -1147,7 +1151,7 @@ static void GLW_InitExtensions( void )
 	// GL_EXT_compiled_vertex_array
 	qglLockArraysEXT = NULL;
 	qglUnlockArraysEXT = NULL;
-	if ( strstr( glConfig.extensions_string, "GL_EXT_compiled_vertex_array" ) && ( glConfig.hardwareType != GLHW_RIVA128 ) )
+	if ( strstr( extensions, "GL_EXT_compiled_vertex_array" ) && ( glConfig.hardwareType != GLHW_RIVA128 ) )
 	{
 		if ( r_ext_compiled_vertex_array->integer )
 		{
@@ -1172,7 +1176,7 @@ static void GLW_InitExtensions( void )
 	qwglGetDeviceGammaRamp3DFX = NULL;
 	qwglSetDeviceGammaRamp3DFX = NULL;
 
-	if ( strstr( glConfig.extensions_string, "WGL_3DFX_gamma_control" ) )
+	if ( strstr( extensions, "WGL_3DFX_gamma_control" ) )
 	{
 		if ( !r_ignorehwgamma->integer && r_ext_gamma_control->integer )
 		{
