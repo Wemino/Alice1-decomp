@@ -7,6 +7,7 @@ static byte	s_gammatable[ 256 ];
 
 int		gl_filter_min = GL_LINEAR_MIPMAP_NEAREST;
 int		gl_filter_max = GL_LINEAR;
+float	gl_filter_anisotropy = 1;
 
 /*
 ** R_GammaCorrect
@@ -92,6 +93,14 @@ void GL_TextureMode( const char *string ) {
 	gl_filter_min = modes[i].minimize;
 	gl_filter_max = modes[i].maximize;
 
+	gl_filter_anisotropy = r_textureAnisotropy->value;
+	if ( gl_filter_anisotropy > qglMaxTextureAnisotropy ) {
+		gl_filter_anisotropy = qglMaxTextureAnisotropy;
+	}
+	if ( gl_filter_anisotropy < 1 ) {
+		gl_filter_anisotropy = 1;
+	}
+
 	// change all the existing mipmap texture objects
 	for ( i = 0 ; i < tr.numImages ; i++ ) {
 		glt = &tr.images[ i ];
@@ -99,6 +108,8 @@ void GL_TextureMode( const char *string ) {
 			GL_Bind (glt);
 			qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, gl_filter_min);
 			qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, gl_filter_max);
+			if ( qglMaxTextureAnisotropy )
+				qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, gl_filter_anisotropy);
 		}
 	}
 }
@@ -661,6 +672,8 @@ done:
 	{
 		qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, gl_filter_min);
 		qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, gl_filter_max);
+		if ( qglMaxTextureAnisotropy )
+			qglTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, gl_filter_anisotropy);
 	}
 	else
 	{

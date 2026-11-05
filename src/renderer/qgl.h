@@ -19,6 +19,9 @@
 
 #define GL_CLAMP_TO_EDGE				0x812F
 
+#define GL_TEXTURE_MAX_ANISOTROPY_EXT		0x84FE
+#define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT	0x84FF
+
 #define GL_COMBINE4_NV					0x8503
 #define GL_COMBINE_ARB					0x8570
 #define GL_COMBINE_RGB_ARB				0x8571
@@ -45,6 +48,7 @@ extern	void ( APIENTRY * qglLockArraysEXT) (GLint, GLint);
 extern	void ( APIENTRY * qglUnlockArraysEXT) (void);
 
 extern	int	qglTextureEnvCombineExists;
+extern	float	qglMaxTextureAnisotropy;
 
 //===========================================================================
 

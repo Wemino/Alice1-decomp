@@ -1172,6 +1172,18 @@ static void GLW_InitExtensions( void )
 		ri.Printf( PRINT_ALL, "...GL_EXT_compiled_vertex_array not found\n" );
 	}
 
+	// GL_EXT_texture_filter_anisotropic
+	qglMaxTextureAnisotropy = 0;
+	if ( strstr( extensions, "GL_EXT_texture_filter_anisotropic" ) )
+	{
+		qglGetFloatv( GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &qglMaxTextureAnisotropy );
+		ri.Printf( PRINT_ALL, "...using GL_EXT_texture_filter_anisotropic\n" );
+	}
+	else
+	{
+		ri.Printf( PRINT_ALL, "...GL_EXT_texture_filter_anisotropic not found\n" );
+	}
+
 	// WGL_3DFX_gamma_control
 	qwglGetDeviceGammaRamp3DFX = NULL;
 	qwglSetDeviceGammaRamp3DFX = NULL;

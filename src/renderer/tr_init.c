@@ -88,6 +88,7 @@ cvar_t	*r_finish;
 cvar_t	*r_clear;
 cvar_t	*r_swapInterval;
 cvar_t	*r_textureMode = NULL;
+cvar_t	*r_textureAnisotropy;
 cvar_t	*r_offsetFactor;
 cvar_t	*r_offsetUnits;
 cvar_t	*r_gamma;
@@ -161,6 +162,7 @@ void ( APIENTRY * qglLockArraysEXT)( GLint, GLint);
 void ( APIENTRY * qglUnlockArraysEXT) ( void );
 
 int		qglTextureEnvCombineExists = 0;
+float	qglMaxTextureAnisotropy = 0;
 
 int		pc_imageTime;
 
@@ -871,6 +873,7 @@ void R_Register( void )
 	r_dlightBacks = ri.Cvar_Get( "r_dlightBacks", "1", CVAR_ARCHIVE );
 	r_finish = ri.Cvar_Get( "r_finish", "0", CVAR_ARCHIVE );
 	r_textureMode = ri.Cvar_Get( "r_textureMode", "GL_LINEAR_MIPMAP_LINEAR", CVAR_ARCHIVE );
+	r_textureAnisotropy = ri.Cvar_Get( "r_textureAnisotropy", "16", CVAR_ARCHIVE );
 	r_swapInterval = ri.Cvar_Get( "r_swapInterval", "1", CVAR_ARCHIVE );
 	r_gamma = ri.Cvar_Get( "r_gamma", "1.016006", CVAR_ARCHIVE );
 	r_facePlaneCull = ri.Cvar_Get( "r_facePlaneCull", "1", CVAR_ARCHIVE );
