@@ -1301,7 +1301,7 @@ void Com_Init( char *commandLine ) {
 	Cmd_AddCommand ("writeconfig", Com_WriteConfig_f );
 	Cmd_AddCommand ("pause", Com_Pause_f );
 
-	com_maxfps = Cvar_Get ("com_maxfps", "60", CVAR_ARCHIVE);
+	com_maxfps = Cvar_Get ("com_maxfps", "85", CVAR_ARCHIVE);
 	deathmatch = Cvar_Get ("deathmatch", "0", 0);
 	paused = Cvar_Get ("paused", "0", CVAR_ROM);
 	fps = Cvar_Get ("fps", "0", CVAR_TEMP);
