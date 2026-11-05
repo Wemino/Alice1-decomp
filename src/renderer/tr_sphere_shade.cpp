@@ -551,10 +551,6 @@ void R_Sphere_NormalizeColors( void ) {
 	float amount;
 	int   i;
 
-	if ( backEnd.sphereExactDlights ) {
-		return;
-	}
-
 	amount = 1 << tr.overbrightBits;
 	for ( i = 0; i < 6; i++ ) {
 		if ( amount ) {
@@ -646,7 +642,6 @@ float q_fabs( float f ) {
 
 void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 	int            r;
-	float          overbrightamount;
 	int            g;
 	int            b;
 	USES_CLAMP_ZERO;
@@ -655,7 +650,6 @@ void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 	dlight_t      *dl;
 	unsigned char *out;
 
-	overbrightamount = 1 << tr.overbrightBits;
 	out = colors;
 
 	for ( i = 0; i < tess.numVertexes; i++ ) {
@@ -675,12 +669,6 @@ void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 		r = colorout[0];
 		g = colorout[1];
 		b = colorout[2];
-
-		if ( overbrightamount ) {
-			r *= overbrightamount;
-			g *= overbrightamount;
-			b *= overbrightamount;
-		}
 
 		for ( j = 0; j < backEnd.numSphereDlights; j++ ) {
 			vec3_t diff;
