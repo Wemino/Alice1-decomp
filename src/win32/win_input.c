@@ -59,6 +59,8 @@ static joystickInfo_t joy;
 
 static XINPUT_STATE xinputOldState;
 static byte         xinputButtonState[64];
+static int          xinputUser;
+static int          xinputScanTime;
 
 cvar_t *in_midi;
 cvar_t *in_midichannel;
@@ -1009,6 +1011,27 @@ static const int xinputButtons[16] = {
 	0, 0, XINPUT_GAMEPAD_LEFT_SHOULDER, XINPUT_GAMEPAD_RIGHT_SHOULDER, XINPUT_GAMEPAD_Y, XINPUT_GAMEPAD_B, XINPUT_GAMEPAD_A, XINPUT_GAMEPAD_X
 };
 
+static qboolean IN_XInputGetState( XINPUT_STATE *state ) {
+	int i;
+
+	if ( !XInputGetState( xinputUser, state ) ) {
+		return qtrue;
+	}
+
+	if ( Sys_Milliseconds() >= xinputScanTime ) {
+		xinputScanTime = Sys_Milliseconds() + 1000;
+		for ( i = 0; i < 4; i++ ) {
+			if ( !XInputGetState( i, state ) ) {
+				xinputUser = i;
+				return qtrue;
+			}
+		}
+	}
+
+	memset( state, 0, sizeof( *state ) );
+	return memcmp( state, &xinputOldState, sizeof( *state ) ) != 0;
+}
+
 int IN_XInputMove( void ) {
 	XINPUT_STATE state;
 	int          enter, escape;
@@ -1020,8 +1043,7 @@ int IN_XInputMove( void ) {
 	int          i;
 	int          oldb, newb;
 
-	memset( &state, 0, sizeof( state ) );
-	if ( !XInputGetState( 0, &state ) ) {
+	if ( IN_XInputGetState( &state ) ) {
 		enter = 0;
 		escape = 0;
 		if ( !UI_BindActive() ) {
