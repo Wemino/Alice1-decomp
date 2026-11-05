@@ -747,15 +747,16 @@ void Com_Shutdown (void) {
 
 const char *Com_GetMyGamesPath( void ) {
 	static char	shortPath[MAX_PATH];
-	char		path[MAX_PATH];
+	wchar_t		path[MAX_PATH];
 	wchar_t		wpath[MAX_PATH];
 
 	if ( !shortPath[0] ) {
-		SHGetFolderPathA( NULL, CSIDL_PERSONAL | CSIDL_FLAG_CREATE, NULL, 0, path );
-		strcat( path, "\\My Games\\American McGee's Alice\\" );
-		swprintf( wpath, MAX_PATH, L"%S%S", path, SAVEGAME_DIRECTORY );
+		SHGetFolderPathW( NULL, CSIDL_PERSONAL | CSIDL_FLAG_CREATE, NULL, 0, path );
+		wcscat( path, L"\\My Games\\American McGee's Alice\\" );
+		swprintf( wpath, MAX_PATH, L"%s%S", path, SAVEGAME_DIRECTORY );
 		SHCreateDirectory( NULL, wpath );
-		GetShortPathNameA( path, shortPath, MAX_PATH );
+		GetShortPathNameW( path, path, MAX_PATH );
+		WideCharToMultiByte( CP_ACP, 0, path, -1, shortPath, MAX_PATH, NULL, NULL );
 	}
 	return shortPath;
 }
