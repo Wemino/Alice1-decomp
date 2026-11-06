@@ -103,6 +103,9 @@ void CG_DrawIcons( void ) {
 
 	xscale = cgs.glconfig.vidWidth / 640.0;
 	yscale = cgs.glconfig.vidHeight / 480.0;
+	if ( cgs.glconfig.wideScreen ) {
+		xscale = yscale;
+	}
 	w = ( cgi.R_GetShaderWidth( handle ) / 2 ) * xscale;
 	h = ( cgi.R_GetShaderHeight( handle ) / 2 ) * yscale;
 	x = ( cgs.glconfig.vidWidth / 2 ) - ( w * 0.5 );
