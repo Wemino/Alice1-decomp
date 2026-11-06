@@ -520,7 +520,10 @@ void UIFAKKLoadGameClass::SetupFiles( void ) {
 			continue;
 		}
 
-		FS_Read( &save, sizeof( save ), f );
+		if ( FS_Read( &save, sizeof( save ), f ) != (int)sizeof( save ) ) {
+			FS_FCloseFile( f );
+			continue;
+		}
 		FS_FCloseFile( f );
 
 		date = str( save.serverTime / 1000 );

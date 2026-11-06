@@ -515,8 +515,9 @@ void SV_Loadbrokengame_f( void ) {
 
 	if ( strstr( name, ".." ) || strstr( name, "/" ) || strstr( name, "\\" ) ) {
 		Com_Printf( "Bad savedir.\n" );
+		return;
 	}
-	strcpy( svs.gameName, name );
+	Q_strncpyz( svs.gameName, name, sizeof( svs.gameName ) );
 
 	if ( !SV_ArchiveServerFile( qtrue, qfalse ) ) {
 		return;
@@ -556,8 +557,9 @@ void SV_Loadgame_f( void ) {
 
 	if ( strstr( name, ".." ) || strstr( name, "/" ) || strstr( name, "\\" ) ) {
 		Com_Printf( "Bad savedir.\n" );
+		return;
 	}
-	strcpy( svs.gameName, name );
+	Q_strncpyz( svs.gameName, name, sizeof( svs.gameName ) );
 
 	filename = Com_GetArchiveFileName( name, SAVEGAME_GAME_EXTENSION );
 	if ( FS_ReadFileEx( filename, NULL, qtrue ) == -1 ) {
@@ -646,7 +648,7 @@ void SV_SaveGame( const char *gamename, qboolean autosave ) {
 	}
 
 	if ( gamename ) {
-		strcpy( name, gamename );
+		Q_strncpyz( name, gamename, sizeof( name ) );
 	} else {
 		strcpy( mname, svs.mapName );
 		for ( ptr = strchr( mname, '/' ) ; ptr ; ptr = strchr( mname, '/' ) ) {
