@@ -78,6 +78,7 @@ qboolean in_appactive;
 // forward-referenced functions
 void IN_StartupJoystick( void );
 void IN_JoyMove( void );
+static qboolean IN_XInputGetState( XINPUT_STATE *state );
 
 static void MidiInfo_f( void );
 
@@ -814,6 +815,8 @@ IN_Init
 ===========
 */
 void IN_Init( void ) {
+	XINPUT_STATE state;
+
 	// MIDI input controler variables
 	in_midi = Cvar_Get( "in_midi", "0", CVAR_ARCHIVE );
 	in_midichannel = Cvar_Get( "in_midichannel", "1", CVAR_ARCHIVE );
@@ -833,6 +836,10 @@ void IN_Init( void ) {
 	joy_threshold = Cvar_Get( "joy_threshold", "0.2", CVAR_ARCHIVE );
 
 	IN_Startup();
+
+	if ( IN_XInputGetState( &state ) ) {
+		UI_SetControllerMenus( qtrue );
+	}
 }
 
 /*
@@ -1044,6 +1051,12 @@ int IN_XInputMove( void ) {
 	int          oldb, newb;
 
 	if ( IN_XInputGetState( &state ) ) {
+		if ( state.Gamepad.wButtons || state.Gamepad.bLeftTrigger > 16 || state.Gamepad.bRightTrigger > 16 ||
+			abs( state.Gamepad.sThumbLX ) > SHRT_MAX / 2 || abs( state.Gamepad.sThumbLY ) > SHRT_MAX / 2 ||
+			abs( state.Gamepad.sThumbRX ) > SHRT_MAX / 2 || abs( state.Gamepad.sThumbRY ) > SHRT_MAX / 2 ) {
+			UI_SetControllerMenus( qtrue );
+		}
+
 		enter = 0;
 		escape = 0;
 		if ( !UI_BindActive() ) {

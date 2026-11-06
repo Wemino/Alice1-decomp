@@ -372,6 +372,7 @@ void CL_MouseEvent( int dx, int dy, int time ) {
 		cl.mouseDx[cl.mouseIndex] += dx;
 		cl.mouseDy[cl.mouseIndex] += dy;
 	} else {
+		UI_MouseEvent( dx, dy );
 		cl.guiMouseX += dx;
 		cl.guiMouseY += dy;
 

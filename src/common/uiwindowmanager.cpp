@@ -596,6 +596,7 @@ void UIWindowManager::CreateMenus( void ) {
 			menu = new Menu( widget->getName() );
 			menu->setFullscreen( ( (UIWidgetContainer *)widget )->getFullscreen() );
 			menu->setVidMode( ( (UIWidgetContainer *)widget )->getVidMode() );
+			menu->setController( ( (UIWidgetContainer *)widget )->getController() );
 			menu->AddMenuItem( widget );
 			menu->ForceHide();
 		}

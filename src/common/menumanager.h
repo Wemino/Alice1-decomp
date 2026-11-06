@@ -12,6 +12,9 @@ protected:
 	Stack<Menu *>     m_showMenuStack;
 	Stack<Menu *>     m_pushMenuStack;
 	bool              m_locked;
+	bool              m_controller;
+
+	Menu *SwapMenu( Menu *menu, bool visible );
 
 public:
 	CLASS_PROTOTYPE( MenuManager );
@@ -25,6 +28,8 @@ public:
 	void                       Lock( Event *ev );
 	void                       Unlock( Event *ev );
 	bool                       isLocked( void ) { return m_locked; }
+	bool                       isController( void ) { return m_controller; }
+	bool                       SetController( bool controller );
 	void                       ResetCVars( const char *name );
 	bool                       RestoreCVars( const char *name );
 	void                       SaveCVars( const char *name );
@@ -36,6 +41,7 @@ public:
 	bool                       ClearMenus( unsigned char force );
 	void                       PassEventToWidget( str name, Event *ev );
 	Menu                      *FindMenu( str name );
+	Menu                      *FindMenu( str name, bool controller );
 	void                       RealignMenus( void );
 	void                       DeleteAllMenus( void );
 	void                       UpdateAllMenus( void );

@@ -35,6 +35,30 @@ void Menu::SaveCVars( const char *name ) {
 	}
 }
 
+void Menu::CopyCVars( Menu *menu ) {
+	int       num;
+	int       i;
+	int       j;
+	UIWidget *widget;
+	UIWidget *other;
+
+	num = m_widgets.NumObjects();
+	for ( i = 1; i <= num; i++ ) {
+		widget = m_widgets.ObjectAt( i );
+		if ( !widget->m_cvarName.length() ) {
+			continue;
+		}
+
+		for ( j = 1; j <= menu->m_widgets.NumObjects(); j++ ) {
+			other = menu->m_widgets.ObjectAt( j );
+			if ( other->m_cvarName == widget->m_cvarName ) {
+				widget->m_cvarValue = other->m_cvarValue;
+				break;
+			}
+		}
+	}
+}
+
 #pragma warning( disable : 4716 )
 bool Menu::RestoreCVars( const char *name ) {
 	int       i;
@@ -272,6 +296,7 @@ qboolean Menu::isVisible( void ) {
 Menu::Menu() {
 	menuManager.AddMenu( this );
 	m_fullscreen = 0;
+	m_controller = false;
 }
 
 Menu::~Menu() {
@@ -281,6 +306,7 @@ Menu::~Menu() {
 Menu::Menu( str name ) {
 	m_name = name;
 	m_fullscreen = 0;
+	m_controller = false;
 	menuManager.AddMenu( this );
 }
 

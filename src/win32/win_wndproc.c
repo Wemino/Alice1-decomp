@@ -485,6 +485,7 @@ LONG WINAPI MainWndProc(
 		}
 		// fall through
 	case WM_KEYDOWN:
+		UI_SetControllerMenus( qfalse );
 		key = MapKey( wParam );
 		if ( key ) {
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, key, qtrue, 0, NULL );

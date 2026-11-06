@@ -226,6 +226,7 @@ typedef struct {
 
 	int maxTextureSize;    // queried from GL
 	int maxActiveTextures; // multitexture ability
+	int maxSamples;
 
 	int colorBits, depthBits, stencilBits;
 

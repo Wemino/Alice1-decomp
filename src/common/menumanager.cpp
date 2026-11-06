@@ -104,6 +104,7 @@ void MenuManager::SaveCVars( const char *name ) {
 
 MenuManager::MenuManager() {
 	m_locked = false;
+	m_controller = false;
 }
 
 MenuManager::~MenuManager() {
@@ -196,6 +197,17 @@ void MenuManager::CheckRestart( void ) {
 }
 
 Menu *MenuManager::FindMenu( str name ) {
+	Menu *menu;
+
+	menu = FindMenu( name, m_controller );
+	if ( !menu ) {
+		menu = FindMenu( name, !m_controller );
+	}
+
+	return menu;
+}
+
+Menu *MenuManager::FindMenu( str name, bool controller ) {
 	int   i;
 	int   num;
 	Menu *menu;
@@ -203,12 +215,58 @@ Menu *MenuManager::FindMenu( str name ) {
 	num = m_menus.NumObjects();
 	for ( i = 1; i <= num; i++ ) {
 		menu = m_menus.ObjectAt( i );
-		if ( !str::icmp( menu->m_name.c_str(), name.c_str() ) ) {
+		if ( menu->m_controller == controller && !str::icmp( menu->m_name.c_str(), name.c_str() ) ) {
 			return menu;
 		}
 	}
 
 	return NULL;
+}
+
+Menu *MenuManager::SwapMenu( Menu *menu, bool visible ) {
+	Menu *swap;
+
+	swap = FindMenu( menu->m_name );
+	if ( visible && swap != menu ) {
+		menu->ForceHide();
+		swap->SaveCVars( NULL );
+		swap->CopyCVars( menu );
+		swap->ProcessEvent( new Event( "showmenu" ) );
+	}
+
+	return swap;
+}
+
+bool MenuManager::SetController( bool controller ) {
+	Stack<Menu *> menus;
+	Menu         *menu;
+	Menu         *top;
+
+	if ( m_locked || m_controller == controller ) {
+		return false;
+	}
+
+	m_controller = controller;
+
+	while ( !m_showMenuStack.Empty() ) {
+		menus.Push( m_showMenuStack.Pop() );
+	}
+
+	while ( !menus.Empty() ) {
+		m_showMenuStack.Push( SwapMenu( menus.Pop(), true ) );
+	}
+
+	top = m_pushMenuStack.Top();
+	while ( !m_pushMenuStack.Empty() ) {
+		menus.Push( m_pushMenuStack.Pop() );
+	}
+
+	while ( !menus.Empty() ) {
+		menu = menus.Pop();
+		m_pushMenuStack.Push( SwapMenu( menu, menu == top ) );
+	}
+
+	return true;
 }
 
 int MenuManager::AddMenu( Menu *menu ) {

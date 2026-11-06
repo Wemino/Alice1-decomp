@@ -91,16 +91,19 @@ static qboolean GLW_StartDriverAndSetMode( const char *drivername,
 int						g_NumDeviceModes = 0;
 resolution_t			g_ValidResolutions[ MAX_VALID_RESOLUTIONS ];
 int						g_NumValidRes = 0;
+int						g_ValidFrequencies[ MAX_VALID_FREQUENCIES ];
+int						g_NumValidFreq = 0;
 DEVMODE					g_DeviceModes[ MAX_DEVICE_MODES ];
 
 void GLW_GetValidModes( void )
 {
 	DEVMODE	curMode;
-	int		width, height;
+	int		width, height, freq;
 	int		i, j;
 
 	g_NumDeviceModes = 0;
 	g_NumValidRes = 0;
+	g_NumValidFreq = 0;
 
 	while ( EnumDisplaySettings( NULL, g_NumDeviceModes, &g_DeviceModes[g_NumDeviceModes] ) )
 	{
@@ -135,6 +138,26 @@ void GLW_GetValidModes( void )
 			g_ValidResolutions[j].width = width;
 			g_ValidResolutions[j].height = height;
 			g_NumValidRes++;
+		}
+
+		freq = g_DeviceModes[i].dmDisplayFrequency;
+		for ( j = 0; j < g_NumValidFreq; j++ )
+		{
+			if ( freq == g_ValidFrequencies[j] )
+			{
+				break;
+			}
+		}
+
+		if ( j == g_NumValidFreq && freq >= 60 && g_NumValidFreq < MAX_VALID_FREQUENCIES )
+		{
+			while ( j > 0 && g_ValidFrequencies[j - 1] > freq )
+			{
+				g_ValidFrequencies[j] = g_ValidFrequencies[j - 1];
+				j--;
+			}
+			g_ValidFrequencies[j] = freq;
+			g_NumValidFreq++;
 		}
 	}
 
@@ -438,13 +461,17 @@ static int GLW_ChooseMultisamplePFD( PIXELFORMATDESCRIPTOR *pPFD )
 		return 0;
 	}
 
-	if ( !qwglChoosePixelFormatARB( glw_state.hDC, attribs, NULL, 1, &pixelformat, &numFormats ) || !numFormats )
+	while ( !qwglChoosePixelFormatARB( glw_state.hDC, attribs, NULL, 1, &pixelformat, &numFormats ) || !numFormats )
 	{
-		ri.Printf( PRINT_ALL, "...no %dx multisample PIXELFORMAT found\n", r_multisamples->integer );
-		return 0;
+		attribs[i - 2] >>= 1;
+		if ( attribs[i - 2] < 2 )
+		{
+			ri.Printf( PRINT_ALL, "...no multisample PIXELFORMAT found\n" );
+			return 0;
+		}
 	}
 
-	ri.Printf( PRINT_ALL, "...using %dx multisampling\n", r_multisamples->integer );
+	ri.Printf( PRINT_ALL, "...using %dx multisampling\n", attribs[i - 2] );
 
 	return pixelformat;
 }
@@ -1277,6 +1304,7 @@ static void GLW_InitExtensions( void )
 		qglBindRenderbuffer = ( void ( APIENTRY * )( GLenum, GLuint ) ) qwglGetProcAddress( "glBindRenderbuffer" );
 		qglRenderbufferStorage = ( void ( APIENTRY * )( GLenum, GLenum, GLsizei, GLsizei ) ) qwglGetProcAddress( "glRenderbufferStorage" );
 		qglBlitFramebuffer = ( void ( APIENTRY * )( GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLint, GLbitfield, GLenum ) ) qwglGetProcAddress( "glBlitFramebuffer" );
+		qglGetIntegerv( GL_MAX_SAMPLES, &glConfig.maxSamples );
 		ri.Printf( PRINT_ALL, "...using GL_ARB_framebuffer_object\n" );
 	}
 	else

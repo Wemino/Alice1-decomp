@@ -764,8 +764,32 @@ void UI_DrawPicTiled( float x, float y, float w, float h, qhandle_t hShader, boo
 	re.DrawTilePic( x, y, w, h, hShader );
 }
 
+static qboolean ui_controllerMenus;
+static int      ui_mouseMove;
+
+void UI_SetControllerMenus( qboolean controller ) {
+	ui_controllerMenus = controller;
+	ui_mouseMove = 0;
+}
+
+void UI_MouseEvent( int dx, int dy ) {
+	ui_mouseMove += abs( dx ) + abs( dy );
+	if ( ui_mouseMove > 16 ) {
+		UI_SetControllerMenus( qfalse );
+	}
+}
+
 void CL_FillUIDef( void ) {
 	CL_GetMouseState( &uii.mouseX, &uii.mouseY, &uii.mouseButtons );
+	if ( uii.mouseButtons ) {
+		UI_SetControllerMenus( qfalse );
+	}
+
+	if ( menuManager.isController() ) {
+		uii.mouseX = 0;
+		uii.mouseY = cls.glconfig.vidHeight / 2;
+	}
+
 	uii.guiMouse = (qboolean)( in_guimouse != 0 );
 	uii.realtime = cls.realtime;
 	uii.vidHeight = cls.glconfig.vidHeight;
@@ -1418,6 +1442,13 @@ void UI_Update( void ) {
 	}
 
 	currentMenu = menuManager.CurrentMenu();
+	if ( menuManager.SetController( ui_controllerMenus != qfalse ) ) {
+		currentMenu = menuManager.CurrentMenu();
+		if ( currentMenu && ( currentMenu->m_name == "controls" ) && ( active_group != "group_main" ) ) {
+			Cbuf_AddText( va( "widgetcommand TitleBar activategroup %s\n", active_group.c_str() ) );
+		}
+	}
+
 	if ( server_loading ) {
 		view3d->setShow( false );
 		UI_ClearBackground();
@@ -1486,7 +1517,7 @@ void UI_Update( void ) {
 		alicehud->setShow( false );
 	}
 
-	uWinMan.showCursor( !menuManager.FindMenu( "title" )->isVisible() );
+	uWinMan.showCursor( !menuManager.isController() && !menuManager.FindMenu( "title" )->isVisible() );
 	UI_DrawTitleBackground();
 	uWinMan.UpdateViews();
 	UI_DrawMessageBox();
@@ -1556,8 +1587,6 @@ void UI_RestoreMenuCvars( qboolean restore_cvars ) {
 	}
 }
 
-static Menu *mainmenu;
-
 void UI_MenuEscape( const char *name ) {
 	if ( UI_TitleMenuActive() ) {
 		UI_PushMenu( name );
@@ -1573,7 +1602,7 @@ void UI_MenuEscape( const char *name ) {
 		return;
 	}
 
-	if ( ( menuManager.CurrentMenu() == mainmenu ) && ( cls.state == CA_DISCONNECTED ) ) {
+	if ( ( menuManager.CurrentMenu() == menuManager.FindMenu( s_mainmenuname ) ) && ( cls.state == CA_DISCONNECTED ) ) {
 		return;
 	}
 
@@ -1581,7 +1610,7 @@ void UI_MenuEscape( const char *name ) {
 		return;
 	}
 
-	if ( ( cls.state == CA_ACTIVE ) && ( menuManager.CurrentMenu() == mainmenu ) && ( cl.snap.ps.stats[STAT_HEALTH] <= 0 ) ) {
+	if ( ( cls.state == CA_ACTIVE ) && ( menuManager.CurrentMenu() == menuManager.FindMenu( s_mainmenuname ) ) && ( cl.snap.ps.stats[STAT_HEALTH] <= 0 ) ) {
 		return;
 	}
 
@@ -2184,14 +2213,28 @@ cvar_t          *ui_jumpreticle;
 cvar_t          *ui_letterbox;
 AliceDialogText *alice_dialog_console;
 
+static const char *controllerMenuFiles[] = {
+	"controls2.urc",
+	"credits2.urc",
+	"loadsave2.urc",
+	"main2.urc",
+	"newgame2.urc",
+	"quit2.urc",
+	"title_console.urc",
+	NULL
+};
+
 void CL_InitializeUI( void ) {
 	char    **filelist;
 	int       numfiles;
 	int       i;
 	int       j;
+	int       k;
+	int       maxfps;
 	char      filename[MAX_QPATH];
 	Menu     *menu;
 	UIWidget *widget;
+	UILayout *layout;
 
 	ui_drawcoords = Cvar_Get( "ui_drawcoords", "0", 0 );
 	ui_minicon = Cvar_Get( "ui_minicon", "0", CVAR_ARCHIVE );
@@ -2350,25 +2393,73 @@ void CL_InitializeUI( void ) {
 		break;
 	}
 
-	FS_FreeFileList( filelist );
-	uWinMan.CreateMenus();
-
-	menu = menuManager.FindMenu( "controls" );
-	for ( i = 0; i < menu->m_widgets.NumObjects(); i++ ) {
-		widget = menu->m_widgets.ObjectAt( i + 1 );
-		if ( widget->getLinkCvarName() && !strcmp( widget->getLinkCvarName(), "r_mode" ) ) {
-			for ( j = 0; j < g_NumValidRes; j++ ) {
-				str res( g_ValidResolutions[j].width );
-
-				res += " x ";
-				res += str( g_ValidResolutions[j].height );
-				( (UIList *)widget )->AddItem( str( j ), res );
+	for ( i = 0; controllerMenuFiles[i]; i++ ) {
+		Com_sprintf( filename, sizeof( filename ), "%s/%s", Loc_GetLanguageName(), controllerMenuFiles[i] );
+		if ( FS_ReadFile( filename, NULL ) > 0 ) {
+			layout = new UILayout( filename );
+			if ( layout->m_currentContainer ) {
+				layout->m_currentContainer->m_controller = true;
 			}
-			break;
 		}
 	}
 
-	mainmenu = menuManager.FindMenu( s_mainmenuname );
+	FS_FreeFileList( filelist );
+	uWinMan.CreateMenus();
+
+	for ( k = 0; k < 2; k++ ) {
+		menu = menuManager.FindMenu( "controls", k != 0 );
+		if ( !menu ) {
+			continue;
+		}
+
+		for ( i = 0; i < menu->m_widgets.NumObjects(); i++ ) {
+			widget = menu->m_widgets.ObjectAt( i + 1 );
+			if ( !widget->getLinkCvarName() ) {
+				continue;
+			}
+
+			if ( !strcmp( widget->getLinkCvarName(), "r_mode" ) ) {
+				for ( j = 0; j < g_NumValidRes; j++ ) {
+					str res( g_ValidResolutions[j].width );
+
+					res += " x ";
+					res += str( g_ValidResolutions[j].height );
+					( (UIList *)widget )->AddItem( str( j ), res );
+				}
+			} else if ( !strcmp( widget->getLinkCvarName(), "r_multisamples" ) && cls.glconfig.maxSamples >= 16 ) {
+				( (UIList *)widget )->AddItem( "16", "16x MSAA" );
+			} else if ( !strcmp( widget->getLinkCvarName(), "com_maxfps" ) ) {
+				maxfps = Cvar_VariableIntegerValue( "com_maxfps" );
+				for ( j = 0; j < g_NumValidFreq; j++ ) {
+					if ( maxfps == g_ValidFrequencies[j] ) {
+						break;
+					}
+				}
+
+				if ( maxfps != 85 && j == g_NumValidFreq ) {
+					Cvar_Reset( "com_maxfps" );
+				}
+
+				maxfps = 85;
+				for ( j = 0; j < g_NumValidFreq; j++ ) {
+					if ( maxfps > 0 && maxfps < g_ValidFrequencies[j] ) {
+						( (UIList *)widget )->AddItem( str( maxfps ), str( maxfps ) + " FPS" );
+					}
+
+					if ( maxfps <= g_ValidFrequencies[j] ) {
+						maxfps = 0;
+					}
+
+					( (UIList *)widget )->AddItem( str( g_ValidFrequencies[j] ), str( g_ValidFrequencies[j] ) + " FPS" );
+				}
+
+				if ( maxfps > 0 ) {
+					( (UIList *)widget )->AddItem( str( maxfps ), str( maxfps ) + " FPS" );
+				}
+			}
+		}
+	}
+
 	IN_MouseOn();
 	if ( !developer->integer ) {
 		Cbuf_AddText( "dointro\n" );

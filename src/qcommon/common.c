@@ -1286,7 +1286,7 @@ void Com_Init( char *commandLine ) {
 	// override anything from the config files with command line args
 	Com_StartupVariable( NULL );
 
-	language = Cvar_Get( "language", "", CVAR_ARCHIVE );
+	language = Cvar_Get( "language", Loc_GetLanguageName(), CVAR_ARCHIVE );
 	if ( Loc_SetLanguage( language->string ) || !Cvar_VariableIntegerValue( "fs_remasteredmodels" ) ) {
 		FS_Restart();
 	}

@@ -395,6 +395,7 @@ void	UI_CharEvent( int ch );
 void	UI_ActivateView3D( void );
 qboolean	UI_MenuUp( void );
 qboolean	UI_BindActive( void );
+void		UI_MouseEvent( int dx, int dy );
 qboolean	UI_TitleMenuActive( void );
 void	UI_UpdateCenterPrint( const char *s, float alpha );
 void	UI_UpdateLocationPrint( int x, int y, const char *s, float alpha, int width, int height );

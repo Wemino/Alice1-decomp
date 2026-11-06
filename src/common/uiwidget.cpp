@@ -1205,6 +1205,7 @@ void UIWidget::Enable( void ) {
 	int i;
 	int num;
 
+	CancelEventsOfType( EV_Widget_Hide );
 	setShow( true );
 	m_enabled = true;
 
@@ -1285,6 +1286,7 @@ UIWidgetContainer::UIWidgetContainer() : m_bgFill( 0, 0, 0, 1 ) {
 	m_vidMode = -1;
 	m_currentOrderNumber = 0;
 	m_maxOrderNumber = 0;
+	m_controller = false;
 	AllowActivate( false );
 	m_noRescale = false;
 }
@@ -2361,7 +2363,6 @@ void UIWidget::ActivateGroup( Event *ev ) {
 	str       group = ev->GetString( 1 );
 	UIWidget *widget;
 
-	active_group = group;
 	uii.DPrintf( "UIWidget::ActivateGroup( %s )\n", group.c_str() );
 
 	for ( widget = getLastSibling(); widget; widget = getPrevSibling( widget ) ) {
@@ -2374,6 +2375,8 @@ void UIWidget::ActivateGroup( Event *ev ) {
 		uii.DPrintf( "UIWidget::ActivateGroup() : Invalid group specified.\n" );
 		return;
 	}
+
+	active_group = group;
 
 	for ( widget = getLastSibling(); widget; widget = getPrevSibling( widget ) ) {
 		if ( widget->m_groupId.length() ) {

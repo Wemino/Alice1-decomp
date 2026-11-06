@@ -613,9 +613,11 @@ public:
 	int    m_vidMode;
 	int    m_currentOrderNumber;
 	int    m_maxOrderNumber;
+	bool   m_controller;
 
 	int          getVidMode( void ) { return m_vidMode; }
 	int          getFullscreen( void ) { return m_fullscreen; }
+	bool         getController( void ) { return m_controller; }
 	virtual void setShow( bool visible );
 	UIWidget    *SetActiveWidgetOrderNum( int num );
 	void         SetActiveWidgetOrderNum( UIWidget *widget );

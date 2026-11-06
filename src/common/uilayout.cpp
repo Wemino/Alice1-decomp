@@ -181,6 +181,7 @@ void UILayout::Load( const char *name ) {
 }
 
 UILayout::UILayout( const char *name ) {
+	m_currentContainer = NULL;
 	m_currentWidget = NULL;
 	m_script = NULL;
 	if ( name ) {

@@ -22,6 +22,13 @@ const char *languageDirs[] = {
 	"loc/ESN"
 };
 
+const char *languageNames[] = {
+	"INT",
+	"DEU",
+	"FRA",
+	"ESN"
+};
+
 localizedString_t localizedStrings[MAX_LOCALIZED_STRINGS];
 
 int g_eLanguage;
@@ -36,13 +43,15 @@ const char *Loc_GetLanguageDir( void ) {
 	return languageDirs[g_eLanguage];
 }
 
-qboolean Loc_SetLanguage( const char *name ) {
-	const char *dir;
-	int         i;
+const char *Loc_GetLanguageName( void ) {
+	return languageNames[g_eLanguage];
+}
 
-	dir = va( "loc/%s", name );
+qboolean Loc_SetLanguage( const char *name ) {
+	int i;
+
 	for ( i = 0; i < MAX_LANGUAGES; i++ ) {
-		if ( i != g_eLanguage && !Q_stricmp( dir, languageDirs[i] ) ) {
+		if ( i != g_eLanguage && !Q_stricmp( name, languageNames[i] ) ) {
 			g_eLanguage = i;
 			return qtrue;
 		}

@@ -633,6 +633,7 @@ qshared_t  *CL_GetSharedHandle( void );
 void        UI_SetLoadingStage( int stage );
 qboolean    UI_MenuUp( void );
 qboolean    UI_BindActive( void );
+void        UI_SetControllerMenus( qboolean controller );
 void        UI_PushMenu( const char *name );
 void        UI_WidgetPrint( const char *name, const char *text );
 
@@ -756,6 +757,7 @@ qboolean SaveRegistryInfo( qboolean user, const char *pszName, void *pvBuf, unsi
 qboolean LoadRegistryInfo( qboolean user, const char *pszName, void *pvBuf, unsigned long *plSize );
 
 #define	MAX_VALID_RESOLUTIONS	1024
+#define	MAX_VALID_FREQUENCIES	64
 
 typedef struct {
 	int width;
@@ -764,10 +766,13 @@ typedef struct {
 
 extern resolution_t g_ValidResolutions[MAX_VALID_RESOLUTIONS];
 extern int          g_NumValidRes;
+extern int          g_ValidFrequencies[MAX_VALID_FREQUENCIES];
+extern int          g_NumValidFreq;
 
 extern int  g_eLanguage;
 const char *Loc_GetLanguagePak( void );
 const char *Loc_GetLanguageDir( void );
+const char *Loc_GetLanguageName( void );
 qboolean    Loc_SetLanguage( const char *name );
 void        Loc_Init( void );
 
