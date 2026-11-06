@@ -36,6 +36,21 @@ const char *Loc_GetLanguageDir( void ) {
 	return languageDirs[g_eLanguage];
 }
 
+qboolean Loc_SetLanguage( const char *name ) {
+	const char *dir;
+	int         i;
+
+	dir = va( "loc/%s", name );
+	for ( i = 0; i < MAX_LANGUAGES; i++ ) {
+		if ( i != g_eLanguage && !Q_stricmp( dir, languageDirs[i] ) ) {
+			g_eLanguage = i;
+			return qtrue;
+		}
+	}
+
+	return qfalse;
+}
+
 const char *Loc_GetString( unsigned int index ) {
 	if ( index <= MAX_LOCALIZED_STRINGS - 1 ) {
 		return localizedStrings[index].text[g_eLanguage];

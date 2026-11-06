@@ -34,6 +34,7 @@ cvar_t	*com_introPlayed;
 cvar_t	*paused;
 cvar_t	*deathmatch;
 cvar_t	*config;
+cvar_t	*language;
 cvar_t	*fps;
 cvar_t	*s_Alice2URL;
 
@@ -1285,7 +1286,8 @@ void Com_Init( char *commandLine ) {
 	// override anything from the config files with command line args
 	Com_StartupVariable( NULL );
 
-	if ( !Cvar_VariableIntegerValue( "fs_remasteredmodels" ) ) {
+	language = Cvar_Get( "language", "", CVAR_ARCHIVE );
+	if ( Loc_SetLanguage( language->string ) || !Cvar_VariableIntegerValue( "fs_remasteredmodels" ) ) {
 		FS_Restart();
 	}
 
