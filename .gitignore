@@ -17,3 +17,6 @@ ipch/
 src/renderer/loading_*.h
 src/win32/background.bmp
 src/win32/qe3.ico
+
+# copied from the VorpalFix paks, see paks/make_release_pk3.bat
+paks/**/*.tga
