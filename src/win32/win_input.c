@@ -223,21 +223,21 @@ IN_ActivateWin32Mouse
 ================
 */
 void IN_ActivateWin32Mouse( void ) {
-	int  width, height;
-	RECT window_rect;
+	MONITORINFO mi;
+	RECT        window_rect;
 
-	width = GetSystemMetrics( SM_CXSCREEN );
-	height = GetSystemMetrics( SM_CYSCREEN );
+	mi.cbSize = sizeof( mi );
+	GetMonitorInfo( MonitorFromWindow( g_wv.hWnd, MONITOR_DEFAULTTOPRIMARY ), &mi );
 
 	GetWindowRect( g_wv.hWnd, &window_rect );
-	if ( window_rect.left < 0 )
-		window_rect.left = 0;
-	if ( window_rect.top < 0 )
-		window_rect.top = 0;
-	if ( window_rect.right >= width )
-		window_rect.right = width - 1;
-	if ( window_rect.bottom >= height - 1 )
-		window_rect.bottom = height - 1;
+	if ( window_rect.left < mi.rcMonitor.left )
+		window_rect.left = mi.rcMonitor.left;
+	if ( window_rect.top < mi.rcMonitor.top )
+		window_rect.top = mi.rcMonitor.top;
+	if ( window_rect.right >= mi.rcMonitor.right )
+		window_rect.right = mi.rcMonitor.right - 1;
+	if ( window_rect.bottom >= mi.rcMonitor.bottom - 1 )
+		window_rect.bottom = mi.rcMonitor.bottom - 1;
 	window_center_x = ( window_rect.right + window_rect.left ) / 2;
 	window_center_y = ( window_rect.top + window_rect.bottom ) / 2;
 
