@@ -728,9 +728,11 @@ void SinkObject::Touched( Event *ev ) {
 void SinkObject::Fall( Event *ev ) {
 	velocity.z -= speed;
 
-	if ( origin.z < ( startpos.z - limit ) ) {
-		origin.z = startpos.z - limit;
-		setOrigin( origin );
+	if ( ( origin.z + velocity.z * level.frametime ) < ( startpos.z - limit ) ) {
+		velocity.z = ( startpos.z - limit - origin.z ) / level.frametime;
+	}
+
+	if ( origin.z <= ( startpos.z - limit ) ) {
 		velocity = vec_zero;
 		StopLoopSound();
 	} else {
