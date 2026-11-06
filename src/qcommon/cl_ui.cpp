@@ -1517,7 +1517,7 @@ void UI_Update( void ) {
 		alicehud->setShow( false );
 	}
 
-	uWinMan.showCursor( !menuManager.isController() && !menuManager.FindMenu( "title" )->isVisible() );
+	uWinMan.showCursor( !menuManager.isController() && ( !menuManager.FindMenu( "title" ) || !menuManager.FindMenu( "title" )->isVisible() ) );
 	UI_DrawTitleBackground();
 	uWinMan.UpdateViews();
 	UI_DrawMessageBox();
@@ -1870,7 +1870,7 @@ void UI_DoIntro_f( void ) {
 
 	case 6:
 	case 100:
-		if ( ui_skiptitle->integer || cls.glconfig.vidWidth > cls.glconfig.vidHeight * 2 ) {
+		if ( ui_skiptitle->integer || cls.glconfig.vidWidth > cls.glconfig.vidHeight * 2 || !menuManager.FindMenu( "title" ) ) {
 			UI_PushMenu( s_mainmenuname );
 		} else {
 			UI_PushMenu( "title" );
@@ -2375,22 +2375,9 @@ void CL_InitializeUI( void ) {
 		new UILayout( filename );
 	}
 
-	switch ( g_eLanguage ) {
-	case LANGUAGE_GERMAN:
-		new UILayout( "DEU/title.urc" );
-		break;
-
-	case LANGUAGE_FRENCH:
-		new UILayout( "FRA/title.urc" );
-		break;
-
-	case LANGUAGE_SPANISH:
-		new UILayout( "ESN/title.urc" );
-		break;
-
-	default:
-		new UILayout( "INT/title.urc" );
-		break;
+	Com_sprintf( filename, sizeof( filename ), "%s/title.urc", Loc_GetLanguageName() );
+	if ( FS_ReadFile( filename, NULL ) > 0 ) {
+		new UILayout( filename );
 	}
 
 	for ( i = 0; controllerMenuFiles[i]; i++ ) {

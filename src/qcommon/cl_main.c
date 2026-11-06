@@ -1271,15 +1271,9 @@ void CL_SetFullscreen( qboolean fullscreen ) {
 }
 
 void CL_VidMode_f( void ) {
-	int		mode;
-	char	text[16];
-
 	if ( Cmd_Argc() == 2 ) {
-		mode = atoi( Cmd_Argv( 1 ) );
-		if ( CL_SetVidMode( mode ) ) {
-			sprintf( text, "%d", mode );
-			Cvar_Set( "r_mode", text );
-		}
+		Cvar_Set( "r_mode", Cmd_Argv( 1 ) );
+		Cbuf_AddText( "vid_restart; in_restart\n" );
 	} else {
 		Com_Printf( "Usage: vidmode [modenum]\n" );
 	}
