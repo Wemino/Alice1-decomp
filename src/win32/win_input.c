@@ -59,7 +59,7 @@ static joystickInfo_t joy;
 
 static XINPUT_STATE xinputOldState;
 static byte         xinputButtonState[64];
-static int          xinputUser;
+static int          xinputUser = -1;
 static int          xinputScanTime;
 static qboolean     xinputStarted;
 
@@ -1023,9 +1023,10 @@ static const int xinputButtons[16] = {
 static qboolean IN_XInputGetState( XINPUT_STATE *state ) {
 	int i;
 
-	if ( !XInputGetState( xinputUser, state ) ) {
+	if ( xinputUser >= 0 && !XInputGetState( xinputUser, state ) ) {
 		return qtrue;
 	}
+	xinputUser = -1;
 
 	if ( Sys_Milliseconds() >= xinputScanTime ) {
 		xinputScanTime = Sys_Milliseconds() + 1000;
