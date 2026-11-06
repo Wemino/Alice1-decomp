@@ -92,6 +92,7 @@ void WG_CheckHardwareGamma( void )
 	HDC			hDC;
 
 	glConfig.deviceSupportsGamma = qfalse;
+	s_gammaProgram = 0;
 
 	if ( qwglSetDeviceGammaRamp3DFX )
 	{

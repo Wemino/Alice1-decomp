@@ -1140,6 +1140,17 @@ static void GLW_InitExtensions( void )
 {
 	const char	*extensions;
 
+	qglGenFramebuffers = NULL;
+	qglBindFramebuffer = NULL;
+	qglFramebufferTexture2D = NULL;
+	qglFramebufferRenderbuffer = NULL;
+	qglCheckFramebufferStatus = NULL;
+	qglGenRenderbuffers = NULL;
+	qglBindRenderbuffer = NULL;
+	qglRenderbufferStorage = NULL;
+	qglBlitFramebuffer = NULL;
+	qglMaxTextureAnisotropy = 0;
+
 	if ( !r_allowExtensions->integer )
 	{
 		ri.Printf( PRINT_ALL, "*** IGNORING OPENGL EXTENSIONS ***\n" );
@@ -1284,15 +1295,6 @@ static void GLW_InitExtensions( void )
 	}
 
 	// GL_ARB_framebuffer_object
-	qglGenFramebuffers = NULL;
-	qglBindFramebuffer = NULL;
-	qglFramebufferTexture2D = NULL;
-	qglFramebufferRenderbuffer = NULL;
-	qglCheckFramebufferStatus = NULL;
-	qglGenRenderbuffers = NULL;
-	qglBindRenderbuffer = NULL;
-	qglRenderbufferStorage = NULL;
-	qglBlitFramebuffer = NULL;
 	if ( strstr( extensions, "GL_ARB_framebuffer_object" ) )
 	{
 		qglGenFramebuffers = ( void ( APIENTRY * )( GLsizei, GLuint * ) ) qwglGetProcAddress( "glGenFramebuffers" );
@@ -1313,7 +1315,6 @@ static void GLW_InitExtensions( void )
 	}
 
 	// GL_EXT_texture_filter_anisotropic
-	qglMaxTextureAnisotropy = 0;
 	if ( strstr( extensions, "GL_EXT_texture_filter_anisotropic" ) )
 	{
 		qglGetFloatv( GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &qglMaxTextureAnisotropy );
