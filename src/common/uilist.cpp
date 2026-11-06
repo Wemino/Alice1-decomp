@@ -135,7 +135,7 @@ void UIList::Draw( void ) {
 	}
 
 	DrawPicStretched( m_frame.size.width - m_arrowWidth + 2.0, 2.0, m_arrowWidth - 4.0, m_frame.size.height - 4.0, 0.0f, 0.0f, 1.0f, 1.0f, handle );
-	widget = uWinMan.FindWidget( m_highlightTextWidget );
+	widget = m_parent->FindWidget( m_highlightTextWidget );
 	if ( widget ) {
 		if ( m_mouseOver ) {
 			widget->setForegroundColor( UColor( 0.1f, 0.5f, 0.5f, 1.0f ) );

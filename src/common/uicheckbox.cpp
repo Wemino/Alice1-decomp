@@ -95,7 +95,7 @@ void UICheckBox::Draw( void ) {
 	float     x;
 	float     y;
 
-	text = uWinMan.FindWidget( m_highlightTextWidget );
+	text = m_parent->FindWidget( m_highlightTextWidget );
 	if ( text ) {
 		if ( m_mouseOver ) {
 			text->setForegroundColor( UColor( 0.1f, 0.5f, 0.5f, 1.0f ) );

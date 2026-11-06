@@ -61,6 +61,7 @@ static XINPUT_STATE xinputOldState;
 static byte         xinputButtonState[64];
 static int          xinputUser;
 static int          xinputScanTime;
+static qboolean     xinputStarted;
 
 cvar_t *in_midi;
 cvar_t *in_midichannel;
@@ -837,9 +838,10 @@ void IN_Init( void ) {
 
 	IN_Startup();
 
-	if ( IN_XInputGetState( &state ) ) {
+	if ( !xinputStarted && IN_XInputGetState( &state ) ) {
 		UI_SetControllerMenus( qtrue );
 	}
+	xinputStarted = qtrue;
 }
 
 /*

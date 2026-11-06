@@ -1442,7 +1442,7 @@ void UI_Update( void ) {
 	}
 
 	currentMenu = menuManager.CurrentMenu();
-	if ( menuManager.SetController( ui_controllerMenus != qfalse ) ) {
+	if ( !UI_BindActive() && menuManager.SetController( ui_controllerMenus != qfalse ) ) {
 		currentMenu = menuManager.CurrentMenu();
 		if ( currentMenu && ( currentMenu->m_name == "controls" ) && ( active_group != "group_main" ) ) {
 			Cbuf_AddText( va( "widgetcommand TitleBar activategroup %s\n", active_group.c_str() ) );

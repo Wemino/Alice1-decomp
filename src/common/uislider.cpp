@@ -161,7 +161,7 @@ void UISlider::Draw( void ) {
 	rgba[2] = 1.0f;
 	rgba[3] = 1.0f;
 
-	text = uWinMan.FindWidget( m_highlightTextWidget );
+	text = m_parent->FindWidget( m_highlightTextWidget );
 	if ( text ) {
 		if ( m_mouseOver ) {
 			text->setForegroundColor( UColor( 0.1f, 0.5f, 0.5f, 1.0f ) );
