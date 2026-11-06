@@ -99,6 +99,7 @@ typedef enum {
 #define  PMF_MOCKTURTLESHELL  ( 1<<14 )
 #define  PMF_DRUGVIEW         ( 1<<15 )
 #define  PMF_THERMAL          ( 1<<16 )
+#define  PMF_PREDICT_ANGLES   ( 1<<17 )
 
 #define	PMF_ALL_TIMES	(PMF_TIME_WATERJUMP|PMF_TIME_LAND|PMF_TIME_KNOCKBACK|PMF_TIME_TELEPORT)
 

@@ -7676,13 +7676,14 @@ void Player::CheckGround( void ) {
 void Player::ClientMove( usercmd_t *ucmd ) {
 	pmove_t pm;
 	Vector  move;
+	Entity *ent;
 
 	oldorigin = origin;
 
 	client->ps.pm_type = GetMovePlayerMoveType();
 
 	// set move flags
-	client->ps.pm_flags &= ~( PMF_FROZEN | PMF_NO_PREDICTION | PMF_NO_MOVE | PMF_DUCKED | PMF_LEGS_LIFTED | PMF_NO_GRAVITY );
+	client->ps.pm_flags &= ~( PMF_FROZEN | PMF_NO_PREDICTION | PMF_PREDICT_ANGLES | PMF_NO_MOVE | PMF_DUCKED | PMF_LEGS_LIFTED | PMF_NO_GRAVITY );
 
 	if ( level.playerfrozen ) {
 		client->ps.pm_flags |= PMF_FROZEN;
@@ -7707,7 +7708,13 @@ void Player::ClientMove( usercmd_t *ucmd ) {
 			// we kill the delta, so we don't move twice as fast
 			//
 			total_delta = vec_zero;
-			client->ps.pm_flags |= PMF_NO_PREDICTION;
+			for ( ent = groundentity->entity; ent; ent = ent->bindmaster ) {
+				if ( ( ent->velocity != vec_zero ) || ( ent->avelocity != vec_zero ) || ( ent->getMoveType() != MOVETYPE_PUSH ) ||
+					( ent->edict->s.parent != ENTITYNUM_NONE ) ) {
+					client->ps.pm_flags |= PMF_NO_PREDICTION | PMF_PREDICT_ANGLES;
+					break;
+				}
+			}
 		}
 		break;
 

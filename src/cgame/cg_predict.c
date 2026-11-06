@@ -43,7 +43,7 @@ void CG_BuildSolidList( void ) {
 
 	for ( i = 0; i < snap->numEntities; i++ ) {
 		cent = &cg_entities[snap->entities[i].number];
-		ent = &cent->currentState;
+		ent = &snap->entities[i];
 
 		if ( ent->eType == ET_ITEM || ent->eType == ET_PUSH_TRIGGER || ent->eType == ET_TELEPORT_TRIGGER ) {
 			/*
@@ -53,7 +53,7 @@ void CG_BuildSolidList( void ) {
 			continue;
 		}
 
-		if ( cent->nextState.solid ) {
+		if ( ent->solid ) {
 			cg_solidEntities[cg_numSolidEntities] = cent;
 			cg_numSolidEntities++;
 			continue;
@@ -359,7 +359,7 @@ void CG_PredictPlayerState( void ) {
 		cg.demoPlayback ||
 		( cg.snap->ps.pm_flags & PMF_NO_PREDICTION ) ||
 		( cg.snap->ps.pm_flags & PMF_FROZEN ) ) {
-		CG_InterpolatePlayerState( qfalse );
+		CG_InterpolatePlayerState( (qboolean)( !cg.demoPlayback && ( cg.snap->ps.pm_flags & PMF_PREDICT_ANGLES ) ) );
 		cg.numSmoothOrigins = 0;
 		return;
 	}
