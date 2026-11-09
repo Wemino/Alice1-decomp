@@ -793,6 +793,71 @@ void R_FixSharedVertexLodError( void ) {
 }
 
 /*
+=================
+R_PointCompare
+=================
+*/
+static int R_PointCompare( const void *a, const void *b ) {
+	float	d;
+
+	d = ( *( float ** )a )[0] - ( *( float ** )b )[0];
+	if ( d < 0 ) {
+		return -1;
+	}
+	if ( d > 0 ) {
+		return 1;
+	}
+	return 0;
+}
+
+/*
+=================
+R_WeldFacePoints
+=================
+*/
+void R_WeldFacePoints( void ) {
+	int					i, j;
+	int					numPoints;
+	float				**points;
+	srfSurfaceFace_t	*face;
+
+	numPoints = 0;
+	for ( i = 0 ; i < s_worldData.numsurfaces ; i++ ) {
+		face = (srfSurfaceFace_t *)s_worldData.surfaces[i].data;
+		if ( face->surfaceType == SF_FACE ) {
+			numPoints += face->numPoints;
+		}
+	}
+	if ( !numPoints ) {
+		return;
+	}
+
+	points = ri.Hunk_AllocateTempMemory( numPoints * sizeof( *points ) );
+
+	numPoints = 0;
+	for ( i = 0 ; i < s_worldData.numsurfaces ; i++ ) {
+		face = (srfSurfaceFace_t *)s_worldData.surfaces[i].data;
+		if ( face->surfaceType == SF_FACE ) {
+			for ( j = 0 ; j < face->numPoints ; j++ ) {
+				points[numPoints++] = face->points[j];
+			}
+		}
+	}
+
+	qsort( points, numPoints, sizeof( *points ), R_PointCompare );
+
+	for ( i = 0 ; i < numPoints ; i++ ) {
+		for ( j = i + 1 ; j < numPoints && points[j][0] - points[i][0] < 0.2 ; j++ ) {
+			if ( fabs( points[j][1] - points[i][1] ) < 0.2 && fabs( points[j][2] - points[i][2] ) < 0.2 ) {
+				VectorCopy( points[i], points[j] );
+			}
+		}
+	}
+
+	ri.Hunk_FreeTempMemory( points );
+}
+
+/*
 ===============
 R_LoadSurfaces
 ===============
@@ -854,6 +919,7 @@ static	void R_LoadSurfaces( gamelump_t *surfs, gamelump_t *verts, gamelump_t *in
 	}
 
 	R_FixSharedVertexLodError();
+	R_WeldFacePoints();
 
 	ri.Printf( PRINT_ALL, "...loaded %d faces, %i meshes, %i trisurfs, %i flares\n",
 		numFaces, numMeshes, numTriSurfs, numFlares );
