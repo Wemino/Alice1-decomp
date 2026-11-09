@@ -2447,7 +2447,6 @@ void CL_InitializeUI( void ) {
 		}
 	}
 
-	IN_MouseOn();
 	if ( !developer->integer ) {
 		Cbuf_AddText( "dointro\n" );
 	} else {
