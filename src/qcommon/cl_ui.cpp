@@ -44,6 +44,7 @@ public:
 typedef struct
 {
 	int               stage;
+	int               nexttime;
 	float             scale;
 	float             fadetime;
 	float             fadestart;
@@ -1812,8 +1813,12 @@ cvar_t *ui_introvideos;
 cvar_t *ui_skiptitle;
 
 void UI_DoIntro_f( void ) {
-	char command[64];
-	int  wait;
+	int wait;
+
+	if ( intro_stage.stage > 0 && cls.realtime < intro_stage.nexttime ) {
+		Cbuf_AddText( "wait; _intro\n" );
+		return;
+	}
 
 	wait = 0;
 	switch ( intro_stage.stage ) {
@@ -1888,8 +1893,8 @@ void UI_DoIntro_f( void ) {
 	}
 
 	intro_stage.stage++;
-	Com_sprintf( command, sizeof( command ), "wait %d; _intro\n", wait );
-	Cbuf_AddText( command );
+	intro_stage.nexttime = cls.realtime + wait;
+	Cbuf_AddText( "_intro\n" );
 }
 
 void UI_StartIntro_f( void ) {
