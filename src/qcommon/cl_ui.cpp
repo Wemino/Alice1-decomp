@@ -2236,6 +2236,7 @@ void CL_InitializeUI( void ) {
 	int       j;
 	int       k;
 	int       maxfps;
+	int       numfreq;
 	char      filename[MAX_QPATH];
 	Menu     *menu;
 	UIWidget *widget;
@@ -2421,19 +2422,24 @@ void CL_InitializeUI( void ) {
 			} else if ( !strcmp( widget->getLinkCvarName(), "r_multisamples" ) && ( cls.glconfig.maxSamples >= 16 || Cvar_VariableIntegerValue( "r_multisamples" ) == 16 ) ) {
 				( (UIList *)widget )->AddItem( "16", "16x MSAA" );
 			} else if ( !strcmp( widget->getLinkCvarName(), "com_maxfps" ) ) {
+				numfreq = 0;
+				while ( numfreq < g_NumValidFreq && g_ValidFrequencies[numfreq] <= 360 ) {
+					numfreq++;
+				}
+
 				maxfps = Cvar_VariableIntegerValue( "com_maxfps" );
-				for ( j = 0; j < g_NumValidFreq; j++ ) {
+				for ( j = 0; j < numfreq; j++ ) {
 					if ( maxfps == g_ValidFrequencies[j] ) {
 						break;
 					}
 				}
 
-				if ( maxfps != 85 && j == g_NumValidFreq ) {
+				if ( maxfps != 85 && j == numfreq ) {
 					( (UIList *)widget )->AddItem( str( maxfps ), str( maxfps ) + " FPS" );
 				}
 
 				maxfps = 85;
-				for ( j = 0; j < g_NumValidFreq; j++ ) {
+				for ( j = 0; j < numfreq; j++ ) {
 					if ( maxfps > 0 && maxfps < g_ValidFrequencies[j] ) {
 						( (UIList *)widget )->AddItem( str( maxfps ), str( maxfps ) + " FPS" );
 					}
