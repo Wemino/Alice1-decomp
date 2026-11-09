@@ -580,7 +580,7 @@ void R_ScreenShot_f (void) {
 		// explicit filename
 		name = ri.Cmd_Argv( 1 );
 		if ( strchr( name, '/' ) ) {
-			strncpy( checkname, name, MAX_OSPATH );
+			Q_strncpyz( checkname, name, MAX_OSPATH );
 		} else {
 			Com_sprintf( checkname, MAX_OSPATH, "screenshots/%s.tga", name );
 		}

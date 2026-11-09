@@ -179,9 +179,9 @@ char	*Cmd_Args( void ) {
 
 	cmd_args[0] = 0;
 	for ( i = 1 ; i < cmd_argc ; i++ ) {
-		strcat( cmd_args, cmd_argv[i] );
+		Q_strcat( cmd_args, sizeof( cmd_args ), cmd_argv[i] );
 		if ( i != cmd_argc ) {
-			strcat( cmd_args, " " );
+			Q_strcat( cmd_args, sizeof( cmd_args ), " " );
 		}
 	}
 
@@ -724,11 +724,11 @@ void Cmd_Alias_f (void)
 	c = Cmd_Argc();
 	for (i=2 ; i< c ; i++)
 	{
-		strcat (cmd, Cmd_Argv(i));
+		Q_strcat (cmd, sizeof(cmd), Cmd_Argv(i));
 		if (i != (c - 1))
-			strcat (cmd, " ");
+			Q_strcat (cmd, sizeof(cmd), " ");
 	}
-	strcat (cmd, "\n");
+	Q_strcat (cmd, sizeof(cmd), "\n");
 
 	a->value = CopyString (cmd);
 	cvar_modifiedFlags |= CVAR_ARCHIVE;

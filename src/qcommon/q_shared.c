@@ -437,7 +437,7 @@ skipwhite:
 		while ( 1 ) {
 			c = *data++;
 			if ( c == '\\' && *data == '\"' ) {
-				if ( len < MAX_STRING_CHARS ) {
+				if ( len < MAX_STRING_CHARS - 1 ) {
 					com_token[len] = '\"';
 					len++;
 				}
@@ -446,7 +446,7 @@ skipwhite:
 				com_token[len] = 0;
 				*data_p = data;
 				return com_token;
-			} else if ( len < MAX_STRING_CHARS ) {
+			} else if ( len < MAX_STRING_CHARS - 1 ) {
 				if ( c == '\\' && *data == 'n' ) {
 					com_token[len] = '\n';
 					data++;

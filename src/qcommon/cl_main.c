@@ -1706,10 +1706,10 @@ void CL_SaveShot_f( void ) {
 
 	strcpy( cmd, "screenshot" );
 	for ( i = 1; i < Cmd_Argc(); i++ ) {
-		strcat( cmd, " " );
-		strcat( cmd, Cmd_Argv( i ) );
+		Q_strcat( cmd, sizeof( cmd ), " " );
+		Q_strcat( cmd, sizeof( cmd ), Cmd_Argv( i ) );
 	}
-	strcat( cmd, "\n" );
+	Q_strcat( cmd, sizeof( cmd ), "\n" );
 
 	cls.takingScreenshot = qtrue;
 	UpdateStereoSide( STEREO_CENTER );
