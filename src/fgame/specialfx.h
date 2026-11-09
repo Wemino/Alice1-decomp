@@ -97,6 +97,7 @@ private:
 	float    delay;
 	float    time_touched;
 	float    time_reset;
+	float    time_sink;
 	str      sinksound;
 	str      resetsound;
 	qboolean touched;

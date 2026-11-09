@@ -1520,6 +1520,7 @@ void StunAttack( Vector pos, Entity *attacker, Entity *inflictor, float radius, 
 
 void RadiusDamage( Entity *inflictor, Entity *attacker, float damage, Entity *ignore, int mod, float radius, float knockback, qboolean constant_damage ) {
 	float   points;
+	float   push;
 	Entity *ent;
 	Vector  org;
 	Vector  dir;
@@ -1539,6 +1540,7 @@ void RadiusDamage( Entity *inflictor, Entity *attacker, float damage, Entity *ig
 		if ( ( ent != ignore ) && ( ent->takedamage ) && ent->edict->solid != SOLID_NOT ) {
 			if ( constant_damage ) {
 				points = damage;
+				push = knockback;
 			} else {
 				org = ent->centroid;
 				dir = org - inflictor->origin;
@@ -1547,13 +1549,13 @@ void RadiusDamage( Entity *inflictor, Entity *attacker, float damage, Entity *ig
 
 				points = damage - damage * ( dist / rad );
 
-				knockback -= knockback * ( dist / rad );
+				push = knockback - knockback * ( dist / rad );
 
 				if ( points < 0 )
 					points = 0;
 
-				if ( knockback < 0 )
-					knockback = 0;
+				if ( push < 0 )
+					push = 0;
 			}
 
 			if ( ent == attacker ) {
@@ -1573,7 +1575,7 @@ void RadiusDamage( Entity *inflictor, Entity *attacker, float damage, Entity *ig
 						org,
 						dir,
 						vec_zero,
-						knockback,
+						push,
 						DAMAGE_RADIUS,
 						mod );
 				} else {
@@ -1586,7 +1588,7 @@ void RadiusDamage( Entity *inflictor, Entity *attacker, float damage, Entity *ig
 							org,
 							dir,
 							vec_zero,
-							knockback,
+							push,
 							DAMAGE_RADIUS,
 							mod );
 					}

@@ -594,6 +594,7 @@ SinkObject::SinkObject() {
 	limit = 1000;
 	time_touched = -1;
 	time_reset = -1;
+	time_sink = -1;
 	setMoveType( MOVETYPE_PUSH );
 	PostEvent( EV_SinkObject_Setup, FRAMETIME );
 }
@@ -668,6 +669,7 @@ void SinkObject::SetLimit( Event *ev ) {
 void SinkObject::Reset( Event *ev ) {
 	time_reset = -1;
 	time_touched = -1;
+	time_sink = -1;
 	touched = qfalse;
 	velocity = vec_zero;
 	setOrigin( startpos );
@@ -707,7 +709,10 @@ void SinkObject::Touched( Event *ev ) {
 		LoopSound( sinksound );
 	}
 
-	velocity.z -= speed;
+	if ( time_sink != level.time ) {
+		time_sink = level.time;
+		velocity.z -= speed * level.frametime * 85;
+	}
 
 	if ( ( origin.z + velocity.z * level.frametime ) < ( startpos.z - limit ) ) {
 		velocity.z = ( startpos.z - limit - origin.z ) / level.frametime;

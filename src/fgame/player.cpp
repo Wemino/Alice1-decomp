@@ -7873,6 +7873,7 @@ void Player::ClientThink( Event *ev ) {
 	bool        outofrange;
 	qshared_t  *hud;
 	Item       *item;
+	int         msec;
 
 	action_level = 0;
 
@@ -7892,8 +7893,12 @@ void Player::ClientThink( Event *ev ) {
 		current_ucmd->serverTime = level.inttime - 1000;
 	}
 
-	if ( ( current_ucmd->serverTime - client->ps.commandTime ) < 1 ) {
+	msec = current_ucmd->serverTime - client->ps.commandTime;
+	if ( msec < 1 ) {
 		return;
+	}
+	if ( msec > 50 ) {
+		msec = 50;
 	}
 
 	last_ucmd = *current_ucmd;
@@ -8143,11 +8148,11 @@ void Player::ClientThink( Event *ev ) {
 		ticks = level.time * 100;
 		if ( ( skill->integer == 0 ) && ( mana < max_mana ) ) {
 			if ( !( ticks % 100 ) ) {
-				mana += 0.3;
+				mana += 0.3f * msec * 0.085f;
 			}
 		} else if ( ( skill->integer == 1 ) && ( mana < 10 ) ) {
 			if ( !( ticks % 100 ) ) {
-				mana += 0.1;
+				mana += 0.1f * msec * 0.085f;
 			}
 		}
 
