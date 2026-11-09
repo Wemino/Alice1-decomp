@@ -1325,6 +1325,17 @@ static void GLW_InitExtensions( void )
 		ri.Printf( PRINT_ALL, "...GL_EXT_texture_filter_anisotropic not found\n" );
 	}
 
+	// GL_NV_fog_distance
+	if ( strstr( extensions, "GL_NV_fog_distance" ) )
+	{
+		qglFogi( GL_FOG_DISTANCE_MODE_NV, GL_EYE_RADIAL_NV );
+		ri.Printf( PRINT_ALL, "...using GL_NV_fog_distance\n" );
+	}
+	else
+	{
+		ri.Printf( PRINT_ALL, "...GL_NV_fog_distance not found\n" );
+	}
+
 	// WGL_3DFX_gamma_control
 	qwglGetDeviceGammaRamp3DFX = NULL;
 	qwglSetDeviceGammaRamp3DFX = NULL;

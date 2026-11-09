@@ -167,6 +167,7 @@ void lens_flare::Try( void ) {
 	vec2_t   diff;
 	float    alpha;
 	vec2_t   point;
+	float    sizex;
 	int      i;
 	flare_s *f;
 
@@ -190,18 +191,19 @@ void lens_flare::Try( void ) {
 		f = &flares[i];
 		point[0] = f->dist * diff[0] + screen_x;
 		point[1] = f->dist * diff[1] + screen_y;
+		sizex = f->size * backEnd.viewParms.viewportHeight * 4 / ( backEnd.viewParms.viewportWidth * 3.0f );
 
 		RB_Color4f( color[0], color[1], color[2], intensity * alpha * f->alpha );
 		RB_StreamBegin( f->shader, 0 );
 
 		RB_Texcoord2f( 0, 0 );
-		RB_Vertex2f( point[0] - f->size, f->size + point[1] );
+		RB_Vertex2f( point[0] - sizex, f->size + point[1] );
 		RB_Texcoord2f( 1, 0 );
-		RB_Vertex2f( f->size + point[0], f->size + point[1] );
+		RB_Vertex2f( sizex + point[0], f->size + point[1] );
 		RB_Texcoord2f( 0, 1 );
-		RB_Vertex2f( point[0] - f->size, point[1] - f->size );
+		RB_Vertex2f( point[0] - sizex, point[1] - f->size );
 		RB_Texcoord2f( 1, 1 );
-		RB_Vertex2f( f->size + point[0], point[1] - f->size );
+		RB_Vertex2f( sizex + point[0], point[1] - f->size );
 
 		RB_StreamEnd();
 	}
@@ -215,8 +217,10 @@ void lens_flare::Try( void ) {
 
 void dlight_lens_flare::Try( void ) {
 	float size;
+	float sizex;
 
 	size = r_lightcoronasize->value;
+	sizex = size * backEnd.viewParms.viewportHeight * 4 / ( backEnd.viewParms.viewportWidth * 3.0f );
 
 	lens_flare::Try();
 
@@ -233,13 +237,13 @@ void dlight_lens_flare::Try( void ) {
 	RB_StreamBegin( corona, 0 );
 
 	RB_Texcoord2f( 0, 0 );
-	RB_Vertex2f( screen_x - size, screen_y + size );
+	RB_Vertex2f( screen_x - sizex, screen_y + size );
 	RB_Texcoord2f( 1, 0 );
-	RB_Vertex2f( screen_x + size, screen_y + size );
+	RB_Vertex2f( screen_x + sizex, screen_y + size );
 	RB_Texcoord2f( 0, 1 );
-	RB_Vertex2f( screen_x - size, screen_y - size );
+	RB_Vertex2f( screen_x - sizex, screen_y - size );
 	RB_Texcoord2f( 1, 1 );
-	RB_Vertex2f( screen_x + size, screen_y - size );
+	RB_Vertex2f( screen_x + sizex, screen_y - size );
 
 	RB_StreamEnd();
 }
