@@ -276,6 +276,10 @@ static void CG_InterpolatePlayerState( qboolean grabAngles ) {
 		cmdNum = cgi.GetCurrentCmdNumber();
 		cgi.GetUserCmd( cmdNum, &cmd );
 
+		if ( !cg.nextFrameTeleport && next && next->serverTime > prev->serverTime ) {
+			out->delta_angles[YAW] = prev->ps.delta_angles[YAW] + cg.frameInterpolation * (short)( next->ps.delta_angles[YAW] - prev->ps.delta_angles[YAW] );
+		}
+
 		PM_UpdateViewAngles( out, &cmd );
 	}
 
