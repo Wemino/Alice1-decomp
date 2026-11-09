@@ -508,6 +508,10 @@ static void Upload32( unsigned *data,
 		scaled_width >>= 1;
 	if ( r_roundImagesDown && r_roundImagesDown->integer && scaled_height > height )
 		scaled_height >>= 1;
+	if ( !mipmap && !picmip && qglTextureNonPowerOfTwoExists ) {
+		scaled_width = width;
+		scaled_height = height;
+	}
 
 	if ( scaled_width != width || scaled_height != height ) {
 		resampledBuffer = ri.Hunk_AllocateTempMemory( scaled_width * scaled_height * 4 );
@@ -802,7 +806,7 @@ static void LoadFTX( const char *name, byte **pic, int *width, int *height, qboo
 	int				size;
 
 	*pic = NULL;
-	if ( ri.FS_FOpenFileRead( name, &h, qtrue, qtrue ) <= 0 ) {
+	if ( ri.FS_FOpenFileRead( name, &h, qfalse, qtrue ) <= 0 ) {
 		return;
 	}
 	ri.FS_Read( &header, sizeof( header ), h );

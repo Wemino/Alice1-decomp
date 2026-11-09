@@ -1150,6 +1150,7 @@ static void GLW_InitExtensions( void )
 	qglRenderbufferStorage = NULL;
 	qglBlitFramebuffer = NULL;
 	qglMaxTextureAnisotropy = 0;
+	qglTextureNonPowerOfTwoExists = qfalse;
 
 	if ( !r_allowExtensions->integer )
 	{
@@ -1323,6 +1324,17 @@ static void GLW_InitExtensions( void )
 	else
 	{
 		ri.Printf( PRINT_ALL, "...GL_EXT_texture_filter_anisotropic not found\n" );
+	}
+
+	// GL_ARB_texture_non_power_of_two
+	if ( strstr( extensions, "GL_ARB_texture_non_power_of_two" ) )
+	{
+		qglTextureNonPowerOfTwoExists = qtrue;
+		ri.Printf( PRINT_ALL, "...using GL_ARB_texture_non_power_of_two\n" );
+	}
+	else
+	{
+		ri.Printf( PRINT_ALL, "...GL_ARB_texture_non_power_of_two not found\n" );
 	}
 
 	// GL_NV_fog_distance

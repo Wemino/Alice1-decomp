@@ -175,6 +175,7 @@ void ( APIENTRY * qglBlitFramebuffer )( GLint, GLint, GLint, GLint, GLint, GLint
 
 int		qglTextureEnvCombineExists = 0;
 float	qglMaxTextureAnisotropy = 0;
+int		qglTextureNonPowerOfTwoExists = 0;
 
 int		pc_imageTime;
 

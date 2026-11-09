@@ -90,6 +90,7 @@ extern	void ( APIENTRY * qglBlitFramebuffer )( GLint srcX0, GLint srcY0, GLint s
 
 extern	int	qglTextureEnvCombineExists;
 extern	float	qglMaxTextureAnisotropy;
+extern	int	qglTextureNonPowerOfTwoExists;
 
 //===========================================================================
 

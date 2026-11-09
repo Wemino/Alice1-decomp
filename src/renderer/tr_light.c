@@ -109,8 +109,10 @@ static void R_SetupEntityLightingGrid( trRefEntity_t *ent, vec3_t lightOrigin ) 
 		frac[i] = v - pos[i];
 		if ( pos[i] < 0 ) {
 			pos[i] = 0;
+			frac[i] = 0;
 		} else if ( pos[i] >= tr.world->lightGridBounds[i] - 1 ) {
 			pos[i] = tr.world->lightGridBounds[i] - 1;
+			frac[i] = 0;
 		}
 	}
 
@@ -141,6 +143,10 @@ static void R_SetupEntityLightingGrid( trRefEntity_t *ent, vec3_t lightOrigin ) 
 			} else {
 				factor *= (1.0f - frac[j]);
 			}
+		}
+
+		if ( !factor ) {
+			continue;
 		}
 
 		if ( !(data[0]+data[1]+data[2]) ) {
