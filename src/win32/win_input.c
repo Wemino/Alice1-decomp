@@ -1054,6 +1054,10 @@ int IN_XInputMove( void ) {
 	int          oldb, newb;
 
 	if ( IN_XInputGetState( &state ) ) {
+		if ( !in_appactive || GetForegroundWindow() != g_wv.hWnd ) {
+			Com_Memset( &state, 0, sizeof( state ) );
+		}
+
 		if ( state.Gamepad.wButtons || state.Gamepad.bLeftTrigger > 16 || state.Gamepad.bRightTrigger > 16 ||
 			abs( state.Gamepad.sThumbLX ) > SHRT_MAX / 2 || abs( state.Gamepad.sThumbLY ) > SHRT_MAX / 2 ||
 			abs( state.Gamepad.sThumbRX ) > SHRT_MAX / 2 || abs( state.Gamepad.sThumbRY ) > SHRT_MAX / 2 ) {
@@ -1257,7 +1261,7 @@ void IN_JoyMove( void ) {
 	// key a joystick event or auxillary event for higher number buttons for each state change
 	buttonstate = joy.ji.dwButtons;
 	for ( i = 0; i < joy.jc.wNumButtons; i++ ) {
-		if ( i > sizeof( joyButtonKeys ) / sizeof( joyButtonKeys[0] ) ) {
+		if ( i >= sizeof( joyButtonKeys ) / sizeof( joyButtonKeys[0] ) ) {
 			break;
 		}
 		if ( joy.jc.wMid == JOY_SAITEK_MID && joy.jc.wPid == JOY_SAITEK_PID ) {

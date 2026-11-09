@@ -405,7 +405,7 @@ LONG WINAPI MainWndProc(
 		RECT r;
 		int  style;
 
-		if ( !r_fullscreen->integer ) {
+		if ( !r_fullscreen->integer && !IsIconic( hWnd ) ) {
 			xPos = (short)LOWORD( lParam ); // horizontal position
 			yPos = (short)HIWORD( lParam ); // vertical position
 
