@@ -935,6 +935,9 @@ void ScriptSlave::DoMove( Event *ev ) {
 
 	if ( commandswaiting ) {
 		if ( splinePath ) {
+			if ( !moving ) {
+				NoLerpThisFrame();
+			}
 			moving = qtrue;
 			PostEvent( EV_ScriptSlave_FollowingPath, 0 );
 		} else {
