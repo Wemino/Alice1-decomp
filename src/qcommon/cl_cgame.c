@@ -574,6 +574,21 @@ void CL_CGameRendering( stereoFrame_t stereo ) {
 
 /*
 =================
+CL_ServerTimeDelta
+=================
+*/
+static int CL_ServerTimeDelta( void ) {
+	int		fps;
+
+	fps = atoi( Info_ValueForKey( cl.gameState.stringData + cl.gameState.stringOffsets[ CS_SERVERINFO ], "sv_fps" ) );
+	if ( fps > 0 ) {
+		return cl.snap.serverTime - cls.realtime - 1000 / fps;
+	}
+	return cl.snap.serverTime - cls.realtime;
+}
+
+/*
+=================
 CL_AdjustTimeDelta
 
 Adjust the clients view of server time.
@@ -605,7 +620,7 @@ void CL_AdjustTimeDelta( void ) {
 		return;
 	}
 
-	newDelta = cl.snap.serverTime - cls.realtime;
+	newDelta = CL_ServerTimeDelta();
 	deltaDelta = abs( newDelta - cl.serverTimeDelta );
 
 	if ( deltaDelta > RESET_TIME ) {
@@ -646,8 +661,6 @@ CL_FirstSnapshot
 ==================
 */
 void CL_FirstSnapshot( void ) {
-	int		fps;
-
 	// ignore snapshots that don't have entities
 	if ( cl.snap.snapFlags & SNAPFLAG_NOT_ACTIVE ) {
 		return;
@@ -656,11 +669,7 @@ void CL_FirstSnapshot( void ) {
 	UI_ServerLoaded();
 
 	// set the timedelta so we are exactly on this first frame
-	cl.serverTimeDelta = cl.snap.serverTime - cls.realtime;
-	fps = atoi( Info_ValueForKey( cl.gameState.stringData + cl.gameState.stringOffsets[ CS_SERVERINFO ], "sv_fps" ) );
-	if ( fps > 0 ) {
-		cl.serverTimeDelta -= 1000 / fps;
-	}
+	cl.serverTimeDelta = CL_ServerTimeDelta();
 	cl.oldServerTime = cl.snap.serverTime;
 
 	clc.timeDemoBaseTime = cl.snap.serverTime;
@@ -717,12 +726,14 @@ void CL_SetCGameTime( void ) {
 
 	// allow pause in single player
 	if ( paused->integer && com_sv_running->integer ) {
-		CL_AdjustTimeDelta();
+		cl.serverTimeDelta = cl.serverTime - cls.realtime + cl_timeNudge->integer;
 		return;
 	}
 
 	if ( ( lastSnapFlags ^ cl.snap.snapFlags ) & SNAPFLAG_SERVERCOUNT ) {
 		CL_ServerRestarted();
+		cl.serverTimeDelta = CL_ServerTimeDelta();
+		cl.oldServerTime = cl.snap.serverTime;
 	} else if ( cl.snap.serverTime < cl.oldFrameServerTime ) {
 		Com_Error( ERR_DROP, "cl.snap.serverTime < cl.oldFrameServerTime" );
 	}
