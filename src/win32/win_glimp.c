@@ -1911,8 +1911,6 @@ void *GLimp_RendererSleep( void ) {
 		wglErrors++;
 	}
 
-	ResetEvent( renderActiveEvent );
-
 	// after this, the front end can exit GLimp_FrontEndSleep
 	SetEvent( renderCompletedEvent );
 
@@ -1949,6 +1947,8 @@ void GLimp_WakeRenderer( void *data ) {
 	if ( !qwglMakeCurrent( glw_state.hDC, NULL ) ) {
 		wglErrors++;
 	}
+
+	ResetEvent( renderActiveEvent );
 
 	// after this, the renderer can continue through GLimp_RendererSleep
 	SetEvent( renderCommandsEvent );
