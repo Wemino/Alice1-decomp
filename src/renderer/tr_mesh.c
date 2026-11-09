@@ -410,7 +410,7 @@ static int R_CullTikiModel( dtiki_t *tiki, refEntity_t *e ) {
 			bounds[0][i] = oldb < newb ? oldb : newb;
 			oldb = oldFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
 			newb = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
-			bounds[1][i] = oldb < newb ? oldb : newb;
+			bounds[1][i] = oldb > newb ? oldb : newb;
 		}
 		if ( delta[i] > 0 ) {
 			bounds[1][i] += delta[i];
@@ -492,7 +492,7 @@ static int R_CullSkelModel( dtiki_t *tiki, refEntity_t *e, skelFrame_t *newFrame
 			bounds[0][i] = oldb < newb ? oldb : newb;
 			oldb = oldFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
 			newb = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
-			bounds[1][i] = oldb < newb ? oldb : newb;
+			bounds[1][i] = oldb > newb ? oldb : newb;
 		}
 		if ( delta[i] > 0 ) {
 			bounds[1][i] += delta[i];
@@ -770,7 +770,7 @@ int R_CullSkelModel_V2( dtiki_t *tiki, refEntity_t *e, skelFrame_v2_t *newFrame,
 			bounds[0][i] = oldb < newb ? oldb : newb;
 			oldb = oldFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
 			newb = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
-			bounds[1][i] = oldb < newb ? oldb : newb;
+			bounds[1][i] = oldb > newb ? oldb : newb;
 		}
 		if ( delta[i] > 0 ) {
 			bounds[1][i] += delta[i];

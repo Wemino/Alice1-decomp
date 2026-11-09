@@ -815,15 +815,15 @@ static int R_PointCompare( const void *a, const void *b ) {
 R_WeldFacePoints
 =================
 */
-void R_WeldFacePoints( void ) {
+void R_WeldFacePoints( msurface_t *surfs, int numSurfs ) {
 	int					i, j;
 	int					numPoints;
 	float				**points;
 	srfSurfaceFace_t	*face;
 
 	numPoints = 0;
-	for ( i = 0 ; i < s_worldData.numsurfaces ; i++ ) {
-		face = (srfSurfaceFace_t *)s_worldData.surfaces[i].data;
+	for ( i = 0 ; i < numSurfs ; i++ ) {
+		face = (srfSurfaceFace_t *)surfs[i].data;
 		if ( face->surfaceType == SF_FACE ) {
 			numPoints += face->numPoints;
 		}
@@ -835,8 +835,8 @@ void R_WeldFacePoints( void ) {
 	points = ri.Hunk_AllocateTempMemory( numPoints * sizeof( *points ) );
 
 	numPoints = 0;
-	for ( i = 0 ; i < s_worldData.numsurfaces ; i++ ) {
-		face = (srfSurfaceFace_t *)s_worldData.surfaces[i].data;
+	for ( i = 0 ; i < numSurfs ; i++ ) {
+		face = (srfSurfaceFace_t *)surfs[i].data;
 		if ( face->surfaceType == SF_FACE ) {
 			for ( j = 0 ; j < face->numPoints ; j++ ) {
 				points[numPoints++] = face->points[j];
@@ -919,7 +919,6 @@ static	void R_LoadSurfaces( gamelump_t *surfs, gamelump_t *verts, gamelump_t *in
 	}
 
 	R_FixSharedVertexLodError();
-	R_WeldFacePoints();
 
 	ri.Printf( PRINT_ALL, "...loaded %d faces, %i meshes, %i trisurfs, %i flares\n",
 		numFaces, numMeshes, numTriSurfs, numFlares );
@@ -961,6 +960,8 @@ static	void R_LoadSubmodels( gamelump_t *l ) {
 
 		out->firstSurface = s_worldData.surfaces + LittleLong( in->firstSurface );
 		out->numSurfaces = LittleLong( in->numSurfaces );
+
+		R_WeldFacePoints( out->firstSurface, out->numSurfaces );
 	}
 }
 

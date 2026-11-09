@@ -425,14 +425,20 @@ static int CG_CalcFov( void ) {
 	int   inwater;
 
 	fov_x = cg.camera_fov;
+	x = cg.refdef.height * 4.0 / 3.0 / tan( fov_x / 360 * M_PI );
 	if ( cg.refdef.width * 3 > cg.refdef.height * 4 ) {
-		x = cg.refdef.height * 4.0 / 3.0 / tan( fov_x / 360 * M_PI );
 		fov_x = atan2( cg.refdef.width, x );
 		fov_x = fov_x * 360 / M_PI;
 	}
 
 	if ( !cg_letterbox->integer && cg.predicted_player_state.stats[STAT_CINEMATIC] ) {
-		fov_x /= 1.11f;
+		if ( cg.refdef.width * 9 > cg.refdef.height * 16 ) {
+			x = cg.refdef.height * 16.0 / 9.0 / tan( atan2( cg.refdef.height * 16.0 / 9.0, x ) / 1.11f );
+			fov_x = atan2( cg.refdef.width, x );
+			fov_x = fov_x * 360 / M_PI;
+		} else {
+			fov_x /= 1.11f;
+		}
 	}
 
 	x = cg.refdef.width / tan( fov_x / 360 * M_PI );

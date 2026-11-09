@@ -972,7 +972,7 @@ void R_Register( void )
 	r_farplane_nofog = ri.Cvar_Get( "r_farplane_nofog", "0", 0 );
 	r_farplane_pulse = ri.Cvar_Get( "r_farplane_pulse", "0", 0 );
 	r_farplane_pulseFrequency = ri.Cvar_Get( "r_farplane_pulseFrequency", "0", 0 );
-	r_shaderlod = ri.Cvar_Get( "r_shaderlod", "0.5", CVAR_ARCHIVE );
+	r_shaderlod = ri.Cvar_Get( "r_shaderlod", "1", CVAR_ARCHIVE );
 	r_skyportal = ri.Cvar_Get( "r_skyportal", "0", 0 );
 	r_skyportal_origin = ri.Cvar_Get( "r_skyportal_origin", "0 0 0", 0 );
 	r_sunflare = ri.Cvar_Get( "r_sunflare", "0", 0 );
