@@ -577,7 +577,7 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks ) {
 				*data_p = (char *)data;
 				return com_token;
 			}
-			if ( len < MAX_TOKEN_CHARS ) {
+			if ( len < MAX_TOKEN_CHARS - 1 ) {
 				com_token[len] = c;
 				len++;
 			}
@@ -729,7 +729,7 @@ void Com_sprintf( char *dest, int size, const char *fmt, ... ) {
 	va_end( argptr );
 	if ( len >= size )
 		Com_Printf( "Com_sprintf: overflow of %i in %i\n", len, size );
-	strncpy( dest, bigbuffer, size - 1 );
+	Q_strncpyz( dest, bigbuffer, size );
 }
 
 void Com_BackslashToSlash( char *str ) {

@@ -612,12 +612,12 @@ void CL_Setenv_f( void ) {
 		char buffer[1024];
 		int i;
 
-		strcpy( buffer, Cmd_Argv(1) );
-		strcat( buffer, "=" );
+		Q_strncpyz( buffer, Cmd_Argv(1), sizeof( buffer ) );
+		Q_strcat( buffer, sizeof( buffer ), "=" );
 
 		for ( i = 2; i < argc; i++ ) {
-			strcat( buffer, Cmd_Argv( i ) );
-			strcat( buffer, " " );
+			Q_strcat( buffer, sizeof( buffer ), Cmd_Argv( i ) );
+			Q_strcat( buffer, sizeof( buffer ), " " );
 		}
 
 		putenv( buffer );
@@ -750,14 +750,14 @@ void CL_Rcon_f( void ) {
 	message[3] = -1;
 	message[4] = 0;
 
-	strcat (message, "rcon ");
+	Q_strcat (message, sizeof(message), "rcon ");
 
-	strcat (message, rcon_client_password->string);
-	strcat (message, " ");
+	Q_strcat (message, sizeof(message), rcon_client_password->string);
+	Q_strcat (message, sizeof(message), " ");
 
 	for ( i = 1 ; i < Cmd_Argc() ; i++ ) {
-		strcat (message, Cmd_Argv(i));
-		strcat (message, " ");
+		Q_strcat (message, sizeof(message), Cmd_Argv(i));
+		Q_strcat (message, sizeof(message), " ");
 	}
 
 	if ( cls.state >= CA_CONNECTED ) {
@@ -823,10 +823,9 @@ void CL_TikiInfoCommand_f( void ) {
 	}
 	name = Cmd_Argv( 1 );
 	if ( !strstr( name, "/" ) ) {
-		strcpy( modelname, "models/" );
-		strcat( modelname, name );
+		Com_sprintf( modelname, sizeof( modelname ), "models/%s", name );
 	} else {
-		strcpy( modelname, name );
+		Q_strncpyz( modelname, name, sizeof( modelname ) );
 	}
 	COM_DefaultExtension( modelname, sizeof( modelname ), ".tik" );
 	TIKI_ModelInfo( re.GetHandle( re.RegisterModel( modelname ) ) );
@@ -1469,7 +1468,6 @@ void CL_GlobalServers_f( void ) {
 	netadr_t	to;
 	int			i;
 	int			count;
-	char		*buffptr;
 	char		command[1024];
 	int			masterNum;
 
@@ -1495,17 +1493,16 @@ void CL_GlobalServers_f( void ) {
 	to.type = NA_IP;
 	to.port = BigShort(PORT_MASTER);
 
-	sprintf( command, "getservers %s", Cmd_Argv(2) );
+	Com_sprintf( command, sizeof( command ), "getservers %s", Cmd_Argv(2) );
 
 	// tack on keywords
-	buffptr = command + strlen( command );
 	count   = Cmd_Argc();
 	for (i=3; i<count; i++)
-		buffptr += sprintf( buffptr, " %s", Cmd_Argv(i) );
+		Q_strcat( command, sizeof( command ), va( " %s", Cmd_Argv(i) ) );
 
 	// if we are a demo, automatically add a "demo" keyword
 	if ( Cvar_VariableValue( "fs_restrict" ) ) {
-		buffptr += sprintf( buffptr, " demo" );
+		Q_strcat( command, sizeof( command ), " demo" );
 	}
 
 	NET_OutOfBandPrint( NS_SERVER, to, command );
@@ -1731,9 +1728,9 @@ void CL_Dialog_f( void ) {
 		Com_Printf( "usage: dialog title cvar_name command [width] [height]\n" );
 	}
 
-	strcpy( title, Cmd_Argv( 1 ) );
-	strcpy( cvarname, Cmd_Argv( 2 ) );
-	strcpy( command, Cmd_Argv( 3 ) );
+	Q_strncpyz( title, Cmd_Argv( 1 ), sizeof( title ) );
+	Q_strncpyz( cvarname, Cmd_Argv( 2 ), sizeof( cvarname ) );
+	Q_strncpyz( command, Cmd_Argv( 3 ), sizeof( command ) );
 
 	if ( Cmd_Argc() > 4 ) {
 		width = atol( Cmd_Argv( 4 ) );
@@ -1749,17 +1746,17 @@ void CL_Dialog_f( void ) {
 
 	labelshader[0] = 0;
 	if ( Cmd_Argc() > 6 ) {
-		strcpy( labelshader, Cmd_Argv( 6 ) );
+		Q_strncpyz( labelshader, Cmd_Argv( 6 ), sizeof( labelshader ) );
 	}
 
 	okshader[0] = 0;
 	if ( Cmd_Argc() > 7 ) {
-		strcpy( okshader, Cmd_Argv( 7 ) );
+		Q_strncpyz( okshader, Cmd_Argv( 7 ), sizeof( okshader ) );
 	}
 
 	cancelshader[0] = 0;
 	if ( Cmd_Argc() > 8 ) {
-		strcpy( cancelshader, Cmd_Argv( 8 ) );
+		Q_strncpyz( cancelshader, Cmd_Argv( 8 ), sizeof( cancelshader ) );
 	}
 
 	UI_CreateDialog( title, cvarname, command, width, height, labelshader, okshader, cancelshader );

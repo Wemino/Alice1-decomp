@@ -1778,7 +1778,7 @@ void FS_ChangeDir_f( void ) {
 	memset( olddir, 0, sizeof( olddir ) );
 	_getcwd( olddir, sizeof( olddir ) );
 	_chdir( fs_filedir->string );
-	strcpy( newdir, Cmd_Argv( 1 ) );
+	Q_strncpyz( newdir, Cmd_Argv( 1 ), sizeof( newdir ) );
 	if ( _chdir( newdir ) ) {
 		Com_Printf( "\n%s : %s\n\n", newdir, strerror( errno ) );
 	} else {
@@ -1833,7 +1833,7 @@ void FS_DosDir_f( void ) {
 				return;
 			}
 		} else {
-			strcpy( filter, arg );
+			Q_strncpyz( filter, arg, sizeof( filter ) );
 		}
 	}
 

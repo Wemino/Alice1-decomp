@@ -9042,7 +9042,7 @@ void Actor::EndMode( void ) {
 	if ( mode == ACTOR_MODE_AI ) {
 		if ( GetActorFlag( ACTOR_FLAG_UPDATE_BOSS_HEALTH ) && max_boss_health ) {
 			char bosshealth_string[20];
-			sprintf( bosshealth_string, "%.5f", 0 );
+			sprintf( bosshealth_string, "%.5f", 0.0f );
 			gi.cvar_set( "bosshealth", bosshealth_string );
 		}
 
