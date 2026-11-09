@@ -3,6 +3,7 @@
 #include "ui_init.h"
 #include "keycodes.h"
 #include "uiwidget3d.h"
+#include "uibutton.h"
 #include "menu.h"
 #include "menumanager.h"
 
@@ -511,8 +512,11 @@ activate:
 					widget = NULL;
 				}
 
-				if ( widget ) {
+				if ( widget && ( widget != m_activeControl ) ) {
 					ActivateControl( widget );
+					if ( checkInheritance( &UIButtonBase::ClassInfo, widget->classinfo() ) && ( (UIButtonBase *)widget )->m_hoverSound.length() ) {
+						uii.StartLocalSound( ( (UIButtonBase *)widget )->m_hoverSound.c_str() );
+					}
 				}
 			}
 		}
