@@ -2424,7 +2424,7 @@ void CL_InitializeUI( void ) {
 				}
 
 				if ( maxfps != 85 && j == g_NumValidFreq ) {
-					Cvar_Reset( "com_maxfps" );
+					( (UIList *)widget )->AddItem( str( maxfps ), str( maxfps ) + " FPS" );
 				}
 
 				maxfps = 85;
