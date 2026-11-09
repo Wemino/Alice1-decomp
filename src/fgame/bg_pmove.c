@@ -718,8 +718,9 @@ void PM_AirMove( void ) {
 
 	if ( pm->ps->pm_flags & PMF_THERMAL ) {
 		if ( !fmove && !smove ) {
-			pm->ps->velocity[0] *= 0.95;
-			pm->ps->velocity[1] *= 0.95;
+			scale = pow( 0.95, pml.frametime * 85 );
+			pm->ps->velocity[0] *= scale;
+			pm->ps->velocity[1] *= scale;
 		}
 	}
 }
@@ -1135,7 +1136,7 @@ void PM_CheckFeet( void ) {
 		}
 
 		// shove the player a little bit
-		VectorMA( pm->ps->origin, 2.0f, pm->ps->falldir, temp );
+		VectorMA( pm->ps->origin, pml.msec * 0.17f, pm->ps->falldir, temp );
 		pm->trace( &trace, pm->ps->origin, pm->mins, pm->maxs, temp, pm->ps->clientNum, pm->tracemask, qtrue );
 		if ( trace.fraction == 0 ) {
 			pm->ps->feetfalling = 0;
