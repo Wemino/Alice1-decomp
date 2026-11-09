@@ -614,7 +614,12 @@ void IN_RawMouseEvent( HRAWINPUT hRawInput ) {
 		return;
 	}
 
-	if ( raw.header.dwType == RIM_TYPEMOUSE && !( raw.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE ) ) {
+	if ( raw.header.dwType == RIM_TYPEMOUSE ) {
+		if ( raw.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE ) {
+			IN_ShutdownRawMouse();
+			SetCursorPos( window_center_x, window_center_y );
+			return;
+		}
 		raw_mouse_x += raw.data.mouse.lLastX;
 		raw_mouse_y += raw.data.mouse.lLastY;
 	}
