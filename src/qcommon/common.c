@@ -1290,6 +1290,7 @@ void Com_Init( char *commandLine ) {
 	if ( Loc_SetLanguage( language->string ) || !Cvar_VariableIntegerValue( "fs_remasteredmodels" ) ) {
 		FS_Restart();
 	}
+	Cvar_Set( "language", Loc_GetLanguageName() );
 
 	// if any archived cvars are modified after this, we will trigger a writing
 	// of the config file

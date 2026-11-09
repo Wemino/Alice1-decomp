@@ -2418,7 +2418,7 @@ void CL_InitializeUI( void ) {
 					res += str( g_ValidResolutions[j].height );
 					( (UIList *)widget )->AddItem( str( j ), res );
 				}
-			} else if ( !strcmp( widget->getLinkCvarName(), "r_multisamples" ) && cls.glconfig.maxSamples >= 16 ) {
+			} else if ( !strcmp( widget->getLinkCvarName(), "r_multisamples" ) && ( cls.glconfig.maxSamples >= 16 || Cvar_VariableIntegerValue( "r_multisamples" ) == 16 ) ) {
 				( (UIList *)widget )->AddItem( "16", "16x MSAA" );
 			} else if ( !strcmp( widget->getLinkCvarName(), "com_maxfps" ) ) {
 				maxfps = Cvar_VariableIntegerValue( "com_maxfps" );
