@@ -80,7 +80,12 @@ Object::Object() {
 void Object::SetAnim( Event *ev ) {
 	int animnum;
 
-	if ( ( ev->NumArgs() >= 1 ) && gi.IsModel( edict->s.modelindex ) ) {
+	if ( ev->NumArgs() >= 1 ) {
+		if ( !gi.IsModel( edict->s.modelindex ) ) {
+			PostEvent( *ev, FRAMETIME );
+			return;
+		}
+
 		animnum = gi.Anim_Random( edict->s.modelindex, ev->GetString( 1 ) );
 		if ( animnum >= 0 ) {
 			NewAnim( animnum );
