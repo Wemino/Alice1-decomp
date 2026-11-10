@@ -428,6 +428,9 @@ qboolean SV_ArchiveLevelFile( qboolean loading ) {
 	qboolean			success;
 	fileHandle_t		f;
 	savegamestruct_t	save;
+	int					i;
+	int					len;
+	char				style[MAX_STRING_CHARS];
 
 	Com_DPrintf( "SV_ArchiveLevelFile()\n" );
 
@@ -440,6 +443,14 @@ qboolean SV_ArchiveLevelFile( qboolean loading ) {
 			if ( f ) {
 				FS_Read( &save, sizeof( save ), f );
 				CM_ReadPortalState( f );
+				for ( i = 0 ; i < MAX_LIGHTSTYLES ; i++ ) {
+					if ( FS_Read( &len, sizeof( len ), f ) != (int)sizeof( len ) || len < 0 || len >= MAX_STRING_CHARS ) {
+						break;
+					}
+					FS_Read( style, len, f );
+					style[len] = 0;
+					SV_SetLightStyle( i, style );
+				}
 				FS_FCloseFile( f );
 			}
 		}
@@ -456,6 +467,8 @@ qboolean SV_ArchiveServerFile( qboolean loading, qboolean autosave ) {
 	savegamestruct_t	save;
 	const char			*filename;
 	char				cmdString[MAX_OSPATH];
+	int					i;
+	int					len;
 
 	Com_DPrintf( "SV_ArchiveServerFile(%s)\n", autosave ? "true" : "false" );
 
@@ -482,6 +495,11 @@ qboolean SV_ArchiveServerFile( qboolean loading, qboolean autosave ) {
 
 		FS_Write( &save, sizeof( save ), f );
 		CM_WritePortalState( f );
+		for ( i = 0 ; i < MAX_LIGHTSTYLES ; i++ ) {
+			len = strlen( sv.configstrings[ CS_LIGHTSTYLES + i ] );
+			FS_Write( &len, sizeof( len ), f );
+			FS_Write( sv.configstrings[ CS_LIGHTSTYLES + i ], len, f );
+		}
 		FS_FCloseFile( f );
 
 		Com_sprintf( cmdString, sizeof( cmdString ), "saveshot %s 256 256\n", Com_GetArchiveFileName( svs.gameName, SAVEGAME_IMAGE_EXTENSION ) );
