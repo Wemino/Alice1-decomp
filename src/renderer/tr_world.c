@@ -264,10 +264,8 @@ static void R_AddWorldSurface( msurface_t *surf, int dlightBits ) {
 	}
 
 	// check for dlighting
-	if ( dlightBits ) {
-		dlightBits = R_DlightSurface( surf, dlightBits );
-		dlightBits = ( dlightBits != 0 );
-	}
+	dlightBits = R_DlightSurface( surf, dlightBits );
+	dlightBits = ( dlightBits != 0 );
 
 	if ( surf->shader && surf->shader->isPortalSky ) {
 		R_Sky_AddSurf( surf );
