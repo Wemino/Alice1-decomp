@@ -259,7 +259,7 @@ void SV_LocateGameData( gentity_t *gEnts, int numGEntities, int sizeofGEntity_t,
 
 void SV_SetFarPlane( int farplane ) {
 	if ( farplane ) {
-		sv.farplane = ( farplane + 32 ) * ( farplane + 32 );
+		sv.farplane = farplane + 32;
 	} else {
 		sv.farplane = 0;
 	}
