@@ -473,7 +473,7 @@ inline void spawnthing_t::SetModel( str model ) {
 	m_modellist.AddObject( model );
 }
 
-#define MAX_TEMPMODELS 1500
+#define MAX_TEMPMODELS 3000
 #define MAX_BEAMS 128
 
 class ClientGameCommandManager : public Listener {

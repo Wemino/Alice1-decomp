@@ -12,7 +12,7 @@
 
 #define	MAX_DLIGHTS		32			// can't be increased, because bit flags are used on surfaces
 #define	MAX_ENTITIES	1023		// can't be increased without changing drawsurf bit packing
-#define  MAX_SPRITES    2048
+#define  MAX_SPRITES    4096
 
 // refdef flags
 #define RDF_NOWORLDMODEL	1		// used for player configuration screen

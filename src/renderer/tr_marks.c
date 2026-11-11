@@ -338,7 +338,12 @@ int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projectio
 					VectorSubtract(clipPoints[0][0], clipPoints[0][1], v1);
 					VectorSubtract(clipPoints[0][2], clipPoints[0][1], v2);
 					CrossProduct(v1, v2, normal);
-					VectorNormalize(normal);
+					VectorMA(dv[cv->width+1].xyz, MARKER_OFFSET, dv[cv->width+1].normal, v1);
+					if (VectorNormalize(normal) && fabs(DotProduct(v1, normal) - DotProduct(clipPoints[0][0], normal)) < 0.1) {
+						VectorCopy(clipPoints[0][2], clipPoints[0][3]);
+						VectorCopy(v1, clipPoints[0][2]);
+						numClipPoints = 4;
+					}
 					if (DotProduct(normal, projectionDir) < -0.1) {
 						// add the fragments of this triangle
 						R_AddMarkFragments(numClipPoints, clipPoints,
@@ -350,6 +355,10 @@ int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projectio
 						if ( returnedFragments == maxFragments ) {
 							return returnedFragments;	// not enough space for more fragments
 						}
+					}
+
+					if (numClipPoints == 4) {
+						continue;
 					}
 
 					VectorCopy(dv[1].xyz, clipPoints[0][0]);

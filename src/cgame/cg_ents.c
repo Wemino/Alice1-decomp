@@ -720,6 +720,10 @@ void CG_AddPacketEntities( void ) {
 	//PlayerStateToEntityState( ps, &cg_entities[ ps->clientNum ].currentState );
 	//CG_AddCEntity( &cg_entities[ ps->clientNum ] );
 
+	for ( num = 0; num < cg.snap->numEntities; num++ ) {
+		CG_CalcEntityLerpPositions( &cg_entities[cg.snap->entities[num].number] );
+	}
+
 	// add each entity sent over by the server
 	for ( num = 0; num < cg.snap->numEntities; num++ ) {
 		cent = &cg_entities[cg.snap->entities[num].number];

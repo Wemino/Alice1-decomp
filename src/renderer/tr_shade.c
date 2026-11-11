@@ -494,6 +494,7 @@ static void DrawMultitextured( shaderCommands_t *input, int stage ) {
 
 static float    texCoordsArray[SHADER_MAX_VERTEXES][2];
 static byte     colorArray[SHADER_MAX_VERTEXES][4];
+static byte     clipBits[SHADER_MAX_VERTEXES];
 static unsigned hitIndexes[SHADER_MAX_INDEXES];
 
 /*
@@ -544,6 +545,7 @@ static void ProjectDlightTexture( void ) {
 		for ( i = 0; i < tess.numVertexes; i++, texCoords += 2, colors += 4 ) {
 			vec3_t dist;
 			int    axis;
+			int    clip;
 			float  vertdist;
 			float  modulate;
 
@@ -578,6 +580,19 @@ static void ProjectDlightTexture( void ) {
 				break;
 			}
 
+			clip = 0;
+			if ( texCoords[0] < 0.0f ) {
+				clip |= 1;
+			} else if ( texCoords[0] > 1.0f ) {
+				clip |= 2;
+			}
+			if ( texCoords[1] < 0.0f ) {
+				clip |= 4;
+			} else if ( texCoords[1] > 1.0f ) {
+				clip |= 8;
+			}
+			clipBits[i] = clip;
+
 			vertdist = DotProduct( dist, normal );
 			if ( vertdist > radius ) {
 				colors[0] = 0;
@@ -605,9 +620,17 @@ static void ProjectDlightTexture( void ) {
 		// build a list of triangles that need light
 		numIndexes = 0;
 		for ( i = 0; i < tess.numIndexes; i += 3 ) {
-			hitIndexes[numIndexes] = tess.indexes[i];
-			hitIndexes[numIndexes + 1] = tess.indexes[i + 1];
-			hitIndexes[numIndexes + 2] = tess.indexes[i + 2];
+			int a, b, c;
+
+			a = tess.indexes[i];
+			b = tess.indexes[i + 1];
+			c = tess.indexes[i + 2];
+			if ( clipBits[a] & clipBits[b] & clipBits[c] ) {
+				continue;
+			}
+			hitIndexes[numIndexes] = a;
+			hitIndexes[numIndexes + 1] = b;
+			hitIndexes[numIndexes + 2] = c;
 			numIndexes += 3;
 		}
 
