@@ -4597,7 +4597,7 @@ void ClientGameCommandManager::DynamicLight( Event *ev ) {
 	m_spawnthing->cgd.color[2] = ev->GetFloat( 3 ) * 255;
 	m_spawnthing->cgd.lightIntensity = ev->GetFloat( 4 );
 	if ( ev->NumArgs() > 4 ) {
-		m_spawnthing->cgd.lightType |= ev->GetInteger( 5 ) | DLightNameToNum( ev->GetString( 5 ) );
+		m_spawnthing->cgd.lightType |= ev->GetInteger( 5 );
 		if ( ev->NumArgs() > 5 )
 			m_spawnthing->cgd.lightType |= DLightNameToNum( ev->GetString( 6 ) );
 	} else {
