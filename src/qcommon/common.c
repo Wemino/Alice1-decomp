@@ -686,6 +686,7 @@ Com_ModifyMsec
 */
 int Com_ModifyMsec( int msec ) {
 	int		clampTime;
+	static float	timescaleResidual;
 
 	//
 	// modify time for debugging values
@@ -693,7 +694,9 @@ int Com_ModifyMsec( int msec ) {
 	if ( com_fixedtime->integer ) {
 		msec = com_fixedtime->integer;
 	} else if ( com_timescale->value ) {
-		msec *= com_timescale->value;
+		timescaleResidual += msec * com_timescale->value;
+		msec = timescaleResidual;
+		timescaleResidual -= msec;
 	}
 
 	// don't let it scale below 1 msec

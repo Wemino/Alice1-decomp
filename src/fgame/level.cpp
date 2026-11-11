@@ -159,6 +159,8 @@ void Level::CleanUp( void ) {
 
 	ResetEdicts();
 
+	gi.cvar_set( "timescale", "1" );
+
 	// Reset the boss health cvar
 	gi.cvar_set( "bosshealth", "0" );
 }
