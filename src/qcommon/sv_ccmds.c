@@ -747,7 +747,7 @@ void SV_GameMap_f( void ) {
 	SV_SpawnServer( map, qfalse, qfalse );
 
 	if ( !com_dedicated->integer ) {
-		Cbuf_AddText( "wait 1500; pause ; autosavegame ; pause\n" );
+		sv.autosaveTime = svs.time + 1500;
 	}
 }
 

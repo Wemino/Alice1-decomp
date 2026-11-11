@@ -724,6 +724,11 @@ void SV_Frame( int msec ) {
 		}
 	}
 
+	if ( sv.autosaveTime && svs.time >= sv.autosaveTime ) {
+		sv.autosaveTime = 0;
+		Cbuf_AddText( "pause ; autosavegame ; pause\n" );
+	}
+
 	if ( com_speeds->integer ) {
 		time_game = Sys_Milliseconds () - startTime;
 	}

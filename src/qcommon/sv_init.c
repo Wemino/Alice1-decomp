@@ -373,6 +373,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 		Cvar_Set( "mapname", server );
 	} else {
 		sv.restartedServerId = sv.serverId;
+		sv.autosaveTime = 0;
 	}
 
 	if ( newmap ) {

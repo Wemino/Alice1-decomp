@@ -1725,7 +1725,9 @@ qboolean PathSearch::ArchiveNodes( str name, qboolean save ) {
 		Vector checksum;
 		int    tempInt;
 
-		arc.Create( name );
+		if ( !arc.Create( name, qfalse ) ) {
+			return qfalse;
+		}
 		tempInt = PATHFILE_VERSION;
 		arc.ArchiveInteger( &tempInt );
 		tempInt = NumNodes();

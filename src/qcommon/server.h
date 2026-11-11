@@ -41,6 +41,7 @@ typedef struct {
 	svEntity_t		svEntities[MAX_GENTITIES];
 	int				farplane;
 	qboolean		skyportal;
+	int				autosaveTime;
 	char			*entityParsePoint;	// used during game VM init
 
 	// the game virtual machine will update these on init and changes
