@@ -116,6 +116,13 @@ bool R_Sphere_CalculateSphereOrigin( void ) {
 	}
 
 	VectorAdd( bounds + 3, bounds, center );
+	if ( r_lerpmodels->integer && ent->e.of && ent->e.of != ent->e.nf ) {
+		vec3_t oldCenter;
+
+		VectorAdd( ent->e.of + 3, ent->e.of, oldCenter );
+		VectorSubtract( oldCenter, center, oldCenter );
+		VectorMA( center, ent->e.backlerp, oldCenter, center );
+	}
 	VectorMA( data->load_origin, 0.5, center, center );
 	VectorAdd( data->light_offset, center, center );
 	VectorScale( center, ent->e.scale * data->load_scale, center );
@@ -674,6 +681,7 @@ void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 			vec3_t diff;
 			float  ooLightDist;
 			float  dot;
+			float  power;
 
 			dl = &backEnd.refdef.dlights[backEnd.sphereDlights[j].index];
 
@@ -685,8 +693,13 @@ void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 				continue;
 			}
 
+			power = DotProduct( diff, diff ) / ( dl->radius * dl->radius );
+			if ( power >= 1 ) {
+				continue;
+			}
+
 			ooLightDist = Q_rsqrt( DotProduct( diff, diff ) );
-			dot *= ooLightDist * (float)( dl->radius * 30000.0 * ooLightDist * ooLightDist );
+			dot *= ooLightDist * (float)( dl->radius * 30000.0 * ooLightDist * ooLightDist ) * ( 1 - power * power );
 			r += dl->color[0] * dot;
 			g += dl->color[1] * dot;
 			b += dl->color[2] * dot;
