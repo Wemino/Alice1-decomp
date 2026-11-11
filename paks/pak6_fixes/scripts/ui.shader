@@ -404,7 +404,7 @@ ui/ui_foldout
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/pieces/foldout/base.tga
+		clampmap models/ui/pieces/foldout/base.tga
 	}
 	//{
 	//	map models/ui/pieces/foldout/glow.tga
@@ -1084,7 +1084,7 @@ ui/foldout/icewand
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/icewand.tga
+		clampmap models/ui/icewand.tga
 	}
 }
 ui/foldout/cards
@@ -1096,7 +1096,7 @@ ui/foldout/cards
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/cards.tga
+		clampmap models/ui/cards.tga
 	}
 }
 ui/foldout/knife
@@ -1108,7 +1108,7 @@ ui/foldout/knife
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/knife.tga
+		clampmap models/ui/knife.tga
 	}
 }
 ui/foldout/mallet
@@ -1120,7 +1120,7 @@ ui/foldout/mallet
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/mallet.tga
+		clampmap models/ui/mallet.tga
 	}
 }
 ui/foldout/dice
@@ -1132,7 +1132,7 @@ ui/foldout/dice
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/dice1.tga
+		clampmap models/ui/dice1.tga
 	}
 }
 ui/foldout/dice1
@@ -1144,7 +1144,7 @@ ui/foldout/dice1
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/dice1.tga
+		clampmap models/ui/dice1.tga
 	}
 }
 ui/foldout/dice2
@@ -1156,7 +1156,7 @@ ui/foldout/dice2
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/dice2.tga
+		clampmap models/ui/dice2.tga
 	}
 }
 ui/foldout/dice3
@@ -1168,7 +1168,7 @@ ui/foldout/dice3
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/dice3.tga
+		clampmap models/ui/dice3.tga
 	}
 }
 ui/foldout/jackbomb
@@ -1180,7 +1180,7 @@ ui/foldout/jackbomb
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/jackbomb.tga
+		clampmap models/ui/jackbomb.tga
 	}
 }
 ui/foldout/icewand
@@ -1192,7 +1192,7 @@ ui/foldout/icewand
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/icewand.tga
+		clampmap models/ui/icewand.tga
 	}
 }
 ui/foldout/jacks
@@ -1204,7 +1204,7 @@ ui/foldout/jacks
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/jacks.tga
+		clampmap models/ui/jacks.tga
 	}
 }
 ui/foldout/eyestaff
@@ -1216,7 +1216,7 @@ ui/foldout/eyestaff
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/eyestaff.tga
+		clampmap models/ui/eyestaff.tga
 	}
 }
 ui/foldout/blunderbuss
@@ -1228,7 +1228,7 @@ ui/foldout/blunderbuss
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/blunderbuss.tga
+		clampmap models/ui/blunderbuss.tga
 	}
 }
 
@@ -1241,7 +1241,7 @@ ui/foldout/rage
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/ragebox.tga
+		clampmap models/ui/ragebox.tga
 	}
 }
 ui/foldout/tea
@@ -1253,7 +1253,7 @@ ui/foldout/tea
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/tea.tga
+		clampmap models/ui/tea.tga
 	}
 }
 ui/foldout/glass
@@ -1265,7 +1265,7 @@ ui/foldout/glass
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/glass.tga
+		clampmap models/ui/glass.tga
 	}
 }
 ui/foldout/watch
@@ -1277,7 +1277,7 @@ ui/foldout/watch
 	{
 		nodepthtest
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
-		map models/ui/watch.tga
+		clampmap models/ui/watch.tga
 	}
 }
 
@@ -1328,14 +1328,14 @@ ui/back_button
 	surfaceparm nolightmap
 	{
 		nodepthtest
-		map ui/back_button.tga
+		clampmap ui/back_button.tga
 		rgbgen identity
 		blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 	}
 	surfaceparm nolightmap
 	{
 		nodepthtest
-		map ui/back_button_glow.tga
+		clampmap ui/back_button_glow.tga
 		rgbgen identity
 		rgbGen wave sin .7 .35 0 .2
 		blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
@@ -1348,14 +1348,14 @@ ui/back_button_hover
 	surfaceparm nolightmap
 	{
 		nodepthtest
-		map ui/back_button_hover.tga
+		clampmap ui/back_button_hover.tga
 		rgbgen identity
 		blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 	}
 	surfaceparm nolightmap
 	{
 		nodepthtest
-		map ui/back_button_glow.tga
+		clampmap ui/back_button_glow.tga
 		rgbgen identity
 		rgbGen wave sin .7 .35 0 .2
 		blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
