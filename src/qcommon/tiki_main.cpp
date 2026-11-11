@@ -408,6 +408,407 @@ void TIKI_SwapAnimSkel( skelAnimHeader_t *pheader ) {
 	}
 }
 
+static int TIKI_TriangleEdgeOrder( const int *a, const int *b ) {
+	int i, j;
+
+	for ( i = 0; i < 3; i++ ) {
+		for ( j = 0; j < 3; j++ ) {
+			if ( a[i] == b[( j + 1 ) % 3] && a[( i + 1 ) % 3] == b[j] ) {
+				return 1;
+			}
+			if ( a[i] == b[j] && a[( i + 1 ) % 3] == b[( j + 1 ) % 3] ) {
+				return -1;
+			}
+		}
+	}
+
+	return 0;
+}
+
+static qboolean TIKI_TrianglesBackToBack( const int *a, const int *b ) {
+	int i;
+
+	if ( a[0] == a[1] || a[1] == a[2] || a[2] == a[0] ) {
+		return qfalse;
+	}
+
+	for ( i = 0; i < 3; i++ ) {
+		if ( b[i] == a[2] && b[( i + 1 ) % 3] == a[1] && b[( i + 2 ) % 3] == a[0] ) {
+			return qtrue;
+		}
+	}
+
+	return qfalse;
+}
+
+static qboolean TIKI_TriangleAscending( const int *tri ) {
+	if ( tri[0] < tri[1] && tri[0] < tri[2] ) {
+		return (qboolean)( tri[1] < tri[2] );
+	}
+	if ( tri[1] < tri[2] ) {
+		return (qboolean)( tri[2] < tri[0] );
+	}
+	return (qboolean)( tri[0] < tri[1] );
+}
+
+static void TIKI_SortTriangle( const int *tri, int *sorted ) {
+	int t;
+
+	sorted[0] = tri[0];
+	sorted[1] = tri[1];
+	sorted[2] = tri[2];
+	if ( sorted[0] > sorted[1] ) {
+		t = sorted[0];
+		sorted[0] = sorted[1];
+		sorted[1] = t;
+	}
+	if ( sorted[1] > sorted[2] ) {
+		t = sorted[1];
+		sorted[1] = sorted[2];
+		sorted[2] = t;
+	}
+	if ( sorted[0] > sorted[1] ) {
+		t = sorted[0];
+		sorted[0] = sorted[1];
+		sorted[1] = t;
+	}
+}
+
+static tikiSurface_t *TIKI_SplitTwoSidedSurface( tikiHeader_t *pheader, tikiSurface_t *surf, int *size ) {
+	tikiSurface_t   *out;
+	tikiFrame_t     *frame;
+	tikiXyzNormal_t *xyz;
+	tikiXyzNormal_t *outxyz;
+	vec3_t          *normals;
+	vec3_t           d1, d2, normal;
+	int             *tris;
+	int             *tri;
+	int             *outtris;
+	int             *collapse;
+	int             *outcollapse;
+	float           *st;
+	float           *outst;
+	int             *start;
+	int             *list;
+	int             *partner;
+	int             *side;
+	int             *stack;
+	int             *flags;
+	int             *vertindex;
+	int             *frontindex;
+	int             *backindex;
+	int             *source;
+	int              sorted[3];
+	int              best[3];
+	int              numstack;
+	int              numpairs;
+	int              numVerts;
+	int              minLod;
+	int              i, j, k, t, u, v;
+	int              order;
+
+	if ( surf->numFrames != pheader->numFrames || surf->numTriangles <= 0 || surf->numVerts <= 0 ) {
+		return NULL;
+	}
+
+	tris = (int *)( (byte *)surf + surf->ofsTriangles );
+	collapse = (int *)( (byte *)surf + surf->ofsCollapseMap );
+	for ( i = 0; i < surf->numTriangles * 3; i++ ) {
+		if ( tris[i] < 0 || tris[i] >= surf->numVerts ) {
+			return NULL;
+		}
+	}
+
+	start = (int *)Z_Malloc( ( surf->numVerts + 1 ) * sizeof( int ) );
+	list = (int *)Z_Malloc( surf->numTriangles * 3 * sizeof( int ) );
+	partner = (int *)Z_Malloc( surf->numTriangles * sizeof( int ) );
+	side = (int *)Z_Malloc( surf->numTriangles * sizeof( int ) );
+	stack = (int *)Z_Malloc( surf->numTriangles * sizeof( int ) );
+
+	for ( i = 0; i < surf->numTriangles * 3; i++ ) {
+		start[tris[i]]++;
+	}
+	for ( i = 0; i < surf->numVerts; i++ ) {
+		start[i + 1] += start[i];
+	}
+	for ( i = surf->numTriangles * 3 - 1; i >= 0; i-- ) {
+		list[--start[tris[i]]] = i / 3;
+	}
+
+	for ( t = 0; t < surf->numTriangles; t++ ) {
+		partner[t] = -1;
+		side[t] = -1;
+	}
+
+	numpairs = 0;
+	for ( t = 0; t < surf->numTriangles; t++ ) {
+		if ( partner[t] != -1 ) {
+			continue;
+		}
+
+		v = tris[t * 3];
+		for ( i = start[v]; i < start[v + 1]; i++ ) {
+			u = list[i];
+			if ( u != t && partner[u] == -1 && TIKI_TrianglesBackToBack( &tris[t * 3], &tris[u * 3] ) ) {
+				partner[t] = u;
+				partner[u] = t;
+				numpairs++;
+				break;
+			}
+		}
+	}
+
+	if ( !numpairs ) {
+		Z_Free( start );
+		Z_Free( list );
+		Z_Free( partner );
+		Z_Free( side );
+		Z_Free( stack );
+		return NULL;
+	}
+
+	while ( 1 ) {
+		k = -1;
+		for ( t = 0; t < surf->numTriangles; t++ ) {
+			if ( partner[t] == -1 || side[t] != -1 ) {
+				continue;
+			}
+
+			TIKI_SortTriangle( &tris[t * 3], sorted );
+			if ( k == -1 || sorted[0] < best[0] || ( sorted[0] == best[0] && ( sorted[1] < best[1] || ( sorted[1] == best[1] && sorted[2] < best[2] ) ) ) ) {
+				k = t;
+				best[0] = sorted[0];
+				best[1] = sorted[1];
+				best[2] = sorted[2];
+			}
+		}
+
+		if ( k == -1 ) {
+			break;
+		}
+
+		if ( !TIKI_TriangleAscending( &tris[k * 3] ) ) {
+			k = partner[k];
+		}
+
+		side[k] = 0;
+		side[partner[k]] = 1;
+		stack[0] = k;
+		numstack = 1;
+		while ( numstack ) {
+			t = stack[--numstack];
+			for ( j = 0; j < 3; j++ ) {
+				v = tris[t * 3 + j];
+				for ( i = start[v]; i < start[v + 1]; i++ ) {
+					u = list[i];
+					if ( partner[u] == -1 || side[u] != -1 ) {
+						continue;
+					}
+
+					order = TIKI_TriangleEdgeOrder( &tris[t * 3], &tris[u * 3] );
+					if ( !order ) {
+						continue;
+					}
+
+					side[u] = ( order > 0 ) ? side[t] : !side[t];
+					side[partner[u]] = !side[u];
+					stack[numstack++] = u;
+				}
+			}
+		}
+	}
+
+	flags = (int *)Z_Malloc( surf->numVerts * sizeof( int ) );
+	vertindex = (int *)Z_Malloc( surf->numVerts * sizeof( int ) );
+	frontindex = (int *)Z_Malloc( surf->numVerts * sizeof( int ) );
+	backindex = (int *)Z_Malloc( surf->numVerts * sizeof( int ) );
+	source = (int *)Z_Malloc( surf->numVerts * 3 * sizeof( int ) );
+
+	for ( t = 0; t < surf->numTriangles; t++ ) {
+		for ( j = 0; j < 3; j++ ) {
+			flags[tris[t * 3 + j]] |= ( partner[t] == -1 ) ? 4 : ( side[t] ? 2 : 1 );
+		}
+	}
+
+	numVerts = 0;
+	minLod = 0;
+	for ( v = 0; v < surf->numVerts; v++ ) {
+		vertindex[v] = numVerts;
+		frontindex[v] = numVerts;
+		backindex[v] = numVerts;
+		source[numVerts++] = v;
+		if ( ( flags[v] & 5 ) == 5 ) {
+			frontindex[v] = numVerts;
+			source[numVerts++] = v;
+		}
+		if ( flags[v] & 2 ) {
+			backindex[v] = numVerts;
+			source[numVerts++] = v;
+		}
+		if ( v < surf->minLod ) {
+			minLod = numVerts;
+		}
+	}
+
+	*size = sizeof( tikiSurface_t ) + surf->numTriangles * 3 * sizeof( int ) + numVerts * ( sizeof( int ) + 2 * sizeof( float ) + surf->numFrames * sizeof( tikiXyzNormal_t ) );
+	out = (tikiSurface_t *)Z_Malloc( *size );
+	*out = *surf;
+	out->numVerts = numVerts;
+	out->minLod = minLod;
+	out->ofsTriangles = sizeof( tikiSurface_t );
+	out->ofsCollapseMap = out->ofsTriangles + surf->numTriangles * 3 * sizeof( int );
+	out->ofsSt = out->ofsCollapseMap + numVerts * sizeof( int );
+	out->ofsXyzNormals = out->ofsSt + numVerts * 2 * sizeof( float );
+	out->ofsEnd = *size;
+
+	outtris = (int *)( (byte *)out + out->ofsTriangles );
+	for ( t = 0; t < surf->numTriangles; t++ ) {
+		for ( j = 0; j < 3; j++ ) {
+			v = tris[t * 3 + j];
+			if ( partner[t] == -1 ) {
+				outtris[t * 3 + j] = vertindex[v];
+			} else if ( !side[t] ) {
+				outtris[t * 3 + j] = frontindex[v];
+			} else {
+				outtris[t * 3 + j] = backindex[v];
+			}
+		}
+	}
+
+	outcollapse = (int *)( (byte *)out + out->ofsCollapseMap );
+	for ( i = 0; i < numVerts; i++ ) {
+		v = source[i];
+		if ( i != vertindex[v] || collapse[v] < 0 || collapse[v] >= surf->numVerts ) {
+			outcollapse[i] = vertindex[v];
+		} else {
+			outcollapse[i] = vertindex[collapse[v]];
+		}
+	}
+
+	st = (float *)( (byte *)surf + surf->ofsSt );
+	outst = (float *)( (byte *)out + out->ofsSt );
+	for ( i = 0; i < numVerts; i++ ) {
+		outst[i * 2 + 0] = st[source[i] * 2 + 0];
+		outst[i * 2 + 1] = st[source[i] * 2 + 1];
+	}
+
+	normals = (vec3_t *)Z_Malloc( numVerts * sizeof( vec3_t ) );
+	xyz = (tikiXyzNormal_t *)( (byte *)surf + surf->ofsXyzNormals );
+	outxyz = (tikiXyzNormal_t *)( (byte *)out + out->ofsXyzNormals );
+	frame = (tikiFrame_t *)( (byte *)pheader + pheader->ofsFrames );
+	for ( k = 0; k < surf->numFrames; k++, frame++, xyz += surf->numVerts, outxyz += numVerts ) {
+		for ( i = 0; i < numVerts; i++ ) {
+			outxyz[i] = xyz[source[i]];
+			VectorClear( normals[i] );
+		}
+
+		for ( t = 0; t < surf->numTriangles; t++ ) {
+			if ( partner[t] == -1 ) {
+				continue;
+			}
+
+			tri = &outtris[t * 3];
+			for ( j = 0; j < 3; j++ ) {
+				d1[j] = ( outxyz[tri[1]].xyz[j] - outxyz[tri[0]].xyz[j] ) * frame->scale[j];
+				d2[j] = ( outxyz[tri[2]].xyz[j] - outxyz[tri[0]].xyz[j] ) * frame->scale[j];
+			}
+			CrossProduct( d2, d1, normal );
+			for ( j = 0; j < 3; j++ ) {
+				VectorAdd( normals[tri[j]], normal, normals[tri[j]] );
+			}
+		}
+
+		for ( i = 0; i < numVerts; i++ ) {
+			if ( VectorNormalize( normals[i] ) ) {
+				outxyz[i].normal = (short)NormalToLatLong( normals[i] );
+			}
+		}
+	}
+
+	Z_Free( start );
+	Z_Free( list );
+	Z_Free( partner );
+	Z_Free( side );
+	Z_Free( stack );
+	Z_Free( flags );
+	Z_Free( vertindex );
+	Z_Free( frontindex );
+	Z_Free( backindex );
+	Z_Free( source );
+	Z_Free( normals );
+	return out;
+}
+
+static tikiHeader_t *TIKI_SplitTwoSidedTriangles( tikiHeader_t *pheader, int *size ) {
+	tikiHeader_t  *header;
+	tikiSurface_t *surf;
+	tikiSurface_t *split[TIKI_MAX_SURFACES];
+	int            splitsize[TIKI_MAX_SURFACES];
+	byte          *out;
+	int            oldsize;
+	int            newsize;
+	int            numsplit;
+	int            i;
+
+	if ( pheader->numFrames <= 0 || pheader->numSurfaces <= 0 || pheader->numSurfaces > TIKI_MAX_SURFACES || pheader->numTags > TIKI_MAX_TAGS ) {
+		return pheader;
+	}
+
+	numsplit = 0;
+	oldsize = 0;
+	newsize = 0;
+	surf = (tikiSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
+	for ( i = 0; i < pheader->numSurfaces; i++ ) {
+		split[i] = TIKI_SplitTwoSidedSurface( pheader, surf, &splitsize[i] );
+		if ( split[i] ) {
+			numsplit++;
+			newsize += splitsize[i];
+		} else {
+			newsize += surf->ofsEnd;
+		}
+		oldsize += surf->ofsEnd;
+		surf = (tikiSurface_t *)( (byte *)surf + surf->ofsEnd );
+	}
+
+	if ( !numsplit ) {
+		return pheader;
+	}
+
+	header = (tikiHeader_t *)Z_TagMalloc( *size + newsize - oldsize, TAG_TIKI );
+	memcpy( header, pheader, pheader->ofsSurfaces );
+	out = (byte *)header + pheader->ofsSurfaces;
+	surf = (tikiSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
+	for ( i = 0; i < pheader->numSurfaces; i++ ) {
+		if ( split[i] ) {
+			memcpy( out, split[i], splitsize[i] );
+			out += splitsize[i];
+			Z_Free( split[i] );
+		} else {
+			memcpy( out, surf, surf->ofsEnd );
+			out += surf->ofsEnd;
+		}
+		surf = (tikiSurface_t *)( (byte *)surf + surf->ofsEnd );
+	}
+
+	if ( *size > pheader->ofsSurfaces + oldsize ) {
+		memcpy( out, (byte *)pheader + pheader->ofsSurfaces + oldsize, *size - pheader->ofsSurfaces - oldsize );
+	}
+
+	for ( i = 0; i < header->numTags; i++ ) {
+		if ( header->ofsTags[i] > header->ofsSurfaces ) {
+			header->ofsTags[i] += newsize - oldsize;
+		}
+	}
+	if ( header->ofsFrames > header->ofsSurfaces ) {
+		header->ofsFrames += newsize - oldsize;
+	}
+	header->ofsEnd += newsize - oldsize;
+	*size += newsize - oldsize;
+
+	Z_Free( pheader );
+	return header;
+}
+
 qboolean TIKI_LoadAnimTan( tikiHeader_t *pheader, const char *path, tancache_t *cache, int size ) {
 	tikiSurface_t *surf;
 	int            i;
@@ -423,6 +824,8 @@ qboolean TIKI_LoadAnimTan( tikiHeader_t *pheader, const char *path, tancache_t *
 	if ( bigendian ) {
 		TIKI_SwapAnimTan( pheader );
 	}
+
+	pheader = TIKI_SplitTwoSidedTriangles( pheader, &size );
 
 	surf = (tikiSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
 	for ( i = 0; i < pheader->numSurfaces; i++ ) {
