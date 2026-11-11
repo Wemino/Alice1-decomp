@@ -1684,7 +1684,7 @@ qboolean ClientGameCommandManager::TempModelRealtimeEffects( ctempmodel_t *p, fl
 
 	// Do the scale animation
 	if ( ftime && p->cgd.scaleRate )
-		p->ent.scale += p->ent.scale * ( p->cgd.scaleRate * ftime );
+		p->ent.scale *= exp( p->cgd.scaleRate * ftime );
 
 	if ( p->cgd.flags & T_SCALEUPDOWN ) {
 		p->ent.scale = p->cgd.scale * sin( ( fade ) * M_PI );
@@ -3708,9 +3708,14 @@ void ClientGameCommandManager::AddTempModels( void ) {
 			// Avoid large jumps in time
 			if ( mstime > physics_rate * 2 ) {
 				mstime = physics_rate;
+				p->lastPhysicsTime = cg.time - physics_rate;
 			}
 
 			if ( ( mstime >= physics_rate ) || ( p->cgd.flags2 & T2_PHYSICS_EVERYFRAME ) ) {
+				if ( !( p->cgd.flags2 & T2_PHYSICS_EVERYFRAME ) ) {
+					mstime = physics_rate;
+				}
+
 				if ( cg.inDeadTime && p->cgd.deadtime ) {
 					ftime = 0;
 					time2 = 0;
@@ -3725,7 +3730,7 @@ void ClientGameCommandManager::AddTempModels( void ) {
 					continue;
 				}
 
-				p->lastPhysicsTime = cg.time;
+				p->lastPhysicsTime += mstime;
 			}
 		}
 
@@ -4038,7 +4043,7 @@ void ClientGameCommandManager::SpawnTempModel( int mcount, int timeAlive ) {
 		if ( ( m_spawnthing->cgd.flags & T_ANIMATEONCE ) && ( p->ent.anim > 0 ) ) {
 			p->cgd.life = cgi.Anim_Time( p->cgd.tikihandle, p->ent.anim ) * 1000.0;
 		} else if ( m_spawnthing->cgd.life < 0 ) {
-			p->cgd.life = random() * abs( m_spawnthing->cgd.life ) - m_spawnthing->cgd.minlife;
+			p->cgd.life = m_spawnthing->cgd.minlife + random() * ( abs( m_spawnthing->cgd.life ) - m_spawnthing->cgd.minlife );
 			p->cgd.minlife = m_spawnthing->cgd.minlife;
 		} else {
 			p->cgd.life = m_spawnthing->cgd.life;
@@ -4588,7 +4593,7 @@ void ClientGameCommandManager::DynamicLight( Event *ev ) {
 	m_spawnthing->dcolor[2] = ev->GetFloat( 3 );
 	m_spawnthing->cgd.lightIntensity = ev->GetFloat( 4 );
 	if ( ev->NumArgs() > 4 ) {
-		m_spawnthing->cgd.lightType |= ev->GetInteger( 5 );
+		m_spawnthing->cgd.lightType |= ev->GetInteger( 5 ) | DLightNameToNum( ev->GetString( 5 ) );
 		if ( ev->NumArgs() > 5 )
 			m_spawnthing->cgd.lightType |= DLightNameToNum( ev->GetString( 6 ) );
 	} else {
@@ -4864,15 +4869,15 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 				continue;
 			} else if ( count == 1 ) {
 				SpawnTempModel( 1 );
-				et->last_emit_time = cg.time;
+				dtime -= m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value );
+				et->last_emit_time = cg.time - dtime;
 			} else {
 				lerpfrac = 1.0f / (float)count;
 
 				lerp = 0;
 				while ( dtime > ( m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value ) ) ) {
-					et->last_emit_time = cg.time;
-
 					dtime -= m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value );
+					et->last_emit_time = cg.time - dtime;
 
 					if ( et->lerp_emitter )
 						m_spawnthing->cgd.origin = et->oldorigin + ( delta * lerp );

@@ -442,7 +442,7 @@ public:
 	str            tagname;
 	str            emittername;
 	str            animName;
-	float          dcolor[3];
+	float          dcolor[4];
 	qboolean       dlight;
 
 	// beam stuff also impact trace stuff
