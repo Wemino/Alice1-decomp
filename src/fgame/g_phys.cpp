@@ -609,6 +609,9 @@ qboolean G_Push( Entity *pusher, Vector pushermove, Vector pusheramove ) {
 			pushed_p->ent = check;
 			pushed_p->origin = check->origin;
 			pushed_p->angles = check->angles;
+			if ( check->client ) {
+				pushed_p->deltayaw = check->client->ps.delta_angles[YAW];
+			}
 			pushed_p++;
 
 			if ( pushed_p >= &pushed[MAX_GENTITIES] ) {
@@ -1194,7 +1197,7 @@ qboolean G_Physics_Pendulum( Entity *ent ) {
 	obstacle = NULL;
 
 	tr = &ent->edict->s.apos;
-	deltaTime = ( level.time - tr->trTime ) / (float)tr->trDuration;
+	deltaTime = ( level.inttime - tr->trTime ) / ( tr->trDuration * 1000.0f );
 	phase = sin( deltaTime * M_PI * 2 );
 	VectorMA( tr->trBase, phase, tr->trDelta, newangles );
 	VectorSubtract( newangles, ent->edict->currentAngles, amove );

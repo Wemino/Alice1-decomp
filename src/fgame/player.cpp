@@ -7137,7 +7137,7 @@ void Player::EvaluateTorsoAnim( Event *ev ) {
 }
 
 void Player::NextPainTime( Event *ev ) {
-	nextpaintime = level.time + ev->GetFloat( 1 );
+	nextpaintime = (int)( level.time + ev->GetFloat( 1 ) + 0.5f );
 	pain_type = MOD_NONE;
 	pain = 0;
 }

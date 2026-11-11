@@ -2067,7 +2067,7 @@ void ScriptSlave::Pendulum( Event *ev ) {
 	VectorCopy( edict->s.origin, edict->currentOrigin );
 	VectorCopy( edict->s.angles, edict->s.apos.trBase );
 	edict->s.apos.trDuration = duration;
-	edict->s.apos.trTime = edict->s.apos.trDuration * phase;
+	edict->s.apos.trTime = level.inttime + edict->s.apos.trDuration * phase * 1000;
 	edict->s.apos.trType = TR_SINE;
 	VectorCopy( amplitude, edict->s.apos.trDelta );
 	edict->s.eType = ET_MOVER;

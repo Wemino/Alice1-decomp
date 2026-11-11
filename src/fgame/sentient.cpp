@@ -1730,7 +1730,7 @@ void Sentient::AddBloodSpurt( Vector direction, Vector position, float damage ) 
 	else if ( mass >= 200 )
 		scale = mass / 200.0;
 	else
-		scale = .5 + ( mass - 50 ) / 300;
+		scale = .5 + ( mass - 50 ) / 300.0f;
 
 	// Add blood spurt
 
@@ -2586,10 +2586,12 @@ void Sentient::TryLightOnFire( int meansofdeath, Entity *attacker ) {
 			// See if we should catch the victim on fire
 
 			if ( G_Random() < chance ) {
-				if ( ( meansofdeath == MOD_FIRE ) || ( meansofdeath == MOD_FIRESWORD ) || ( meansofdeath == MOD_LAVA ) || ( meansofdeath == MOD_BLUNDERBUSS ) )
-					sprintf( fire_model, "fx_catchfire.tik" );
-				else
-					sprintf( fire_model, "fx_eyebeamfire.tik" );
+				if ( !on_fire ) {
+					if ( ( meansofdeath == MOD_FIRE ) || ( meansofdeath == MOD_FIRESWORD ) || ( meansofdeath == MOD_LAVA ) || ( meansofdeath == MOD_BLUNDERBUSS ) )
+						sprintf( fire_model, "fx_catchfire.tik" );
+					else
+						sprintf( fire_model, "fx_eyebeamfire.tik" );
+				}
 
 				if ( mass >= 200 )
 					number_of_fires_to_add = 3;
