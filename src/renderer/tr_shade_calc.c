@@ -1948,6 +1948,7 @@ void RB_SkelMesh( skelSurface_t *surf ) {
 			boneIndex = v->weights[0].boneIndex;
 			matrix = bones[ boneIndex ].matrix;
 			LocalMatrixTransformVector( v->normal, matrix, tess.normal[ baseVertex + i ] );
+			VectorNormalize( tess.normal[ baseVertex + i ] );
 			VectorScale( tempVert, tiki_scale, tess.xyz[ baseVertex + i ] );
 			tess.texCoords[ baseVertex + i ][0][0] = v->texCoords[0];
 			tess.texCoords[ baseVertex + i ][0][1] = v->texCoords[1];

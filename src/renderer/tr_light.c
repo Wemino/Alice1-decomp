@@ -30,7 +30,7 @@ R_DlightBmodel
 Determine which dynamic lights may effect this bmodel
 =============
 */
-void R_DlightBmodel( bmodel_t *bmodel ) {
+int R_DlightBmodel( bmodel_t *bmodel ) {
 	int			i, j;
 	dlight_t	*dl;
 	int			mask;
@@ -42,6 +42,10 @@ void R_DlightBmodel( bmodel_t *bmodel ) {
 	mask = 0;
 	for ( i=0 ; i<tr.refdef.num_dlights ; i++ ) {
 		dl = &tr.refdef.dlights[i];
+
+		if ( dl->type & onlylightents ) {
+			continue;
+		}
 
 		// see if the point is close enough to the bounds to matter
 		for ( j = 0 ; j < 3 ; j++ ) {
@@ -74,6 +78,8 @@ void R_DlightBmodel( bmodel_t *bmodel ) {
 			((srfTriangles_t *)surf->data)->dlightBits[ tr.smpFrame ] = mask;
 		}
 	}
+
+	return mask;
 }
 
 

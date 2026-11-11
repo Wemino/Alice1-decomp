@@ -518,6 +518,10 @@ static void ProjectDlightTexture( void ) {
 		return;
 	}
 
+	if ( tess.fogNum == GLFOG_FOGNUM ) {
+		RB_CalcAlphaFogDensities();
+	}
+
 	for ( l = 0; l < backEnd.refdef.num_dlights; l++ ) {
 		dlight_t *dl, *pdl;
 
@@ -588,6 +592,9 @@ static void ProjectDlightTexture( void ) {
 					vertdist = -vertdist;
 				}
 				modulate = ( radius - vertdist ) * ( 1.0f / 0.75f ) * scale;
+				if ( tess.fogNum == GLFOG_FOGNUM ) {
+					modulate *= 1.0f - tess.alphaFogDensities[i];
+				}
 				colors[0] = myftol( floatColor[0] * modulate );
 				colors[1] = myftol( floatColor[1] * modulate );
 				colors[2] = myftol( floatColor[2] * modulate );
