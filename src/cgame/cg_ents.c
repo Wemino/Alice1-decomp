@@ -679,7 +679,10 @@ void CG_AddCEntity( centity_t *cent ) {
 		CG_Emitter( cent );
 		break;
 	case ET_DECAL:
-		CG_Decal( cent );
+		if ( cg.time / DECAL_REPEAT_TIME != cent->miscTime / DECAL_REPEAT_TIME ) {
+			cent->miscTime = cg.time;
+			CG_Decal( cent );
+		}
 		break;
 	}
 }

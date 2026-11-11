@@ -1824,6 +1824,7 @@ qboolean ClientGameCommandManager::LerpTempModel( refEntity_t *newEnt, ctempmode
 			for ( j = 0; j < 3; j++ ) {
 				newEnt->axis[i][j] = p->lastEnt.axis[i][j] + frac * ( p->ent.axis[i][j] - p->lastEnt.axis[i][j] );
 			}
+			VectorNormalize( newEnt->axis[i] );
 		}
 	}
 
@@ -3805,11 +3806,11 @@ void ClientGameCommandManager::AddTempModels( void ) {
 		// Add to the ref
 		if ( p->cgd.flags & T_DLIGHT ) {
 			// Tempmodel is a Dynamic Light
-			cgi.R_AddLightToScene( p->cgd.origin,
+			cgi.R_AddLightToScene( newEnt.origin,
 				p->cgd.lightIntensity * scale,
-				(float)p->cgd.color[0] / 255.0f,
-				(float)p->cgd.color[1] / 255.0f,
-				(float)p->cgd.color[2] / 255.0f,
+				(float)newEnt.shaderRGBA[0] / 255.0f,
+				(float)newEnt.shaderRGBA[1] / 255.0f,
+				(float)newEnt.shaderRGBA[2] / 255.0f,
 				p->cgd.lightType );
 		} else if ( p->ent.reType == RT_SPRITE )
 			cgi.R_AddRefSpriteToScene( &newEnt ); // Sprite
@@ -4591,6 +4592,9 @@ void ClientGameCommandManager::DynamicLight( Event *ev ) {
 	m_spawnthing->dcolor[0] = ev->GetFloat( 1 );
 	m_spawnthing->dcolor[1] = ev->GetFloat( 2 );
 	m_spawnthing->dcolor[2] = ev->GetFloat( 3 );
+	m_spawnthing->cgd.color[0] = ev->GetFloat( 1 ) * 255;
+	m_spawnthing->cgd.color[1] = ev->GetFloat( 2 ) * 255;
+	m_spawnthing->cgd.color[2] = ev->GetFloat( 3 ) * 255;
 	m_spawnthing->cgd.lightIntensity = ev->GetFloat( 4 );
 	if ( ev->NumArgs() > 4 ) {
 		m_spawnthing->cgd.lightType |= ev->GetInteger( 5 ) | DLightNameToNum( ev->GetString( 5 ) );
@@ -4856,6 +4860,7 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 
 			if ( !count && !et->lerp_emitter ) {
 				count = 1;
+				dtime = m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value );
 			}
 
 			// This is kind of a nasty bit of code.  If the count is 1, just spawn

@@ -111,6 +111,7 @@ typedef struct centity_s {
 
 #define	MAX_VERTS_ON_POLY	10
 #define	MAX_MARK_POLYS		128
+#define	DECAL_REPEAT_TIME	10
 
 typedef struct markPoly_s {
 	struct markPoly_s *prevMark, *nextMark;
