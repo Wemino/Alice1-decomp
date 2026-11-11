@@ -441,39 +441,6 @@ static qboolean TIKI_TrianglesBackToBack( const int *a, const int *b ) {
 	return qfalse;
 }
 
-static qboolean TIKI_TriangleAscending( const int *tri ) {
-	if ( tri[0] < tri[1] && tri[0] < tri[2] ) {
-		return (qboolean)( tri[1] < tri[2] );
-	}
-	if ( tri[1] < tri[2] ) {
-		return (qboolean)( tri[2] < tri[0] );
-	}
-	return (qboolean)( tri[0] < tri[1] );
-}
-
-static void TIKI_SortTriangle( const int *tri, int *sorted ) {
-	int t;
-
-	sorted[0] = tri[0];
-	sorted[1] = tri[1];
-	sorted[2] = tri[2];
-	if ( sorted[0] > sorted[1] ) {
-		t = sorted[0];
-		sorted[0] = sorted[1];
-		sorted[1] = t;
-	}
-	if ( sorted[1] > sorted[2] ) {
-		t = sorted[1];
-		sorted[1] = sorted[2];
-		sorted[2] = t;
-	}
-	if ( sorted[0] > sorted[1] ) {
-		t = sorted[0];
-		sorted[0] = sorted[1];
-		sorted[1] = t;
-	}
-}
-
 static tikiSurface_t *TIKI_SplitTwoSidedSurface( tikiHeader_t *pheader, tikiSurface_t *surf, int *size ) {
 	tikiSurface_t   *out;
 	tikiFrame_t     *frame;
@@ -498,8 +465,6 @@ static tikiSurface_t *TIKI_SplitTwoSidedSurface( tikiHeader_t *pheader, tikiSurf
 	int             *frontindex;
 	int             *backindex;
 	int             *source;
-	int              sorted[3];
-	int              best[3];
 	int              numstack;
 	int              numpairs;
 	int              numVerts;
@@ -567,28 +532,9 @@ static tikiSurface_t *TIKI_SplitTwoSidedSurface( tikiHeader_t *pheader, tikiSurf
 		return NULL;
 	}
 
-	while ( 1 ) {
-		k = -1;
-		for ( t = 0; t < surf->numTriangles; t++ ) {
-			if ( partner[t] == -1 || side[t] != -1 ) {
-				continue;
-			}
-
-			TIKI_SortTriangle( &tris[t * 3], sorted );
-			if ( k == -1 || sorted[0] < best[0] || ( sorted[0] == best[0] && ( sorted[1] < best[1] || ( sorted[1] == best[1] && sorted[2] < best[2] ) ) ) ) {
-				k = t;
-				best[0] = sorted[0];
-				best[1] = sorted[1];
-				best[2] = sorted[2];
-			}
-		}
-
-		if ( k == -1 ) {
-			break;
-		}
-
-		if ( !TIKI_TriangleAscending( &tris[k * 3] ) ) {
-			k = partner[k];
+	for ( k = 0; k < surf->numTriangles; k++ ) {
+		if ( partner[k] == -1 || side[k] != -1 ) {
+			continue;
 		}
 
 		side[k] = 0;
