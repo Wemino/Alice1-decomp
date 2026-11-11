@@ -1331,8 +1331,7 @@ void R_AddSpriteSurf( void *surface, shader_t *shader, float zDistance ) {
 	if ( zDistance > 268435456.0f ) {
 		zDistance = 268435456.0f;
 	}
-	tr.refdef.spriteSurfs[index].sort = (shader->sortedIndex << QSORT_SHADERNUM_SHIFT)
-		| (int)( 268435456.0 - zDistance );
+	tr.refdef.spriteSurfs[index].sort = (int)( 268435456.0 - zDistance );
 	tr.refdef.spriteSurfs[index].surface = surface;
 	tr.refdef.numSpriteSurfs++;
 }

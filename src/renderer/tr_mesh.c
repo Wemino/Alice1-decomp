@@ -959,7 +959,13 @@ void R_AddSkelSurfaces_V2( trRefEntity_t *ent, model_t *model, dtiki_t *tiki, qb
 		}
 		oldFrame = R_ValidateSkelFrame_V2( model, tiki, &ent->e.oldanim, &ent->e.oldframe );
 		if ( R_CullSkelModel_V2( tiki, &ent->e, newFrame, oldFrame ) == CULL_OUT ) {
-			return;
+			if ( ent->e.crossblend_lerp < 0.0f ) {
+				return;
+			}
+			crossblend_frame = R_ValidateSkelFrame_V2( model, tiki, &ent->e.crossblend_anim, &ent->e.crossblend_frame );
+			if ( !crossblend_frame || R_CullSkelModel_V2( tiki, &ent->e, newFrame, crossblend_frame ) == CULL_OUT ) {
+				return;
+			}
 		}
 		radius = newFrame->radius * tiki_scale;
 		ent->e.of = (float *)oldFrame;
@@ -1360,7 +1366,13 @@ void R_AddSkelSurfaces( trRefEntity_t *ent, model_t *model, dtiki_t *tiki, qbool
 		}
 		oldFrame = R_ValidateSkelFrame( model, tiki, &ent->e.oldanim, &ent->e.oldframe );
 		if ( R_CullSkelModel( tiki, &ent->e, newFrame, oldFrame ) == CULL_OUT ) {
-			return;
+			if ( ent->e.crossblend_lerp < 0.0f ) {
+				return;
+			}
+			crossblend_frame = R_ValidateSkelFrame( model, tiki, &ent->e.crossblend_anim, &ent->e.crossblend_frame );
+			if ( !crossblend_frame || R_CullSkelModel( tiki, &ent->e, newFrame, crossblend_frame ) == CULL_OUT ) {
+				return;
+			}
 		}
 		radius = newFrame->radius * tiki_scale;
 		ent->e.of = (float *)oldFrame;

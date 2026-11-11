@@ -386,14 +386,12 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 
 			if ( parent ) {
 				VectorSubtract( parent->centroid, origin, delta );
-				dist = DotProduct( delta, delta );
-				dist -= parent->radius * parent->radius;
+				dist = VectorLength( delta ) - parent->radius;
 			} else {
 				VectorSubtract( ent->centroid, origin, delta );
-				dist = DotProduct( delta, delta );
-				dist -= ent->radius * ent->radius;
+				dist = VectorLength( delta ) - ent->radius;
 			}
-			if ( dist > sv.farplane ) {
+			if ( dist > 0 && dist * dist > sv.farplane ) {
 				continue;
 			}
 		}
