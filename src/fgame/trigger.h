@@ -244,17 +244,8 @@ inline void TriggerPlaySound::Archive( Archiver &arc ) {
 	arc.ArchiveFloat( &volume );
 	arc.ArchiveInteger( &channel );
 	arc.ArchiveBoolean( &ambient );
-	if ( arc.Loading() ) {
-		//
-		// see if its a toggle sound, if it is, lets start its sound again
-		//
-		if ( spawnflags & TOGGLESOUND ) {
-			//
-			// invert state so that final state will be right
-			//
-			state = !state;
-			PostEvent( EV_Trigger_Effect, EV_POSTSPAWN );
-		}
+	if ( arc.Loading() && ( spawnflags & TOGGLESOUND ) && ambient ) {
+		state = ( edict->s.loopSound != 0 );
 	}
 }
 

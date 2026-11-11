@@ -376,6 +376,8 @@ void Trigger::TriggerStuff( Event *ev ) {
 			ClassDef *cls;
 			str       dialog;
 
+			trigger_time = level.time + 1;
+
 			cls = FindClass( key.c_str(), &setModel );
 			if ( cls && checkInheritance( "Item", cls->classname ) ) {
 				item = (Item *)cls->newInstance();

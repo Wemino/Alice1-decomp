@@ -1094,6 +1094,7 @@ void CThread::StuffCommand( Event *ev ) {
 	}
 
 	if ( command.length() ) {
+		command += "\n";
 		gi.SendConsoleCommand( command.c_str() );
 	}
 }
