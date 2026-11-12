@@ -28,10 +28,11 @@ static void CG_CalcVrect( void ) {
 		}
 	}
 	cg.refdef.width = cgs.glconfig.vidWidth * size / 100;
-	cg.refdef.width &= ~1;
-
 	cg.refdef.height = cgs.glconfig.vidHeight * size / 100;
-	cg.refdef.height &= ~1;
+	if ( size < 100 ) {
+		cg.refdef.width &= ~1;
+		cg.refdef.height &= ~1;
+	}
 
 	cg.refdef.x = ( cgs.glconfig.vidWidth - cg.refdef.width ) / 2;
 	cg.refdef.y = ( cgs.glconfig.vidHeight - cg.refdef.height ) / 2;

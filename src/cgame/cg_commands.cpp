@@ -4040,6 +4040,9 @@ void ClientGameCommandManager::SpawnTempModel( int mcount, int timeAlive ) {
 		else
 			p->aliveTime = 0;
 
+		if ( p->cgd.scaleRate && p->aliveTime )
+			p->ent.scale *= exp( p->cgd.scaleRate * p->aliveTime * 0.001 );
+
 		// If animateonce is set, set the life = to the length of the anim
 		if ( ( m_spawnthing->cgd.flags & T_ANIMATEONCE ) && ( p->ent.anim > 0 ) ) {
 			p->cgd.life = cgi.Anim_Time( p->cgd.tikihandle, p->ent.anim ) * 1000.0;

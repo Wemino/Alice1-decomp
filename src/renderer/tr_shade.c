@@ -993,6 +993,7 @@ static void ComputeFog( void ) {
 */
 static void RB_IterateStagesGeneric( shaderCommands_t *input ) {
 	int stage;
+	unsigned long stateBits;
 
 	for ( stage = 0; stage < MAX_SHADER_STAGES; stage++ ) {
 		shaderStage_t *pStage = tess.xstages[stage];
@@ -1039,7 +1040,13 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input ) {
 			} else
 				R_BindAnimatedImage( &pStage->bundle[0] );
 
-			GL_State( pStage->stateBits | ( backEnd.projection2D ? GLS_DEPTHTEST_DISABLE : 0 ) );
+			stateBits = pStage->stateBits;
+			if ( input->numPasses == 1 && pStage->alphaGen == AGEN_ENTITY && ( stateBits & GLS_ATEST_BITS ) == GLS_ATEST_GT_0 &&
+				backEnd.currentEntity && backEnd.currentEntity->e.shaderRGBA[3] < 0x80 ) {
+				stateBits &= ~GLS_DEPTHMASK_TRUE;
+			}
+
+			GL_State( stateBits | ( backEnd.projection2D ? GLS_DEPTHTEST_DISABLE : 0 ) );
 
 			//
 			// draw
