@@ -2600,10 +2600,10 @@ void Sentient::TryLightOnFire( int meansofdeath, Entity *attacker ) {
 				else
 					number_of_fires_to_add = 1;
 
-				if ( mass > 200 )
-					scale = 1.25;
-				else if ( mass >= 300 )
+				if ( mass >= 300 )
 					scale = 1.75;
+				else if ( mass > 200 )
+					scale = 1.25;
 				else
 					scale = 1;
 
@@ -2711,11 +2711,7 @@ void Sentient::StopOnFire( Event *ev ) {
 
 void Sentient::Loaded( void ) {
 	Entity *ent;
-	int     i;
-
-	if ( !on_fire ) {
-		return;
-	}
+	int     i, j;
 
 	for ( i = 0; i < MAX_MODEL_CHILDREN; i++ ) {
 		if ( children[i] == ENTITYNUM_NONE ) {
@@ -2723,9 +2719,20 @@ void Sentient::Loaded( void ) {
 		}
 
 		ent = G_GetEntity( children[i] );
-		if ( ent && ( ent->model == "models/fx_eyebeamfire.tik" ) ) {
+		if ( !ent || ( ( ent->model != "models/fx_eyebeamfire.tik" ) && ( ent->model != "models/fx_catchfire.tik" ) ) ) {
+			continue;
+		}
+
+		for ( j = 0; j < 3; j++ ) {
+			if ( ent->edict->s.tag_num == on_fire_tagnums[j] ) {
+				break;
+			}
+		}
+
+		if ( !on_fire || ( j == 3 ) ) {
+			ent->PostEvent( EV_Remove, 0 );
+		} else if ( ent->model == "models/fx_eyebeamfire.tik" ) {
 			strcpy( fire_model, "fx_eyebeamfire.tik" );
-			break;
 		}
 	}
 }

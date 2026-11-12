@@ -3234,6 +3234,10 @@ CLASS_DECLARATION( Behavior, GetCloseToEnemy, NULL ) {
 	{ &EV_Behavior_Args, &GetCloseToEnemy::SetArgs },
 	{ NULL, NULL }
 };
+GetCloseToEnemy::GetCloseToEnemy() {
+	forever = qtrue;
+}
+
 void GetCloseToEnemy::SetArgs( Event *ev ) {
 	anim = ev->GetString( 1 );
 
@@ -3819,6 +3823,7 @@ void ThrowEntity::End( Actor &self ) {
 
 
 CLASS_DECLARATION( Behavior, BurrowAttack, NULL ) {
+	{ &EV_Behavior_Args, &BurrowAttack::SetArgs },
 	{ NULL, NULL }
 };
 void BurrowAttack::SetArgs( Event *ev ) {

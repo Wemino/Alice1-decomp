@@ -1275,6 +1275,7 @@ private:
 	float    next_think_time;
 
 public:
+	GetCloseToEnemy();
 	CLASS_PROTOTYPE( GetCloseToEnemy );
 
 	virtual void End( Actor &self );
