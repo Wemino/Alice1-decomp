@@ -856,6 +856,7 @@ ScriptSlave::ScriptSlave() {
 	NewPos = localorigin;
 	traveltime = 0;
 	commandswaiting = qfalse;
+	moving = qfalse;
 	movethread = NULL;
 	touchthread = NULL;
 	blockthread = NULL;

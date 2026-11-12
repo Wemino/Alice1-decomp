@@ -2406,6 +2406,8 @@ void Entity::FadeNoRemove( Event *ev ) {
 	float target;
 	float myalpha;
 
+	CancelEventsOfType( EV_FadeIn );
+
 	if ( ev->NumArgs() > 1 ) {
 		target = ev->GetFloat( 2 );
 	} else {
@@ -2496,6 +2498,8 @@ void Entity::Fade( Event *ev ) {
 	float rate;
 	float target;
 	float myalpha;
+
+	CancelEventsOfType( EV_FadeIn );
 
 	if ( ev->NumArgs() > 1 ) {
 		target = ev->GetFloat( 2 );

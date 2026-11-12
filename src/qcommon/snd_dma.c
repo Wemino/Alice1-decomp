@@ -346,8 +346,15 @@ S_StopAllSounds
 ==================
 */
 void S_StopAllSounds( qboolean stopMusic ) {
+	int i;
+
 	if ( !s_soundStarted ) {
 		return;
+	}
+
+	for ( i = 0; i < MAX_GENTITIES; i++ ) {
+		s_entities[i].update_time = 0;
+		s_entities[i].use_listener = qfalse;
 	}
 
 	if ( S_real_StopAllSounds ) {
