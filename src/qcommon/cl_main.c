@@ -2413,6 +2413,13 @@ void CL_Frame ( int msec ) {
 	// see if we need to update any userinfo
 	CL_CheckUserinfo();
 
+	if ( m_invert_pitch->modified ) {
+		m_invert_pitch->modified = qfalse;
+		if ( ( m_pitch->value < 0 ) != ( m_invert_pitch->integer != 0 ) ) {
+			Cvar_SetValue( "m_pitch", -m_pitch->value );
+		}
+	}
+
 	CL_CheckTimeout();
 
 	// send intentions now

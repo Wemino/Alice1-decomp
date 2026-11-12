@@ -997,7 +997,7 @@ List
 	fontjustify		center top
 
 	linkcvar		"s_milesdriver"
-	additem			miles
+	additem			software miles
 	additem			dolby
 	additem			a3d
 	additem			a3d2
