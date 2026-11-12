@@ -71,9 +71,12 @@ beam_t::beam_t() {
 beam_t cl_beams[MAX_BEAMS];
 
 static int seed = 100;
+static int beamtime;
+static int beamseed;
 
 #define MAX_BEAM_BACKUP   6
 #define MAX_BEAM_SEGMENTS 32
+#define BEAM_UPDATE_TIME  33
 
 typedef struct beamSegment_t {
 	polyVert_t points[4];
@@ -580,11 +583,11 @@ void CG_BuildRendererBeam( Vector start, Vector end, float angleVar, int numSubd
 		if ( i != numSubdivisions ) {
 			if ( flags & BEAM_WAVE_EFFECT ) {
 				float phase = p2.x + p2.y;
-				p2.z += sin( phase + cg.time ) * angleVar;
+				p2.z += sin( phase + beamtime ) * angleVar;
 			} else if ( flags & BEAM_USE_NOISE ) {
-				p2.x += cgi.R_Noise( p2.x, p2.y, p2.z, cg.time ) * angleVar;
-				p2.y += cgi.R_Noise( p2.x, p2.y, p2.z, cg.time ) * angleVar;
-				p2.z += cgi.R_Noise( p2.x, p2.y, p2.z, cg.time ) * angleVar;
+				p2.x += cgi.R_Noise( p2.x, p2.y, p2.z, beamtime ) * angleVar;
+				p2.y += cgi.R_Noise( p2.x, p2.y, p2.z, beamtime ) * angleVar;
+				p2.z += cgi.R_Noise( p2.x, p2.y, p2.z, beamtime ) * angleVar;
 			} else {
 				p2.x += Q_crandom( &seed ) * angleVar;
 				p2.y += Q_crandom( &seed ) * angleVar;
@@ -777,6 +780,11 @@ void CG_AddBeams( void ) {
 	byte    color[4];
 	float   fade;
 
+	if ( beamtime != cg.time - cg.time % BEAM_UPDATE_TIME ) {
+		beamtime = cg.time - cg.time % BEAM_UPDATE_TIME;
+		beamseed = rand();
+	}
+
 	for ( i = 0, b = cl_beams; i < MAX_BEAMS; i++, b++ ) {
 		// If no model is set or the endtime < current time remove the whole beam entity
 		if ( !b->hModel || b->endtime < cg.time ) {
@@ -817,6 +825,10 @@ void CG_AddBeams( void ) {
 		}
 
 		b->update_time = cg.time + b->delay;
+
+		if ( !( b->flags & BEAM_PERSIST_EFFECT ) ) {
+			seed = beamseed + b->entity;
+		}
 
 		if ( !b->active )
 			continue;

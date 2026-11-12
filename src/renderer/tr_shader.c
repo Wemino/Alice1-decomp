@@ -2539,7 +2539,8 @@ static shader_t *FinishShader( void ) {
 					pStage->adjustColorsForFog = ACFF_MODULATE_RGB;
 				}
 				// strict blend
-				else if ( ( blendSrcBits == GLS_SRCBLEND_SRC_ALPHA ) && ( blendDstBits == GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA || blendDstBits == GLS_DSTBLEND_ONE ) )
+				else if ( ( blendSrcBits == GLS_SRCBLEND_SRC_ALPHA ) && ( blendDstBits == GLS_DSTBLEND_ONE_MINUS_SRC_ALPHA || blendDstBits == GLS_DSTBLEND_ONE ) &&
+					!( ( pStage->stateBits & GLS_DEPTHMASK_TRUE ) && ( pStage->stateBits & ( GLS_ATEST_GE_80 | GLS_ATEST_REF_BITS ) ) ) )
 				{
 					pStage->adjustColorsForFog = ACFF_MODULATE_ALPHA;
 				}
@@ -2618,6 +2619,9 @@ static shader_t *FinishShader( void ) {
 		depthBits = 0;
 		if ( stage > 0 ) {
 			depthBits = unfoggedStages[stage - 1].stateBits & ( GLS_DEPTHMASK_TRUE | GLS_DEPTHTEST_DISABLE | GLS_DEPTHFUNC_EQUAL );
+			if ( ( unfoggedStages[0].stateBits & GLS_DEPTHMASK_TRUE ) && ( unfoggedStages[0].stateBits & ( GLS_ATEST_GE_80 | GLS_ATEST_REF_BITS ) ) ) {
+				depthBits |= GLS_DEPTHFUNC_EQUAL;
+			}
 		}
 
 		if ( !foggedStages[stage].fogStageInitialized ) {
@@ -2715,7 +2719,7 @@ static shader_t *FinishShader( void ) {
 
 	shader.useGLFog = r_toggle->integer != 0;
 	if ( shader.numUnfoggedPasses == 1 && unfoggedStages[0].rgbGen == CGEN_LIGHTING_DIFFUSE &&
-		unfoggedStages[0].alphaGen == AGEN_IDENTITY ) {
+		( unfoggedStages[0].alphaGen == AGEN_IDENTITY || unfoggedStages[0].alphaGen == AGEN_ENTITY ) ) {
 		shader.useGLFog = qtrue;
 	}
 
