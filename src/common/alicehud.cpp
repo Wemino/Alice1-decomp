@@ -142,7 +142,7 @@ void HUD_ItemFoldout::Draw( void ) {
 		if ( m_foldTime > 0 ) {
 			frac = shared->timeLeft / m_maxValue;
 			m_animFrame = max( 0, frac * 35.0 + 15.0 ) + 50.0;
-			if ( frac == 0 ) {
+			if ( shared->timeLeft <= 0 ) {
 				m_foldState = 0;
 				return;
 			}

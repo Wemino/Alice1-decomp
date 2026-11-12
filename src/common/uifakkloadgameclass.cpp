@@ -285,7 +285,7 @@ str FAKKLoadGameItem::getListItemString( int index ) {
 		break;
 
 	case 2:
-		t = atol( m_strings[2].c_str() );
+		t = (unsigned int)atol( m_strings[2].c_str() );
 		oldlocale = setlocale( LC_TIME, NULL );
 		Com_Printf( "DEFAULT TIME LOCALE: %s \n", oldlocale );
 		switch ( g_eLanguage ) {

@@ -2139,7 +2139,7 @@ void Entity::Damage( Entity *inflictor, Entity *attacker, float damage, Vector p
 			damage *= 0.55;
 		}
 
-		if ( ( (Sentient *)attacker )->GetPowerupType() & POWERUP_RAGEBOX ) {
+		if ( ( attacker != this ) && ( ( (Sentient *)attacker )->GetPowerupType() & POWERUP_RAGEBOX ) ) {
 			weapon = ( (Sentient *)attacker )->GetActiveWeapon( WEAPON_RIGHT );
 			if ( weapon && !strcmp( weapon->GetName(), "Knife" ) ) {
 				damage *= 4;
