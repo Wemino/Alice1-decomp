@@ -1683,7 +1683,7 @@ qboolean ClientGameCommandManager::TempModelRealtimeEffects( ctempmodel_t *p, fl
 	dtime *= 0.001;
 
 	// Do the scale animation
-	if ( ftime && p->cgd.scaleRate )
+	if ( ftime && p->cgd.scaleRate && p->addedOnce )
 		p->ent.scale *= exp( p->cgd.scaleRate * ftime );
 
 	if ( p->cgd.flags & T_SCALEUPDOWN ) {

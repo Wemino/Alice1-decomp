@@ -2534,7 +2534,7 @@ static shader_t *FinishShader( void ) {
 
 			if ( !fogOnly ) {
 				// modulate, additive
-				if ( ( ( blendSrcBits == GLS_SRCBLEND_ONE ) && ( blendDstBits == GLS_DSTBLEND_ONE ) ) ||
+				if ( ( ( blendSrcBits != GLS_SRCBLEND_ZERO ) && ( blendSrcBits != GLS_SRCBLEND_SRC_ALPHA ) && ( blendDstBits == GLS_DSTBLEND_ONE ) ) ||
 					( ( blendSrcBits == GLS_SRCBLEND_ZERO ) && ( blendDstBits == GLS_DSTBLEND_ONE_MINUS_SRC_COLOR ) ) ) {
 					pStage->adjustColorsForFog = ACFF_MODULATE_RGB;
 				}
@@ -2692,12 +2692,12 @@ static shader_t *FinishShader( void ) {
 	if ( !fogOnly ) {
 		if ( foggedStages[0].rgbGen == CGEN_FOG_EXT ) {
 			shader.numFogPasses--;
-		} else if ( ( foggedStages[0].stateBits & ( GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS ) ) && foggedStages[0].adjustColorsForFog ) {
+		} else if ( ( foggedStages[0].stateBits & ( GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS ) ) && ( foggedStages[0].adjustColorsForFog || shader.sort == SS_DECAL ) ) {
 			shader.numFogPasses--;
 		}
 		if ( alphaFoggedStages[0].rgbGen == CGEN_FOG_EXT ) {
 			shader.numNoGlFogPasses--;
-		} else if ( ( alphaFoggedStages[0].stateBits & ( GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS ) ) && alphaFoggedStages[0].adjustColorsForFog ) {
+		} else if ( ( alphaFoggedStages[0].stateBits & ( GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS ) ) && ( alphaFoggedStages[0].adjustColorsForFog || shader.sort == SS_DECAL ) ) {
 			shader.numNoGlFogPasses--;
 		}
 	}
