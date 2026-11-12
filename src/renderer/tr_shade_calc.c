@@ -628,11 +628,16 @@ void RB_CalcColorFromEntity( unsigned char *dstColors )
 	int	i;
 	int *pColors = ( int * ) dstColors;
 	int c;
+	byte	color[4];
 
 	if ( !backEnd.currentEntity )
 		return;
 
-	c = * ( int * ) backEnd.currentEntity->e.shaderRGBA * tr.identityLight;
+	color[0] = backEnd.currentEntity->e.shaderRGBA[0] * tr.identityLight;
+	color[1] = backEnd.currentEntity->e.shaderRGBA[1] * tr.identityLight;
+	color[2] = backEnd.currentEntity->e.shaderRGBA[2] * tr.identityLight;
+	color[3] = backEnd.currentEntity->e.shaderRGBA[3];
+	c = * ( int * ) color;
 
 	for ( i = 0; i < tess.numVertexes; i++, pColors++ )
 	{

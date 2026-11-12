@@ -766,7 +766,7 @@ void RB_RenderDrawSurfList( drawSurf_t *drawSurfs, int numDrawSurfs ) {
 
 void RB_RenderSpriteSurfList( drawSurf_t *drawSurfs, int numDrawSurfs ) {
 	shader_t		*shader, *oldShader;
-	int				fogNum;
+	int				fogNum, oldFogNum;
 	int				i;
 	drawSurf_t		*drawSurf;
 	float			originalTime;
@@ -777,6 +777,7 @@ void RB_RenderSpriteSurfList( drawSurf_t *drawSurfs, int numDrawSurfs ) {
 	// draw everything
 	backEnd.currentEntity = &tr.worldEntity;
 	oldShader = NULL;
+	oldFogNum = -1;
 
 	backEnd.pc.c_surfaces += numDrawSurfs;
 
@@ -786,12 +787,13 @@ void RB_RenderSpriteSurfList( drawSurf_t *drawSurfs, int numDrawSurfs ) {
 		shader = tr.sortedShaders[ ( ( refSprite_t * )drawSurf->surface )->shaderNum ];
 		fogNum = ( ( refSprite_t * )drawSurf->surface )->fogNum;
 
-		if ( ( shader != oldShader || ( shader->flags & SHADER_ANIMMAP ) ) && !shader->entityMergable ) {
+		if ( ( shader != oldShader || fogNum != oldFogNum || ( shader->flags & SHADER_ANIMMAP ) ) && !shader->entityMergable ) {
 			if (oldShader != NULL) {
 				RB_EndSurface();
 			}
 			RB_BeginSurface( shader, fogNum );
 			oldShader = shader;
+			oldFogNum = fogNum;
 		}
 
 		backEnd.refdef.floatTime = originalTime;

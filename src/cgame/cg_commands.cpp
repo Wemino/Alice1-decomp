@@ -4879,7 +4879,7 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 			} else {
 				lerpfrac = 1.0f / (float)count;
 
-				lerp = 0;
+				lerp = lerpfrac;
 				while ( dtime > ( m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value ) ) ) {
 					dtime -= m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value );
 					et->last_emit_time = cg.time - dtime;
