@@ -1327,9 +1327,6 @@ CheckBox
 	checked_shader		"ui/control/checkbox_checked"
 	unchecked_shader	"ui/control/checkbox_unchecked"
 
-	checked_command		"set m_pitch -0.022"
-	unchecked_command	"set m_pitch 0.022"
-
 	highlighttextwidget "InvertMouseTxt"
 	ordernumber		26
 

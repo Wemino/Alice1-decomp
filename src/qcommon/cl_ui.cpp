@@ -962,6 +962,9 @@ void UI_HideMouse_f( void ) {
 
 void UI_ToggleConsole_f( void ) {
 	if ( !ui_console->integer && fakk_console ) {
+		if ( fakk_console->IsThisOrChildActive() ) {
+			UI_CloseConsole();
+		}
 		delete fakk_console;
 		fakk_console = NULL;
 	} else if ( ui_console->integer && !fakk_console ) {
@@ -1426,6 +1429,13 @@ void UI_Update( void ) {
 	}
 
 	uWinMan.ServiceEvents();
+	if ( ui_console->modified ) {
+		ui_console->modified = qfalse;
+		if ( ui_console->integer || !developer->integer ) {
+			UI_ToggleConsole_f();
+		}
+	}
+
 	if ( cls.takingScreenshot && ( cls.state == CA_ACTIVE ) ) {
 		view3d->setShow( true );
 		view3d->Display( uWinMan.getFrame(), 1 );
