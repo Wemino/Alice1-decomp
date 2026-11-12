@@ -361,6 +361,25 @@ static void CG_InterpolateView( void ) {
 		VectorMA( cg.currentViewAngles, scale, delta_angles, cg.refdefViewAngles );
 		VectorMA( cg.currentViewPos, scale, delta_position, cg.refdef.vieworg );
 
+		if ( cg.renderingThirdPerson && !cg.lerpCameraTime && !( cg.predicted_player_state.camera_flags & CF_CAMERA_BULLETCAM ) &&
+			( cg.snap->ps.pm_type != PM_NOCLIP ) ) {
+			trace_t trace;
+			vec3_t  min, max;
+			int     mask;
+
+			if ( CG_PointContents( cg.playerHeadPos, -1 ) & MASK_WATER )
+				mask = MASK_CAMERASOLID & ~( CONTENTS_WATER | CONTENTS_SLIME );
+			else
+				mask = MASK_CAMERASOLID;
+
+			VectorSet( min, -5, -5, -5 );
+			VectorSet( max, 5, 5, 5 );
+			CG_Trace( &trace, cg.playerHeadPos, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES, "ThirdPersonLerpTrace" );
+			if ( !trace.allsolid ) {
+				VectorCopy( trace.endpos, cg.refdef.vieworg );
+			}
+		}
+
 #if 0
       // if we are in the normal 3rd person camera make sure we are looking at the player
       if ( !cg.lerpCameraTime )
