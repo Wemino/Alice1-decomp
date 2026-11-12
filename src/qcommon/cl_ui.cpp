@@ -961,7 +961,7 @@ void UI_HideMouse_f( void ) {
 }
 
 void UI_ToggleConsole_f( void ) {
-	if ( !ui_console->integer && fakk_console ) {
+	if ( !ui_console->integer && fakk_console && !developer->integer ) {
 		if ( fakk_console->IsThisOrChildActive() ) {
 			UI_CloseConsole();
 		}
@@ -1431,9 +1431,7 @@ void UI_Update( void ) {
 	uWinMan.ServiceEvents();
 	if ( ui_console->modified ) {
 		ui_console->modified = qfalse;
-		if ( ui_console->integer || !developer->integer ) {
-			UI_ToggleConsole_f();
-		}
+		UI_ToggleConsole_f();
 	}
 
 	if ( cls.takingScreenshot && ( cls.state == CA_ACTIVE ) ) {

@@ -1022,9 +1022,6 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 			startTime = Sys_Milliseconds();
 
-			// make sure mouse and joystick are only called once a frame
-			IN_Frame();
-
 			// run the game
 			Com_Frame();
 

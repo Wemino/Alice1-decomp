@@ -1429,6 +1429,7 @@ void Com_Frame( void ) {
 			Sys_Sleep( 1 );
 		}
 	} while ( msec < minMsec );
+	IN_Frame();
 	Cbuf_Execute ( 0 );
 
 	lastTime = com_frameTime;

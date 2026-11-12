@@ -721,6 +721,7 @@ void Sys_DebugPrint( const char *msg );
 int Sys_Milliseconds( void );
 
 void Sys_Sleep( int msec );
+void IN_Frame( void );
 
 int Sys_GetProcessorId( void );
 
