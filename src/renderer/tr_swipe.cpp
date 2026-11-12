@@ -1,8 +1,9 @@
 #include "tr_local.h"
 
-#define MAX_SWIPES			32
+#define MAX_SWIPES			64
 
 static rendswipe_t swipes[MAX_SWIPES];
+static rendswipe_t *currentswipe;
 static int         lastswipeframe;
 static int         numswipes;
 
@@ -14,10 +15,12 @@ void RE_SwipeBegin( float thistime, float life, qhandle_t shader ) {
 	}
 
 	if ( numswipes >= MAX_SWIPES ) {
+		currentswipe = NULL;
 		return;
 	}
 
 	swipe = &swipes[numswipes++];
+	currentswipe = swipe;
 	swipe->surfaceType = SF_SWIPE;
 	swipe->life = life;
 	swipe->thistime = thistime;
@@ -36,8 +39,8 @@ void RE_SwipePoint( vec3_t point1, vec3_t point2, float time ) {
 	rendswipe_t   *swipe;
 	rswipepoint_t *point;
 
-	swipe = &swipes[numswipes - 1];
-	if ( swipe->numpoints >= MAX_SWIPE_POINTS ) {
+	swipe = currentswipe;
+	if ( !swipe || swipe->numpoints >= MAX_SWIPE_POINTS ) {
 		return;
 	}
 

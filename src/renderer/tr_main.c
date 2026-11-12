@@ -1530,6 +1530,7 @@ void R_AddEntitySurfaces (void) {
 void R_AddSpriteSurfaces( void ) {
 	refSprite_t	*sprite;
 	vec3_t		delta;
+	float		radius;
 
 	if ( !r_drawsprites->integer ) {
 		return;
@@ -1566,6 +1567,11 @@ void R_AddSpriteSurfaces( void ) {
 
 		tr.currentModel = R_GetModelByHandle( sprite->hModel );
 		if ( !tr.currentModel || !tr.currentModel->sprite ) {
+			continue;
+		}
+
+		radius = ( tr.currentModel->sprite->origin_x + tr.currentModel->sprite->origin_y ) * tr.currentModel->sprite->scale * sprite->scale;
+		if ( R_CullPointAndRadius( sprite->origin, radius ) == CULL_OUT ) {
 			continue;
 		}
 

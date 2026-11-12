@@ -121,6 +121,9 @@ int CM_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projecti
 
 	returnedPoints = 0;
 	numFragments = re.MarkFragments( numPoints, points, projection, maxPoints, pointBuffer, maxFragments, fragmentBuffer );
+	if ( numFragments == maxFragments ) {
+		return numFragments;
+	}
 	if ( numFragments ) {
 		returnedPoints = fragmentBuffer[ numFragments - 1 ].firstPoint + fragmentBuffer[ numFragments - 1 ].numPoints;
 	}
