@@ -2618,8 +2618,9 @@ void Entity::QuakeAdjust( Event *ev ) {
 	level.earthquake_magnitude -= ev->GetFloat( 1 );
 	if ( level.earthquake_magnitude <= 0.1f ) {
 		level.earthquake_magnitude = 0;
+	} else if ( level.earthquake > level.time ) {
+		PostEvent( *ev, 0.1f );
 	}
-	PostEvent( ev, 0.1f );
 }
 
 void Entity::Ghost( Event *ev ) {

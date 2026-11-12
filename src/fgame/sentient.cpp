@@ -3162,8 +3162,10 @@ int Sentient::GetPowerupType( void ) {
 void Sentient::DoBlink( Event *ev ) {
 	float blink_time;
 
-	if ( poweruptype )
+	if ( poweruptype ) {
+		PostEvent( EV_Sentient_DoBlink, blink_delay );
 		return;
+	}
 
 	if ( blink_state ) {
 		blink_time = ( G_Random() + 0.5 ) * blink_delay;

@@ -1,0 +1,949 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+void actor_init_thread();
+void pre_player_init_thread();
+void post_player_init_thread();
+
+// additional function definitions here
+void cinema_queen_abduction_thread();
+void cinema_queen_knight1_thread();
+void cinema_queen_knight2_thread();
+void cinema_queen_abduction_camera2_thread();
+void start_battle_group1_thread();
+void battle1_r_piece_killed_thread();
+void battle1_w_knight1_guard_thread();
+void battle1_w_bishop1_guard_thread();
+void enemy_group1a_thread();
+void enemy_group1b_thread();
+void enemy_group2a_thread();
+void enemy_group2b_thread();
+void enemy_group3a_thread();
+void enemy_group3b_thread();
+void start_battle_group2_thread();
+void battle2_r_piece_killed_thread();
+void battle2_w_knight1_guard_thread();
+void battle2_w_bishop1_guard_thread();
+void battle2_w_pawn1_guard_thread();
+void battle2_w_pawn2_guard_thread();
+void cinema_king_thread();
+void cinema_guards_first_thread();
+void w_rook1_thread();
+void w_rook2_thread();
+void start_battle_group3_thread();
+void battle3_r_piece_killed_thread();
+void enemy_group4a_thread();
+void enemy_group4b_thread();
+void enemy_group5a_thread();
+void enemy_group5b_thread();
+
+float c_battle1_pieces_killed = 0;
+float c_battle2_pieces_killed = 0;
+float c_battle3_pieces_killed = 0;
+
+void main()
+{
+	thread Func_Sound_Init();
+	// initial actor commands (ai_off, nodamage, etc.)
+	// nothing in this thread should pause exection - no waits, waitfors, pause, etc
+	thread actor_init_thread();
+
+	// include me if this map has cinematics
+//	thread Wchess2_Cinematics_Init();
+
+	// stuff we really want to happen before the player is spawned (global variables set)
+	// nothing in this thread should pause exection - no waits, waitfors, pause, etc
+	// this thread should be kept as trim as possible
+	thread pre_player_init_thread();
+
+	// set the sound track before the player is spawned
+	soundtrack( "sound/music/wchess2.mus" );
+
+	// let the player be spawned in now
+	waitForPlayer();
+
+	// set the music to normal (unless otherwise desired)
+	music( "normal", "normal" );
+
+	// stuff that can happen after the player is in
+	// anything that would pause execution should be put at the end of the function
+	thread post_player_init_thread();
+
+	// if there is a cinematic that starts at the begining of a map,
+	// this is the spot to call it
+	//thread template_intro_cinema();
+
+	// any additional starting/initialization functions can go here if desired
+}
+
+void actor_init_thread()
+{
+
+	$r_knight_queen1.ai_off();
+	$r_knight_queen2.ai_off();
+	$r_knight_queen1.turnspeed( 25 );
+	$r_knight_queen2.turnspeed( 25 );
+
+	$w_rook1.ai_off();
+	$w_rook1.takedamage();
+	$w_rook1.minhealth( 10 );
+	$w_rook1.turnspeed( 25 );
+	$w_rook2.ai_off();
+	$w_rook2.takedamage();
+	$w_rook2.turnspeed( 25 );
+	$w_rook2.minhealth( 10 );
+
+	$battle2_w_pawn1.takedamage();
+	$battle2_w_bishop1.takedamage();
+	$battle2_w_pawn2.takedamage();
+	$battle2_w_knight1.takedamage();
+
+	$battle2_w_pawn1.health( 10000 );
+	$battle2_w_bishop1.health( 10000 );
+	$battle2_w_pawn2.health( 10000 );
+	$battle2_w_knight1.health( 10000 );
+
+	$w_king.ai_off();
+//	$king.minhealth( 300 );
+	$w_king.notsolid();
+	
+	$dead_rook.setframe( 32, "death1" );
+	$dead_knight.setframe( 24, "death1" );
+	$dead_pawn.setframe( 22, "death1" );
+}
+
+void pre_player_init_thread()
+{
+	$skycamera.rendereffects( "+skyorigin" );
+
+	$locked_doors.lock();
+
+	// INITIALIZE DIALOG WINDOWS
+	Init_Dialog();
+
+	// LOAD CAMERA PATHS
+	cam.load( "wchess2_queen_camera1" );
+	cam.load( "wchess2_queen_camera2" );
+	cam.load( "wchess2_king_camera1" );
+	cam.load( "wchess2_king_camera2" );
+	cam.load( "wchess2_king_camera3" );
+	cam.load( "wchess2_king_camera4" );
+	cam.load( "wchess2_grab" );
+	cam.load( "wchess2_grab2" );
+	cam.load( "wchess2_king_talk" );
+	cam.load( "wchess2_alice_talk" );
+
+	$chandelier.rendereffects( "+fullbright" );
+	$w_king.maxmouthangle( 45 );
+	$fakeplayer.maxmouthangle( 45 );
+}
+
+void post_player_init_thread()
+{
+	$w_queen.bind( $w_queen_parent );
+	$r_rook_abductors.bind( $w_queen_parent );
+	$r_rook_abductors.notsolid();
+
+	$kings_pawn.hide();
+	$kings_pawn.notsolid();
+
+	$enemy_group4a_trigger.nottriggerable();
+	$enemy_group4b_trigger.nottriggerable();
+	$enemy_group5a_trigger.nottriggerable();
+	$enemy_group5b_trigger.nottriggerable();
+
+	$exit_trigger.nottriggerable();
+	$exit_trigger.bind( $exit_portal );
+	$exit_portal.hide();
+	$exit_portal.notsolid();
+}
+
+void cqat_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	
+	// Player Position
+	$fakeplayer.warpto( "alice_queen_dest1" );
+
+	// Events
+	
+	// Actors
+	$r_knight_queen1.warpto( "$r_knight_queen1_dest1" );
+	$r_knight_queen2.warpto( "$r_knight_queen2_dest1" );
+	
+	$r_rook_abductors.remove();
+	$w_queen.remove();
+	$w_queen_parent.remove();
+	$red_platform.remove();
+	
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	
+	// Post Cine Events
+	wait( 0.5 );
+
+	$r_knight_queen1.ai_on();
+	$r_knight_queen2.ai_on();
+	$r_knight_queen1.allowhangback( 0 );
+	$r_knight_queen2.allowhangback( 0 );
+	$r_knight_queen1.attackplayer();
+	$r_knight_queen2.attackplayer();
+
+	trigger( "$r_rook_attack1_spawn" );
+	trigger( "$r_rook_attack2_spawn" );
+	$r_rook_attack1.attackplayer();
+	$r_rook_attack2.attackplayer();
+
+	$dead_rook.remove();
+	$dead_knight.remove();
+	$dead_pawn.remove();
+	}
+
+void Skipthread_cqat()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_queen_abduction_thread" );
+		thread cqat_End();
+	}
+
+
+void cinema_queen_abduction_thread()
+{
+	level_ai( 0 );
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+
+	skipthread( "Skipthread_cqat" );
+
+//	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+//	wait( .5 );
+
+//	$fakeplayer.warpto( "alice_queen_dest1" );
+
+	$queen_camera1.follow( $wchess2_queen_camera1 );
+//	$queen_camera1.watch( "$w_queen" );
+	$queen_camera1.cut();
+	cuecamera( $queen_camera1 );
+
+	cam_fadein( .2, 1, 1, 1, 1, 0 );
+//	wait( 4.0 );
+
+	$castle_frontdoor.open( $w_queen_parent );
+
+	thread cinema_queen_knight1_thread();
+	thread cinema_queen_knight2_thread();
+
+	wait( 1.0 );
+
+	$w_queen.anim( "dragging" );
+	$w_queen.loopsound( "sound/character/chess_piece/queen/idle_struggle02.wav" );
+	$r_rook_abductors.anim( "walk" );
+
+	$w_queen_parent.time( 2.75 );
+	$w_queen_parent.movetoent( $w_queen_parent_way1 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 1.0 );
+	$w_queen_parent.movetoent( $w_queen_parent_way2 );
+	waitfor( $w_queen_parent );
+
+
+	$w_queen_parent.time( 0.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way3 );
+	$w_queen_parent.rotateYdown( 30 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 0.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way4 );
+	$w_queen_parent.rotateYdown( 30 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 0.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way5 );
+	$w_queen_parent.rotateYdown( 30 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 0.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way6 );
+	$w_queen_parent.rotateYdown( 26.5 );
+	waitfor( $w_queen_parent );
+
+	cam_fadeout( 3.5, 0, 0, 0, 1, 0 );
+
+	$w_queen_parent.time( 3.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way7 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 2.0 );
+	$w_queen_parent.movetoent( $w_queen_parent_way8 );
+	waitfor( $w_queen_parent );
+
+	thread cinema_queen_abduction_camera2_thread();
+
+	$w_queen_parent.time( 0.5 );
+	$w_queen_parent.movetoent( $w_queen_parent_way9 );
+	$w_queen_parent.rotateYup( 26.5 );
+	waitfor( $w_queen_parent );
+
+	$w_queen_parent.time( 2.0 );
+	$w_queen_parent.movetoent( $w_queen_parent_way10 );
+	waitfor( $w_queen_parent );
+	wait( 0.5 );
+
+	cam_fadeout( 4, 0, 0, 0, 1, 0 );
+
+	$w_queen_parent.time( 5.0 );
+	$red_platform.time( 5.0 );
+	$w_queen_parent.moveWest( 512 );
+	$red_platform.moveWest( 512 );
+	waitfor( $red_platform );
+
+	$r_rook_abductors.remove();
+	$w_queen.remove();
+	$w_queen_parent.remove();
+	$red_platform.remove();
+
+	End_Cinematic_Fast();
+	$dead_rook.remove();
+	$dead_knight.remove();
+	$dead_pawn.remove();
+	cam_fadein( .5, 0, 0, 0, 1, 0 );
+
+	level_ai( 1 );
+	wait( 0.5 );
+
+	$r_knight_queen1.ai_on();
+	$r_knight_queen2.ai_on();
+	$r_knight_queen1.allowhangback( 0 );
+	$r_knight_queen2.allowhangback( 0 );
+	$r_knight_queen1.attackplayer();
+	$r_knight_queen2.attackplayer();
+
+	trigger( "$r_rook_attack1_spawn" );
+	trigger( "$r_rook_attack2_spawn" );
+	$r_rook_attack1.attackplayer();
+	$r_rook_attack2.attackplayer();
+
+//	$r_rook_attack1.ai_off();
+//	$r_rook_attack2.ai_off();
+//	$r_rook_attack1.runto_pathnode( "$r_rook_attack1_dest1" );
+//	$r_rook_attack2.runto_pathnode( "$r_rook_attack2_dest1" );
+//	waitfor( $r_rook_attack1 );
+//	$r_rook_attack1.ai_on();
+//	$r_rook_attack2.ai_on();
+//	$r_rook_attack1.visiondistance( 4000 );
+//	$r_rook_attack2.visiondistance( 4000 );
+}
+
+void cinema_queen_knight1_thread()
+{
+	$r_knight_queen1.runto_pathnode( "$r_knight_queen1_dest1" );
+	waitfor( $r_knight_queen1 );
+}
+
+void cinema_queen_knight2_thread()
+{
+	$r_knight_queen2.runto_pathnode( "$r_knight_queen2_dest1" );
+	waitfor( $r_knight_queen2 );
+}
+
+void cinema_queen_abduction_camera2_thread()
+{
+
+	$queen_camera2.follow( $wchess2_queen_camera2 );
+	$queen_camera2.cut();
+	cuecamera( $queen_camera2 );
+
+	cam_fadein( .5, 0, 0, 0, 1, 0 );
+}
+
+void start_battle_group1_thread()
+{
+	trigger( "$spawn_battle_group1" );
+	wait( 0.1 );
+	$battle1_w_knight1.takedamage();
+	$battle1_w_knight1.health( 10000 );
+	$battle1_w_bishop1.takedamage();
+	$battle1_w_bishop1.health( 10000 );
+
+	$battle1_r_bishop1.killthread( "battle1_r_piece_killed_thread" );
+	$battle1_r_knight1.killthread( "battle1_r_piece_killed_thread" );
+
+	$battle1_w_knight1.attack( $battle1_r_bishop1 );
+	$battle1_w_bishop1.attack( $battle1_r_rook1 );
+
+	$battle1_r_bishop1.attack( $battle1_w_knight1 );
+	$battle1_r_rook1.attack ( $battle1_w_bishop1 );
+
+	$battle1_r_pawn1.attackplayer();
+}
+
+void battle1_r_piece_killed_thread()
+{
+	c_battle1_pieces_killed += 1;
+	if( c_battle1_pieces_killed == 2 )
+	{
+		thread battle1_w_knight1_guard_thread();
+		thread battle1_w_bishop1_guard_thread();
+	}
+}
+
+void battle1_w_knight1_guard_thread()
+{
+	$battle1_w_knight1.walkto_pathnode( "$battle1_w_knight1_dest1");
+	waitfor( $battle1_w_knight1 );
+}
+
+void battle1_w_bishop1_guard_thread()
+{
+	$battle1_w_bishop1.walkto_pathnode( "$battle1_w_bishop1_dest1");
+	waitfor( $battle1_w_bishop1 );
+}
+
+void enemy_group1a_thread()
+{
+	trigger( "$spawn_enemy_group1a" );
+	wait( 0.1 );
+	$enemy_group1a.attackplayer();
+
+	$enemy_group1b_trigger.remove();
+}
+
+void enemy_group1b_thread()
+{
+	trigger( "$spawn_enemy_group1b" );
+	wait( 0.1 );
+	$enemy_group1b.attackplayer();
+
+	$enemy_group1a_trigger.remove();
+}
+
+void enemy_group2a_thread()
+{
+	trigger( "$spawn_enemy_group2a" );
+	wait( 0.1 );
+	$enemy_group2a.attackplayer();
+
+	$enemy_group2b_trigger.remove();
+}
+
+void enemy_group2b_thread()
+{
+	trigger( "$spawn_enemy_group2b" );
+	wait( 0.1 );
+	$enemy_group2b.attackplayer();
+
+	$enemy_group2a_trigger.remove();
+}
+
+void enemy_group3a_thread()
+{
+	trigger( "$spawn_enemy_group3a" );
+	wait( 0.1 );
+	$enemy_group3a.attackplayer();
+
+	$enemy_group3b_trigger.remove();
+}
+
+void enemy_group3b_thread()
+{
+	trigger( "$spawn_enemy_group3b" );
+	wait( 0.1 );
+	$enemy_group3b.attackplayer();
+
+	$enemy_group3a_trigger.remove();
+}
+
+void start_battle_group2_thread()
+{
+	$enemy_group1a_trigger.remove();
+	$enemy_group1b_trigger.remove();
+
+	$enemy_group2a_trigger.remove();
+	$enemy_group2b_trigger.remove();
+
+	$enemy_group3a_trigger.remove();
+	$enemy_group3b_trigger.remove();
+	
+	$start_battle_group2_trigger.nottriggerable();
+
+	trigger( "$spawn_battle_group2" );
+	$battle2_w_pawn1.takedamage();
+	$battle2_w_bishop1.takedamage();
+	$battle2_w_pawn2.takedamage();
+	$battle2_w_knight1.takedamage();
+
+	$battle2_w_pawn1.health( 10000 );
+	$battle2_w_bishop1.health( 10000 );
+	$battle2_w_pawn2.health( 10000 );
+	$battle2_w_knight1.health( 10000 );
+	wait( 0.1 );
+
+	$battle2_r_bishop1.killthread( "battle2_r_piece_killed_thread" );
+	$battle2_r_rook1.killthread( "battle2_r_piece_killed_thread" );
+	$battle2_r_pawn11.killthread( "battle2_r_piece_killed_thread" );
+	$battle2_r_pawn2.killthread( "battle2_r_piece_killed_thread" );
+
+	$battle2_w_knight1.attack( $battle2_r_rook1 );
+	$battle2_r_rook1.attack( $battle2_w_knight1 );
+
+	$battle2_w_bishop1.attack( $battle2_r_knight1 );
+	$battle2_r_knight1.attack( $battle2_w_bishop1 );
+
+	$battle2_w_pawn1.attack( $battle2_r_pawn1 );
+	$battle2_r_pawn1.attack( $battle2_w_pawn1 );
+
+	$battle2_w_pawn2.attack( $battle2_r_pawn2 );
+	$battle2_r_pawn2.attack( $battle2_w_pawn2 );
+}
+
+void battle2_r_piece_killed_thread()
+{
+	c_battle2_pieces_killed += 1;
+	if( c_battle2_pieces_killed == 4 )
+	{
+		thread battle2_w_knight1_guard_thread();
+		thread battle2_w_bishop1_guard_thread();
+		thread battle2_w_pawn1_guard_thread();
+		thread battle2_w_pawn2_guard_thread();
+	}
+}
+
+void battle2_w_knight1_guard_thread()
+{
+	$battle2_w_knight1.walkto_pathnode( "$battle2_w_knight1_dest1");
+	waitfor( $battle2_w_knight1 );
+}
+
+void battle2_w_bishop1_guard_thread()
+{
+	$battle2_w_bishop1.walkto_pathnode( "$battle2_w_bishop1_dest1");
+	waitfor( $battle2_w_bishop1 );
+}
+
+void battle2_w_pawn1_guard_thread()
+{
+	$battle2_w_pawn1.walkto_pathnode( "$battle2_w_pawn1_dest1");
+	waitfor( $battle2_w_pawn1 );
+}
+
+void battle2_w_pawn2_guard_thread()
+{
+	$battle2_w_pawn2.walkto_pathnode( "$battle2_w_pawn2_dest1");
+	waitfor( $battle2_w_pawn2 );
+}
+
+
+void ShrinkPawn()
+	{
+	float scalecount = 1;
+	
+	for(scalecount = 1; scalecount > .1; scalecount = scalecount - .1)
+		{
+		$kings_pawn.scale(scalecount);
+		wait(.05);
+		}
+	
+	}
+
+void ckt_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	
+	// Player Position
+	$fakeplayer.warpto( "$alice_king_dest2" );
+
+	// Events
+	$exit_portal.solid();
+	$exit_portal.show();
+	$exit_trigger.triggerable();
+	$exit_portal.followpath( $exit_portal_path1, "loop", "ignoreangles" );
+	
+	// Actors
+	$w_king.warpto( "$w_king_dest1" );
+	$w_rook1.warpto( "$w_rook1_dest1" );
+	$w_rook2.warpto( "$w_rook2_dest1" );
+	
+	
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	
+	// Post Cine Events
+	$enemy_group1a.remove();
+	$enemy_group1b.remove();
+
+	$enemy_group2a.remove();
+	$enemy_group2b.remove();
+
+	$enemy_group3a.remove();
+	$enemy_group3b.remove();
+
+	$enemy_group4a_trigger.triggerable();
+	$enemy_group4b_trigger.triggerable();
+	$enemy_group5a_trigger.triggerable();
+	$enemy_group5b_trigger.triggerable();
+
+//	$block_red.notsolid();
+	$battle2_w_pawn1.remove();
+	$battle2_w_bishop1.remove();
+	$battle2_w_pawn2.remove();
+	$battle2_w_knight1.remove();
+
+	thread w_rook1_thread();
+	thread w_rook2_thread();
+
+	}
+
+void Skipthread_ckt()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_king_thread" );
+		thread ckt_End();
+	}
+
+void cinema_king_thread()
+{
+	float scalecount = 1;
+	level_ai( 0 );
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+	
+	skipthread( "Skipthread_ckt" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$fakeplayer.warpto( "alice_king_dest1" );
+
+	$king_camera1.follow( $wchess2_king_camera1 );
+//	$king_camera1.watch( "$w_king" );
+	$king_camera1.cut();
+	cuecamera( $king_camera1 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( .5 );
+
+	// bring the player up to her spot
+	$fakeplayer.walkto_pathnode( "alice_king_dest2" );
+	waitfor( $fakeplayer );
+	wait( 3.0 );
+
+	$king_camera2.follow( $wchess2_king_camera2 );
+//	$king_camera2.watch( "$w_king" );
+	$king_camera2.cut();
+	cuecamera( $king_camera2 );
+	$fakeplayer.anim( "idle_stand" );
+
+	// the guards and king now come down to meet her
+	$fakeplayer.headwatch( $w_king );
+	thread cinema_guards_first_thread();
+	wait( 2.0 );
+
+	$w_king.walkto_pathnode( "w_king_dest1" );
+	waitfor( $w_king );
+
+	// dialog camera
+	$king_camera3.follow( $wchess2_king_talk );
+//	$king_camera3.watch( "$w_king" );
+	$king_camera3.cut();
+	cuecamera( $king_camera3 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk001.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+	$king_camera3.stop();
+	$king_camera1.follow( $wchess2_alice_talk );
+	$king_camera1.cut();
+	cuecamera( $king_camera1 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz3001.wav" );
+	waitForDialog( $fakeplayer, 1.0 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk002.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz3002.wav" );
+	waitForDialog( $fakeplayer, 1.0 );
+
+	$king_camera1.stop();
+//	$king_camera3.follow( $wchess2_king_talk );
+	$king_camera3.cut();
+	cuecamera( $king_camera3 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk003.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz3003.wav" );
+	waitForDialog( $fakeplayer, 1.0 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk004.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+//	$king_camera1.follow( $wchess2_alice_talk );
+	$king_camera1.cut();
+	cuecamera( $king_camera1 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz3004.wav" );
+	waitForDialog( $fakeplayer, 1.0 );
+
+	$king_camera4.follow( $wchess2_king_camera4 );
+	$king_camera4.watch( "$kings_pawn" );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk005.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+	// pawn camera - use until cinematic end
+	$king_camera4.cut();
+	cuecamera( $king_camera4 );
+
+	// give the player the pawn now
+	$kings_pawn.show();
+	$fakeplayer.headwatch( $kings_pawn );
+	$kings_pawn.followpath( $kings_pawn_path1 );
+	waitfor( $kings_pawn );
+	wait( 1 );
+	$kings_pawn.anim( "pain1" );
+
+	for(scalecount = 1; scalecount > .1; scalecount = scalecount - .1)
+		{
+		$kings_pawn.scale(scalecount);
+		wait(.05);
+		}
+
+	$kings_pawn.anim( "walk" );
+	wait( 1 );
+
+	$fakeplayer.headwatch( $w_king );
+	$king_camera3.follow( $wchess2_grab );
+	$king_camera3.cut();
+	cuecamera( $king_camera3 );
+	wait( .5 );
+
+	$fakeplayer.anim( "darkened_lookingglass" );
+	cam_fadeout( 1, 0, 0, 0, 1, 0 );
+	wait( 1 );
+	
+	$king_camera3.follow( $wchess2_grab2 );
+	$king_camera3.cut();
+	cuecamera( $king_camera3 );
+
+	$kings_pawn.remove();
+	$fakeplayer.anim( "changeweapon" );
+	cam_fadein( 1, 0, 0, 0, 1, 0 );
+	wait( 0.4 );
+	$fakeplayer.anim( "ready" );
+	wait( 0.7 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz3005.wav" );
+	waitForDialog( $fakeplayer, 1.0 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$w_king.playdialog( "sound/character/chess_piece/king/vo/wtk006.wav" );
+	waitForDialog( $w_king, 1.0 );
+
+	// show the exit portal thing
+	$exit_portal.solid();
+	$exit_portal.show();
+	$exit_trigger.triggerable();
+
+	$exit_portal.followpath( $exit_portal_path1, "loop", "ignoreangles" );
+
+	End_Cinematic_Fast();
+	$w_king.solid();
+	level_ai( 1 );
+
+	// setup new fighting stuff
+	$enemy_group1a.remove();
+	$enemy_group1b.remove();
+
+	$enemy_group2a.remove();
+	$enemy_group2b.remove();
+
+	$enemy_group3a.remove();
+	$enemy_group3b.remove();
+
+	$enemy_group4a_trigger.triggerable();
+	$enemy_group4b_trigger.triggerable();
+	$enemy_group5a_trigger.triggerable();
+	$enemy_group5b_trigger.triggerable();
+
+	// have the kings guards go up to the exit
+//	$block_red.remove();
+	$battle2_w_pawn1.remove();
+	$battle2_w_bishop1.remove();
+	$battle2_w_pawn2.remove();
+	$battle2_w_knight1.remove();
+
+	thread w_rook1_thread();
+	thread w_rook2_thread();
+}
+
+void cinema_guards_first_thread()
+{
+	$w_rook1.walkto_pathnode( "w_rook1_dest1" );
+	$w_rook2.walkto_pathnode( "w_rook2_dest1" );
+	waitfor( $w_rook2 );
+}
+
+void w_rook1_thread()
+{
+	$w_rook1.walkto_pathnode( "w_rook1_dest1" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest2" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest3" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest4" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest5" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest6" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest7" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest8" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest9" );
+	waitfor( $w_rook1 );
+
+	$w_rook1.walkto_pathnode( "w_rook1_dest10" );
+	waitfor( $w_rook1 );
+}
+
+void w_rook2_thread()
+{
+	$w_rook2.walkto_pathnode( "w_rook2_dest1" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest2" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest3" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest4" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest5" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest6" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest7" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest8" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest9" );
+	waitfor( $w_rook2 );
+
+	$w_rook2.walkto_pathnode( "w_rook2_dest10" );
+	waitfor( $w_rook2 );
+}
+
+void start_battle_group3_thread()
+{
+	trigger( "$spawn_battle_group3" );
+	wait( 0.1 );
+
+	$battle3_r_pawn1.killthread( "battle3_r_piece_killed_thread" );
+	$battle3_r_pawn2.killthread( "battle3_r_piece_killed_thread" );
+
+	$battle3_r_pawn1.attackplayer();
+	$battle3_r_pawn2.attackplayer();
+
+	wait( 3.0 );
+
+	$battle2_r_knight1.attack( $battle2_r_pawn1 );
+	$battle2_r_bishop1.attack( $battle2_r_pawn2 );
+}
+
+void battle3_r_piece_killed_thread()
+{
+	c_battle3_pieces_killed += 1;
+	if( c_battle3_pieces_killed == 2 )
+	{
+		// put them back in the same spot
+		thread battle2_w_knight1_guard_thread();
+		thread battle2_w_bishop1_guard_thread();
+	}
+}
+
+void enemy_group4a_thread()
+{
+	trigger( "$enemy_group4a" );
+	wait( 0.1 );
+	$spawn_enemy_group4a.attackplayer();
+
+	$enemy_group4b_trigger.remove();
+}
+
+void enemy_group4b_thread()
+{
+	trigger( "$enemy_group4b" );
+	wait( 0.1 );
+	$spawn_enemy_group4b.attackplayer();
+
+	$enemy_group4a_trigger.remove();
+}
+
+void enemy_group5a_thread()
+{
+	trigger( "$spawn_enemy_group5a" );
+	wait( 0.1 );
+	$enemy_group5a.attackplayer();
+
+	$enemy_group5b_trigger.remove();
+}
+
+void enemy_group5b_thread()
+{
+	trigger( "$spawn_enemy_group5b" );
+	wait( 0.1 );
+	$enemy_group5b.attackplayer();
+
+	$enemy_group5a_trigger.remove();
+}
