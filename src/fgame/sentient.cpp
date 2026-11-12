@@ -2709,6 +2709,27 @@ void Sentient::StopOnFire( Event *ev ) {
 	on_fire = qfalse;
 }
 
+void Sentient::Loaded( void ) {
+	Entity *ent;
+	int     i;
+
+	if ( !on_fire ) {
+		return;
+	}
+
+	for ( i = 0; i < MAX_MODEL_CHILDREN; i++ ) {
+		if ( children[i] == ENTITYNUM_NONE ) {
+			continue;
+		}
+
+		ent = G_GetEntity( children[i] );
+		if ( ent && ( ent->model == "models/fx_eyebeamfire.tik" ) ) {
+			strcpy( fire_model, "fx_eyebeamfire.tik" );
+			break;
+		}
+	}
+}
+
 void Sentient::IceBreathe( Event *ev ) {
 	Event *event;
 

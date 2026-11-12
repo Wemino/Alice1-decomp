@@ -218,6 +218,7 @@ public:
 	void OnFire( Event *ev );
 	void StopOnFire( Event *ev );
 	void TryLightOnFire( int meansofdeath, Entity *attacker );
+	void Loaded( void );
 	void SpawnBloodyGibs( Event *ev );
 	void WeaponScaleEvent( Event *ev );
 	void SetManaType( Event *ev );

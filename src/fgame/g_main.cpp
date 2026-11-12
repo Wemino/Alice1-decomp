@@ -691,6 +691,10 @@ qboolean G_ArchiveLevel( const char *filename, qboolean autosave, qboolean loadi
 				}
 			}
 
+			for ( i = 1; i <= SentientList.NumObjects(); i++ ) {
+				SentientList.ObjectAt( i )->Loaded();
+			}
+
 			gi.SetLoadingStage( 7 );
 			gi.UpdateLoadingScreen();
 		}
