@@ -313,7 +313,12 @@ int UIAlice3D::Draw3DModel( float *origin, int hmodel, float *offset, float *del
 	VectorCopy( ent.origin, ent.oldorigin );
 	ent.useAngles = qtrue;
 
-	ratio = (float)uii.mouseX / uii.vidWidth;
+	ratio = ( uii.mouseX - UI_GetWidthOffset() ) / ( UI_GetWidthScale() * 640.0 );
+	if ( ratio < 0 ) {
+		ratio = 0;
+	} else if ( ratio > 1 ) {
+		ratio = 1;
+	}
 	yaw = ( 1.0 - ratio - 0.2 ) * -45.0;
 	ratio = (float)uii.mouseY / uii.vidHeight;
 	pitch = -45.0 * ( 1.0 - ratio - 0.5 );

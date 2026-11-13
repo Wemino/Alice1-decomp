@@ -364,6 +364,7 @@ static void CG_InterpolateView( void ) {
 		if ( cg.renderingThirdPerson && !cg.lerpCameraTime && !( cg.predicted_player_state.camera_flags & CF_CAMERA_BULLETCAM ) &&
 			( cg.snap->ps.pm_type != PM_NOCLIP ) ) {
 			trace_t trace;
+			vec3_t  start;
 			vec3_t  min, max;
 			int     mask;
 
@@ -372,9 +373,14 @@ static void CG_InterpolateView( void ) {
 			else
 				mask = MASK_CAMERASOLID;
 
+			VectorCopy( cg.playerHeadPos, start );
+			start[2] += 16;
+			if ( CG_PointContents( start, -1 ) & mask )
+				VectorCopy( cg.playerHeadPos, start );
+
 			VectorSet( min, -5, -5, -5 );
 			VectorSet( max, 5, 5, 5 );
-			CG_Trace( &trace, cg.playerHeadPos, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonLerpTrace" );
+			CG_Trace( &trace, start, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonLerpTrace" );
 			if ( !trace.allsolid ) {
 				VectorCopy( trace.endpos, cg.refdef.vieworg );
 			}
