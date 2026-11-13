@@ -1041,8 +1041,8 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input ) {
 				R_BindAnimatedImage( &pStage->bundle[0] );
 
 			stateBits = pStage->stateBits;
-			if ( input->numPasses == 1 && pStage->alphaGen == AGEN_ENTITY && ( stateBits & GLS_ATEST_BITS ) == GLS_ATEST_GT_0 &&
-				backEnd.currentEntity && backEnd.currentEntity->e.shaderRGBA[3] < 0x80 ) {
+			if ( input->numPasses == 1 && pStage->alphaGen == AGEN_ENTITY && ( stateBits & GLS_SRCBLEND_BITS ) == GLS_SRCBLEND_SRC_ALPHA &&
+				backEnd.currentEntity && !backEnd.currentEntity->e.shaderRGBA[3] ) {
 				stateBits &= ~GLS_DEPTHMASK_TRUE;
 			}
 
