@@ -27,7 +27,6 @@ void cannonball::Touch( Event *ev ) {
 
 	if ( HitSky() ) {
 		ProperRemove();
-		return;
 	}
 
 	owner = G_GetEntity( this->owner );
