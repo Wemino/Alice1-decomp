@@ -1,0 +1,850 @@
+float mirror_position = 1;
+float door_club_state = 0;
+float door_spade_state = 0;
+float door_diamond_state = 0;
+float club_complete = 0;
+float spade_complete = 0;
+float diamond_complete = 0;
+float puzzle_complete = 0;
+
+float door_spade_shut = 0;
+float door_club_shut = 0;
+float door_diamond_shut = 0;
+
+
+void Keep_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Heart_Door_Open()
+	{
+		wait( .1 );
+		if( puzzle_complete == 3 )
+			{
+				trigger( "$heart_door1" );
+				$heart_door_trigger.triggerable();
+				$mirror_lever.nottriggerable();
+				$mirror_lever.remove();
+				Keep_Cinematic_Fakeplayer();
+				Start_Cinematic();
+				cam_fadeout( .5, 1, 1, 1, 1, 0 );
+				wait( .5 );
+				$heart_watch1.follow( $keep_heartdoor1 );
+				$heart_watch1.cut();
+				cuecamera( $heart_watch1, 0 );
+				cam_fadein( .5, 1, 1, 1, 1, 0 );
+				wait( 5 );
+				cam_fadeout( .5, 1, 1, 1, 1, 0 );
+				wait( .5 );
+				End_Cinematic_Fast();
+				cam_fadein( .5, 1, 1, 1, 1, 0 );
+			}
+	}
+
+void Door_Diamond_Close()
+	{
+		$door_diamond_begin.nottriggerable();
+		trigger( "$diamond_gong" );
+		$diamond_shaft.playsound( "sound/ambience/weather/thunder_boom01.wav", 8, 2, "levelwide" );
+		$diamond_shaft.hide();
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		$black_sky.rendereffects( "-skyorigin" );
+		$grounds_sky.rendereffects( "+skyorigin" );
+		wait( 1 );
+		$hatter_diamond_hurt.triggerable();
+		$hatter_diamond.show();
+		$jabber_diamond_hurt.triggerable();
+		$jabber_diamond.show();
+		$tweedle_diamond_hurt.triggerable();
+		$tweedle_diamond.show();
+	}
+
+void Door_Spade_Close()
+	{
+		$door_spade_begin.nottriggerable();
+		trigger( "$spade_gong" );
+		$spade_shaft.playsound( "sound/ambience/weather/thunder_boom01.wav", 8, 2, "levelwide" );
+		$spade_shaft.hide();
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		$black_sky.rendereffects( "-skyorigin" );
+		$grounds_sky.rendereffects( "+skyorigin" );
+		wait( 1 );
+		$hatter_spade_hurt.triggerable();
+		$hatter_spade.show();
+		$jabber_spade_hurt.triggerable();
+		$jabber_spade.show();
+		$tweedle_spade_hurt.triggerable();
+		$tweedle_spade.show();
+	}
+
+void Door_Club_Close()
+	{
+		$door_club_begin.nottriggerable();
+		trigger( "$club_gong" );
+		$club_shaft.playsound( "sound/ambience/weather/thunder_boom03.wav", 8, 2, "levelwide" );
+		$club_shaft.hide();
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		$black_sky.rendereffects( "-skyorigin" );
+		$grounds_sky.rendereffects( "+skyorigin" );
+		wait( 1 );
+		$hatter_club_hurt.triggerable();
+		$hatter_club.show();
+		$jabber_club_hurt.triggerable();
+		$jabber_club.show();
+		$tweedle_club_hurt.triggerable();
+		$tweedle_club.show();
+	}
+
+void Generic_Lose_Thread()
+	{
+		$diamond_door_open_win.nottriggerable();
+		$club_door_open_win.nottriggerable();
+		$spade_door_open_win.nottriggerable();
+		$diamond_door_open.nottriggerable();
+		$club_door_open.nottriggerable();
+		$spade_door_open.nottriggerable();
+	}
+
+void Keep_Rotate_Mirror()
+	{
+		Start_Cinematic();
+		level_ai( 0 );
+		$painting_club.hide();
+		$painting_spade.hide();
+		$painting_diamond.hide();
+		$painting_spade.rendereffects( "-nomirror" );
+		$painting_diamond.rendereffects( "-nomirror" );
+		$painting_club.rendereffects( "-nomirror" );
+		$club_teleport.nottriggerable();
+		$spade_teleport.nottriggerable();
+		$diamond_teleport.nottriggerable();
+		// RESET DOORS
+		Generic_Lose_Thread();
+		// RESET DOORS
+		$dialog_watch1.follow( $keep_path2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		wait( 1.5 );
+		float new_mirror_position = 0;
+
+		if( mirror_position == 1 )
+			{
+				$mirror.playsound( "sound/ambience/special/stone grind.wav", 8, 1, "1024" );
+				$mirror.rotateYupto( 60 );
+				$mirror.time( 5 );
+				waitfor( $mirror );
+				$mirror.playsound( "sound/ambience/special/door_slam2.wav", 8, .6, "1024" );
+				$painting_club.rendereffects( "-nomirror" );
+				$painting_club.rendereffects( "+onlymirror" );
+				$painting_club.show();
+				new_mirror_position = 2;
+				$club_door_open.triggerable();
+			}
+		else if( mirror_position == 2 )
+			{
+				$mirror.playsound( "sound/ambience/special/stone grind.wav", 8, 1, "1024" );
+				$mirror.rotateYupto( 0 );
+				$mirror.time( 5 );
+				waitfor( $mirror );
+				$mirror.playsound( "sound/ambience/special/door_slam2.wav", 8, .6, "1024" );
+				$painting_diamond.rendereffects( "-nomirror" );
+				$painting_diamond.rendereffects( "+onlymirror" );
+				$painting_diamond.show();
+				new_mirror_position = 3;
+				$diamond_door_open.triggerable();
+			}
+		else
+			{
+				$mirror.playsound( "sound/ambience/special/stone grind.wav", 8, 1, "1024" );
+				$mirror.rotateYupto( -60 );
+				$mirror.time( 5 );
+				waitfor( $mirror );
+				$mirror.playsound( "sound/ambience/special/door_slam2.wav", 8, .6, "1024" );
+				$painting_spade.rendereffects( "-nomirror" );
+				$painting_spade.rendereffects( "+onlymirror" );
+				$painting_spade.show();
+				new_mirror_position = 1;
+				$spade_door_open.triggerable();
+			}
+		wait( .5 );
+		mirror_position = new_mirror_position;
+		End_Cinematic_Fast();
+		level_ai( 1 );
+	}
+
+void Hatter_Diamond_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$diamond_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$diamond_spawn1" );
+		trigger( "$diamond_spawn2" );
+		trigger( "$diamond_spawn3" );
+		trigger( "$diamond_spawn4" );
+		trigger( "$diamond_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_diamond.hide();
+		$jabber_diamond.hide();
+		$tweedle_diamond.hide();
+		$diamond_shaft.show();
+		$door_diamond_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Hatter_Club_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$club_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$club_spawn1" );
+		trigger( "$club_spawn2" );
+		trigger( "$club_spawn3" );
+		trigger( "$club_spawn4" );
+		trigger( "$club_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_club.hide();
+		$jabber_club.hide();
+		$tweedle_club.hide();
+		$club_shaft.show();
+		$door_club_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Tweedle_Diamond_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$diamond_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$diamond_spawn1" );
+		trigger( "$diamond_spawn2" );
+		trigger( "$diamond_spawn3" );
+		trigger( "$diamond_spawn4" );
+		trigger( "$diamond_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_diamond.hide();
+		$jabber_diamond.hide();
+		$tweedle_diamond.hide();
+		$diamond_shaft.show();
+		$door_diamond_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Tweedle_Spade_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$spade_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$spade_spawn1" );
+		trigger( "$spade_spawn2" );
+		trigger( "$spade_spawn3" );
+		trigger( "$spade_spawn4" );
+		trigger( "$spade_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_spade.hide();
+		$jabber_spade.hide();
+		$tweedle_spade.hide();
+		$spade_shaft.show();
+		$door_spade_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Jabber_Club_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$club_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$club_spawn1" );
+		trigger( "$club_spawn2" );
+		trigger( "$club_spawn3" );
+		trigger( "$club_spawn4" );
+		trigger( "$club_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_club.hide();
+		$jabber_club.hide();
+		$tweedle_club.hide();
+		$club_shaft.show();
+		$door_club_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Jabber_Spade_Lose()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$spade_teleport.triggerable();
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+		trigger( "$spade_spawn1" );
+		trigger( "$spade_spawn2" );
+		trigger( "$spade_spawn3" );
+		trigger( "$spade_spawn4" );
+		trigger( "$spade_spawn5" );
+		wait( .5 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		$hatter_spade.hide();
+		$jabber_spade.hide();
+		$tweedle_spade.hide();
+		$spade_shaft.show();
+		$door_spade_begin.triggerable();
+		thread Generic_Lose_Thread();
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Tweedle_Club_Win()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		puzzle_complete += 1;
+		$club_door_open_win.triggerable();
+		$club_door_open.remove();
+		$hatter_club.remove();
+		$jabber_club.remove();
+		$club_shaft.remove();
+		$hatter_club_hurt.remove();
+		$jabber_club_hurt.remove();
+		$tweedle_club_hurt.remove();
+		trigger( "$tweedle_club" );
+		trigger( "$spawn_heart1" );
+		trigger( "$spawn_heart2" );
+		$painting_club.remove();
+		$painting_tweedle.remove();
+		wait( 2 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		Heart_Door_Open();
+	}
+
+void Hatter_Spade_Win()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		puzzle_complete += 1;
+		$spade_door_open_win.triggerable();
+		$spade_door_open.remove();
+		$tweedle_spade.remove();
+		$jabber_spade.remove();
+		$spade_shaft.remove();
+		$hatter_spade_hurt.remove();
+		$jabber_spade_hurt.remove();
+		$tweedle_spade_hurt.remove();
+		trigger( "$hatter_spade" );
+		trigger( "$spawn_heart1" );
+		trigger( "$spawn_heart2" );
+		$painting_spade.remove();
+		$painting_hatter.remove();
+		wait( 2 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		Heart_Door_Open();
+	}
+
+void Jabber_Diamond_Win()
+	{
+		$spade_guards.remove();
+		$club_guards.remove();
+		$diamond_guards.remove();
+		$heart_guards.remove();
+		puzzle_complete += 1;
+		$diamond_door_open_win.triggerable();
+		$diamond_door_open.remove();
+		$tweedle_diamond.remove();
+		$hatter_diamond.remove();
+		$diamond_shaft.remove();
+		$hatter_diamond_hurt.remove();
+		$jabber_diamond_hurt.remove();
+		$tweedle_diamond_hurt.remove();
+		trigger( "$jabber_diamond" );
+		trigger( "$spawn_heart1" );
+		trigger( "$spawn_heart2" );
+		$painting_diamond.remove();
+		$painting_jabber.remove();
+		wait( 2 );
+		$black_sky.rendereffects( "+skyorigin" );
+		$grounds_sky.rendereffects( "-skyorigin" );
+		Heart_Door_Open();
+	}
+
+void Keep_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP PAINTINGS
+
+		$hatter_club.hide();
+		$hatter_spade.hide();
+		$hatter_diamond.hide();
+
+		$jabber_club.hide();
+		$jabber_spade.hide();
+		$jabber_diamond.hide();
+
+		$tweedle_club.hide();
+		$tweedle_spade.hide();
+		$tweedle_diamond.hide();
+
+		// SETUP HURT TRIGGERS
+
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
+
+		$hatter_spade_hurt.nottriggerable();
+		$jabber_spade_hurt.nottriggerable();
+		$tweedle_spade_hurt.nottriggerable();
+
+		$hatter_club_hurt.nottriggerable();
+		$jabber_club_hurt.nottriggerable();
+		$tweedle_club_hurt.nottriggerable();
+
+		// SETUP TRIGGERS
+
+		$diamond_door_open.nottriggerable();
+		$diamond_door_open_win.nottriggerable();
+		$spade_door_open.nottriggerable();
+		$spade_door_open_win.nottriggerable();
+		$club_door_open.nottriggerable();
+		$club_door_open_win.nottriggerable();
+
+		// SETUP TELEPORTERS
+
+
+
+		$club_teleport.nottriggerable();
+		$spade_teleport.nottriggerable();
+		$diamond_teleport.nottriggerable();
+
+		// SETUP CAMERA PATHS
+
+		cam.load( "keep_path1" );
+		cam.load( "keep_path2" );
+		cam.load( "keep_heartdoor1" );
+		cam.load( "keep_introp1" );
+		cam.load( "keep_leverpx1" );
+		cam.load( "keep_nop1" );
+
+		// SETUP ACTORS
+
+		$cat_popup.hide();
+		$cat_popup.notsolid();
+		$cat_popup.moveDown( 96 );
+
+		$cheshire_actor1.maxmouthangle( 45 );
+		$cheshire_actor1.hide();
+		$cheshire_actor1.notsolid();
+		$cheshire_actor1.alpha( 0.0 );
+		$cheshire_actor1.ai_off();
+
+		$lift_cat.maxmouthangle( 45 );
+		$lift_cat.hide();
+		$lift_cat.notsolid();
+		$lift_cat.alpha( 0.0 );
+		$lift_cat.ai_off();
+		$lift_cat.anim( "sit_idle1" );
+
+		$lever_cat.maxmouthangle( 45 );
+		$lever_cat.hide();
+		$lever_cat.notsolid();
+		$lever_cat.alpha( 0.0 );
+		$lever_cat.ai_off();
+		$lever_cat.anim( "sit_idle1" );
+
+		// CHESHIRE CIRCLER
+		$cheshire_actor2.maxmouthangle( 45 );
+		$cheshire_actor2.hide();
+		$chechire_actor2.notsolid();
+		$cheshire_actor2.alpha( 0.0 );
+		$cheshire_actor2.ai_off();
+
+		$cheshire_actor3.maxmouthangle( 45 );
+		$cheshire_actor3.hide();
+		$chechire_actor3.notsolid();
+		$cheshire_actor3.alpha( 0.0 );
+		$cheshire_actor3.ai_off();
+
+		//$cheshire_model1.hide();
+		$cheshire_model1.notsolid();
+		$cheshire_model1.alpha( 0.0 );
+
+		$cheshire_head1.notsolid();
+		$cheshire_head1.hide();
+
+		$cat_head1.hide();
+
+	}
+
+void Keep_Cheshire_Anims2()
+	{
+		$fakeplayer.headwatch( $cheshire_actor2, 2 );
+		$cheshire_actor2.show();
+		$cheshire_actor2.fadein( 2.0, 1.0 );
+		$cheshire_actor2.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$cheshire_actor2.anim( "sit_idle2" );
+		waitfor( $cheshire_actor2 );
+		$cheshire_actor2.anim( "sit_talk3" );
+		waitfor( $cheshire_actor2 );
+		$cheshire_actor2.anim( "sit_talk1" );
+		waitfor( $cheshire_actor2 );
+		$cheshire_actor2.anim( "sit_idle2" );
+		waitfor( $cheshire_actor2 );
+		$cheshire_actor2.fade( 2.0, 0.0 );
+		$cheshire_actor2.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	}
+
+void K1_End()
+	{
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		setcvar( "timescale", "1" );
+		level_ai( 0 );
+		map( "qlair$qlair_start1" );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Keep_Cheshire_Anims3()
+	{
+		$fakeplayer.headwatch( $cheshire_actor3, 2 );
+		$cheshire_actor3.warpto( "$cat_pace2" );
+		$cheshire_actor3.show();
+		$cheshire_actor3.fadein( 2.0, 1.0 );
+		$cheshire_actor3.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$cheshire_actor3.anim( "sit_smile_open" );
+		waitfor( $cheshire_actor3 );
+		$cheshire_actor3.anim( "sit_smile_shut" );
+		waitfor( $cheshire_actor3 );
+		$cheshire_actor3.anim( "sit_talk1" );
+		waitfor( $cheshire_actor3 );
+		$cheshire_actor3.anim( "sit_idle2" );
+		waitfor( $cheshire_actor3 );
+		trigger( "$queen_door1" );
+		trigger( "$queen_door2" );
+		$cheshire_actor3.anim( "sit_smile_open" );
+		waitfor( $cheshire_actor3 );
+		$cheshire_actor3.anim( "sit_smile_shut" );
+		waitfor( $cheshire_actor3 );
+		$cheshire_actor3.anim( "sit_idle1" );
+		wait( 2 );
+		//$cheshire_actor3.walkto_pathnode( "$cat_nohead1" );
+		wait( 4.8 );
+		$cat_popup.show();
+		setcvar( "timescale", ".7" );
+		$cat_popup.anim( "popup" );
+		$cheshire_actor3.anim( "death" );
+		wait( .5 );
+		$cat_popup.remove();
+		//$cheshire_actor3.remove();
+		$cheshire_actor2.remove();
+		$cheshire_actor1.remove();
+		wait( 1 );
+		//$cheshire_actor3.anim( "death_idle" );
+		//musicvolume( .2, 2 );
+		cam_fadeout( .5, .5, 0, 0, 1, 0 );
+		wait( .5 );
+		$heart_watch1.follow( $keep_nop1 );
+		$heart_watch1.cut();
+		cuecamera( $heart_watch1, 0 );
+		cam_fadein( .5, .5, 0, 0, 1, 0 );
+		$fakeplayer.anim( "idle_base_02" );
+		waitfor( $fakeplayer );
+		wait( 2 );
+		$fakeplayer.anim( "idle_base_02_kneel" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "kneel_idle" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "kneel_shakeno" );
+		wait( 2 );
+		$fakeplayer.anim( "kneel_2_weep" );
+		//$fakeplayer.headwatch( $world, 4 );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "weep_loop" );
+		waitfor( $fakeplayer );
+		wait( 8 );
+		//$cat_head1.show();
+		//$cat_head1.anim( "head_roll" );
+		//trigger( "$cat_head1" );
+	}
+
+void Keep_Cheshire_Anims1()
+	{
+		$cheshire_actor1.walkto_pathnode( "$cat_pos1" );
+		waitfor( $cheshire_actor1 );
+		$cheshire_actor1.anim( "sit_talk3" );
+		waitfor( $cheshire_actor1 );
+		$cheshire_actor1.anim( "sit_talk1" );
+		waitfor( $cheshire_actor1 );
+		$cheshire_actor1.fade( 2.0, 0.0 );
+		$cheshire_actor1.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	}
+
+void Keep_Cheshire_Dialog()
+	{
+		thread Keep_Cheshire_Anims1();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cheshire_actor1.playdialog( "sound/character/cheshire_cat/vo/catz510a.wav" );
+		waitForDialog( $cheshire_actor1, 1 );
+		thread Keep_Cheshire_Anims2();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cheshire_actor2.playdialog( "sound/character/cheshire_cat/vo/catz510b.wav" );
+		waitForDialog( $cheshire_actor2, 1 );
+		thread Keep_Cheshire_Anims3();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cheshire_actor3.playdialog( "sound/character/cheshire_cat/vo/catz510c.wav" );
+		waitForDialog( $cheshire_actor3, 1 );
+		wait( 9 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz4011.wav" );
+		wait( 2 );
+		setcvar( "timescale", "1" );
+		map( "qlair$qlair_start1" );
+		waitForDialog( $fakeplayer, 1 );
+	}
+
+void Skipthread_K1()
+	{
+		skipthread( "Null" );
+		killthread( "Keep_Cheshire_Dead" );
+		killthread( "Keep_Cheshire_Dialog" );
+		killthread( "Keep_Cheshire_Anims1" );
+		killthread( "Keep_Cheshire_Anims2" );
+		killthread( "Keep_Cheshire_Anims3" );
+		thread K1_End();
+	}
+
+void Keep_Cheshire_Dead()
+	{
+		Keep_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		$player.allow_cheshire(0);
+		skipthread( "Skipthread_K1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		trigger( "$heart_door1" );
+		$fakeplayer.warpto( "$alice_pos1" );
+		$cheshire_actor1.warpto( "$cat_spawn1" );
+		$cheshire_actor1.show();
+		$cheshire_actor2.warpto( "$cat_pace1" );
+		$alice_watch1.follow( $keep_path1 );
+		$alice_watch1.cut();
+		cuecamera ( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.headwatch( $cheshire_actor1, 2 );
+		$cheshire_actor1.headwatch( $player, 2 );
+		$cheshire_actor1.fadein( 2.0, 1.0 );
+		$cheshire_actor1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		Keep_Cheshire_Dialog();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+	}
+
+void Lift_Cat_Anims()
+	{
+		$lift_cat.anim( "sit_talk1" );
+		waitfor( $lift_cat );
+		$lift_cat.anim( "sit_talk3" );
+		waitfor( $lift_cat );
+		$lift_cat.anim( "sit_idle1" );
+	}
+
+void LCD_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		End_Cinematic_Fast();
+		$lever_cat.remove();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_LCD()
+	{
+		skipthread( "Null" );
+		killthread( "Lever_Cat_Dialog" );
+		thread LCD_End();
+	}
+
+void Lever_Cat_Dialog()
+	{
+		skipthread( "Skipthread_LCD" );
+		$lever_cat.warpto( "$lever_cat_pos1" );
+		Keep_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		$lever_cat.headwatch( $fakeplayer, 4 );
+		$fakeplayer.headwatch( $lever_cat, 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_levercat_pos" );
+		$alice_watch1.follow( $keep_leverpx1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$lever_cat.show();
+		$lever_cat.fadein( 2.0, 1.0 );
+		$lever_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait( 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$lever_cat.playdialog( "sound/character/cheshire_cat/vo/cat040.wav" );
+		waitForDialog( $lever_cat, .5 );
+		$lever_cat.fade( 2.0, 0.0 );
+		$lever_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		wait( 2 );
+		$lever_cat.remove();
+	}
+
+void KI_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$keep_lift.stoploopsound();
+		level_ai( 0 );
+		$lift_cat.remove();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		End_Cinematic_Fast();
+		level_ai( 1 );
+	}
+
+void Skipthread_KI()
+	{
+		skipthread( "Null" );
+		killthread( "Start_Keep" );
+		killthread( "Lift_Cat_Anims" );
+		thread KI_End();
+	}
+
+void Start_Keep()
+	{
+		waitForPlayer();
+		$keep_monster_clip.notsolid();
+		Keep_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		//$lift_cat.headwatch( $fakeplayer, 3 );
+		skipthread( "Null" );
+		$heart_watch1.follow( $keep_introp1 );
+		$heart_watch1.cut();
+		cuecamera( $heart_watch1, 0 );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		$keep_lift.loopsound( "sound/ambience/special/lift_loop.wav", 1, "768" );
+		$keep_lift.moveUp( 192 );
+		$keep_lift.time( 5 );
+		skipthread( "Skipthread_KI" );
+		wait( 3 );
+		$lift_cat.show();
+		$lift_cat.fadein( 2.0, 1.0 );
+		$lift_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait( 2 );
+		$keep_lift.stoploopsound();
+		$keep_lift.playsound( "sound/ambience/special/lift_end.wav" );
+		thread Lift_Cat_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$lift_cat.playdialog( "sound/character/cheshire_cat/vo/catz502.wav" );
+		waitForDialog( $lift_cat, .1 );
+		wait( .1 );
+		wait( .5);
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$lift_cat.fade( 2.0, 0.0 );
+		$lift_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		$lift_cat.walkto_pathnode( "$lift_cat_goaway" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		wait( 2 );
+		$lift_cat.remove();
+	}
