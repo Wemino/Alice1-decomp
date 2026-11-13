@@ -867,7 +867,7 @@ typedef struct usercmd_s {
 //
 // use this mask when propagating renderfx from one entity to another
 //
-#define  RF_FLAGS_NOT_INHERITED ( RF_LENSFLARE | RF_VIEWLENSFLARE | RF_BEAM | RF_EXTRALIGHT | RF_SKYORIGIN | RF_SHADOW | RF_SHADOW_PRECISE | RF_SHADOW_PLANE )
+#define  RF_FLAGS_NOT_INHERITED ( RF_LENSFLARE | RF_VIEWLENSFLARE | RF_BEAM | RF_EXTRALIGHT | RF_SKYORIGIN | RF_SHADOW | RF_SHADOW_PRECISE | RF_SHADOW_PLANE | RF_LIGHTOFFSET )
 
 #define  RF2_TARGETED         (1<<1)
 #define  RF2_OUTOFRANGE       (1<<2)

@@ -11,6 +11,7 @@
 #include "qfiles.h"
 
 Container<int> cachedModelList;
+Container<int> initTikiList;
 
 Vector vec_zero = "0 0 0";
 
@@ -3625,6 +3626,7 @@ qboolean ClientGameCommandManager::TempModelPhysics( ctempmodel_t *p, float ftim
 #define TOO_MUCH_TIME_PASSED 500
 void ClientGameCommandManager::AddTempModels( void ) {
 	ctempmodel_t *p, *next;
+	int           i;
 	int           count = 0; // Tempmodel count
 	int           frameTime;
 	float         effectTime, effectTime2;
@@ -3800,6 +3802,22 @@ void ClientGameCommandManager::AddTempModels( void ) {
 		newEnt.oldanim = p->ent.oldanim;
 		newEnt.oldframe = p->ent.oldframe;
 		newEnt.backlerp = p->ent.backlerp;
+
+		// Check to see if this tiki has any emitters bound to it and update it's number.  This is
+		// used for updating emitters that are attached to tempmodels.
+		if ( !p->addedOnce && p->cgd.tikihandle >= 0 ) {
+			for ( i = 1; i <= m_emitters.NumObjects(); i++ ) {
+				spawnthing_t *st = m_emitters.ObjectAt( i );
+
+				if ( st->cgd.tikihandle == p->cgd.tikihandle ) {
+					// Assign this tempmodel a number if he doesn't already have one
+					if ( p->number == -1 )
+						p->number = st->AssignNumber();
+
+					st->GetEmitTime( p->number );
+				}
+			}
+		}
 
 		OtherTempModelEffects( p, newEnt.origin, &newEnt );
 
@@ -4095,23 +4113,6 @@ void ClientGameCommandManager::SpawnTempModel( int mcount, int timeAlive ) {
 			current_centity = oldcent;
 			current_entity_number = oldnum;
 		}
-
-		// Check to see if this tiki has any emitters bound to it and update it's number.  This is
-		// used for updating emitters that are attached to tempmodels.
-		if ( p->cgd.tikihandle >= 0 ) {
-			for ( i = 1; i <= m_emitters.NumObjects(); i++ ) {
-				spawnthing_t *st = m_emitters.ObjectAt( i );
-
-				if ( st->cgd.tikihandle == p->cgd.tikihandle ) {
-					// Assign this tempmodel a number if he doesn't already have one
-					if ( p->number == -1 )
-						p->number = st->AssignNumber();
-
-					st->GetEmitTime( p->number );
-				}
-			}
-		}
-
 
 		for ( i = 0; i < 3; i++ ) {
 			// Randomize avelocity or set absolute
@@ -4998,6 +4999,7 @@ void CG_RestartCommandManager( int timedelta ) {
 void CG_FlushCommandManager( void ) {
 	commandManager.FreeAllTempModels();
 	commandManager.FreeAllEmitters();
+	initTikiList.ClearObjectList();
 }
 
 void ProcessInitCommands( int tikihandle ) {
@@ -5007,6 +5009,11 @@ void ProcessInitCommands( int tikihandle ) {
 	if ( tikihandle >= 0 ) {
 		tiki_cmd_t tikicmds;
 
+		if ( cg.snap && initTikiList.ObjectInList( tikihandle ) ) {
+			return;
+		}
+
+		initTikiList.AddUniqueObject( tikihandle );
 		cgi.UpdateLoadingScreen();
 
 		if ( cgi.InitCommands( tikihandle, &tikicmds ) ) {
@@ -5259,6 +5266,7 @@ void CG_ClientCommands( int tikihandle, int new_frame, int new_anim, animstate_t
 //CG_AddTempModels
 //===============
 void CG_AddTempModels( void ) {
+	CG_ProcessInitCommands( -1 );
 	commandManager.AddTempModels();
 }
 
