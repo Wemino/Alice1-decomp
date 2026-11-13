@@ -367,14 +367,14 @@ static void CG_InterpolateView( void ) {
 			vec3_t  min, max;
 			int     mask;
 
-			if ( CG_PointContents( cg.playerHeadPos, -1 ) & MASK_WATER )
+			if ( ( CG_PointContents( cg.playerHeadPos, -1 ) | CG_PointContents( cg.refdef.vieworg, -1 ) ) & MASK_WATER )
 				mask = MASK_CAMERASOLID & ~( CONTENTS_WATER | CONTENTS_SLIME );
 			else
 				mask = MASK_CAMERASOLID;
 
 			VectorSet( min, -5, -5, -5 );
 			VectorSet( max, 5, 5, 5 );
-			CG_Trace( &trace, cg.playerHeadPos, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES, "ThirdPersonLerpTrace" );
+			CG_Trace( &trace, cg.playerHeadPos, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonLerpTrace" );
 			if ( !trace.allsolid ) {
 				VectorCopy( trace.endpos, cg.refdef.vieworg );
 			}

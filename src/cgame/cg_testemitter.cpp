@@ -505,12 +505,11 @@ void ClientGameCommandManager::UpdateTestEmitter( void ) {
 
 			lerp = 0;
 			while ( dtime > testspawnthing->spawnRate ) {
-				float last_time = et->last_emit_time;
 				et->last_emit_time = cg.time;
 				dtime -= testspawnthing->spawnRate;
 				if ( et->lerp_emitter )
 					testspawnthing->cgd.origin = et->oldorigin + ( delta * lerp );
-				SpawnTempModel( 1, last_time + dtime );
+				SpawnTempModel( 1, dtime );
 				lerp += lerpfrac;
 			}
 		}
