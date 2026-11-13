@@ -591,6 +591,7 @@ qboolean G_ArchiveLevel( const char *filename, qboolean autosave, qboolean loadi
 		if ( arc.Loading() ) {
 			gi.UpdateLoadingScreen();
 			dialogText.ClearEntries();
+			dialogText.LoadEntries( "standard" );
 			dialogText.LoadEntries( level.mapname.c_str() );
 		}
 
