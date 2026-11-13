@@ -697,6 +697,7 @@ void TriggerFall::FallToInfinity( Event *ev ) {
 			other->gravity = 0.01f;
 			other->velocity[2] *= 0.75;
 			other->deadflag = DEAD_DYING;
+			gi.SetSaveDisabled( 1 );
 			( (Player *)other )->ForceState( "KILLED_FALLING", NULL );
 			if ( !ExecuteThread( "shrink_alice" ) ) {
 				warning( "FallToInfinity", "could not start thread shrink_alice" );
