@@ -8823,12 +8823,19 @@ void Actor::PlayDialog( Sentient *user, float volume, float min_dist, const char
 }
 
 void Actor::StopDialog( Event *ev ) {
+	Event *event;
+
 	StopSound( CHAN_DIALOG );
 
 	CancelEventsOfType( EV_SetControllerAngles );
 	CancelEventsOfType( EV_Actor_DialogDone );
-	CancelEventsOfType( EV_Actor_HeadTwitch );
-	CancelEventsOfType( EV_Actor_HeadTwitchEveryFrame );
+
+	if ( edict->s.bonemod[ACTOR_MOUTH_TAG].tag != -1 )
+		SetControllerAngles( ACTOR_MOUTH_TAG, vec_zero );
+
+	event = new Event( EV_Actor_HeadTwitch );
+	event->AddInteger( 1 );
+	ProcessEvent( event );
 
 	ProcessEvent( EV_Actor_DialogDone );
 }

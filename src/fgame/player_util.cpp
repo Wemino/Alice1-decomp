@@ -626,8 +626,16 @@ void ClosePlayerLogFile( void ) {
 
 void Player::SkipCinematic( Event *ev ) {
 	if ( level.cinematic && ( world->skipthread.length() > 1 ) ) {
-		str skipthread;
+		str        skipthread;
+		gentity_t *ed;
 		G_ClearFade();
+
+		for ( ed = edict->next; ed && ( ed != edict ); ed = ed->next ) {
+			if ( ed->entity && ed->entity->isSubclassOf( Actor ) && ( (Actor *)ed->entity )->GetActorFlag( ACTOR_FLAG_DIALOG_PLAYING ) ) {
+				( (Actor *)ed->entity )->StopDialog( NULL );
+			}
+		}
+		dialogText.ResetDialog( NULL );
 
 		skipthread = world->skipthread;
 		// now that we have executed it, lets kill it so we don't call it again
