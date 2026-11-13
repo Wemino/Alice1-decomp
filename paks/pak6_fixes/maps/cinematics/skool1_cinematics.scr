@@ -1,0 +1,1060 @@
+// Spawn cameras, the command is: spawn Camera targetname <targetname>
+
+void push_bookshelf1();
+void push_bookshelf2();
+
+void Cat_Glass_Dialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+		$insane_actor1.playdialog( "sound/character/cheshire_cat/vo/cat025.wav" );
+		waitForDialog( $insane_actor1, 1 );
+	}
+
+void Open_Bookcase_Goodie()
+	{
+		$secret_face.moveEast( 16 );
+		$secret_face.time( 2 );
+		$secret_face.playsound( "sound/ambience/special/slow scrape.wav" );
+		$glass_secret_panel.remove();
+	}
+
+
+void Skool1_Lift_Up()
+	{
+		$lift_up_trigger.nottriggerable();
+		$library_spiral_lift.playsound( "sound/world/mover/lift_spiral.wav" );
+		$library_spiral_lift.rotateYdownto( -540 );
+		$library_spiral_lift.moveUp( 328 );
+		$library_spiral_lift.time( 6 );
+		waitfor( $library_spiral_lift );
+		wait( 5 );
+		$library_spiral_lift.playsound( "sound/world/mover/lift_spiral.wav" );
+		$library_spiral_lift.rotateYupto( 0 );
+		$library_spiral_lift.moveDown( 328 );
+		$library_spiral_lift.time( 6 );
+		waitfor( $library_spiral_lift );
+		wait( 5 );
+		$lift_up_trigger.triggerable();
+
+	}
+
+void TG1_GrowUp( )
+	{
+		$gnome_shelf.show();
+		$gnome_shelf.anim( "vanish01" );
+		waitfor( $gnome_shelf );
+		$gnome_shelf.anim( "vanish02" );
+		$gnome_shelf_fire.show();
+		$gnome_shelf_fire.anim( "on" );
+		float og1_growcount = 0;
+
+		for( og1_growcount = 0; og1_growcount < 1.05; og1_growcount = og1_growcount + 0.05)
+			{
+				$gnome_shelf.scale(og1_growcount);
+				wait( .1 );
+			}
+		$gnome_shelf_fire.remove();
+	}
+
+void OG1_Disappear( )
+	{
+		$talk_gnome1.anim( "vanish01" );
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "vanish02" );
+		$gnome_playfire1.show();
+		$gnome_playfire1.anim( "on" );
+		float og1_shrinkcount = 1;
+
+		for( og1_shrinkcount = 1; og1_shrinkcount > 0; og1_shrinkcount = og1_shrinkcount - 0.05)
+			{
+				$talk_gnome1.scale(og1_shrinkcount);
+				wait( .1 );
+			}
+		$talk_gnome1.remove();
+		$gnome_playfire1.remove();
+	}
+
+void Skool1_Theatre_End()
+	{
+	}
+
+void Skool1_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Skool1_Setup_OLift()
+	{
+		trigger( "$olift_door_sound" );
+		$star_door1.openportal();
+		$star_door1.rotateYdownto( -75 );
+		$star_door2.rotateYupto( 75 );
+		$star_door1.time( 1 );
+		$star_door2.time( 1 );
+		waitfor( $star_door2 );
+		$olift_up_trigger.triggerable();
+	}
+
+void Skool1_OLift_Up()
+	{
+		Skool1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_olift_pos" );
+		$exit_watch1.follow( $skool1_olift_p1 );
+		$exit_watch1.cut();
+		cuecamera( $exit_watch1, 0 );
+
+		$ob_star.notsolid();
+		$ob_star.show();
+		$ob_star.fadein( 2.0, 1.0 );
+		$ob_star.playsound( "sound/character/gnome/elder/vanish.wav", 8, .7, "levelwide" );
+		$ob_star.rotateY( 120 );
+
+		$fakeplayer.headwatch( $ob_star, 2 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$ob_star.moveUp( 768 );
+		$ob_star.time( 12 );
+		wait( 2 );
+		$star_door1.playsound( "sound/world/door/door wood open 01.wav" );
+		$star_door1.rotateYupto( 0 );
+		$star_door2.rotateYdownto( 0 );
+		$star_door1.time( 1 );
+		$star_door2.time( 1 );
+		waitfor( $star_door2 );
+		wait( .5 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$ob_star.remove();
+		level_ai( 1 );
+		$observatory_clip.solid();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$star_door1.closeportal();
+		$observatory_lift.dmg( 0 );
+		$observatory_lift.playsound( "sound/ambience/special/observatory_lift.wav" );
+		$observatory_lift.moveUp( 632 );
+		$observatory_lift.time( 5 );
+		waitfor( $observatory_lift );
+	}
+
+void Skool1_Elevator_Up()
+	{
+		$elevator_up_trigger.nottriggerable();
+		wait( .5 );
+		trigger( "$lift1_sound" );
+		$elevator_hurt.bind( $elevator_2 );
+		$elevator_hurt.nottriggerable();
+		$elevator2_brace_left.notsolid();
+		$elevator2_brace_right.notsolid();
+		$elevator2_arm_left.notsolid();
+		$elevator2_arm_right.notsolid();
+		$elevator2_brace_left.rotateXupto( 4 );
+		$elevator2_brace_right.rotateXdownto( -4 );
+		$elevator2_arm_left.moveUp( 280 );
+		$elevator2_arm_right.moveUp( 280 );
+		$elevator2_arm_left.time( 2 );
+		$elevator2_arm_right.time( 2 );
+		$elevator2_brace_left.time( 2 );
+		$elevator2_brace_right.time( 2 );
+		waitfor( $elevator2_brace_right );
+		$elevator2_brace_left.rotateXdownto( 0 );
+		$elevator2_brace_right.rotateXupto( 0 );
+		$elevator2_brace_left.time( 1 );
+		$elevator2_brace_right.time( 1 );
+		waitfor( $elevator2_brace_right );
+		$elevator2_arm_left.unbind();
+		$elevator2_arm_right.unbind();
+		$elevator2.moveUp( 296 );
+		$elevator2.time( 3 );
+		wait( .9 );
+		$elevator2_arm2_right.hide();
+		$elevator2_arm2_left.hide();
+		$elevator2_arm2_right.notsolid();
+		$elevator2_arm2_left.notsolid();
+		waitfor( $elevator2 );
+		$elevator2_brace_left.solid();
+		$elevator2_brace_right.solid();
+		$elevator2_arm_left.solid();
+		$elevator2_arm_right.solid();
+		wait( 5 );
+		trigger( "$lift1b_sound" );
+		$elevator_hurt.triggerable();
+		$elevator2_brace_left.notsolid();
+		$elevator2_brace_right.notsolid();
+		$elevator2_arm_left.notsolid();
+		$elevator2_arm_right.notsolid();
+		$elevator2_arm_left.bind( $elevator_brace_left );
+		$elevator2_arm_right.bind( $elevator_brace_right );
+		$elevator2.moveDown( 296 );
+		$elevator2.time( 3 );
+		wait( 1.5 );
+		$elevator2_arm2_right.show();
+		$elevator2_arm2_left.show();
+		$elevator2_arm2_right.solid();
+		$elevator2_arm2_left.solid();
+		waitfor( $elevator2 );
+		$elevator2_arm_left.bind( $elevator2_brace_left );
+		$elevator2_arm_right.bind( $elevator2_brace_right );
+		$elevator2_brace_left.rotateXupto( 4 );
+		$elevator2_brace_right.rotateXdownto( -4 );
+		$elevator2_brace_left.time( 2 );
+		$elevator2_brace_right.time( 2 );
+		waitfor( $elevator2_brace_right );
+		$elevator2_arm_left.moveDown( 280 );
+		$elevator2_arm_right.moveDown( 280 );
+		$elevator2_brace_left.rotateXdownto( 0 );
+		$elevator2_brace_right.rotateXupto( 0 );
+		$elevator2_arm_left.time( 2 );
+		$elevator2_arm_right.time( 2 );
+		waitfor( $elevator2_arm_right );
+		$elevator2_brace_left.solid();
+		$elevator2_brace_right.solid();
+		$elevator2_arm_left.solid();
+		$elevator2_arm_right.solid();
+		wait( 5 );
+		$elevator_up_trigger.triggerable();
+	}
+
+void Fluff_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_fluff.remove();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Shelf_End()
+	{
+			level_ai( 0 );
+			thread push_bookshelf1();
+			thread push_bookshelf2();
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait( .5 );
+			$shelf_cat.remove();
+			End_Cinematic_Fast();
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			level_ai( 1 );
+	}
+
+void Skipthread_Fluff()
+	{
+		skipthread( "Null" );
+		killthread( "cat_fluff_cinematic" );
+		thread Fluff_End();
+	}
+
+void Skipthread_Shelf()
+	{
+			skipthread( "Null" );
+			killthread( "shelf_cinematic" );
+			thread Shelf_End();
+	}
+
+void cat_fluff_cinematic()
+{
+
+//	Start_Cinematic();
+//	fakeplayer();
+//	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+//	wait( .5 );
+//	skipthread( "Skipthread_Fluff" );
+//	$fakeplayer.rendereffects( "+betterlighting" );
+//	level_ai( 0 );
+//	$fluff_camera.follow( $skool1_path7 );
+//	$fluff_camera.cut();
+//	cuecamera( $fluff_camera, 0 );
+//	cam_fadein( .5, 1, 1, 1, 1, 0 );
+//	$cat_fluff.headwatch( $fakeplayer, 4 );
+//	$fakeplayer.headwatch( $cat_fluff, 3 );
+//	$cat_fluff.show();
+//	$cat_fluff.fadein( 2.0, 1.0 );
+//	$cat_fluff.playsound( "sound/character/cheshire_cat/appear.wav" );
+//	$cat_fluff.anim( "sit_idle1" );
+//	$cat_fluff.headwatch( $fakeplayer,20);
+//	wait(2);
+//	dialogtext.dt_clear();
+//	dialogtext.dt_fadetime( 4.0 );
+//	$cat_fluff.anim( "sit_idle1" );
+//	$cat_fluff.playdialog( "sound/character/cheshire_cat/vo/catz122.wav" );
+//	wait(2);
+//	$cat_fluff.anim( "sit_talk3" );
+//	wait(2);
+//	$cat_fluff.anim( "sit_idle1" );
+//	waitForDialog( $cat_fluff, 1 );
+//	$cat_fluff.fade( 2.0, 0.0 );
+//	$cat_fluff.playsound( "sound/character/cheshire_cat/disappear.wav" );
+//	wait(1.5);
+//	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+//	wait( .5 );
+//	level_ai( 1 );
+//	End_Cinematic_Fast();
+//	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	$cat_fluff.remove();
+
+}
+
+void shelf_cinematic()
+{
+	level_ai( 0 );
+	wait(1);
+	Start_Cinematic();
+	fakeplayer();
+	skipthread( "Skipthread_Shelf" );
+	$fakeplayer.rendereffects( "+betterlighting" );
+	$bookcam2.follow( $skool1_path5 );
+	$bookcam2.cut();
+	cuecamera( $bookcam2, 0 );
+	wait(1);
+
+	$shelf_cat.show();
+	$shelf_cat.fadein( 2.0, 1.0 );
+	$shelf_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$shelf_cat.anim( "sit_idle1" );
+	$shelf_cat.headwatch( $fakeplayer,20);
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$shelf_cat.playdialog( "sound/character/cheshire_cat/vo/catz121.wav" );
+	wait(3);
+	$shelf_cat.anim( "sit_talk2" );
+	wait(0.5);
+	thread push_bookshelf1();
+	thread push_bookshelf2();
+	$bookcam2.follow( $skool1_path6 );
+	$bookcam2.cut();
+	cuecamera( $bookcam2, 0 );
+	wait(2);
+	$shelf_cat.fade( 2.0, 0.0 );
+	$shelf_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	End_Cinematic_Fast();
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	wait(1);
+	level_ai( 1 );
+}
+
+void Book_Ingredients_Exit()
+	{
+		skipthread( "Null" );
+		Skool1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai(0);
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_bookwatch_pos1" );
+		$exit_watch1.follow( $skool1_bjbook );
+		$exit_watch1.cut();
+		cuecamera( $exit_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1022.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		drugview(1);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait(4);
+		level_ai(1);
+		map( "skool2$skool2_start1" );
+		drugview(0);
+
+	}
+
+void Bitter_Book_Anims()
+	{
+		$bitterbook2.anim("open");
+		wait( 2.4 );
+		$bitterbook2.anim( "paging01" );
+		wait( 1.5 );
+		$bitterbook2.anim("paging02");
+		wait( 1.5 );
+		$bitterbook2.anim("paging03");
+		wait( 1.5 );
+		$bitterbook2.anim("idle02");
+		wait( 1.5 );
+	}
+
+void B1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$book_cat.remove();
+		$bitterbook.hide();
+		$bitterbook2.show();
+		$bitterbook2.anim( "idle02" );
+		$cat_maggot1.nottriggerable();
+		$flyingsupport1.followpath( $book1lastpath, "normalangles" );
+		$flyingsupport2.followpath( $book2lastpath, "normalangles" );
+		$flyingsupport3.followpath( $book3lastpath, "normalangles" );
+		$flyingsupport4.followpath( $book4lastpath, "normalangles" );
+		$flyingsupport1.solid();
+		$flyingsupport2.solid();
+		$flyingsupport3.solid();
+		$flyingsupport4.solid();
+		$t182.notsolid();
+		$t183.notsolid();
+		$t184.notsolid();
+		$t185.notsolid();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		$ig_trigger.triggerable();
+	}
+
+void Skipthread_B1()
+	{
+		skipthread( "Null" );
+		killthread( "book_cinematic" );
+		thread B1_End();
+	}
+
+void book_cinematic()
+{
+
+		$insane_actor1.remove();
+		$insane_actor2.remove();
+		$insane_actor3.remove();
+		$talk_gnome1.remove();
+		$removeme.remove();
+		$theatre_trigger.nottriggerable();
+
+		$flyingsupport1.notsolid();
+		$flyingsupport2.notsolid();
+		$flyingsupport3.notsolid();
+		$flyingsupport4.notsolid();
+		level_ai( 0 );
+		Start_Cinematic();
+		skipthread( "Skipthread_B1" );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+		$fakeplayer.warpto( "$alicepush" );
+		$book_cat.show();
+		$book_cat.fadein( 2.0, 1.0 );
+		$book_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$book_cat.anim( "sit_idle1" );
+		$book_cat.headwatch( $fakeplayer,20);
+		cuecamera( $bookcam, 0 );
+		$bookcam.follow( $skool1_path2 );
+		$fakeplayer.lookat( $bitterbook);
+		wait(1);
+		$fakeplayer.headwatch( $book_cat, 20);
+		wait(1);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1021.wav" );
+		waitForDialog( $fakeplayer, 1 );
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+
+		$book_cat.playdialog( "sound/character/cheshire_cat/vo/catz123.wav" );
+		$book_cat.anim( "sit_talk1" );
+		wait( 1.85 );
+		$book_cat.anim( "sit_talk3" );
+		wait( 2 );
+		$book_cat.anim( "sit_idle1" );
+		waitForDialog( $book_cat, 1 );
+		$book_cat.headwatch( $fakeplayer,20);
+		$fakeplayer.lookat( $bitterbook);
+		wait(0.4);
+		$fakeplayer.headwatch( $bitterbook);
+		wait(1);
+		$fakeplayer.anim( "idle_shrug_headtilt" );
+		wait(1.6);
+
+		$fakeplayer.walkto_entity( $bookpush , $bitterbook , "push_loop");
+		wait(0.4);
+		$bitterbook.playsound( "sound/ambience/special/book_push.wav", 8, 1, "levelwide" );
+		$bitterbook.time(1.7);
+		$bitterbook.moveNorth(65);
+		waitfor( $bitterbook );
+		$book_cat.anim( "sit_smile_open");
+		$bitterbook.anim( "sway" );
+		$fakeplayer.anim( "push_end" );
+
+		$bookcam2.follow( $skool1_path3 );
+		$bookcam2.cut();
+		cuecamera( $bookcam2, 0 );
+		wait(1);
+		$book_cat.anim( "sit_idle1");
+		$book_cat.fade( 2.0, 0.0 );
+		$book_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		$fakeplayer.anim( "idle_base_01");
+		wait(2);
+		$fakeplayer.anim( "idle_base_01_play3" );
+
+		wait(0.6);
+		$bitterbook.anim("tumble");
+		$bitterbook.time(.3);
+		$bitterbook.moveUp(20);
+		$bitterbook.moveNorth( 90 );
+		$bitterbook.rotateX(35);
+		//waitfor( $bitterbook);
+		wait(0.1);
+		$fakeplayer.anim( "idle_base_01");
+
+		// make flyingbooks nonsolid
+		$flyingsupport1.notsolid();
+		$flyingsupport2.notsolid();
+		$flyingsupport3.notsolid();
+		$flyingsupport4.notsolid();
+
+		$bookcam2.follow( $skool1_path4 );
+		$bookcam2.cut();
+		cuecamera( $bookcam2, 0 );
+		wait(0.2);
+		$bitterbook.anim("tumble");
+		//$bitterbook.anim("idle");
+		$bitterbook.time(2.5);
+
+		$bitterbook.moveDown(1000);
+		//$bitterbook.rotateX(10);
+		wait(2);
+		$bitterbook2.show();
+		thread Bitter_Book_Anims();
+		waitfor($bitterbook);
+		trigger( "$book_quake" );
+		$bitterbook.playsound( "sound/ambience/special/book_land.wav", 8, 1, "levelwide" );
+		$bitterbook.hide();
+		$bitterbook2.show();
+		wait( 0.5 );
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+		$fakeplayer.playdialog( "sound/character/cheshire_cat/vo/catz124.wav" );
+		waitForDialog( $fakeplayer );
+		wait(4);
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_maggot1.nottriggerable();
+		$flyingsupport1.followpath( $book1lastpath, "normalangles" );
+		$flyingsupport2.followpath( $book2lastpath, "normalangles" );
+		$flyingsupport3.followpath( $book3lastpath, "normalangles" );
+		$flyingsupport4.followpath( $book4lastpath, "normalangles" );
+		$flyingsupport1.solid();
+		$flyingsupport2.solid();
+		$flyingsupport3.solid();
+		$flyingsupport4.solid();
+		$t182.remove();
+		$t183.remove();
+		$t184.remove();
+		$t185.remove();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		$ig_trigger.triggerable();
+}
+
+void open_globe()
+{
+
+	$globe_puzzle.notsolid();
+	wait(2);
+	$globe_puzzle.anim( "idle" );
+	wait(1);
+	$globe_puzzle.anim( "open" );
+	wait(2);
+	$globe_puzzle.hide();
+
+}
+
+void OS1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$globe_puzzle.remove();
+		$fakeplayer.hide();
+		$fake_alice.show();
+		$fake_alice.anim( "jump_long_takeoff" );
+
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$observatorycam.follow( $skool1_obs2 );
+		$observatorycam.cut();
+		cuecamera( $observatorycam, 0 );
+		$fake_alice.anim( "jump_falling3" );
+		$fake_alice.followpath($alice_jump, "ignoreangles");
+		wait(0.2);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+		float alice_shrinkcount = 1;
+
+				for( alice_shrinkcount = 1; alice_shrinkcount > 0; alice_shrinkcount = alice_shrinkcount - 0.04)
+					{
+						$fake_alice.scale(alice_shrinkcount);
+						wait( .1 );
+					}
+		wait(3);
+		level_ai( 1 );
+		map( "potears1$potears1_start1" );
+		End_Cinematic_Fast();
+		$globe_puzzle.hide();
+	}
+
+
+void Skipthread_OS1()
+	{
+		skipthread( "Null" );
+		killthread( "observatory_exit_cinematic" );
+		thread OS1_End();
+	}
+
+void observatory_exit_cinematic()
+{
+		Start_Cinematic();
+		level_ai( 0 );
+		fakeplayer();
+		skipthread( "Skipthread_OS1" );
+		$fakeplayer.rendereffects( "+betterlighting" );
+
+		$observatorycam.follow( $skool1_path1 );
+		$observatorycam.cut();
+		cuecamera( $observatorycam, 0 );
+
+		thread open_globe();
+		wait( 7 );
+		$globe_block.time( 0.1 );
+		$globe_block.moveUp( 800 );
+
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_drink_pos" );
+		$potion.attach( $fakeplayer, "tag_weapon" );
+		$observatorycam.follow( $skool1_obs1 );
+		$observatorycam.cut();
+		cuecamera( $observatorycam, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		//$fakeplayer.setframe(0, "drink");
+		$potion.show();
+		$fakeplayer.anim("drink");
+		wait(3.8);
+		$fakeplayer.hide();
+		$fake_alice.show();
+		$fake_alice.anim( "jump_long_takeoff" );
+
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$observatorycam.follow( $skool1_obs2 );
+		$observatorycam.cut();
+		cuecamera( $observatorycam, 0 );
+		$fake_alice.anim( "jump_falling3" );
+		$fake_alice.followpath($alice_jump, "ignoreangles");
+		wait(0.2);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+		float alice_shrinkcount = 1;
+
+				for( alice_shrinkcount = 1; alice_shrinkcount > 0; alice_shrinkcount = alice_shrinkcount - 0.04)
+					{
+						$fake_alice.scale(alice_shrinkcount);
+						wait( .1 );
+					}
+		//wait(3);
+		level_ai( 1 );
+		map( "potears1$potears1_start1" );
+		//End_Cinematic();
+		//$globe_puzzle.hide();
+
+}
+
+void Skool1_OG_MoveShelf()
+	{
+		skipthread( "Null" );
+		Skool1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$observatorycam.follow( $skool1_shelfp1 );
+		$observatorycam.cut();
+		cuecamera( $observatorycam, 0 );
+		$observatorycam.stop();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		TG1_GrowUp();
+		$observatorycam.continue();
+		$gnome_shelf.walkto_pathnode( "$gnome_push2" );
+		waitfor( $gnome_shelf );
+		$gnome_shelf.anim( "mixing" );
+		wait( .5 );
+		$shelf_book.playsound( "sound/ambience/special/switch.wav" );
+		$shelf_book.moveSouth( 16 );
+		$shelf_book.time( 2 );
+		waitfor( $gnome_shelf );
+		wait( 1.2 );
+		$gnome_shelf.anim( "idle" );
+		$secret_shelf.loopsound( "sound/world/mover/bookcase_fall_1.wav",.8, "levelwide" );
+		$secret_shelf.moveNorth( 648 );
+		$secret_shelf.time( 10 );
+		wait( 6 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$secret_shelf.stoploopsound();
+		$secret_shelf_block.remove();
+		$shelf_book.moveNorth( 16 );
+		$shelf_book.time( .1 );
+		$shelf_book.playsound( "sound/world/mover/bookcase_fall_2.wav", 8, 1, "levelwide" );
+		$gnome_shelf.remove();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Skool1_Cinema4()
+	{
+		$theatre_plat5.moveDown( 192 );
+		$theatre_plat5.time( 2 );
+		$dialog_camera.follow( $skool_play4 );
+		$dialog_camera.cut();
+		cuecamera( $dialog_camera, 0 );
+		wait( 1 );
+		$steam3.show();
+		wait( 2 );
+		$insane_actor1.hide();
+		//$theatre_plat7.moveDown( 192 );
+		//$theatre_plat7.time( 5 );
+		$insane_actor1.warpto( "$theatre_pos5" );
+		wait( .1 );
+		$steam3.hide();
+		$insane_actor2.anim( "idle_reg_swipe" );
+		$insane_actor1.show();
+		$insane_actor1.anim( "antictrans_antic01" );
+		wait( .1 );
+		$insane_actor1.headwatch( $fakeplayer, 6 );
+		wait( .1 );
+		$theatre_plat5.moveUp( 192 );
+		$theatre_plat5.time( 2.5 );
+		wait( 6 );
+
+
+		$insane_actor2.anim( "idle_reg_tick" );
+		wait( 1 );
+		$dialog_camera.follow( $skool1_jpath1 );
+		$dialog_camera.cut();
+		cuecamera( $dialog_camera, 0 );
+
+		wait(2);
+
+		trigger( "$play_spawn1" );
+		trigger( "$play_spawn2" );
+
+		// +ADDED CGC for bug#2313
+		$play_spawn1.remove();
+		$play_spawn2.remove();
+		// -ADDED CGC
+
+		trigger( "$play_door1");
+		trigger( "$play_door2");
+		wait(1);
+
+		//$tiny_gnome.show();
+		$play_guard1.runto_pathnode( "alice_pos1"  );
+		$play_guard2.runto_pathnode( "gnome_pos2" );
+		$insane_actor2.anim( "idle_reg_swipe" );
+
+		wait( 3 );
+
+		//$talk_gnome1.hide();
+		$talk_gnome1.notsolid();
+		thread OG1_Disappear();
+		$tiny_airship1.remove();
+		$shelf_trigger.triggerable();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+	}
+
+void Play_Dialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog("sound/character/alice/vo/alcz1020.wav");
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(8);
+		$talk_gnome1.playdialog("sound/character/gnome/elder/vo/go1011.wav");
+		waitForDialog( $talk_gnome1, 1 );
+	}
+
+void Skool1_Cinema3()
+	{
+		wait( .1 );
+		$fakeplayer.warpto( "$fake_pos1" );
+		wait( .1 );
+		$fakeplayer.walkto_pathnode( "alice_pos1" );
+		wait( .1 );
+		$fakeplayer.headwatch( $talk_gnome1, 8 );
+		wait( 10.5 );
+		$fakeplayer.headwatch( $theatre_plat2, 1 );
+		wait( 3.5 );
+		$fakeplayer.hide();
+		$fakeplayer.anim( "idle" );
+		$fakeplayer.warpto( "$alice_gnome_pos" );
+		wait( 5 );
+		$fakeplayer.show();
+		$fakeplayer.headwatch( $insane_actor1, 6 );
+		wait( 3.5 );
+		$fakeplayer.headwatch( $insane_actor3, 2 );
+		//thread Skool1_Alice_Anims();
+		//thread Skool1_Gnome_Anims();
+		thread Play_Dialog();
+		wait( 4 );
+		$talk_gnome1.headwatch( $insane_actor2, 3 );
+		$fakeplayer.headwatch( $insane_actor2, 3 );
+		wait( 3.5 );
+		thread Skool1_Cinema4();
+		wait( 2.5 );
+		//dialogtext.dt_clear();
+	}
+
+void Skool1_Cinema2()
+	{
+		$theatre_plat1.moveDown( 192 );
+		$theatre_plat4.moveDown( 192 );
+		$theatre_plat7.moveDown( 192 );
+		$theatre_plat1.time( .1 );
+		$theatre_plat4.time( .1 );
+		$theatre_plat7.time( .1 );
+		$insane_actor1.warpto( "theatre_pos1" );
+		$insane_actor2.warpto( "theatre_pos4" );
+		$insane_actor3.warpto( "theatre_pos7" );
+		$dialog_camera.follow( $skool_play );
+		$dialog_camera.cut();
+		cuecamera( $dialog_camera, 0 );
+		thread Skool1_Cinema3();
+		cam_fadein( 2, 0, 0, 0, 1, 0 );
+		$insane_actor1.show();
+		$insane_actor2.show();
+		$insane_actor3.show();
+		$talk_gnome1.headwatch( $theatre_plat2, 2 );
+		wait( 1 );
+		$talk_gnome1.anim( "pipeout" );
+		wait( .4 );
+		$talk_gnome_pipe.show();
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "smoke" );
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "idle" );
+		wait( 1.5 );
+		$talk_gnome1.anim( "smoke" );
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "idle" );
+		wait( 4 );
+		$play_camera.follow( $skool_play2 );
+		$play_camera.cut();
+		cuecamera( $play_camera, 0 );
+		$tiny_airship1.followpath( $tinyship_path1, "normalangles" );
+		$talk_gnome1.anim( "smoke" );
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "idle" );
+		$steam1.show();
+		$theatre_plat1.moveUp( 192 );
+		$theatre_plat1.time( 5 );
+		$insane_actor1.anim( "idle03" );
+		wait( 1.5 );
+		$steam2.show();
+		$theatre_plat4.moveUp( 192 );
+		$theatre_plat4.time( 5 );
+		$insane_actor2.anim( "idle_reg_swipe" );
+		wait( .7 );
+		$steam1.hide();
+		wait( .8 );
+		$steam2.hide();
+		$steam3.show();
+		$theatre_plat7.moveUp( 192 );
+		$theatre_plat7.time( 5 );
+		$insane_actor3.anim( "idle06" );
+		wait( 1.5 );
+		$steam3.hide();
+		$talk_gnome1.anim( "idle" );
+		$talk_gnome1.headwatch( $tiny_airship1, 8 );
+		wait( 2 );
+		$insane_actor2.anim( "idle_reg_tick" );
+		wait( 2 );
+		$actor_camera.follow( $skool_play3 );
+		$actor_camera.cut();
+		cuecamera( $actor_camera, 0 );
+		wait( 2 );
+		$talk_gnome1.anim( "smoke" );
+		waitfor( $talk_gnome1 );
+		$talk_gnome1.anim( "idle" );
+	}
+
+void S1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_gnome_pos" );
+		$skip_plat1.solid();
+		$skip_plat2.solid();
+		$skip_plat3.solid();
+		$skip_plat4.solid();
+		$skip_plat5.solid();
+		$skip_plat6.solid();
+		$skip_plat7.solid();
+		$skip_plat8.solid();
+		$skip_plat1.show();
+		$skip_plat2.show();
+		$skip_plat3.show();
+		$skip_plat4.show();
+		$skip_plat5.show();
+		$skip_plat6.show();
+		$skip_plat7.show();
+		$skip_plat8.show();
+		$theatre_plat1.notsolid();
+		$theatre_plat2.notsolid();
+		$theatre_plat3.notsolid();
+		$theatre_plat4.notsolid();
+		$theatre_plat5.notsolid();
+		$theatre_plat6.notsolid();
+		$theatre_plat7.notsolid();
+		$theatre_plat8.notsolid();
+		$theatre_plat1.hide();
+		$theatre_plat2.hide();
+		$theatre_plat3.hide();
+		$theatre_plat4.hide();
+		$theatre_plat5.hide();
+		$theatre_plat6.hide();
+		$theatre_plat7.hide();
+		$theatre_plat8.hide();
+		level_ai( 0 );
+		wait( .1 );
+		$steam1.remove();
+		$steam2.remove();
+		$steam3.remove();
+		$tiny_airship1.remove();
+		$insane_actor1.warpto( "$theatre_pos1" );
+		$insane_actor2.warpto( "$theatre_pos4" );
+		$insane_actor3.warpto( "$theatre_pos5" );
+		$insane_actor1.anim( "idle06" );
+		$insane_actor2.anim( "idle03" );
+		$insane_actor3.anim( "idle_reg_tick" );
+		trigger( "$play_spawn1" );
+		trigger( "$play_spawn2" );
+		trigger( "$play_door1");
+		trigger( "$play_door2");
+		$play_guard1.runto_pathnode( "alice_pos1"  );
+		$play_guard2.runto_pathnode( "gnome_pos2" );
+		$play_guard1.ai_on();
+		$play_guard2.ai_on();
+		$insane_actor2.anim( "idle_reg_swipe" );
+		$talk_gnome1.hide();
+		$talk_gnome1.notsolid();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$shelf_trigger.triggerable();
+		thread OG1_Disappear();
+		level_ai( 1 );
+	}
+
+void Skipthread_S1()
+	{
+		skipthread( "Null" );
+		killthread( "Theatre_Cinematic" );
+		killthread( "Skool1_Cinema2" );
+		killthread( "Skool1_Cinema3" );
+		killthread( "Skool1_Cinema4" );
+		killthread( "Play_Dialog" );
+		thread S1_End();
+	}
+
+void Theatre_Cinematic()
+	{
+		Skool1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		skipthread( "Skipthread_S1" );
+		thread Skool1_Cinema2();
+	}
+
+void Skool1_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+		// LOAD CAMERA PATHS
+		cam.load( "skool_play" );
+		cam.load( "skool_play2" );
+		cam.load( "skool_play3" );
+		cam.load( "skool_play4" );
+		cam.load( "skool1_path1" );
+		cam.load( "skool1_path2" );
+		cam.load( "skool1_path3" );
+		cam.load( "skool1_path4" );
+		cam.load( "skool1_path5" );
+		cam.load( "skool1_path6" );
+		cam.load( "skool1_path7" );
+		cam.load( "skool1_jpath1" );
+		cam.load( "skool1_bjbook" );
+		cam.load( "skool1_olift_p1" );
+		cam.load( "skool1_obs1" );
+		cam.load( "skool1_obs2" );
+		cam.load( "skool1_bookp1" );
+		cam.load( "skool1_shelfp1" );
+		// SETUP THEATRE OBJECTS
+		$bitterbook.moveUp(18);
+		$bitterbook2.hide();
+		$steam1.hide();
+		$steam2.hide();
+		$steam3.hide();
+
+		$fake_alice.hide();
+		$fake_alice.notsolid();
+
+		$potion.hide();
+		$potion.notsolid();
+
+		$book_cat.notsolid();
+		$book_cat.hide();
+		$book_cat.alpha( 0.0 );
+		$book_cat.ai_off();
+
+		$cat_fluff.notsolid();
+		$cat_fluff.hide();
+		$cat_fluff.alpha( 0.0 );
+		$cat_fluff.ai_off();
+
+		$shelf_cat.notsolid();
+		$shelf_cat.hide();
+		$shelf_cat.alpha( 0.0 );
+		$shelf_cat.ai_off();
+
+		$insane_actor1.hide();
+		$insane_actor2.hide();
+		$insane_actor3.hide();
+		$talk_gnome1.ai_off();
+		$talk_gnome_pipe.hide();
+		$talk_gnome1.warpto( "gnome_start" );
+		$talk_gnome_pipe.attach( $talk_gnome1, "tag_pipe" );
+		$talk_gnome1.anim( "idle" );
+
+		// SETUP LIBRARY OBJECTS
+
+		$ob_star.notsolid();
+		$ob_star.hide();
+		$ob_star.alpha( 0.0 );
+
+		$elevator_down_trigger.nottriggerable();
+		$bitterbook2.notsolid();
+
+		$elevator2_arm2_right.bind( $elevator2_arm_right );
+		$elevator2_arm2_left.bind( $elevator2_arm_left );
+		$elevator2_arm_left.bind( $elevator2_brace_left );
+		$elevator2_arm_right.bind( $elevator2_brace_right );
+		$elevator2_brace_left.bind( $elevator2 );
+		$elevator2_brace_right.bind( $elevator2 );
+	}
+

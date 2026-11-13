@@ -1081,7 +1081,7 @@ void CThread::SetLevelAI( Event *ev ) {
 }
 
 void CThread::SetSkipThread( Event *ev ) {
-	world->skipthread = ev->GetString( 1 );
+	world->SetSkipThread( ev );
 }
 
 void CThread::StuffCommand( Event *ev ) {
@@ -1426,6 +1426,7 @@ void CThread::RestoreSoundtrackEvent( Event *ev ) {
 
 void CThread::SetNonCinematic( Event *ev ) {
 	level.cinematic = qfalse;
+	world->skipthread = "";
 }
 
 void CThread::PassToPathmanager( Event *ev ) {
