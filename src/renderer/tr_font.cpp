@@ -64,9 +64,6 @@ void R_DrawString( fontheader_t *font, const char *text, float x, float y, float
 	letterloc_t  *loc;
 	vec3_t        dir = { 0, 0, -1 };
 	vec3_t        pt;
-	image_t      *image;
-	float         ds, dt;
-	float         dx, dy;
 
 	if ( !font ) {
 		return;
@@ -80,12 +77,6 @@ void R_DrawString( fontheader_t *font, const char *text, float x, float y, float
 	if ( !font->shader ) {
 		R_LoadFontShader( font );
 	}
-
-	image = ( (shader_t *)font->shader )->stages[0]->bundle[0].image[0];
-	ds = scalex > 1.0f ? 0.5f / image->uploadWidth : 0;
-	dt = scaley > 1.0f ? 0.5f / image->uploadHeight : 0;
-	dx = ds * 256.0 * s_fontGeneralScale * scalex;
-	dy = dt * 256.0 * s_fontGeneralScale * s_fontHeightScale * scaley / font->aspectRatio;
 
 	charHeight = R_GetFontHeight( font ) * scaley;
 
@@ -128,26 +119,26 @@ void R_DrawString( fontheader_t *font, const char *text, float x, float y, float
 			charWidth = loc->size[0] * 256.0 * s_fontGeneralScale;
 			charWidth *= scalex;
 
-			tess.texCoords[tess.numVertexes][0][0] = loc->pos[0] + ds;
-			tess.texCoords[tess.numVertexes][0][1] = loc->pos[1] + dt;
-			tess.texCoords[tess.numVertexes + 1][0][0] = loc->pos[0] + loc->size[0] - ds;
-			tess.texCoords[tess.numVertexes + 1][0][1] = loc->pos[1] + dt;
-			tess.texCoords[tess.numVertexes + 2][0][0] = loc->pos[0] + ds;
-			tess.texCoords[tess.numVertexes + 2][0][1] = loc->pos[1] + loc->size[1] - dt;
-			tess.texCoords[tess.numVertexes + 3][0][0] = loc->pos[0] + loc->size[0] - ds;
-			tess.texCoords[tess.numVertexes + 3][0][1] = loc->pos[1] + loc->size[1] - dt;
+			tess.texCoords[tess.numVertexes][0][0] = loc->pos[0];
+			tess.texCoords[tess.numVertexes][0][1] = loc->pos[1];
+			tess.texCoords[tess.numVertexes + 1][0][0] = loc->pos[0] + loc->size[0];
+			tess.texCoords[tess.numVertexes + 1][0][1] = loc->pos[1];
+			tess.texCoords[tess.numVertexes + 2][0][0] = loc->pos[0];
+			tess.texCoords[tess.numVertexes + 2][0][1] = loc->pos[1] + loc->size[1];
+			tess.texCoords[tess.numVertexes + 3][0][0] = loc->pos[0] + loc->size[0];
+			tess.texCoords[tess.numVertexes + 3][0][1] = loc->pos[1] + loc->size[1];
 
-			tess.xyz[tess.numVertexes][0] = x + dx;
-			tess.xyz[tess.numVertexes][1] = y + dy;
+			tess.xyz[tess.numVertexes][0] = x;
+			tess.xyz[tess.numVertexes][1] = y;
 			tess.xyz[tess.numVertexes][2] = s_fontZ;
-			tess.xyz[tess.numVertexes + 1][0] = x + charWidth - dx;
-			tess.xyz[tess.numVertexes + 1][1] = y + dy;
+			tess.xyz[tess.numVertexes + 1][0] = x + charWidth;
+			tess.xyz[tess.numVertexes + 1][1] = y;
 			tess.xyz[tess.numVertexes + 1][2] = s_fontZ;
-			tess.xyz[tess.numVertexes + 2][0] = x + dx;
-			tess.xyz[tess.numVertexes + 2][1] = y + charHeight - dy;
+			tess.xyz[tess.numVertexes + 2][0] = x;
+			tess.xyz[tess.numVertexes + 2][1] = y + charHeight;
 			tess.xyz[tess.numVertexes + 2][2] = s_fontZ;
-			tess.xyz[tess.numVertexes + 3][0] = x + charWidth - dx;
-			tess.xyz[tess.numVertexes + 3][1] = y + charHeight - dy;
+			tess.xyz[tess.numVertexes + 3][0] = x + charWidth;
+			tess.xyz[tess.numVertexes + 3][1] = y + charHeight;
 			tess.xyz[tess.numVertexes + 3][2] = s_fontZ;
 
 			if ( angle ) {
