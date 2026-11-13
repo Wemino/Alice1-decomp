@@ -2964,7 +2964,7 @@ void Sentient::Freeze( Event *ev ) {
 		edict->s.renderfx2 |= RF2_FROZEN;
 		poweruptype |= POWERUP_FROZEN;
 	} else {
-		Sound( "sound\\character\\shared\\freeze_death.wav" );
+		Sound( "sound\\character\\shared\\unfreeze.wav" );
 		edict->s.renderfx2 &= ~RF2_FROZEN;
 		poweruptype &= ~POWERUP_FROZEN;
 	}

@@ -1,5 +1,6 @@
 #include "dialog.h"
 #include "player.h"
+#include "actor.h"
 #include "weapon.h"
 #include "gibs.h"
 #include "weaputils.h"
@@ -705,6 +706,9 @@ void TriggerFall::FallToInfinity( Event *ev ) {
 		other->gravity = 0.01f;
 		other->velocity[2] *= 0.75;
 		other->deadflag = DEAD_DYING;
+		if ( other->isSubclassOf( Actor ) ) {
+			( (Actor *)other )->KilledEffects( world );
+		}
 		event = new Event( EV_Resize );
 		event->AddFloat( 0 );
 		event->AddFloat( 3 );

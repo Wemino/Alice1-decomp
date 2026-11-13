@@ -2862,7 +2862,7 @@ void Actor::Freeze( Event *ev ) {
 		PostEvent( EV_Actor_Dead, deathfade_delay );
 	} else {
 		edict->s.renderfx2 &= ~RF2_FROZEN;
-		Sound( "sound\\character\\shared\\freeze_death.wav" );
+		Sound( "sound\\character\\shared\\unfreeze.wav" );
 	}
 }
 
@@ -5483,7 +5483,7 @@ void Actor::Dead( Event *ev ) {
 				SetAnim( anim_name );
 				ChangeAnim();
 			}
-		} else if ( means_of_death != MOD_ICEWAND ) {
+		} else if ( !( edict->s.renderfx2 & RF2_FROZEN ) ) {
 			// stop animating
 			StopAnimatingAtEnd();
 		}
@@ -5730,7 +5730,7 @@ void Actor::Killed( Event *ev ) {
 			} while ( last_temp_state != temp_state );
 		}
 
-		if ( newdeathanim.length() > 0 )
+		if ( newdeathanim.length() > 0 && HasAnim( newdeathanim.c_str() ) )
 			deathanim = newdeathanim;
 	}
 
