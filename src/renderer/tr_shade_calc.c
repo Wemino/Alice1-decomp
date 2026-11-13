@@ -1003,10 +1003,7 @@ void RB_CalcModulateColorsByFog( unsigned char *colors ) {
 	RB_CalcFogTexCoords( fogTexCoords[0] );
 
 	for ( i = 0; i < tess.numVertexes; i++, colors += 4 ) {
-		float f = 1.0 - ( fogTexCoords[i][1] - 0.25 ) * fogTexCoords[i][0] * 256;
-		if ( f < 0 ) {
-			f = 0;
-		}
+		float f = 1.0 - R_FogFactor( fogTexCoords[i][0], fogTexCoords[i][1] );
 		colors[0] *= f;
 		colors[1] *= f;
 		colors[2] *= f;
@@ -1025,10 +1022,7 @@ void RB_CalcModulateAlphasByFog( unsigned char *colors ) {
 	RB_CalcFogTexCoords( fogTexCoords[0] );
 
 	for ( i = 0; i < tess.numVertexes; i++, colors += 4 ) {
-		float f = 1.0 - ( fogTexCoords[i][1] - 0.25 ) * fogTexCoords[i][0] * 256;
-		if ( f < 0 ) {
-			f = 0;
-		}
+		float f = 1.0 - R_FogFactor( fogTexCoords[i][0], fogTexCoords[i][1] );
 		colors[3] *= f;
 	}
 }
@@ -1045,10 +1039,7 @@ void RB_CalcModulateRGBAsByFog( unsigned char *colors ) {
 	RB_CalcFogTexCoords( fogTexCoords[0] );
 
 	for ( i = 0; i < tess.numVertexes; i++, colors += 4 ) {
-		float f = 1.0 - ( fogTexCoords[i][1] - 0.25 ) * fogTexCoords[i][0] * 256;
-		if ( f < 0 ) {
-			f = 0;
-		}
+		float f = 1.0 - R_FogFactor( fogTexCoords[i][0], fogTexCoords[i][1] );
 		colors[0] *= f;
 		colors[1] *= f;
 		colors[2] *= f;

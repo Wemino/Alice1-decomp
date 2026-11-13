@@ -595,11 +595,12 @@ void R_SetupProjection( void ) {
 	zFar	= tr.viewParms.zFar;
 
 	xmax = tan( tr.refdef.fov_x * M_PI / 360.0f );
-	if ( xmax > 1 ) {
-		zNear /= xmax;
+	ymax = tan( tr.refdef.fov_y * M_PI / 360.0f );
+	if ( xmax > 1 || ymax > 1 ) {
+		zNear /= ( xmax > ymax ) ? xmax : ymax;
 	}
 
-	ymax = zNear * tan( tr.refdef.fov_y * M_PI / 360.0f );
+	ymax *= zNear;
 	ymin = -ymax;
 
 	xmax *= zNear;
