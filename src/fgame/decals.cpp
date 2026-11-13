@@ -15,6 +15,7 @@ Decal::Decal() {
 	edict->s.eType = ET_DECAL;
 	edict->s.modelindex = 1; // must be non-zero
 	edict->s.attach_use_angles = qfalse;
+	allow_deadtime = false;
 	PostEvent( EV_Remove, FRAMETIME );
 }
 

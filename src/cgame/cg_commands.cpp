@@ -4767,7 +4767,7 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 		if ( !et->active )
 			continue;
 
-		if ( ( ( m_spawnthing->cgd.flags & T_DETAIL ) && !cg_detail->integer ) || ( cg.inDeadTime && m_spawnthing->cgd.deadtime ) ) {
+		if ( ( ( m_spawnthing->cgd.flags & T_DETAIL ) && !cg_detail->integer ) || ( cg.inDeadTime && m_spawnthing->cgd.deadtime && !( m_spawnthing->cgd.flags & T_DLIGHT ) ) ) {
 			et->last_emit_time = 0;
 			continue;
 		}
