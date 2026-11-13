@@ -1,0 +1,1771 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+//#include "maps/fortress/fortress2_cinematics.scr"
+
+void GS_Move();
+void GS_MoveBack();
+void Open_GetSmart();
+void End_GetSmart();
+void Lever1_GetSmart();
+void Lever2_GetSmart();
+void Lever3_GetSmart();
+void Reset_GetSmart();
+void Start_GetSmart();
+void FlipMove2( entity org, entity tile, entity destination, vector rot, float height, float movetime );
+void boo3();
+void ARCH_SCOPE3_MOVE();
+void ARCH_SCOPE2_MOVE();
+void ARCH_CAM_MOVE();
+void FLIP_WALK_TWITCH( entity org );
+void FLIP_WALK_STEPS();
+void FLIP_ARCH_STEPS( string step, float stepindex, float stepheight );
+void Long_Walk_Flip();
+void Vortex_Door_Open();
+void Vortex_Door_Close();
+void floatin_objects();
+void Setup();
+void WAVE();
+void WAVE_ARCH_STEPS();
+void RAISE_ARCH_STEPS();
+void MoveMojo();
+void Open_Doors();
+void Flippy_Door1();
+void Setup_Exit();
+void RAISE_ROOM();
+void GetBooj();
+void HubAmbush();
+void LastOpen( entity ent );
+void cat_dialog_easy();
+void cat_dialog_hard();
+
+void FlipMoveDoor( entity org, entity tile, entity destination, vector rot, float height, float movetime )
+   {
+   float vel;
+   float acc;
+   float t;
+   float dist = 0;
+   float endtime;
+   vector r;
+
+//
+// // try to correct inaccuracy
+// height -= height / ( movetime * 10 );
+//
+// t = movetime * 0.5;
+//
+// acc = ( 2 * height ) / ( t * t );
+// vel = acc * t;
+//
+// vel *= 0.05;
+// acc *= 0.05 * 0.05;
+//
+// endtime  = ( movetime + 0.0499 ) / 0.05;
+//
+
+   //
+   // optimized version of above
+   //
+   t        = 0.1 / movetime;
+   vel      = 2 * t * ( height - height * t );
+   acc      = vel * t;
+   r        = rot * ( t * 0.5 );
+
+   endtime  = movetime * 20;
+
+   org.time( movetime );
+   org.movetoent( destination );
+
+   tile.time( 0.05 );
+   for( t = 0; t < endtime; t++ )
+      {
+      dist += vel;
+
+      tile.rotateto( r * t );
+
+      // ADDED BY MBJ
+
+      tile.playsound( "sound/world/door/door_flip.wav" );
+
+      // ADDED BY MBJ
+
+      tile.moveUp( vel );
+      waitfor( tile );
+
+      vel -= acc;
+      }
+
+   if ( dist )
+      {
+      tile.moveDown( dist );
+      tile.rotateto( rot );
+      waitfor( tile );
+      }
+   }
+
+// Level Variables
+
+float rage_counter = 0;
+float door_counter;
+float GS_Walkway_Position;				// This is the waypoint number that the walkway is centered on.
+float GS_BackStep_Index;				// The current step in back.
+float GS_FrontStep_Index;				// The current step in front.
+float last_path;					// Route count for last_door path
+
+float hub_monsters_total = 0;
+float hub_monsters = 0;
+
+void GS_Movers_Reset()
+	{
+		GS_Walkway_Position = 2;
+		GS_BackStep_Index = 1;
+		GS_FrontStep_Index = 3;
+
+		$gs_triggerbind.time( 0.1 );
+		$gs_triggerbind.movetoent( $gs_waypoint2 );
+		$gs_stepbind1.time( 0.1 );
+		$gs_stepbind1.movetoent( $gs_waypoint1 );
+		$gs_stepbind2.time( 0.1 );
+		$gs_stepbind2.movetoent( $gs_waypoint2 );
+		$gs_stepbind3.time( 0.1 );
+		$gs_stepbind3.movetoent( $gs_waypoint3 );
+	}
+
+void Get_Diamond1()
+	{
+		wait( .1 );
+		$diamond_hold1.name( "Hold" );
+	}
+
+void Fortress2_Portal_Rushing()
+	{
+		trigger( "$portal_rin" );
+	}
+
+void Fortress2_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Fortress2_Fill_Hub()
+{
+	hub_monsters_total = 1;
+
+	while( hub_monsters < 2 )
+	{
+		if( hub_monsters_total < 2 )
+		{
+			trigger( "$hub_spawn" );
+			wait( 0.1 );
+
+			hub_monsters_total += 1;
+			hub_monsters += 1;
+
+			$rage_guard2.killthread( "Kill_Fill_Hub" );
+			$rage_guard2.attackplayer();
+		}
+
+		wait( 2.0 );
+	}
+}
+
+void Kill_Fill_Hub()
+{
+	hub_monsters -= 1;
+}
+
+/*
+void Fortress2_RageLift_Up()
+	{
+		$rage_trigger_up.nottriggerable();
+		wait( 1 );
+		$ragelift.moveUp( 368 );
+		$ragelift.time( 4 );
+		waitfor( $ragelift );
+		$rage_trigger_down.triggerable();
+	}
+
+void Fortress2_RageLift_Down()
+	{
+		$rage_trigger_down.nottriggerable();
+		wait( 1 );
+		$ragelift.moveDown( 368 );
+		$ragelift.time( 4 );
+		waitfor( $ragelift );
+		$rage_trigger_up.triggerable();
+	}
+*/
+
+void Fortress2_Rage_Pickup()
+	{
+
+		$rage_cat.fadein(2.0, 1.0);
+		$rage_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$rage_cat.headwatch( $player );
+		$rage_cat.anim( "sit_idle1" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+
+		$rage_cat.playdialog( "sound/character/cheshire_cat/vo/cat032.wav" );
+		//waitForDialog( $rage_cat, 1 );
+		wait(1);
+		$rage_cat.fade(2.0, 0.0 );
+		$rage_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+
+		thread Fortress2_Fill_Hub();
+		$ragelift.moveDown( 48 );
+		$ragelift.time( 4 );
+		waitfor( $ragelift );
+		$loser_ragebox.remove();
+		rage_counter = 1;
+	}
+
+void GS_Move()
+{
+	entity backsteporg;
+	entity backstep;
+	entity step_dest;
+	entity walkway_dest;
+
+	if ( GS_Walkway_Position >= 9 )
+		return;
+
+	// Turn off triggers
+
+	$gs_backwards.nottriggerable();
+	$gs_forward.nottriggerable();
+
+	// Get appropriate entities
+
+	backsteporg = getentity( "gs_stepbind" + GS_BackStep_Index );
+	backstep = getentity( "gs_step" + GS_BackStep_Index );
+	step_dest = getentity( "gs_waypoint" + ( GS_Walkway_Position + 2 ) );
+	walkway_dest = getentity( "gs_waypoint" + ( GS_Walkway_Position + 1 ) );
+
+	// Move triggers
+
+	$gs_triggerbind.time( 0.65 );
+	$gs_triggerbind.movetoent( walkway_dest );
+
+	// Move Back Step to Front
+
+	FlipMove( backsteporg, backstep, step_dest, '0 360 0', -160, 0.65 );
+
+	$gs_backwards.triggerable();
+	$gs_forward.triggerable();
+
+	// Update Indices
+
+	GS_Walkway_Position++;
+	GS_BackStep_Index++;
+	GS_FrontStep_Index++;
+
+	// Wrap them around
+
+	if ( GS_BackStep_Index > 3 )
+		GS_BackStep_Index = 1;
+	if ( GS_FrontStep_Index > 3 )
+		GS_FrontStep_Index = 1;
+}
+
+void GS_MoveBack()
+{
+	entity frontsteporg;
+	entity frontstep;
+	entity step_dest;
+	entity walkway_dest;
+
+	if ( GS_Walkway_Position <= 2 )
+		return;
+
+	// Turn off triggers
+
+	$gs_backwards.nottriggerable();
+	$gs_forward.nottriggerable();
+
+	// Get appropriate entities
+
+	frontsteporg = getentity( "gs_stepbind" + GS_FrontStep_Index );
+	frontstep = getentity( "gs_step" + GS_FrontStep_Index );
+	step_dest = getentity( "gs_waypoint" + ( GS_Walkway_Position - 2 ) );
+	walkway_dest = getentity( "gs_waypoint" + ( GS_Walkway_Position - 1 ) );
+
+	// Move triggers
+
+	$gs_triggerbind.time( 0.65 );
+	$gs_triggerbind.movetoent( walkway_dest );
+
+	// Move Front Step to Back
+
+	FlipMove( frontsteporg, frontstep, step_dest, '0 360 0', -160, 0.65 );
+
+	$gs_backwards.triggerable();
+	$gs_forward.triggerable();
+
+	// Update Indices
+
+	GS_Walkway_Position--;
+	GS_BackStep_Index--;
+	GS_FrontStep_Index--;
+
+	// Wrap them around
+
+	if ( GS_BackStep_Index < 1 )
+		GS_BackStep_Index = 3;
+	if ( GS_FrontStep_Index < 1 )
+		GS_FrontStep_Index = 3;
+}
+
+void trigger_cat_rage()
+{
+
+	$rage_cat.fadein(2.0, 1.0);
+	$rage_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$rage_cat.headwatch( $player );
+	$rage_cat.anim( "sit_idle1" );
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+
+	$rage_cat.playdialog( "sound/character/cheshire_cat/vo/cat032.wav" );
+	//waitForDialog( $rage_cat, 1 );
+	wait(1);
+	$rage_cat.fade(2.0, 0.0 );
+	$rage_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	$rage_cat.hide();
+	$rage_cat.remove();
+}
+
+void Open_GetSmart()
+	{
+		$gs_door3.rotateYupto( 75 );
+		$gs_door3.time( 2 );
+		wait( 1 );
+		$gs_door2.rotateYdownto( -75 );
+		$gs_door2.time( 2 );
+		wait( 1 );
+		$gs_door1.rotateYupto( 75 );
+		$gs_door1.time( 2 );
+		waitfor( $gs_door1 );
+	}
+
+void EGS1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$gs_door3.rotateYupto( 75 );
+		$gs_door3.time( .1 );
+		$gs_door2.rotateYdownto( -75 );
+		$gs_door2.time( .1 );
+		$gs_door1.rotateYupto( 75 );
+		$gs_door1.time( .1 );
+		waitfor( $gs_door1 );
+		$gs_lever1.remove();
+		$gs_lever2.remove();
+		$gs_lever3.remove();
+		$gs_reset_lever.remove();
+		End_Cinematic_Fast();
+	//	restoremusicvolume( 2 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_EGS1()
+	{
+		skipthread( "Null" );
+		killthread( "End_GetSmart" );
+		thread EGS1_End();
+	}
+
+void End_GetSmart()
+	{
+		$cat_easy_trigger.remove();
+		$cat_hard_trigger.remove();
+		Fortress2_Cinematic_Fakeplayer();
+		//Start_Cinematic();
+		level_ai( 0 );
+			float cattime;
+
+		//	fakeplayer( 1 );
+			cattime = $player.allow_cheshire(0);
+			//printfloat (timerem);
+			$player.hideweapon( 1 );
+			$player.killdemons();
+		//	musicvolume( .5, 2 );
+			$fakeplayer.hideweapon( 1 );
+			freezeplayer();
+			cinematic();
+			letterbox( 1 );
+			if(cattime > 0)
+			wait(cattime);
+
+		skipthread( "Skipthread_EGS1" );
+		$camera_getsmart.follow( $getsmart_complete );
+		$camera_getsmart.cut();
+		$camera_getsmart.fadetime( 0 );
+		cuecamera( $camera_getsmart, 2 );
+		wait( 4 );
+		trigger( "$gs_win_sdoor3" );
+		$gs_door3.rotateYupto( 75 );
+		$gs_door3.time( 1.4 );
+		wait( 1 );
+		trigger( "$gs_win_sdoor2" );
+		$gs_door2.rotateYdownto( -75 );
+		$gs_door2.time( 1.4 );
+		wait( 1 );
+		trigger( "$gs_win_sdoor1" );
+		$gs_door1.rotateYupto( 75 );
+		$gs_door1.time( 1.4 );
+		waitfor( $gs_door1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$gs_lever1.remove();
+		$gs_lever2.remove();
+		$gs_lever3.remove();
+		$gs_reset_lever.remove();
+		End_Cinematic_Fast();
+	//	restoremusicvolume( 2 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Lever1_GetSmart()
+	{
+		trigger( "$gs_sound4a" );
+
+		// Reset the gs_reset_lever, it's ok to reset it multiple times
+		$gs_reset_lever.useobject_reset();
+		$gs_reset_lever.activate();
+
+		if( door_counter == 2 )
+		{
+			door_counter += 1;
+		}
+
+		$gs_lever1.deactivate();
+	}
+
+void Lever2_GetSmart()
+	{
+		trigger( "$gs_sound5a" );
+
+		// Reset the gs_reset_lever, it's ok to reset it multiple times
+		$gs_reset_lever.useobject_reset();
+		$gs_reset_lever.activate();
+
+		if( door_counter == 3 )
+		{
+			thread End_GetSmart();
+			$gs_reset_lever.deactivate();
+		}
+
+		$gs_lever2.deactivate();
+	}
+
+void Lever3_GetSmart()
+	{
+		trigger( "$gs_sound3a" );
+
+		// Reset the gs_reset_lever, it's ok to reset it multiple times
+		$gs_reset_lever.useobject_reset();
+		$gs_reset_lever.activate();
+
+		if( door_counter == 1 )
+		{
+			door_counter += 1;
+		}
+
+		$gs_lever3.deactivate();
+	}
+
+void Skipthread_GS1()
+	{
+		level_ai( 0 );
+		skipthread( "Null" );
+		killthread( "Reset_GetSmart" );
+		$doormachine.anim( "notmoving" );
+		door_counter = 0;
+		$gs_reset_level.deactivate();
+		$gs_lever1.useobject_reset();
+		$gs_lever2.useobject_reset();
+		$gs_lever3.useobject_reset();
+		$gs_lever1.activate();
+		$gs_lever2.activate();
+		$gs_lever3.activate();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$gs_door1.rotateYdownto( 0 );
+		$gs_door1.time( .1 );
+		$gs_door2.rotateYupto( 0 );
+		$gs_door2.time( .1 );
+		$gs_door3.rotateYdownto( 0 );
+		$gs_door3.time( .1 );
+		door_counter = 1;
+	//	End_Cinematic_Fast();
+		$fakeplayer.hideweapon( 0 );
+				setcvar( "timescale", "1" );
+				removefakeplayer();
+				$player.allow_cheshire(1);
+				$player.hideweapon( 0 );
+			//	restoremusicvolume( 2 );
+				noncinematic();
+				clearletterbox( 2 );
+				cueplayer( 0 );
+				releaseplayer();
+		level_ai( 1 );
+
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Reset_GetSmart()
+	{
+		level_ai( 0 );
+		$doormachine2.anim( "spin" );
+		door_counter = 0;
+		$gs_reset_lever.deactivate();
+		$gs_lever1.useobject_reset();
+		$gs_lever2.useobject_reset();
+		$gs_lever3.useobject_reset();
+		$gs_lever1.activate();
+		$gs_lever2.activate();
+		$gs_lever3.activate();
+		wait( .1 );
+		Fortress2_Cinematic_Fakeplayer();
+	//	Start_Cinematic();
+
+		level_ai( 0 );
+				float cattime;
+
+			//	fakeplayer( 1 );
+				cattime = $player.allow_cheshire(0);
+				//printfloat (timerem);
+				$player.hideweapon( 1 );
+				$player.killdemons();
+				//musicvolume( .5, 2 );
+				$fakeplayer.hideweapon( 1 );
+				freezeplayer();
+				cinematic();
+				letterbox( 1 );
+				if(cattime > 0)
+			wait(cattime);
+
+		skipthread( "Skipthread_GS1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$camera_getsmart.follow( $reset_path2 );
+		$camera_getsmart.cut();
+		cuecamera( $camera_getsmart, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$gs_door3.rotateYupto( 75 );
+		$gs_door3.time( .1 );
+		$gs_door2.rotateYdownto( -75 );
+		$gs_door2.time( .1 );
+		$gs_door1.rotateYupto( 75 );
+		$gs_door1.time( .1 );
+		waitfor( $gs_door1 );
+		$gs_door1.rotateYdownto( 0 );
+		$gs_door1.time( 1.5 );
+		waitfor( $gs_door1 );
+		trigger( "$gs_sound3a" );
+		$gs_door2.rotateYupto( 0 );
+		$gs_door2.time( 1.5 );
+		waitfor( $gs_door2 );
+		trigger( "$gs_sound4a" );
+		$gs_door3.rotateYdownto( 0 );
+		$gs_door3.time( 1.5 );
+		waitfor( $gs_door3 );
+		trigger( "$gs_sound5a" );
+		wait( 1.5 );
+		door_counter = 1;
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		//End_Cinematic_Fast();
+			$fakeplayer.hideweapon( 0 );
+				setcvar( "timescale", "1" );
+				removefakeplayer();
+				$player.allow_cheshire(1);
+				$player.hideweapon( 0 );
+				//restoremusicvolume( 2 );
+				noncinematic();
+				clearletterbox( 2 );
+				cueplayer( 0 );
+				releaseplayer();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$doormachine2.anim( "notmoving" );
+		level_ai( 1 );
+	}
+
+void SkipThread_Start_GetSmart()
+	{
+		level_ai( 0 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+
+		skipthread( "Null" );
+		killthread( "Start_GetSmart" );
+		$gs_lever1.nodamage();
+		$gs_lever2.nodamage();
+		$gs_lever3.nodamage();
+		$gs_reset_lever.nodamage();
+		$gs_door1.rotateYdownto( 0 );
+		$gs_door1.time( .1 );
+		$gs_door2.rotateYupto( 0 );
+		$gs_door2.time( .1 );
+		$gs_door3.rotateYdownto( 0 );
+		$gs_door3.time( .1 );
+		waitfor( $gs_door3 );
+		door_counter = 1;
+		level_ai( 1 );
+
+	//	End_Cinematic_Fast();
+
+		$fakeplayer.hideweapon( 0 );
+				setcvar( "timescale", "1" );
+				removefakeplayer();
+				$player.allow_cheshire(1);
+				$player.hideweapon( 0 );
+		//		restoremusicvolume( 2 );
+				noncinematic();
+				clearletterbox( 2 );
+				cueplayer( 0 );
+				releaseplayer();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void CEasy_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 1 );
+		$dialog_cat.remove();
+	//	End_Cinematic_Fast();
+		$fakeplayer.hideweapon( 0 );
+			setcvar( "timescale", "1" );
+			removefakeplayer();
+			$player.allow_cheshire(1);
+			$player.hideweapon( 0 );
+		//	restoremusicvolume( 2 );
+			noncinematic();
+			clearletterbox( 2 );
+			cueplayer( 0 );
+			releaseplayer();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_CEasy()
+	{
+		skipthread( "Null" );
+		killthread( "cat_dialog_easy" );
+		thread CEasy_End();
+	}
+
+void cat_dialog_easy()
+{
+		$player.hideweapon( 1 );
+		level_ai( 0 );
+	//	Start_Cinematic();
+
+		level_ai( 0 );
+			float cattime;
+
+		//	fakeplayer( 1 );
+			cattime = $player.allow_cheshire(0);
+			//printfloat (timerem);
+			$player.hideweapon( 1 );
+			$player.killdemons();
+		//	musicvolume( .5, 2 );
+			$fakeplayer.hideweapon( 1 );
+			freezeplayer();
+			cinematic();
+			letterbox( 1 );
+			if(cattime > 0)
+			wait(cattime);
+
+
+		fakeplayer();
+		skipthread( "Skipthread_CEasy" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.rendereffects( "+betterlighting" );
+		$camera_getsmart.follow( $path_jdm1 );
+		$fakeplayer.headwatch( $dialog_cat, 2 );
+		$camera_getsmart.cut();
+		cuecamera( $camera_getsmart, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait(1);
+
+		$dialog_cat.anim( "sit_idle1");
+		$dialog_cat.fadein( 2.0, 1.0 );
+		$dialog_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait(1);
+		$dialog_cat.headwatch( $gs_lever3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+
+		$dialog_cat.playdialog( "sound/character/cheshire_cat/vo/catz116.wav" );
+		wait(1.75);
+		$dialog_cat.headwatch( $gs_lever1 );
+		wait(2);
+		$dialog_cat.headwatch( $gs_lever2 );
+		$dialog_cat.fade(2.0, 0.0 );
+		$dialog_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait(2.5);
+		$dialog_cat.remove();
+		level_ai( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+	//   	End_Cinematic_Fast();
+		$fakeplayer.hideweapon( 0 );
+			setcvar( "timescale", "1" );
+			removefakeplayer();
+			$player.allow_cheshire(1);
+			$player.hideweapon( 0 );
+		//	restoremusicvolume( 2 );
+			noncinematic();
+			clearletterbox( 2 );
+			cueplayer( 0 );
+			releaseplayer();
+		level_ai( 1 );
+
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+}
+
+void CHard_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 1 );
+		$dialog_cat.remove();
+	//	End_Cinematic_Fast();
+		$fakeplayer.hideweapon( 0 );
+			setcvar( "timescale", "1" );
+			removefakeplayer();
+			$player.allow_cheshire(1);
+			$player.hideweapon( 0 );
+		//	restoremusicvolume( 2 );
+			noncinematic();
+			clearletterbox( 2 );
+			cueplayer( 0 );
+			releaseplayer();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_CHard()
+	{
+		skipthread( "Null" );
+		killthread( "cat_dialog_hard" );
+		thread CHard_End();
+	}
+
+void cat_dialog_hard()
+{
+		$player.hideweapon( 1 );
+		level_ai( 0 );
+	//	Start_Cinematic();
+	level_ai( 0 );
+			float cattime;
+
+		//	fakeplayer( 1 );
+			cattime = $player.allow_cheshire(0);
+			//printfloat (timerem);
+			$player.hideweapon( 1 );
+			$player.killdemons();
+		//	musicvolume( .5, 2 );
+			$fakeplayer.hideweapon( 1 );
+			freezeplayer();
+			cinematic();
+			letterbox( 1 );
+			if(cattime > 0)
+			wait(cattime);
+		fakeplayer();
+		skipthread( "Skipthread_CHard" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.rendereffects( "+betterlighting" );
+		$camera_getsmart.follow( $path_jdm2 );
+		$fakeplayer.headwatch( $dialog_cat, 2 );
+		$camera_getsmart.cut();
+		cuecamera( $camera_getsmart, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait(1);
+
+		$dialog_cat.anim( "sit_idle1");
+		$dialog_cat.fadein( 2.0, 1.0 );
+		$dialog_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait(1);
+
+		$dialog_cat.headwatch( $fakeplayer );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+
+		$dialog_cat.playdialog( "sound/character/cheshire_cat/vo/catz116.wav" );
+		wait(1.75);
+		//$dialog_cat.headwatch( $gs_lever1 );
+		wait(2);
+		//$dialog_cat.headwatch( $gs_lever2 );
+		$dialog_cat.fade(2.0, 0.0 );
+		$dialog_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait(2.5);
+		level_ai( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$dialog_cat.remove();
+	//    End_Cinematic_Fast();
+		$fakeplayer.hideweapon( 0 );
+			setcvar( "timescale", "1" );
+			removefakeplayer();
+			$player.allow_cheshire(1);
+			$player.hideweapon( 0 );
+		//	restoremusicvolume( 2 );
+			noncinematic();
+			clearletterbox( 2 );
+			cueplayer( 0 );
+			releaseplayer();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+}
+
+void Start_GetSmart()
+	{
+		level_ai( 0 );
+		$doormachine1.anim( "run" );
+		musicvolume( .3, 2 );
+		skipthread( "SkipThread_Start_GetSmart" );
+		$gs_lever1.nodamage();
+		$gs_lever2.nodamage();
+		$gs_lever3.nodamage();
+		$gs_reset_lever.nodamage();
+		//freezeplayer();
+		//letterbox( 1 );
+		//cinematic();
+
+	//	Start_Cinematic();
+
+			level_ai( 0 );
+				float cattime;
+
+			//	fakeplayer( 0 );
+				cattime = $player.allow_cheshire(0);
+				$player.hideweapon( 1 );
+				$player.killdemons();
+				freezeplayer();
+				$fakeplayer.hideweapon( 1 );
+				cinematic();
+				letterbox( 1 );
+				if(cattime > 0)
+			wait(cattime);
+
+		$camera_getsmart.follow( $path_getsmart );
+		$camera_getsmart.cut();
+		cuecamera( $camera_getsmart, 0 );
+		wait( 1.5 );
+		$gs_door1.rotateYdownto( 0 );
+		$gs_door1.time( .2 );
+		waitfor( $gs_door1 );
+		trigger( "$gs_sound3a" );
+		wait( .8 );
+		$gs_door2.rotateYupto( 0 );
+		$gs_door2.time( .2 );
+		waitfor( $gs_door2 );
+		trigger( "$gs_sound4a" );
+		wait( .8 );
+		$gs_door3.rotateYdownto( 0 );
+		$gs_door3.time( .2 );
+		waitfor( $gs_door3 );
+		trigger( "$gs_sound5a" );
+		wait( 8 );
+		clearletterbox( 1 );
+		wait( 1 );
+		cueplayer();
+		noncinematic();
+		releaseplayer();
+		$player.hideweapon( 0 );
+		door_counter = 1;
+		level_ai( 1 );
+	}
+
+void FlipMove2( entity org, entity tile, entity destination, vector rot, float height, float movetime )
+   {
+   float vel;
+   float acc;
+   float t;
+   float dist;
+   float delta;
+
+   org.time( movetime );
+   org.moveto( destination );
+
+   acc = ( 4 * height * 0.95 ) / movetime;
+   vel = acc * movetime * 0.5;
+
+   tile.time( 0.05 );
+   for( t = 0; t < movetime; t += 0.05 )
+      {
+      delta = vel * 0.05;
+      dist += delta;
+      vel -= acc * 0.05;
+
+      tile.rotateupto( rot * ( t / movetime ) );
+      tile.moveUp( delta );
+      waitfor( tile );
+      }
+
+   tile.time( 0 );
+   tile.moveDown( dist );
+   tile.rotateupto( rot );
+   waitfor( tile );
+   }
+
+void boo3()
+	{
+		$boojum3.ai_on();
+		$boojum3.visiondistance( 4000 );
+	}
+
+
+
+
+void ARCH_SCOPE3_MOVE()
+	{
+		$archscope3.loopsound( "sound/ambience/special/room_raise.wav", 1, "levelwide" );
+		$archscope3.moveUp( 192 );
+		$archscope3.time( 3.5 );
+		waitfor( $archscope3 );
+		$archscope3part2.show();
+		$archscope3part2.moveUp( 192 );
+		$archscope3part2.time( 3.5 );
+		$archscope3.moveUp( 192 );
+		$archscope3.time( 3.5 );
+		waitfor( $archscope3 );
+		$archscope3.stoploopsound();
+	}
+
+void ARCH_SCOPE2_MOVE()
+	{
+		$archscope2.loopsound( "sound/ambience/special/room_raise.wav", 1, "levelwide" );
+		$archscope2.moveUp( 128 );
+		$archscope2.time( 3 );
+		waitfor( $archscope2 );
+		$archscope2part2.show();
+		$archscope2part2.moveUp( 128 );
+		$archscope2part2.time( 3 );
+		$archscope2.moveUp( 128 );
+		$archscope2.time( 3 );
+		waitfor( $archscope2 );
+	}
+
+void ARCH_CAM_MOVE()
+	{
+		$lasta.show();
+		$lastb.show();
+		$lastc.show();
+		Fortress2_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		skipthread( "Null" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$camera_getsmart.follow( $fortress2_archroom );
+		$camera_getsmart.cut();
+		cuecamera( $camera_getsmart, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 16 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$archscope2.stoploopsound();
+		$archscope2.playsound( "sound/world/mover/raise_room_end.wav", 8, 1, "levelwide" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+
+	}
+
+void FLIP_WALK_TWITCH( entity org )
+	{
+	org.moveUp( 4 );
+	org.time( .5 );
+	waitfor( org );
+	org.moveDown( 4 );
+	org.time( .5 );
+	waitfor( org );
+	}
+
+void FLIP_WALK_STEPS()
+	{
+	while(1)
+		{
+   	   	thread FlipMove( $longorigin1, $longwalk1, $movehere1, '-360 540 0', 384, 1.5 );
+
+		wait(.5);
+
+		thread FlipMove( $longorigin2, $longwalk2, $movehere2, '-360 540 0', 384, 1.5 );
+
+		wait(.5);
+
+		thread FlipMove( $longorigin3, $longwalk3, $movehere3, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin4, $longwalk4, $movehere4, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		wait( .5 );
+		thread FlipMove( $longorigin1, $longwalk1, $movehere11, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin2, $longwalk2, $movehere12, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin3, $longwalk3, $movehere13, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin4, $longwalk4, $movehere14, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin1, $longwalk1, $movehere21, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin2, $longwalk2, $movehere22, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin3, $longwalk3, $movehere23, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin4, $longwalk4, $movehere24, '-360 540 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin1, $longwalk1, $movehere31, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin2, $longwalk2, $movehere32, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin3, $longwalk3, $movehere33, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		thread FlipMove( $longorigin4, $longwalk4, $movehere34, '-360 360 0', 384, 1.5 );
+		wait(.5);
+		wait( 6 );
+
+		//BACK
+
+		thread FLIP_WALK_TWITCH( $longorigin4 );
+		wait( 1 );
+		thread FlipMove( $longorigin4, $longwalk4, $movehere24, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin3 );
+		wait( 1 );
+		thread FlipMove( $longorigin3, $longwalk3, $movehere23, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin2 );
+		wait( 1 );
+		thread FlipMove( $longorigin2, $longwalk2, $movehere22, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin1 );
+		wait( 1 );
+		thread FlipMove( $longorigin1, $longwalk1, $movehere21, '-360 540 0', -384, 3 );
+		wait(2);
+		wait( 6 );
+		thread FLIP_WALK_TWITCH( $longorigin4 );
+		wait( 1 );
+		thread FlipMove( $longorigin4, $longwalk4, $movehere14, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin3 );
+		wait( 1 );
+		thread FlipMove( $longorigin3, $longwalk3, $movehere13, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin2 );
+		wait( 1 );
+		thread FlipMove( $longorigin2, $longwalk2, $movehere12, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin1 );
+		wait( 1 );
+		thread FlipMove( $longorigin1, $longwalk1, $movehere11, '-360 360 0', -384, 3 );
+		wait(2);
+		wait( 6 );
+		thread FLIP_WALK_TWITCH( $longorigin4 );
+		wait( 1 );
+		thread FlipMove( $longorigin4, $longwalk4, $movehere4, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin3 );
+		wait( 1 );
+		thread FlipMove( $longorigin3, $longwalk3, $movehere3, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin2 );
+		wait( 1 );
+		thread FlipMove( $longorigin2, $longwalk2, $movehere2, '-360 540 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin1 );
+		wait( 1 );
+		thread FlipMove( $longorigin1, $longwalk1, $movehere1, '-360 540 0', -384, 3 );
+		wait(2);
+		wait( 6 );
+		thread FLIP_WALK_TWITCH( $longorigin4 );
+		wait( 1 );
+		thread FlipMove( $longorigin4, $longwalk4, $moveherex4, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin3 );
+		wait( 1 );
+		thread FlipMove( $longorigin3, $longwalk3, $moveherex3, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin2 );
+		wait( 1 );
+		thread FlipMove( $longorigin2, $longwalk2, $moveherex2, '-360 360 0', -384, 3 );
+		wait(2);
+		thread FLIP_WALK_TWITCH( $longorigin1 );
+		wait( 1 );
+		thread FlipMove( $longorigin1, $longwalk1, $moveherex1, '-360 360 0', -384, 3 );
+		wait( 8 );
+		}
+	}
+
+void Long_Walk_Flip()
+	{
+		$longwalk1.bind( $longorigin1 );
+		$longwalk2.bind( $longorigin2 );
+		$longwalk3.bind( $longorigin3 );
+		$longwalk4.bind( $longorigin4 );
+		thread FLIP_WALK_STEPS();
+		wait (.5);
+	}
+
+void Vortex_Door_Open()
+	{
+		//print( "Open!" );
+		trigger( "$portal_open" );
+		$vortex_door.animonce( "openning" );
+		//waitfor( $vortex_door );
+		//$vortex_door.anim( "open" );
+	}
+
+void Vortex_Door_Close()
+	{
+		//print( "Close!" );
+		trigger( "$portal_close" );
+		$vortex_door.animonce( "closing" );
+		//waitfor( $vortex_door );
+		//$vortex_door.anim( "idle" );
+	}
+
+
+void floatin_objects()
+	{
+		//$vortex_door.rotateX( 15 );
+		$vortex_door.rotateZ( 20 );
+		//$vortex_door.rotateY( 15 );
+		$flying_desk.rotateX( 20 );
+		$flying_desk.rotateZ( 45 );
+		$flying_desk.rotateY( 60 );
+		$flying_heart.rotateX( 30 );
+		$flying_heart.rotateZ( 80 );
+		$flying_heart.rotateY( 20 );
+		$flying_club.rotateX( 20 );
+		$flying_club.rotateZ( 25 );
+		$flying_club.rotateY( 50 );
+		$flying_chair.rotateX( 15 );
+		$flying_chair.rotateZ( 75 );
+		$flying_chair.rotateY( 35 );
+	}
+
+void Setup()
+	{
+
+		// TEMP
+
+
+		// SETUP CAMERA PATHS
+		cam.load("path_getsmart");
+		cam.load( "getsmart_complete" );
+		cam.load( "archpath1" );
+		cam.load( "path_jdm1" );
+		cam.load( "path_jdm2" );
+		cam.load( "fortress2_archroom" );
+
+		// SETUP GETSMART
+
+		$gs_step1.bind( $gs_stepbind1 );
+		$gs_step2.bind( $gs_stepbind2 );
+		$gs_step3.bind( $gs_stepbind3 );
+
+		$gs_backwards.bind( $gs_triggerbind );
+		$gs_forward.bind( $gs_triggerbind );
+
+		GS_Walkway_Position = 2;
+		GS_BackStep_Index = 1;
+		GS_FrontStep_Index = 3;
+
+
+
+		$dialog_cat.alpha( 0.0 );
+
+		$dialog_cat.ai_off();
+		$dialog_cat.notsolid();
+
+		// SETUP LAST DOOR
+
+		$last_changelevel.bind( $lasta );
+		$lasta_trg.bind( $lasta );
+		$lastb_trg.bind( $lastb );
+		$lastc_trg.bind( $lastc );
+		$lasta_door.bind( $lasta );
+		$lastb_door.bind( $lastb );
+		$lastc_door.bind( $lastc );
+		$lasta.bind( $lasta_org );
+		$lastb.bind( $lastb_org );
+		$lastc.bind( $lastc_org );
+
+		$last_changelevel.nottriggerable();
+		$lasta_trg.nottriggerable();
+		$lastb_trg.nottriggerable();
+		$lastc_trg.nottriggerable();
+
+		$lasta_org.time( .1 );
+		$lasta_org.movetoent( $c2 );
+		$lastb_org.time( .1 );
+		$lastb_org.movetoent( $b2 );
+		$lastc_org.time( .1 );
+		$lastc_org.movetoent( $a2 );
+
+		// SETUP LIGHTS
+				setlightstyle( 1,
+					 "Rzzzxzzzzmtzzztzzzmzzzzzzuzzzzzz" +
+			         "Grrrrrrzrrrrrrrrzrrrrrzrzrrrrrrz" );
+				setlightstyle( 2,
+					 "Rzzzxzzzzmtzzztzzzzzzzzzzuzzzzzz" +
+			         "Grrrmrrzrrrrrmrrzrrrrrzrzrmrrrrz" );
+			    $fd_dyn1.rendereffects( "+lightstyledynamiclight" );
+			    $fd_dyn1.lightRadius( 192 );
+				$fd_dyn1.lightStyle( 1 );
+				$fd_dyn1.model( "null.tik" );
+				$fd_dyn2.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn2.lightRadius( 192 );
+				$fd_dyn2.lightStyle( 2 );
+				$fd_dyn2.model( "null.tik" );
+				$fd_dyn3.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn3.lightRadius( 192 );
+				$fd_dyn3.lightStyle( 1 );
+				$fd_dyn3.model( "null.tik" );
+				$fd_dyn4.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn4.lightRadius( 192 );
+				$fd_dyn4.lightStyle( 2 );
+				$fd_dyn4.model( "null.tik" );
+			    $fd_dyn5.rendereffects( "+lightstyledynamiclight" );
+			    $fd_dyn5.lightRadius( 192 );
+				$fd_dyn5.lightStyle( 1 );
+				$fd_dyn5.model( "null.tik" );
+				$fd_dyn6.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn6.lightRadius( 192 );
+				$fd_dyn6.lightStyle( 2 );
+				$fd_dyn6.model( "null.tik" );
+				$fd_dyn7.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn7.lightRadius( 192 );
+				$fd_dyn7.lightStyle( 1 );
+				$fd_dyn7.model( "null.tik" );
+				$fd_dyn8.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn8.lightRadius( 192 );
+				$fd_dyn8.lightStyle( 2 );
+				$fd_dyn8.model( "null.tik" );
+			    $fd_dyn9.rendereffects( "+lightstyledynamiclight" );
+			    $fd_dyn9.lightRadius( 192 );
+				$fd_dyn9.lightStyle( 1 );
+				$fd_dyn9.model( "null.tik" );
+				$fd_dyn10.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn10.lightRadius( 192 );
+				$fd_dyn10.lightStyle( 2 );
+				$fd_dyn10.model( "null.tik" );
+				$fd_dyn11.rendereffects( "+lightstyledynamiclight" );
+				$fd_dyn11.lightRadius( 192 );
+				$fd_dyn11.lightStyle( 1 );
+				$fd_dyn11.model( "null.tik" );
+
+		// SETUP OTHER
+
+		$rage_lift_up.nottriggerable();
+		$rage_lift_down.nottriggerable();
+		$spawn_ragebox.moveDown( 320 );
+		$ragelift.time( .1 );
+		$ragelift.moveDown( 320 );
+		$ragelift.time( .1 );
+		$gs_light1.bind( $gs_pend1 );
+		$gs_light2.bind( $gs_pend2 );
+		$gs_pend1.pendulum( '12 0 0', 0, 0, -6 );
+		$gs_pend2.pendulum( '12 0 0', 0, 0, 6 );
+		$gs_door1.rotateYupto( 75 );
+		$gs_door1.time( .1 );
+		$gs_door2.rotateYdownto( -75 );
+		$gs_door2.time( .1 );
+		$gs_door3.rotateYupto( 75 );
+		$gs_door3.time( .1 );
+		$gs_door4.rotateYdownto( -75 );
+		$gs_door4.time( .1 );
+		$gs_door5.rotateYupto( 75 );
+		$gs_door5.time( .1 );
+		$f2_changelevel.bind( $last_door );
+		$ra_facelamp1.bind( $archroof1 );
+		$boojum3.ai_off();
+		$vortex_door.followpath( $t174, "loop", "ignoreangles" );
+		$flying_chair.followpath( $t89, "loop", "ignoreangles" );
+		$flying_club.followpath( $t98, "loop", "ignoreangles" );
+		$flying_desk.followpath( $t105, "loop", "ignoreangles" );
+		$flying_heart.followpath( $t111, "loop", "ignoreangles" );
+		$hubtorch1.rotateZdownto( -180 );
+		$hubtorch1.time( 0.1 );
+		$hubfire1.rotateZdownto( -180 );
+		$hubfire1.time( 0.1 );
+		$hubarchfire1.rotateZdownto( -180 );
+		$hubarchfire1.time( 0.1	);
+   		$skymojo.rendereffects( "+skyorigin" );
+
+		$archstep1.bind( $archorigin );
+		$archstep2.bind( $archorigin );
+		$archstep3.bind( $archorigin );
+		$archstep4.bind( $archorigin );
+		$archstep5.bind( $archorigin );
+		$archstep6.bind( $archorigin );
+		$archstep7.bind( $archorigin );
+		$archstep8.bind( $archorigin );
+		$archstep9.bind( $archorigin );
+		$archstep10.bind( $archorigin );
+		$archstep11.bind( $archorigin );
+		$archstep12.bind( $archorigin );
+		$archstep13.bind( $archorigin );
+		$archstep14.bind( $archorigin );
+		$archstep15.bind( $archorigin );
+
+		$archpillar1.moveSouth( 776 );
+		$archpillar1.time( 0.1 );
+		$archpillar1part2.moveSouth( 776 );
+		$archpillar1part2.time( 0.1 );
+		$archpillar2.moveSouth( 776 );
+		$archpillar2.time( 0.1 );
+		$archpillar2part2.moveSouth( 776 );
+		$archpillar2part2.time( 0.1 );
+
+		$archscope1.moveWest( 1504 );
+		$archscope2.moveWest( 1504 );
+		$archscope3.moveWest( 1504 );
+		$archscope1.time( 0.1 );
+		$archscope2.time( 0.1 );
+		$archscope3.time( 0.1 );
+
+		$archscope1part2.hide();
+		$archscope1part2.moveWest( 1504 );
+		$archscope1part2.time( 0.1 );
+		$archscope2part2.hide();
+		$archscope2part2.moveUp( 128 );
+		$archscope2part2.moveWest( 1504 );
+		$archscope2part2.time( 0.1 );
+		$archscope3part2.hide();
+		$archscope3part2.moveUp( 192 );
+		$archscope3part2.moveWest( 1504 );
+		$archscope3part2.time( 0.1 );
+
+		$archpillar1part2.hide();
+		$archpillar2part2.hide();
+
+		$archpost1.moveEast( 1440 );
+		$archpost1.time( 0.1 );
+		$archpost2.moveEast( 1440 );
+		$archpost2.time( 0.1 );
+
+		$archpost3.moveEast( 1440 );
+		$archpost3.time( 0.1 );
+
+		waitfor( $archpost3 );
+
+		$archpost3.bind( $arch3 );
+		$archpost2.bind( $arch2 );
+		$archpost1.bind( $arch1 );
+
+		$archtorch1.bind( $archroof1 );
+		$archfire1.bind( $archroof1 );
+		$archtorch2.bind( $archroof1 );
+		$archfire2.bind( $archroof1 );
+
+		$flippydoor2.bind( $archroof1 );
+		$flippydoorportal.hide();
+		$toskool.bind( $archroof1 );
+
+		$arch2_wall1.bind( $arch2 );
+		$arch2_wall2.bind( $arch2 );
+		$arch3_wall1.bind( $arch3 );
+		$arch3_wall2.bind( $arch3 );
+		waitfor( $archfire2 );
+	}
+
+void FLIP_ARCH_STEPS( string step, float stepindex, float stepheight )
+	{
+		entity ent;
+		ent = getentity( step );
+		ent.unbind();
+		ent.dmg( 0 );
+		ent.notsolid();
+		ent.moveUp( stepheight );
+		ent.rotateYdownto( -180 );
+		ent.rotateXupto( 0 );
+		ent.time( 2.5 );
+		ent.solid();
+	}
+
+float waveindex;
+
+void WAVE()
+	{
+		entity ent;
+		ent = getentity( "archstep" + waveindex );
+		ent.time( 2 );
+		while( 1 )
+		{
+			ent.moveUp( 128 );
+			waitfor( ent );
+			ent.moveDown( 128 );
+			waitfor( ent );
+		}
+	 }
+
+void WAVE_ARCH_STEPS()
+	{
+		waveindex = 1;
+		while( waveindex <= 15 )
+		{
+			thread WAVE();
+			wait( 1 );
+			waveindex = waveindex + 1;
+		}
+	}
+
+void RAISE_ARCH_STEPS()
+	{
+		float stepindex;
+		float stepheight;
+
+		$archorigin.rotateXdownto( -180 );
+		$archorigin.time( 3 );
+		$archorigin.playsound( "sound/ambience/special/floor_flip.wav", 8, 1, "levelwide" );
+		waitfor( $archorigin );
+		wait( .5 );
+
+		stepindex = 1;
+		stepheight = 384;
+		do
+		{
+			thread FLIP_ARCH_STEPS( "archstep" + stepindex, stepindex, stepheight );
+			wait( 0.5 );
+	   		stepindex = stepindex + 1;
+			stepheight = stepheight - 25.6;
+
+	   		if ( stepindex == 6 )
+			{
+				thread WAVE_ARCH_STEPS();
+			}
+		} while( stepindex <= 15 );
+
+
+		wait( 15 );
+	}
+
+void MoveMojo()
+	{
+
+		$skymojo.moveSouth( 40 );
+		$skymojo.moveUp( 32 );
+
+	   	$skymojo.rotateYdownto( 110 );
+      		$skymojo.rotateXdownto( 35 );
+		$skymojo.time( .1 );
+		waitfor( $skymojo );
+
+
+	}
+
+void Open_Doors()
+	{
+	$hubroomdoor2.rotateYdownto( -75 );
+	$hubroomdoor2.time( 3 );
+	wait( 1.5 );
+	$halldoor1.rotateYdownto( -75 );
+	$halldoor1.time( 3 );
+	wait( 1.5 );
+	$halldoor2.rotateYdownto( -75 );
+	$halldoor2.openportal();
+	$halldoor2.time( 3 );
+	wait( 1.5 );
+	waitfor( $halldoor2 );
+	}
+
+void Flippy_Door1()
+	{
+		$flippydoor1.rotateYdownto( -75 );
+		$flippydoor1.time( 3 );
+		waitfor( $flippydoor1 );
+	}
+
+void Setup_Exit()
+	{
+		$flippydoor2.rotateYupto( 75 );
+		$flippydoor2.time( 1.4 );
+		$flippydoorportal.show();
+		waitfor( $flippydoor2 );
+	}
+
+void Arch_Spawn_Cards2()
+	{
+		/*
+		trigger( "$arch3_spawn1" );
+		wait( 1.5 );
+		trigger( "$arch3_spawn2" );
+		*/
+	}
+
+void Arch_Spawn_Guards()
+	{
+		/*
+		trigger( "$arch2_spawn1" );
+		wait( 1.5 );
+		trigger( "$arch2_spawn2" );
+		$arch_spawn_trigger.triggerable();
+		*/
+	}
+
+void RAISE_ROOM()
+	{
+		skipthread( "Null" );
+		$archroof1.bind( $arch3 );
+		thread ARCH_CAM_MOVE();
+
+		$arch3.moveUp( 576 );
+		wait( 2 );
+
+		thread RAISE_ARCH_STEPS();
+		$arch3.time( 12 );
+		wait( 1.5 );
+
+		$archpillar1part2.show();
+		$archpillar2part2.show();
+		wait( 1.25 );
+		thread ARCH_SCOPE3_MOVE();
+		wait( 0.25 );
+
+		$arch2.moveUp( 384 );
+		$arch2.time( 10 );
+		wait( 4 );
+
+		thread ARCH_SCOPE2_MOVE();
+		$arch1.moveUp( 192 );
+		$arch1.time( 8 );
+		wait( 3 );
+
+		$archscope1.moveUp( 128 );
+		$archscope1.time( 5 );
+		waitfor( $archscope1 );
+		thread Arch_Spawn_Guards();
+		$jumper1.remove();
+		thread Setup_Exit();
+	}
+
+void GetBooj()
+	{
+	trigger( "$get_booj" );
+	wait( .1 );
+	$get_booj1.followspline( "$t196", "loop", "normalangles" );
+	$get_booj2.followspline( "$t202", "loop", "normalangles" );
+	$get_booj3.followspline( "$t191", "loop", "normalangles" );
+	}
+
+void HubAmbush()
+	{
+	trigger( "$jumpers" );
+	wait( .1 );
+	$jumper1.attackplayer();
+	}
+
+void LastTrgOff()
+	{
+	$lasta_trg.nottriggerable();
+	$lastb_trg.nottriggerable();
+	$lastc_trg.nottriggerable();
+	}
+
+void LastTrgOn()
+	{
+	$lasta_trg.triggerable();
+	$lastb_trg.triggerable();
+	$lastc_trg.triggerable();
+	}
+
+void LastOpen( entity door )
+	{
+	door.notsolid();
+	door.playsound( "sound/world/door/monte_door_open.wav" );
+	door.time( .2 );
+	door.rotateYdownto( -90 );
+	wait( 1 );
+	door.playsound( "sound/world/door/monte_door_close.wav" );
+	door.time( .2 );
+	door.rotateYupto( 0 );
+	}
+
+void LastMiddleJump()
+	{
+	thread FlipMoveDoor( $lasta_org, $lasta, $a2, '360 0 0', 512, 1.5 );
+	wait( 1.5 * .5 );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b2, '360 0 0', 512, 1.5 );
+	wait( 1.5 * .5 );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c2, '360 0 0', 512, 1.5 );
+	wait( 1.5 * .5 );
+	}
+
+void LastCycle1()
+	{
+	float	t;
+	float	jumpdelay;
+
+	t = 1.5;
+	jumpdelay = t * .5;
+
+	thread LastMiddleJump();
+	wait( jumpdelay * 3 );
+	thread FlipMoveDoor( $lasta_org, $lasta, $a1, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b2, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c3, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lasta_org, $lasta, $a2, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b3, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c1, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lasta_org, $lasta, $a3, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b1, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c2, '360 0 0', 512, t );
+	wait( jumpdelay );
+	thread LastTrgOn();
+	}
+
+void LastCycle2()
+	{
+	float	t;
+
+	t = 1.5;
+
+	thread FlipMoveDoor( $lasta_org, $lasta, $a1, '360 0 0', 512, t );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b1, '360 0 0', 512, t );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c1, '360 0 0', 512, t );
+	wait( 2 );
+	thread FlipMoveDoor( $lasta_org, $lasta, $a2, '360 0 0', 512, t );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c2, '360 0 0', 512, t );
+	wait( 2 );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c3, '360 0 0', 512, t );
+	thread LastTrgOn();
+	}
+
+void LastOpenA()
+	{
+	$lasta_door.time( 1 );
+	$lasta_door.rotateYdownto( -90 );
+	thread LastTrgOff();
+	$last_changelevel.triggerable();
+	}
+
+void LastOpenB()
+	{
+	thread LastOpen( $lastb_door );
+	thread LastTrgOff();
+	thread LastOpen( $lasta_door );
+	wait( 3 );
+	thread LastCycle1();
+	}
+
+void LastOpenC()
+	{
+	thread LastOpen( $lastc_door );
+	thread LastTrgOff();
+	thread LastOpen( $lasta_door );
+	wait( 3 );
+	thread LastCycle2();
+	}
+
+void Rage_Lift_Loop()
+	{
+		if( rage_counter == 0 )
+			{
+				$loser_ragebox.remove();
+				$ragelift.moveDown( 48 );
+				$ragelift.time( 4 );
+				waitfor( $ragelift );
+				$ragelift.loopsound( "sound/world/mover/lift_rage_loop.wav" );
+				while( 1 )
+					{
+						$ragelift.moveUp( 368 );
+						$ragelift.time( 4 );
+						waitfor( $ragelift );
+						$ragelift.moveDown( 368 );
+						$ragelift.time( 4 );
+						waitfor( $ragelift );
+					}
+			}
+		if( rage_counter == 1 )
+			{
+				while( 1 )
+				{
+					$ragelift.moveUp( 368 );
+					$ragelift.time( 4 );
+					waitfor( $ragelift );
+					$ragelift.moveDown( 368 );
+					$ragelift.time( 4 );
+					waitfor( $ragelift );
+				}
+			}
+	}
+
+void LastStart()
+	{
+	$doorframe2.solid();
+	$doorframe2.show();
+	$doorframe1.notsolid();
+	$doorframe1.hide();
+	$bottom_door_trigger.nottriggerable();
+	thread Rage_Lift_Loop();
+	$lift_bridge.show();
+	//$rage_trigger_up.triggerable();
+	$lasta_door.time( 1 );
+	$lasta_door.rotateYdownto( -90 );
+	waitfor( $lasta_door );
+	wait( 1 );
+	$lasta_door.time( .2 );
+	$lasta_door.rotateYupto( 0 );
+	waitfor( $lasta_door );
+	wait( 1 );
+	thread FlipMoveDoor( $lasta_org, $lasta, $a2, '360 0 0', 512, 1.5 );
+	thread FlipMoveDoor( $lastb_org, $lastb, $b1, '360 0 0', 512, 1.5 );
+	thread FlipMoveDoor( $lastc_org, $lastc, $c3, '360 0 0', 512, 1.5 );
+	wait( 2 );
+	thread LastCycle1();
+	}
+
+void main()
+	{
+		Func_Sound_Init();
+		soundtrack( "sound/music/fortress2.mus" );
+		waitForPlayer();
+		thread Setup();
+		thread floatin_objects();
+		thread MoveMojo();
+		thread GetBooj();
+		//$rage_trigger_down.nottriggerable();
+		//$rage_trigger_up.nottriggerable();
+		trigger( "$spawn_ragebox" );
+		$doorframe2.notsolid();
+		$doorframe2.hide();
+		$lift_bridge.hide();
+		$lasta.hide();
+		$lastb.hide();
+		$lastc.hide();
+		$arch_spawn_trigger.nottriggerable();
+		$boojum3.followspline( "$t83", "loop", "normalangles" );
+		$hub_booj1.followspline( "$t2048", "loop", "normalangles" );
+		$hub_booj2.followspline( "$t2036", "loop", "normalangles" );
+		$hub_booj3.followspline( "$t2040", "loop", "normalangles" );
+		$hub_booj4.followspline( "$t2044", "loop", "normalangles" );
+
+
+			$rage_cat.alpha(0);
+			$rage_cat.notsolid();
+			$rage_cat.ai_off();
+
+
+	}

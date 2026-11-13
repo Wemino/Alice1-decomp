@@ -1,0 +1,1975 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+#include "maps/cinematics/hatter1_cinematics.scr"
+
+float hare_shock = 0.0;
+float gear_bridge_spin = 0.0;
+float lift_is_up = 1.0;
+float cube1 = 0.0;
+float cube2 = 0.0;
+float cube3 = 0.0;
+float cube4 = 0.0;
+
+void Hatter1_World_Init();
+void Dormouse_Thread();
+void Rabbit_Beam_Thread();
+void ChildClockwork_Thread();
+void Clock_Osc_Buttons_Thread();
+void Clock_Whirler_Thread();
+void Spew_Finger_Gibs_Thread();
+void Spew_Finger_Gib1_Thread();
+void Spew_Finger_Gib2_Thread();
+void Spew_Finger_Gib3_Thread();
+void Spew_Finger_Gib4_Thread();
+void Spew_Finger_Gib5_Thread();
+void Fingers_Init_Thread();
+void Fingers_Thread();
+void Drop_Finger_Gears_Thread();
+void Conveyor1_Thread();
+void Conveyor2_Thread();
+void Conveyor1_Doors_Thread();
+void Conveyor2_Doors_Thread();
+void Conveyor3_Doors_Thread();
+void Child_Cage_Init_Thread();
+void Child_Cage_Thread();
+void Child_Cage_Open_TopDoors_Thread();
+void Child_Cage_Close_TopDoors_Thread();
+void Child_Cage_Doors_Thread();
+void Grabber_Thread();
+void Dunk_Thread();
+void Spiral_Thread();
+void Gear_Bridge_One();
+void Gear_Bridge_Two();
+void Open_ClockRoom_Door();
+void Close_ClockRoom_Door();
+void Start_Floater1();
+void Lift_Up();
+void Lift_Down();
+void Open_Port();
+
+void chairspiders()
+{
+
+	$get_her1.ai_on();
+	$get_her2.ai_on();
+
+}
+void spider_wall5()
+{
+	$spider_wall5.ai_on();
+
+}
+
+
+void spider_wall12()
+{
+	$spider_wall1.ai_on();
+	$spider_wall2.ai_on();
+
+}
+
+
+void spider_wall67()
+{
+
+	$spider_wall6.ai_on();
+	$spider_wall7.ai_on();
+
+}
+
+void spider_wall8()
+{
+
+	$spider_wall8.ai_on();
+
+}
+
+
+void end_spider()
+{
+
+	$end_spider.ai_on();
+
+}
+
+
+void extendo()
+{
+	$extendo.time(4);
+	$extendo.moveWest(332);
+	$extendo_trigger.triggerable();
+	$no_more_cheating.time(4);
+	$no_more_cheating.rotateXdownto(0);
+
+
+
+
+
+
+
+
+}
+
+
+void stop_clock()
+{
+thread Hatter1_End();
+//map( "hatter2$hatter2_start1" );
+
+}
+
+
+
+
+
+void move_float_clock()
+{
+	$clockdoor.bind( $float_clock);
+	$clockdoor.time(5);
+	$clockdoor.rotateYdownto(-90);
+	$clock_teleport.bind( $float_clock);
+	$monkey3.bind( $float_clock);
+	//cprint( "move float clock" );
+	$float_clock.time(5);
+	$float_clock.moveDown(360);
+	$float_clock.moveNorth(70);
+	waitfor( $float_clock );
+
+}
+
+void test_cubes()
+{
+
+	if( cube1 == 1.0 &&  cube2 == 1.0 &&  cube3 == 1.0 && cube4 == 1.0)
+	{
+		thread move_float_clock();
+		$lastminute.triggerable();
+
+
+	}
+
+
+}
+
+void cube_1()
+{
+ cube1 = 1.0;
+ thread test_cubes();
+}
+
+
+void cube_2()
+{
+cube2 = 1.0;
+thread test_cubes();
+}
+
+
+void cube_3()
+{
+cube3 = 1.0;
+thread test_cubes();
+}
+
+
+void cube_4()
+{
+cube4 = 1.0;
+thread test_cubes();
+}
+
+
+void got_rage()
+{
+
+
+	//trigger( "$spider_spawn1" );
+	//trigger( "$spider_spawn2" );
+	//trigger( "$spider_spawn3" );
+	//trigger( "$spider_spawn4" );
+	//trigger( "$spider_spawn5" );
+
+	$spider_wall1.ai_on();
+
+	$spider_wall2.ai_on();
+
+	$spider_wall3.ai_on();
+
+	$spider_wall4.ai_on();
+
+}
+
+
+void Shrink_Object( string shrinker )
+	{
+		entity shrinkobject;
+		shrinkobject = getentity( shrinker );
+
+		float shrinkcount = 1.2;
+
+		for(shrinkcount = 1.2; shrinkcount > 0; shrinkcount = shrinkcount - .01)
+			{
+				shrinkobject.scale(shrinkcount);
+				wait(.1);
+			}
+
+		float growcount = 0;
+
+		for(growcount = 0; growcount < 1.2; growcount = growcount + .01)
+			{
+				shrinkobject.scale(growcount);
+				wait(.1);
+			}
+	}
+
+// START SKY PIECES
+
+void sky_nut2_show()
+	{
+		$sky_nut2.show();
+		$sky_nut2.scale( 1.2 );
+	}
+
+void sky_nut2_shrink()
+	{
+		thread Shrink_Object( "sky_nut2" );
+	}
+
+void sky_nut2_hide()
+	{
+		$sky_nut2.hide();
+	}
+
+void sky_watch3_show()
+	{
+		$sky_watch3.show();
+		$sky_watch3.scale( 1.2 );
+	}
+
+void sky_watch3_shrink()
+	{
+		thread Shrink_Object( "sky_watch3" );
+	}
+
+void sky_watch3_hide()
+	{
+		$sky_watch3.hide();
+	}
+
+
+
+
+void sky_gear2_show()
+	{
+		$sky_gear2.show();
+		$sky_gear2.scale( 1.2 );
+	}
+
+void sky_gear2_shrink()
+	{
+		thread Shrink_Object( "sky_gear2" );
+	}
+
+void sky_gear2_hide()
+	{
+		$sky_gear2.hide();
+	}
+
+void sky_gear1_show()
+	{
+		$sky_gear1.show();
+		$sky_gear1.scale( 1.2 );
+	}
+
+void sky_gear1_shrink()
+	{
+		thread Shrink_Object( "sky_gear1" );
+	}
+
+void sky_gear1_hide()
+	{
+		$sky_gear1.hide();
+	}
+
+void sky_watch2_show()
+	{
+		$sky_watch2.show();
+		$sky_watch2.scale( 1.2 );
+	}
+
+void sky_watch2_shrink()
+	{
+		thread Shrink_Object( "sky_watch2" );
+	}
+
+void sky_watch2_hide()
+	{
+		$sky_watch2.hide();
+	}
+
+void sky_watch1_show()
+	{
+		$sky_watch1.show();
+		$sky_watch1.scale( 1.2 );
+	}
+
+void sky_watch1_shrink()
+	{
+		thread Shrink_Object( "sky_watch1" );
+	}
+
+void sky_watch1_hide()
+	{
+		$sky_watch1.hide();
+	}
+
+void sky_fleck1_show()
+	{
+		$sky_fleck1.show();
+		$sky_fleck1.scale( 1.2 );
+	}
+
+void sky_fleck1_shrink()
+	{
+		thread Shrink_Object( "sky_fleck1" );
+	}
+
+void sky_fleck1_hide()
+	{
+		$sky_fleck1.hide();
+	}
+
+void sky_watch4_show()
+	{
+		$sky_watch4.show();
+		$sky_watch4.scale( 1.2 );
+	}
+
+void sky_watch4_shrink()
+	{
+		thread Shrink_Object( "sky_watch4" );
+	}
+
+void sky_watch4_hide()
+	{
+		$sky_watch4.hide();
+	}
+
+
+// END SKY PIECES
+
+void Move_Sky_Pieces()
+	{
+		$sky_watch1.notsolid();
+		$sky_watch2.notsolid();
+		$sky_gear1.notsolid();
+		$sky_gear2.notsolid();
+		$sky_watch3.notsolid();
+		$sky_nut2.notsolid();
+		$sky_fleck1.notsolid();
+		$sky_watch4.notsolid();
+
+		$sky_watch1.scale( 1.5 );
+		$sky_watch2.scale( 1.5 );
+		$sky_gear1.scale( 1.5 );
+		$sky_gear2.scale( 1.5 );
+		$sky_watch3.scale( 1.5 );
+		$sky_nut2.scale( 1.5 );
+		$sky_fleck1.scale( 1.5 );
+		$sky_watch4.scale( 1.5 );
+
+		$sky_watch1.rotateY( 11 );
+		$sky_watch1.rotateX( 4 );
+
+		$sky_watch2.rotateY( 9 );
+		$sky_watch2.rotateZ( 3 );
+
+		$sky_gear1.rotateX( 22 );
+		$sky_gear1.rotateZ( 31 );
+		$sky_gear1.rotateY( 19 );
+
+		$sky_gear2.rotateX( 15 );
+		$sky_gear2.rotateZ( 9 );
+		$sky_gear2.rotateY( 13 );
+
+		$sky_watch3.rotateY( 7 );
+		$sky_watch3.rotateZ( 7 );
+
+		$sky_nut2.rotateX( 6 );
+		$sky_nut2.rotateZ( 13 );
+		$sky_nut2.rotateY( 9 );
+
+		$sky_fleck1.rotateX( 9 );
+		$sky_fleck1.rotateZ( 6 );
+		$sky_fleck1.rotateY( 5 );
+
+		$sky_watch4.rotateY( 15 );
+		$sky_watch4.rotateX( 11 );
+
+		$skycamera01.rotateY( 6 );
+
+		$sky_watch1.followpath( $sky_watch1_p1, "loop", "ignoreangles" );
+		wait( 1.5 );
+		$sky_watch2.followpath( $sky_watch2_p1, "loop", "ignoreangles" );
+		wait( .7 );
+		$sky_gear1.followpath( $sky_gear1_p1, "loop", "ignoreangles" );
+		wait( .4 );
+		$sky_gear2.followpath( $sky_gear2_p1, "loop", "ignoreangles" );
+		wait( 1.4 );
+		$sky_watch3.followpath( $sky_watch3_p1, "loop", "ignoreangles" );
+		wait( .9 );
+		$sky_nut2.followpath( $sky_nut2_p1, "loop", "ignoreangles" );
+		wait( .5 );
+		$sky_fleck1.followpath( $sky_fleck1_p1, "loop", "ignoreangles" );
+		wait( 1.1 );
+		$sky_watch4.followpath( $sky_watch4_p1, "loop", "ignoreangles" );
+		wait( .1 );
+		$sky_watch1.anim( "handsmove" );
+		$sky_watch2.anim( "handsmove" );
+		$sky_watch3.anim( "handsmove" );
+		$sky_watch4.anim( "handsmove" );
+	}
+
+
+void Open_Port()
+{
+	wait(2);
+	$da_machine.anim( "run" );
+	wait(2);
+	thread Port_Cine();
+
+
+}
+
+void Lift_Up()
+{
+	if(lift_is_up == 0.0)
+	{
+	lift_is_up = 1.0;
+	$Lift1.time(0.2);
+	$Lift1.moveUp(170);
+	}
+}
+
+void Lift_Down()
+{
+if(lift_is_up == 1.0)
+	{
+	lift_is_up = 0.0;
+	$Lift1.time(0.2);
+	$Lift1.moveDown(170);
+	}
+
+}
+
+void Start_Floater1()
+{
+	$floater1.followpath( $f_pth4, "loop", "ignoreangles" );
+	$mirror_cat_trigger.nottriggerable();
+
+
+
+}
+
+
+
+
+void Open_ClockRoom_Door()
+{
+	//trigger( "$ClockRoom_Door" );
+	$ClockDoor_Left.time(1);
+	$ClockDoor_Right.time(1);
+	$ClockDoor_Left.moveSouth(100);
+	$ClockDoor_Right.moveNorth(100);
+	$ClockDoor_Left.openportal();
+}
+
+
+void Close_ClockRoom_Door()
+{
+	$ClockDoor_Left.time(0.1);
+	$ClockDoor_Right.time(0.1);
+	$ClockDoor_Left.moveNorth(100);
+	$ClockDoor_Right.moveSouth(100);
+	$ClockDoor_Left.closeportal();
+}
+
+
+void Gear_Bridge_One()
+{
+ if( gear_bridge_spin == 0.0)
+ {
+ 	gear_bridge_spin = 1.0;
+ 	wait(2);
+ 	$astralmonkey.rotateY(50);
+ }else{
+ 	wait(2);
+ 	$no_return.time(1);
+ 	$no_return.moveUp(300);
+	$no_return.openportal();
+ 	$astralmonkey.moveDown(440);
+ 	waitfor( $astralmonkey );
+ 	$astralmonkey.rotateY(50);
+ 	}
+
+
+
+}
+
+void NORETURN()
+{
+	$no_return.time(0.2);
+	$no_return.moveDown(300);
+	$no_return.closeportal();
+
+}
+
+
+void Gear_Bridge_Two()
+{
+if( gear_bridge_spin == 0.0)
+ {
+ 	gear_bridge_spin = 1.0;
+ 	wait(2);
+ 	$astralmonkey.rotateY(50);
+ }else{
+ 	wait(2);
+ 	$no_return.time(1);
+	$no_return.moveUp(300);
+	$no_return.openportal();
+ 	$astralmonkey.moveDown(440);
+ 	waitfor( $astralmonkey );
+ 	$astralmonkey.rotateY(50);
+ }
+
+
+}
+
+void Spiral_Thread()
+{
+
+	$cam_gear1.rotateX(90);
+
+
+	while(1)
+	{
+		$spiral_o_doom.rotateY(-30);
+		$plunger.time(3);
+		$plunger.moveUp(120);
+		waitfor( $plunger );
+		$spiral_o_doom.rotateY(30);
+		$plunger.time(1);
+		$plunger.moveDown(120);
+		waitfor( $plunger );
+
+
+	}
+
+}
+
+
+void Dunk_Thread()
+	{
+
+		$rabbit_beam1.deactivate();
+		$rabbit_beam2.deactivate();
+		while( 1 )
+		{
+
+			$dunkpanel.time( 0.5 );
+			$dunkpanel.moveDown( 300 );
+			hare_shock = 0.0;
+			wait( 0.1 );
+			$spray1.show();
+			$spray2.show();
+			$spray3.show();
+			$spray4.show();
+			$spray5.show();
+			trigger( "$hare_splash_sound" );
+			waitfor( $dunkpanel );
+			wait(0.3);
+			$spray1.hide();
+			$spray2.hide();
+			$spray3.hide();
+			$spray4.hide();
+			$spray5.hide();
+			$hare_bubbles.show();
+			wait(1);
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			wait( 1 );
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			wait( 1 );
+			$dunkpanel.time( 0.6 );
+			$dunk_panel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			$hare_bubbles.hide();
+			wait(1 );
+			$fake_hare.anim("idle_base_struggle");
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			wait( 1.5 );
+			$fake_hare.anim("idle_base");
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			wait( 1 );
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			wait( 1 );
+			$dunkpanel.time( 0.6 );
+			$dunkpanel.moveUp( 50 );
+			waitfor( $dunkpanel );
+			hare_shock = 1.0;
+			wait( 1 );
+			$fake_hare.anim("idle_base_twich");
+			wait(1.5);
+			$fake_hare.anim("idle_base");
+			hare_shock = 0.0;
+			wait(2.5);
+
+
+
+		}
+
+	}
+
+void main()
+	{
+	$fake_hare.bind( $dunkpanel );
+	$hare_actor1.ai_off();
+	//$hare_actor1.bind( $dunkpanel );
+	$hare_bubbles.bind( $fake_hare );
+	$hare_bubbles.hide();
+	$fake_hare.hide();
+	$extendo_trigger.nottriggerable();
+	$finger_bloodspurt1.remove();
+	$finger_gib1.remove();
+	//$finger_bloodspurt1.hide();
+
+	// thread Fingers_Init_Thread();
+	// thread Conveyor1_Thread();
+	// thread Conveyor2_Thread();
+	// thread Child_Cage_Init_Thread();
+	//thread Dunk_Thread();
+	// wait( 3.0 );
+	// thread Grabber_Thread();
+	// thread Clock_Osc_Buttons_Thread();
+	//thread Clock_Whirler_Thread();
+
+	$extendo.time(0.1);
+	$extendo.moveEast(332);
+
+	$no_more_cheating.time(0.1);
+	$no_more_cheating.rotateXupto(120);
+
+//	$astralmonkey.time(1);
+	$astralmonkey.moveUp(440);
+
+
+
+
+	$spider_wall1.ai_off();
+
+	$spider_wall2.ai_off();
+
+	$spider_wall3.ai_off();
+
+	$spider_wall4.ai_off();
+
+	$spider_wall5.ai_off();
+
+	$spider_wall6.ai_off();
+
+	$spider_wall7.ai_off();
+
+	$spider_wall8.ai_off();
+
+	$end_spider.ai_off();
+
+	$get_her1.ai_off();
+	$get_her2.ai_off();
+
+
+
+
+	//thread Rabbit_Beam_Thread();
+	//thread Dormouse_Thread();
+
+
+
+	//thread Hatter1_Enemies_Init();
+	thread Func_Sound_Init();
+	thread Hatter1_Cinematics_Init();
+	//thread Hatter1_Pre_Init();
+	thread Hatter1_World_Init();
+	soundtrack( "sound/music/hatter1.mus" );
+	waitForPlayer();
+	$player.full_stats();
+   	thread Move_Sky_Pieces();
+	//thread Hatter1_Move_Movers();
+	//thread Hatter1_Move_Enemies();
+	music( "normal", "normal" );
+
+	thread Spiral_Thread();
+	$brk_pend.pendulum( '0 0 15', 0, 0 , 1);
+	$sink1.rendereffects( "+nomirror" );
+	$fake1.rendereffects( "+fullbright");
+	$fake1.rendereffects( "+onlymirror");
+	$fake1.bind( $sink1 );
+	$fake1.notsolid();
+	//$fake1.stealthshader(1);
+
+	$sink2.rendereffects( "+nomirror" );
+	$fake2.rendereffects( "+onlymirror");
+	$fake2.rendereffects( "+fullbright");
+	$fake2.bind( $sink2 );
+	$fake2.notsolid();
+	//$fake2.stealthshader(1);
+
+
+
+	$sink3.rendereffects( "+nomirror" );
+	$fake3.rendereffects( "+onlymirror");
+	$fake3.rendereffects( "+fullbright");
+	$fake3.bind( $sink3 );
+	$fake3.notsolid();
+	//$fake3.stealthshader(1);
+
+	$sink4.rendereffects( "+nomirror" );
+	$fake4.rendereffects( "+onlymirror");
+	$fake4.rendereffects( "+fullbright");
+	$fake4.bind( $sink4 );
+	$fake4.notsolid();
+	//$fake4.stealthshader(1);
+
+	$sink5.rendereffects( "+nomirror" );
+	$fake5.rendereffects( "+onlymirror");
+	$fake5.rendereffects( "+fullbright");
+	$fake5.bind( $sink5 );
+	$fake5.notsolid();
+	//$fake5.stealthshader(1);
+
+	$sink6.rendereffects( "+nomirror" );
+	$fake6.rendereffects( "+onlymirror");
+	$fake6.rendereffects( "+fullbright");
+	$fake6.bind( $sink6 );
+	$fake6.notsolid();
+	//$fake6.stealthshader(1);
+
+	$sink7.rendereffects( "+nomirror" );
+	$fake7.rendereffects( "+onlymirror");
+	$fake7.rendereffects( "+fullbright");
+	$fake7.bind( $sink7 );
+	$fake7.notsolid();
+	//$fake7.stealthshader(1);
+
+	$sink8.rendereffects( "+nomirror" );
+	$fake8.rendereffects( "+onlymirror");
+	$fake8.rendereffects( "+fullbright");
+	$fake8.bind( $sink8 );
+	$fake8.notsolid();
+	//$fake8.stealthshader(1);
+
+
+
+
+	$st_boo1.followspline("$boopath1", "loop", "normalangles");
+	$loco_hatter.ai_off();
+	$loco_hatter.hide();
+	$loco_hatter.notsolid();
+	$loco_hatter.nodamage();
+
+	$mirror_cat.alpha(0);
+	$mirror_cat.ai_off();
+	$mirror_cat.notsolid();
+	$mirror_cat.rendereffects( "+onlymirror");
+
+	$hatter_cat.alpha(0);
+	$hatter_cat.ai_off();
+	$hatter_cat.notsolid();
+	$hatter_cat_trigger.nottriggerable();
+
+
+	//thread Hatter1_Start();
+	}
+
+
+void Hatter1_World_Init()
+	{
+		// SETUP SKYPORTAL
+
+		$skycamera01.rendereffects( "+skyorigin" );
+		$sky_watch1.anim( "handsmove" );
+		$sky_watch2.anim( "handsmove" );
+		$sky_watch3.anim( "handsmove" );
+		$sky_watch4.anim( "handsmove" );
+
+		// SETUP ASSORTED OBJECTS
+
+		$monkey1.pendulum( '15 0 0', 16, 0, 4 );
+		$monkey2.pendulum( '0 0 35', 16, 0, 1 );
+		$monkey3.pendulum( '15 0 0', 8, 0, 2 );
+		$monkey4.pendulum( '0 0 30', 16, 0, 2 );
+		$pend1.pendulum( '0 0 8', 16, 0.3, 2 );
+		$pend2.pendulum( '0 0 8', 16, 0, 2 );
+		$pend3.pendulum( '0 0 8', 16, 0.5, 2 );
+		$pend4.pendulum( '0 0 8', 16, 0.7, 2 );
+		$lastminute.nottriggerable();
+		$gear1.rotateZ(30);
+		$gear2.rotateZ(-30);
+		$gear3.rotateZ(30);
+		$monkeyass666.rotateX(30);
+		$monkeyass667.rotateX(-70);
+		$clockmin.rotateX(60);
+		$clockhr.rotateX(-10);
+		$biggear1.rotateY(20);
+		$exit_level.nottriggerable();
+
+	}
+
+
+
+
+
+
+
+void Dormouse_Thread()
+	{
+	setlightstyle( 0, "abcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyx" );
+
+	$dormouse_beam_light.rendereffects( "+lightstyledynamiclight" );
+	$dormouse_beam_light.lightRadius( 500 );
+	$dormouse_beam_light.lightStyle( 0 );
+	$dormouse_beam_light.lightRed( 0 );
+	$dormouse_beam_light.lightGreen( 0 );
+	$dormouse_beam_light.lightBlue( 1 );
+
+	$dormouse_beam_light.lightOff();
+
+	$dormouse_beam.bind( $dormouse_beam_wand );
+
+	$dormouse_beam_wand.time( 0.1 );
+
+	$dormouse_beam_wand.rotateZdown( 60 );
+	waitfor( $dormouse_beam_wand );
+
+	$dormouse_beam.deactivate();
+	$dormouse_steam.alpha( 0.0 );
+
+	while( 1 )
+		{
+		$mouse_actor1.anim( "idle_base");
+
+		wait( 1.5 );
+
+		$dormouse_beam_wand.time( 0.5 );
+
+		$dormouse_beam_wand.rotateZup( 60 );
+		waitfor( $dormouse_beam_wand );
+
+		$dormouse_beam.activate();
+
+
+
+		$dormouse_beam_light.lightOn();
+
+		$mouse_actor1.anim( "idle_base_head");
+		$mouse_actor1.electrocute(1);
+		$dormouse_steam.fadein( 1.0, 1.0 );
+
+		wait( 1.0 );
+
+		$dormouse_beam_light.lightOff();
+
+		$dormouse_beam.deactivate();
+		$mouse_actor1.electrocute(0);
+		wait( 1.0 );
+
+		$mouse_actor1.anim( "idle_base_twich");
+
+		$dormouse_steam.fade( 1.0, 0.0 );
+
+		$dormouse_beam_wand.time( 1.0 );
+
+		$dormouse_beam_wand.rotateZdown( 60 );
+		waitfor( $dormouse_beam_wand );
+
+		wait( 3.0 );
+		}
+	}
+
+
+
+
+
+
+
+
+
+void Rabbit_Beam_Thread()
+	{
+	setlightstyle( 1, "abcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyx" );
+
+	$rabbit_beam1_light.rendereffects( "+lightstyledynamiclight" );
+	$rabbit_beam1_light.lightRadius( 500 );
+	$rabbit_beam1_light.lightStyle( 1 );
+	$rabbit_beam1_light.lightRed( 0 );
+	$rabbit_beam1_light.lightGreen( 0 );
+	$rabbit_beam1_light.lightBlue( 1 );
+
+	$rabbit_beam1_light.lightOff();
+
+	$rabbit_beam2_light.rendereffects( "+lightstyledynamiclight" );
+	$rabbit_beam2_light.lightRadius( 500 );
+	$rabbit_beam2_light.lightStyle( 1 );
+	$rabbit_beam2_light.lightRed( 0 );
+	$rabbit_beam2_light.lightGreen( 0 );
+	$rabbit_beam2_light.lightBlue( 1 );
+
+	$rabbit_beam2_light.lightOff();
+
+	while( 1 )
+		{
+		if(hare_shock == 1.0)
+		{
+		$rabbit_beam1.activate();
+		$fake_hare.electrocute(1);
+		$rabbit_beam1_light.lightOn();
+
+		wait( 1.0 );
+
+		$rabbit_beam2.activate();
+
+		$rabbit_beam2_light.lightOn();
+
+		wait( 1.0 );
+
+		$rabbit_beam1.deactivate();
+
+		$rabbit_beam1_light.lightOff();
+
+		wait( 1.0 );
+
+		$rabbit_beam2.deactivate();
+		$fake_hare.electrocute(0);
+		$rabbit_beam2_light.lightOff();
+		}
+		wait( 1.0 );
+
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Clock_Osc_Buttons_Thread()
+	{
+	$clock_osc_button1.time( 0.1 );
+	$clock_osc_button2.time( 0.1 );
+	$clock_osc_button3.time( 0.1 );
+	$clock_osc_button4.time( 0.1 );
+
+	$clock_osc_button2.moveNorth( 4 );
+	$clock_osc_button3.moveNorth( 8 );
+	$clock_osc_button4.moveNorth( 12 );
+	waitfor( $clock_osc_button4 );
+
+	$clock_osc_button1.time( 0.3 );
+	$clock_osc_button2.time( 0.3 );
+	$clock_osc_button3.time( 0.3 );
+	$clock_osc_button4.time( 0.3 );
+
+	while( 1 )
+		{
+		$clock_osc_button1.moveNorth( 4 );
+		$clock_osc_button2.moveNorth( 4 );
+		$clock_osc_button3.moveNorth( 4 );
+		$clock_osc_button4.moveSouth( 4 );
+		waitfor( $clock_osc_button4 );
+
+		$clock_osc_button1.moveNorth( 4 );
+		$clock_osc_button2.moveNorth( 4 );
+		$clock_osc_button3.moveSouth( 4 );
+		$clock_osc_button4.moveSouth( 4 );
+		waitfor( $clock_osc_button4 );
+
+		$clock_osc_button1.moveNorth( 4 );
+		$clock_osc_button2.moveSouth( 4 );
+		$clock_osc_button3.moveSouth( 4 );
+		$clock_osc_button4.moveSouth( 4 );
+		waitfor( $clock_osc_button4 );
+
+		$clock_osc_button1.moveSouth( 4 );
+		$clock_osc_button2.moveSouth( 4 );
+		$clock_osc_button3.moveSouth( 4 );
+		$clock_osc_button4.moveNorth( 4 );
+		waitfor( $clock_osc_button4 );
+
+		$clock_osc_button1.moveSouth( 4 );
+		$clock_osc_button2.moveSouth( 4 );
+		$clock_osc_button3.moveNorth( 4 );
+		$clock_osc_button4.moveNorth( 4 );
+		waitfor( $clock_osc_button4 );
+
+		$clock_osc_button1.moveSouth( 4 );
+		$clock_osc_button2.moveNorth( 4 );
+		$clock_osc_button3.moveNorth( 4 );
+		$clock_osc_button4.moveNorth( 4 );
+		waitfor( $clock_osc_button4 );
+		}
+	}
+
+
+
+
+
+
+
+
+
+void Clock_Whirler_Thread()
+	{
+	$clock_whirler.bind( $clock_whirler_base );
+
+	while( 1 )
+		{
+		$clock_whirler.time( 3.0 );
+		$clock_whirler_base.time( 3.0 );
+
+		$clock_whirler_base.rotateXdown( 180 );
+//		$clock_whirler.rotateZdown( 180 );
+		$clock_whirler.moveWest( 64 );
+		waitfor( $clock_whirler );
+
+		$clock_whirler.time( 1.0 );
+		$clock_whirler_base.time( 1.0 );
+
+		$clock_whirler_base.rotateXup( 180 );
+//		$clock_whirler.rotateZup( 180 );
+		$clock_whirler.moveEast( 64 );
+		waitfor( $clock_whirler );
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Fingers_Init_Thread()
+	{
+	$finger_north.bind( $finger_base );
+	$finger_south.bind( $finger_base );
+	$finger_east.bind( $finger_base );
+	$finger_west.bind( $finger_base );
+
+	$finger_base.bind( $finger_arm );
+
+	$finger_arm.time( 0.1 );
+
+	$finger_arm.moveNorth( 192 );
+	waitfor( $finger_arm );
+
+	$finger_gear1.notsolid();
+	$finger_gear2.notsolid();
+	$finger_gear3.notsolid();
+	$finger_gear4.notsolid();
+	$finger_gear5.notsolid();
+	$finger_gear6.notsolid();
+	$finger_gear7.notsolid();
+	$finger_gear8.notsolid();
+
+	$finger_gear1.warpto( "$finger_gear1_waypoint" );
+	$finger_gear2.warpto( "$finger_gear2_waypoint" );
+	$finger_gear3.warpto( "$finger_gear3_waypoint" );
+	$finger_gear4.warpto( "$finger_gear4_waypoint" );
+	$finger_gear5.warpto( "$finger_gear5_waypoint" );
+	$finger_gear6.warpto( "$finger_gear6_waypoint" );
+	$finger_gear7.warpto( "$finger_gear7_waypoint" );
+	$finger_gear8.warpto( "$finger_gear8_waypoint" );
+
+//	$finger_gib1.warpto( "$finger_gib1_waypoint" );
+//	$finger_gib2.warpto( "$finger_gib2_waypoint" );
+//	$finger_gib3.warpto( "$finger_gib3_waypoint" );
+//	$finger_gib4.warpto( "$finger_gib4_waypoint" );
+//	$finger_gib5.warpto( "$finger_gib5_waypoint" );
+
+	wait( 0.1 );
+
+//	$finger_gib1.alpha( 0.0 );
+//	$finger_gib2.alpha( 0.0 );
+//	$finger_gib3.alpha( 0.0 );
+//	$finger_gib4.alpha( 0.0 );
+//	$finger_gib5.alpha( 0.0 );
+
+//	$finger_gib1.notsolid();
+//	$finger_gib2.notsolid();
+//	$finger_gib3.notsolid();
+//	$finger_gib4.notsolid();
+//	$finger_gib5.notsolid();
+
+	$finger_gear1.rendereffects( "+betterlighting" );
+	$finger_gear2.rendereffects( "+betterlighting" );
+	$finger_gear3.rendereffects( "+betterlighting" );
+	$finger_gear4.rendereffects( "+betterlighting" );
+	$finger_gear5.rendereffects( "+betterlighting" );
+	$finger_gear6.rendereffects( "+betterlighting" );
+	$finger_gear7.rendereffects( "+betterlighting" );
+	$finger_gear8.rendereffects( "+betterlighting" );
+
+//	$finger_gib1.rendereffects( "+betterlighting" );
+//	$finger_gib2.rendereffects( "+betterlighting" );
+//	$finger_gib3.rendereffects( "+betterlighting" );
+//	$finger_gib4.rendereffects( "+betterlighting" );
+//	$finger_gib5.rendereffects( "+betterlighting" );
+
+	$finger_gear1.scale( 2.0 );
+	$finger_gear2.scale( 2.0 );
+	$finger_gear3.scale( 2.0 );
+	$finger_gear4.scale( 2.0 );
+	$finger_gear5.scale( 2.0 );
+	$finger_gear6.scale( 2.0 );
+	$finger_gear7.scale( 2.0 );
+	$finger_gear8.scale( 2.0 );
+
+
+
+	$finger_steam1.alpha( 0.0 );
+	$finger_steam1.scale( 2.0 );
+	}
+
+
+
+
+
+
+
+
+
+
+void Fingers_Thread()
+	{
+	$finger_gear1.time( 0.1 );
+	$finger_gear2.time( 0.1 );
+	$finger_gear3.time( 0.1 );
+	$finger_gear4.time( 0.1 );
+	$finger_gear5.time( 0.1 );
+	$finger_gear6.time( 0.1 );
+	$finger_gear7.time( 0.1 );
+	$finger_gear8.time( 0.1 );
+
+	$finger_gear1.moveNorth( 512 );
+	$finger_gear2.moveNorth( 512 );
+	$finger_gear3.moveNorth( 512 );
+	$finger_gear4.moveNorth( 512 );
+	$finger_gear5.moveNorth( 512 );
+	$finger_gear6.moveNorth( 512 );
+	$finger_gear7.moveNorth( 512 );
+	$finger_gear8.moveNorth( 512 );
+	waitfor( $finger_gear8 );
+
+	$finger_gear1.warpto( "$finger_gear1_waypoint" );
+	$finger_gear2.warpto( "$finger_gear2_waypoint" );
+	$finger_gear3.warpto( "$finger_gear3_waypoint" );
+	$finger_gear4.warpto( "$finger_gear4_waypoint" );
+	$finger_gear5.warpto( "$finger_gear5_waypoint" );
+	$finger_gear6.warpto( "$finger_gear6_waypoint" );
+	$finger_gear7.warpto( "$finger_gear7_waypoint" );
+	$finger_gear8.warpto( "$finger_gear8_waypoint" );
+
+	wait( 0.1 );
+
+	$finger_arm.time( 3.0 );
+	$finger_base.time( 3.0 );
+
+	$finger_gear1.bind( $finger_base );
+	$finger_gear2.bind( $finger_base );
+	$finger_gear3.bind( $finger_base );
+	$finger_gear4.bind( $finger_base );
+	$finger_gear5.bind( $finger_base );
+	$finger_gear6.bind( $finger_base );
+	$finger_gear7.bind( $finger_base );
+	$finger_gear8.bind( $finger_base );
+
+	thread Conveyor3_Doors_Thread();
+
+	$finger_base.rotateZup( 20 );
+	$finger_arm.moveSouth( 192 );
+	waitfor( $finger_arm );
+
+	$finger_base.time( 0.2 );
+
+	$finger_base.rotateZdown( 40 );
+	waitfor( $finger_base );
+
+	$finger_base.time( 0.3 );
+
+	$finger_base.rotateZup( 30 );
+	waitfor( $finger_base );
+
+	$finger_base.time( 0.5 );
+
+	$finger_base.rotateZdown( 10 );
+	waitfor( $finger_base );
+
+	thread Drop_Finger_Gears_Thread();
+
+	$finger_north.time( 0.5 );
+	$finger_south.time( 0.5 );
+	$finger_east.time( 0.5 );
+	$finger_west.time( 0.5 );
+
+	$finger_north.rotateZup( 90 );
+	$finger_south.rotateZdown( 90 );
+	$finger_east.rotateXdown( 90 );
+	$finger_west.rotateXup( 90 );
+	waitfor( $finger_west );
+
+	$finger_steam1.fadein( 1.0, 1.0 );
+
+	$finger_north.time( 2.0 );
+	$finger_south.time( 2.0 );
+	$finger_east.time( 2.0 );
+	$finger_west.time( 2.0 );
+
+	$finger_north.rotateZdown( 90 );
+	$finger_south.rotateZup( 90 );
+	$finger_east.rotateXup( 90 );
+	$finger_west.rotateXdown( 90 );
+	waitfor( $finger_west );
+
+	$finger_steam1.fade( 1.0, 0.0 );
+
+	thread Conveyor3_Doors_Thread();
+
+	$finger_arm.time( 3.0 );
+	$finger_base.time( 3.0 );
+
+	$finger_base.rotateZdown( 40 );
+	$finger_arm.moveNorth( 192 );
+	waitfor( $finger_arm );
+
+	$finger_base.time( 0.1 );
+
+	$finger_base.rotateZup( 40 );
+	waitfor( $finger_base );
+
+	thread Spew_Finger_Gibs_Thread();
+
+	thread Conveyor2_Doors_Thread();
+
+	thread ChildClockwork_Thread();
+
+	wait( 4.0 );
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Drop_Finger_Gears_Thread()
+	{
+	wait( 0.2 );
+
+	$finger_gear1.unbind();
+	$finger_gear2.unbind();
+	$finger_gear3.unbind();
+	$finger_gear4.unbind();
+	$finger_gear5.unbind();
+	$finger_gear6.unbind();
+	$finger_gear7.unbind();
+	$finger_gear8.unbind();
+
+	$finger_gear1.time( 1.2 );
+	$finger_gear2.time( 1.9 );
+	$finger_gear3.time( 2.1 );
+	$finger_gear4.time( 3.5 );
+	$finger_gear5.time( 1.6 );
+	$finger_gear6.time( 2.4 );
+	$finger_gear7.time( 2.8 );
+	$finger_gear8.time( 3.8 );
+
+	$finger_gear1.rotateXup( 720 );
+	$finger_gear1.rotateZup( 430 );
+	$finger_gear1.moveDown( 256 );
+	$finger_gear2.rotateZdown( 520 );
+	$finger_gear2.rotateXup( 630 );
+	$finger_gear2.moveDown( 256 );
+	$finger_gear3.rotateXdown( 360 );
+	$finger_gear3.rotateXup( 530 );
+	$finger_gear3.moveDown( 256 );
+	$finger_gear4.rotateXup( 490 );
+	$finger_gear4.rotateZdown( 130 );
+	$finger_gear4.moveDown( 256 );
+	$finger_gear5.rotateXup( 200 );
+	$finger_gear5.rotateXdown( 630 );
+	$finger_gear5.moveDown( 256 );
+	$finger_gear6.rotateZdown( 120 );
+	$finger_gear6.rotateZup( 30 );
+	$finger_gear6.moveDown( 256 );
+	$finger_gear7.rotateXdown( 320 );
+	$finger_gear7.rotateZup( 130 );
+	$finger_gear7.moveDown( 256 );
+	$finger_gear8.rotateXup( 630 );
+	$finger_gear8.rotateZdown( 330 );
+	$finger_gear8.moveDown( 256 );
+	waitfor( $finger_gear8 );
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Spew_Finger_Gibs_Thread()
+	{
+
+//	$finger_gib1.warpto( "$finger_gib1_waypoint" );
+//	$finger_gib2.warpto( "$finger_gib2_waypoint" );
+//	$finger_gib3.warpto( "$finger_gib3_waypoint" );
+
+//	$finger_gib1.fadein( 0.1, 1.0 );
+//	$finger_gib2.fadein( 0.1, 1.0 );
+//	$finger_gib3.fadein( 0.1, 1.0 );
+
+//	$finger_bloodspurt1.fadein( 1.0, 1.0 );
+
+//	thread Spew_Finger_Gib1_Thread();
+//	thread Spew_Finger_Gib2_Thread();
+//	thread Spew_Finger_Gib3_Thread();
+//	thread Spew_Finger_Gib4_Thread();
+//	thread Spew_Finger_Gib5_Thread();
+
+//	wait( 1.0 );
+
+//	$finger_bloodspurt1.fade( 1.0, 0.0 );
+
+//	wait( 1.0 );
+
+//	$finger_gib1.fade( 1.0, 0.0 );
+//	$finger_gib2.fade( 1.0, 0.0 );
+//	$finger_gib3.fade( 1.0, 0.0 );
+//	$finger_gib4.fade( 1.0, 0.0 );
+//	$finger_gib5.fade( 1.0, 0.0 );
+	}
+
+
+
+void Spew_Finger_Gib1_Thread()
+	{
+	wait( 1.0 );
+
+	$finger_gib1.followpath( $finger_gib1_spline1 );
+	waitfor( $finger_gib1 );
+	}
+
+void Spew_Finger_Gib2_Thread()
+	{
+	wait( 1.5 );
+
+	$finger_gib2.followpath( $finger_gib2_spline1 );
+	waitfor( $finger_gib2 );
+	}
+
+void Spew_Finger_Gib3_Thread()
+	{
+	wait( 0.5 );
+
+	$finger_gib3.followpath( $finger_gib3_spline1 );
+	waitfor( $finger_gib3 );
+	}
+
+void Spew_Finger_Gib4_Thread()
+	{
+	wait( 1.5 );
+
+	$finger_gib4.followpath( $finger_gib4_spline1 );
+	waitfor( $finger_gib4 );
+	}
+
+void Spew_Finger_Gib5_Thread()
+	{
+	wait( 0.5 );
+
+	$finger_gib5.followpath( $finger_gib5_spline1 );
+	waitfor( $finger_gib5 );
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Grabber_Thread()
+	{
+	float clock_child_counter = 0.0;
+
+	while( 1 )
+		{
+		clock_child_counter += 1.0;
+
+		if ( clock_child_counter > 4 )
+			clock_child_counter = 1;
+
+		if ( clock_child_counter == 1 )
+			{
+			$finger_gib1.model( "gb_meatbone1.tik" );
+			$finger_gib2.model( "gb_intestine.tik" );
+			$finger_gib3.model( "gb_gear02.tik" );
+			$finger_gib4.model( "gb_gear01.tik" );
+			$finger_gib5.model( "gb_gear08.tik" );
+			$clock_child.model( "c_insanechild_brain.tik" );
+			}
+		if ( clock_child_counter == 2 )
+			{
+			$finger_gib1.model( "gb_ribs.tik" );
+			$finger_gib2.model( "gb_meatbone1.tik" );
+			$finger_gib3.model( "gb_gear04.tik" );
+			$finger_gib4.model( "gb_meatbone3.tik" );
+			$finger_gib5.model( "gb_gear05.tik" );
+			$clock_child.model( "c_insanechild_vise.tik" );
+			}
+		if ( clock_child_counter == 3 )
+			{
+			$finger_gib1.model( "gb_gear06.tik" );
+			$finger_gib2.model( "gb_meatbone1.tik" );
+			$finger_gib3.model( "gb_gear03.tik" );
+			$finger_gib4.model( "gb_ribs.tik" );
+			$finger_gib5.model( "gb_intestine.tik" );
+			$clock_child.model( "c_insanechild_spikes.tik" );
+			}
+		if ( clock_child_counter == 4 )
+			{
+			$finger_gib1.model( "gb_meatbone2.tik" );
+			$finger_gib2.model( "gb_gear05.tik" );
+			$finger_gib3.model( "gb_gear07.tik" );
+			$finger_gib4.model( "gb_gear01.tik" );
+			$finger_gib5.model( "gb_ribs.tik" );
+			$clock_child.model( "c_insanechild_muzzle.tik" );
+			}
+
+		$clock_child.anim( "idle_reg_tick" );
+
+		$clock_child.notsolid();
+		$clock_child.hide();
+
+		$clock_child.warpto( "$clock_child_waypoint" );
+
+		$clock_child.show();
+
+		$clock_child.bind( $child_cage );
+
+		$grabber_arm1.time( 3.0 );
+		$grabber_arm2.time( 3.0 );
+
+		$grabber_arm2.moveWest( 128 );
+		waitfor( $grabber_arm2 );
+
+		thread Child_Cage_Thread();
+
+		$grabber_arm1.rotateYup( 90 );
+		$grabber_arm2.moveDown( 64 );
+		waitfor( $grabber_arm2 );
+
+		$grabber_arm2.moveSouth( 64 );
+		waitfor( $grabber_arm2 );
+
+		$grabber_pincher1.time( 0.6 );
+		$grabber_pincher2.time( 0.6 );
+
+		$grabber_pincher1.rotateYup( 100 );
+		$grabber_pincher2.rotateYdown( 100 );
+		waitfor( $grabber_pincher2 );
+
+		$clock_child.anim( "idle04" );
+
+		$grabber_pincher1.time( 0.3 );
+		$grabber_pincher2.time( 0.3 );
+
+		$grabber_pincher1.rotateYup( 50 );
+		$grabber_pincher2.rotateYdown( 50 );
+		waitfor( $grabber_pincher2 );
+
+		wait( 1.0 );
+
+		$clock_child.bind( $grabber_arm1 );
+
+		$grabber_arm1.time( 3.0 );
+		$grabber_arm2.time( 3.0 );
+
+		$grabber_arm2.moveNorth( 64 );
+		waitfor( $grabber_arm2 );
+
+		$grabber_arm1.time( 2.0 );
+		$grabber_arm2.time( 2.0 );
+
+		$grabber_arm2.moveUp( 32 );
+		$grabber_arm2.moveEast( 128 );
+		$grabber_arm1.rotateYdown( 90 );
+		waitfor( $grabber_arm1 );
+
+		$grabber_arm2.moveUp( 32 );
+		$grabber_arm2.moveWest( 128 );
+		$grabber_arm1.rotateYdown( 90 );
+		waitfor( $grabber_arm1 );
+
+		$grabber_pincher1.time( 0.5 );
+		$grabber_pincher2.time( 0.5 );
+		$grabber_arm1.time( 0.5 );
+		$grabber_arm2.time( 0.5 );
+
+		thread Fingers_Thread();
+
+		$grabber_arm2.moveDown( 24 );
+		$grabber_pincher1.rotateYdown( 150 );
+		$grabber_pincher2.rotateYup( 150 );
+		waitfor( $grabber_pincher2 );
+
+		$clock_child.unbind( );
+
+		$clock_child.anim( "idle03" );
+
+		$clock_child.time( 3.0 );
+
+		thread Conveyor1_Doors_Thread();
+
+		$clock_child.moveNorth( 128 );
+		waitfor( $clock_child );
+
+		$grabber_arm1.rotateYup( 90 );
+		$grabber_arm2.moveEast( 128 );
+		$grabber_arm2.moveUp( 24 );
+		waitfor( $grabber_arm2 );
+
+
+
+		$clock_child.time( 0.1 );
+
+		$clock_child.moveNorth( 512 );
+		waitfor( $clock_child );
+
+		$clock_child.rotateYup( 180 );
+		$clock_child.moveUp( 512 );
+		waitfor( $clock_child );
+
+		$child_cage_door1.time( 0.1 );
+		$child_cage_door2.time( 0.1 );
+		$child_cage_door3.time( 0.1 );
+
+		$child_cage_door1.rotateXup( 180 );
+		$child_cage_door2.rotateZup( 180 );
+		$child_cage_door3.rotateXdown( 180 );
+		waitfor( $child_cage_door3 );
+
+		wait( 5.0 );
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Child_Cage_Init_Thread()
+	{
+	$clock_child.warpto( "$clock_child_waypoint" );
+
+	$child_clockwork.warpto( "$child_clockwork_waypoint" );
+
+	$child_cage.bind( $child_cage_bar );
+	$child_cage_door1.bind( $child_cage );
+	$child_cage_door2.bind( $child_cage );
+	$child_cage_door3.bind( $child_cage );
+
+	$child_cage_bar.time( 0.1 );
+
+	$child_cage_bar.moveUp( 384 );
+	waitfor( $child_cage_bar );
+
+	$grabber_pincher1.bind( $grabber_arm1 );
+	$grabber_pincher2.bind( $grabber_arm1 );
+	$grabber_arm1.bind( $grabber_arm2 );
+
+	$grabber_arm1.time( 0.1 );
+	$grabber_arm2.time( 0.1 );
+	$grabber_pincher1.time( 0.1 );
+	$grabber_pincher2.time( 0.1 );
+
+	$grabber_pincher1.rotateYdown( 130 );
+	$grabber_pincher2.rotateYup( 130 );
+	$grabber_arm1.rotateYdown( 90 );
+	$grabber_arm2.moveEast( 128 );
+	$grabber_arm2.moveUp( 64 );
+	$grabber_arm2.moveNorth( 64 );
+	waitfor( $grabber_arm2 );
+	}
+
+
+
+
+
+
+
+void ChildClockwork_Thread()
+	{
+	float counter;
+
+	$child_clockwork.time( 1.0 );
+
+	for ( counter = 1; counter < 9; counter++ )
+		{
+		$child_clockwork.time( 1.0 );
+
+		$child_clockwork.moveWest( 32 );
+		$child_clockwork.rotateXdown( 5 );
+		waitfor( $child_clockwork );
+
+		$child_clockwork.time( 0.1 );
+
+		$child_clockwork.rotateXup( 5 );
+		waitfor( $child_clockwork );
+		}
+
+	$child_clockwork.time( 0.3 );
+
+	$child_clockwork.moveWest( 16 );
+	$child_clockwork.moveDown( 16 );
+	$child_clockwork.rotateXup( 30 );
+	waitfor( $child_clockwork );
+
+	$child_clockwork.time( 0.5 );
+
+//	$child_clockwork.moveWest( 8 );
+	$child_clockwork.moveDown( 32 );
+	$child_clockwork.rotateXup( 60 );
+	waitfor( $child_clockwork );
+
+	$child_clockwork.time( 2.0 );
+
+	$child_clockwork.moveDown( 512 );
+	$child_clockwork.rotateXup( 90 );
+	waitfor( $child_clockwork );
+
+	wait( 3.0 );
+
+
+	$child_clockwork.time( 0.1 );
+
+	$child_clockwork.rotateXdown( 180 );
+	waitfor( $child_clockwork );
+
+	$child_clockwork.warpto( "$child_clockwork_waypoint" );
+
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Child_Cage_Thread()
+	{
+	thread Child_Cage_Open_TopDoors_Thread();
+
+	wait( 1.0 );
+
+	$child_cage_bar.time( 3.0 );
+
+	$child_cage_bar.moveDown( 384 );
+	waitfor( $child_cage_bar );
+
+	$child_cage.time( 0.2 );
+
+	$child_cage.rotateXup( 4 );
+	waitfor( $child_cage );
+
+	$child_cage.time( 0.3 );
+
+	$child_cage.rotateXdown( 6 );
+	waitfor( $child_cage );
+
+	$child_cage.time( 0.5 );
+
+	$child_cage.rotateXup( 2 );
+	waitfor( $child_cage );
+
+	thread Child_Cage_Doors_Thread();
+
+	wait( 6.0 );
+
+	thread Child_Cage_Close_TopDoors_Thread();
+
+	$child_cage_bar.time( 3.0 );
+
+	$child_cage_bar.moveUp( 384 );
+	waitfor( $child_cage_bar );
+	}
+
+
+
+
+
+
+
+
+
+void Child_Cage_Open_TopDoors_Thread()
+	{
+
+	$child_cage_topdoor1.time( 0.3 );
+	$child_cage_topdoor2.time( 0.3 );
+
+	$child_cage_topdoor1.rotateXup( 110 );
+	$child_cage_topdoor2.rotateXdown( 110 );
+	waitfor( $child_cage_topdoor2 );
+
+	$child_cage_topdoor1.time( 0.5 );
+	$child_cage_topdoor2.time( 0.5 );
+
+	$child_cage_topdoor1.rotateXdown( 30 );
+	$child_cage_topdoor2.rotateXup( 30 );
+	waitfor( $child_cage_topdoor2 );
+
+	$child_cage_topdoor1.time( 1.0 );
+	$child_cage_topdoor2.time( 1.0 );
+
+	$child_cage_topdoor1.rotateXup( 10 );
+	$child_cage_topdoor2.rotateXdown( 10 );
+	waitfor( $child_cage_topdoor2 );
+	}
+
+
+
+
+
+
+
+
+
+void Child_Cage_Close_TopDoors_Thread()
+	{
+	wait( 2.8 );
+
+	$child_cage_topdoor1.time( 1.0 );
+	$child_cage_topdoor2.time( 1.0 );
+
+	$child_cage_topdoor1.rotateXdown( 90 );
+	$child_cage_topdoor2.rotateXup( 90 );
+	waitfor( $child_cage_topdoor2 );
+	}
+
+
+
+
+
+
+
+
+
+
+
+void Child_Cage_Doors_Thread()
+	{
+	$child_cage_door1.time( 0.5 );
+	$child_cage_door2.time( 0.5 );
+	$child_cage_door3.time( 0.5 );
+
+	$child_cage_door1.rotateXdown( 180 );
+	$child_cage_door2.rotateZdown( 180 );
+	$child_cage_door3.rotateXup( 180 );
+	waitfor( $child_cage_door3 );
+
+	$child_cage_door1.time( 0.3 );
+	$child_cage_door2.time( 0.3 );
+	$child_cage_door3.time( 0.3 );
+
+	$child_cage_door1.rotateXup( 20 );
+	$child_cage_door2.rotateZup( 20 );
+	$child_cage_door3.rotateXdown( 20 );
+	waitfor( $child_cage_door3 );
+
+	$child_cage_door1.time( 0.5 );
+	$child_cage_door2.time( 0.5 );
+	$child_cage_door3.time( 0.5 );
+
+	$child_cage_door1.rotateXdown( 20 );
+	$child_cage_door2.rotateZdown( 20 );
+	$child_cage_door3.rotateXup( 20 );
+	waitfor( $child_cage_door3 );
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Conveyor1_Thread()
+	{
+	$conveyor1_roller.time( 1.0 );
+
+	$conveyor1_roller.rotateZ( -360 );
+	}
+
+
+
+
+void Conveyor2_Thread()
+	{
+	$conveyor2_roller.time( 1.0 );
+
+	$conveyor2_roller.rotateX( -360 );
+	}
+
+
+
+
+void Conveyor1_Doors_Thread()
+	{
+	wait( 1.0 );
+
+	$conveyor1_door1.time( 1.0 );
+	$conveyor1_door2.time( 1.0 );
+
+	$conveyor1_door1.moveWest( 24 );
+	$conveyor1_door2.moveEast( 24 );
+	waitfor( $conveyor1_door2 );
+
+	$conveyor1_door1.moveEast( 24 );
+	$conveyor1_door2.moveWest( 24 );
+	waitfor( $conveyor1_door2 );
+	}
+
+
+
+
+
+
+
+void Conveyor2_Doors_Thread()
+	{
+	wait( 2.0 );
+
+	$conveyor2_door1.time( 1.0 );
+	$conveyor2_door2.time( 1.0 );
+
+	$conveyor2_door1.moveNorth( 24 );
+	$conveyor2_door2.moveSouth( 24 );
+	waitfor( $conveyor2_door2 );
+
+	wait( 1.0 );
+
+	$conveyor2_door1.moveSouth( 24 );
+	$conveyor2_door2.moveNorth( 24 );
+	waitfor( $conveyor2_door2 );
+	}
+
+
+
+
+
+
+void Conveyor3_Doors_Thread()
+	{
+	$conveyor3_door1.time( 1.0 );
+	$conveyor3_door2.time( 1.0 );
+
+	$conveyor3_door1.moveWest( 64 );
+	$conveyor3_door2.moveEast( 64 );
+	waitfor( $conveyor3_door2 );
+
+	wait( 2.0 );
+
+	$conveyor3_door1.moveEast( 64 );
+	$conveyor3_door2.moveWest( 64 );
+	waitfor( $conveyor3_door2 );
+	}
+
+
+
+
+
+
+
+
