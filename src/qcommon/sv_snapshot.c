@@ -686,7 +686,7 @@ void SV_Sound( vec3_t *org, int entnum, int channel, const char *sound_name, flo
 	server_sound_t	*sound;
 
 	for ( i = 0, cl = svs.clients ; i < sv_maxclients->integer ; i++, cl++ ) {
-		if ( cl->state == CS_ACTIVE && cl->number_of_sounds < MAX_SERVER_SOUNDS ) {
+		if ( cl->state >= CS_PRIMED && cl->number_of_sounds < MAX_SERVER_SOUNDS ) {
 			sound = &cl->sounds[ cl->number_of_sounds ];
 			sound->stop_flag = qfalse;
 			sound->entity_number = entnum;
@@ -714,7 +714,7 @@ void SV_StopSound( int entnum, int channel ) {
 	server_sound_t	*sound;
 
 	for ( i = 0, cl = svs.clients ; i < sv_maxclients->integer ; i++, cl++ ) {
-		if ( cl->state == CS_ACTIVE && cl->number_of_sounds < MAX_SERVER_SOUNDS ) {
+		if ( cl->state >= CS_PRIMED && cl->number_of_sounds < MAX_SERVER_SOUNDS ) {
 			sound = &cl->sounds[ cl->number_of_sounds ];
 			sound->stop_flag = qtrue;
 			sound->entity_number = entnum;

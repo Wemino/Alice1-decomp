@@ -239,6 +239,7 @@ void SV_SendClientGameState( client_t *client ) {
 	Com_DPrintf ("SV_SendGameState() for %s\n", client->name);
 	Com_DPrintf( "Going from CS_CONNECTED to CS_PRIMED for %s\n", client->name );
 	client->state = CS_PRIMED;
+	SV_ClearSounds( client );
 
 	// when we receive the first packet from the client, we will
 	// notice that it is from a different serverid and that the

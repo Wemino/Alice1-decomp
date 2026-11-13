@@ -124,6 +124,10 @@ void CG_SetInitialSnapshot( snapshot_t *snap ) {
 		CG_ResetEntity( cent );
 	}
 
+	for ( i = 0; i < cg.snap->number_of_sounds; i++ ) {
+		CG_ProcessSound( &cg.snap->sounds[i] );
+	}
+
 	cgi.MUSIC_UpdateMood( snap->ps.current_music_mood, snap->ps.fallback_music_mood );
 	cgi.MUSIC_UpdateVolume( snap->ps.music_volume, snap->ps.music_volume_fade_time );
 	cgi.S_SetReverb( snap->ps.reverb_type, snap->ps.reverb_level );
