@@ -823,18 +823,18 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 			mi.cbSize = sizeof( mi );
 			GetMonitorInfo( MonitorFromRect( &r, MONITOR_DEFAULTTOPRIMARY ), &mi );
 
-			if ( x < mi.rcMonitor.left )
-				x = mi.rcMonitor.left;
-			if ( y < mi.rcMonitor.top )
-				y = mi.rcMonitor.top;
+			if ( x < mi.rcWork.left )
+				x = mi.rcWork.left;
+			if ( y < mi.rcWork.top )
+				y = mi.rcWork.top;
 
-			if ( w < mi.rcMonitor.right - mi.rcMonitor.left &&
-				 h < mi.rcMonitor.bottom - mi.rcMonitor.top )
+			if ( w < mi.rcWork.right - mi.rcWork.left &&
+				 h < mi.rcWork.bottom - mi.rcWork.top )
 			{
-				if ( x + w > mi.rcMonitor.right )
-					x = ( mi.rcMonitor.right - w );
-				if ( y + h > mi.rcMonitor.bottom )
-					y = ( mi.rcMonitor.bottom - h );
+				if ( x + w > mi.rcWork.right )
+					x = ( mi.rcWork.right - w );
+				if ( y + h > mi.rcWork.bottom )
+					y = ( mi.rcWork.bottom - h );
 			}
 			else
 			{
