@@ -1,5 +1,7 @@
 #include "server.h"
 
+extern qshared_t	qshared;
+
 /*
 =============
 SV_EmitPacketEntities
@@ -270,6 +272,7 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 	int		clientarea, clientcluster;
 	int		leafnum;
 	byte	*clientpvs;
+	byte	*camerapvs;
 	byte	*bitvector;
 
 	skyent = NULL;
@@ -289,6 +292,14 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 	frame->areabytes = CM_WriteAreaBits( frame->areabits, clientarea );
 
 	clientpvs = CM_ClusterPVS (clientcluster);
+
+	camerapvs = clientpvs;
+	if ( !portal && !sky && !( frame->ps.pm_flags & PMF_CAMERA_VIEW ) ) {
+		l = CM_LeafCluster( CM_PointLeafnum( qshared.cameraOrigin ) );
+		if ( l != -1 ) {
+			camerapvs = CM_ClusterPVS( l );
+		}
+	}
 
 	for ( e = 0 ; e < sv.num_entities ; e++ ) {
 		ent = SV_GentityNum(e);
@@ -328,6 +339,9 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 			}
 			if ( parent->s.renderfx & RF_DONTDRAW ) {
 				continue;
+			}
+			if ( ent->s.parent == ENTITYNUM_NONE ) {
+				parent = NULL;
 			}
 		}
 
@@ -402,7 +416,7 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 		l = 0;
 		for ( i=0 ; i < pvsEnt->numClusters ; i++ ) {
 			l = pvsEnt->clusternums[i];
-			if ( bitvector[l >> 3] & (1 << (l&7) ) ) {
+			if ( ( bitvector[l >> 3] | camerapvs[l >> 3] ) & (1 << (l&7) ) ) {
 				break;
 			}
 		}
@@ -412,7 +426,7 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 		if ( i == pvsEnt->numClusters ) {
 			if ( pvsEnt->lastCluster ) {
 				for ( ; l <= svEnt->lastCluster ; l++ ) {
-					if ( bitvector[l >> 3] & (1 << (l&7) ) ) {
+					if ( ( bitvector[l >> 3] | camerapvs[l >> 3] ) & (1 << (l&7) ) ) {
 						break;
 					}
 				}
