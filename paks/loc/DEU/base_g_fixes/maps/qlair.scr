@@ -771,6 +771,17 @@ void QLair_Cinema_Setup()
 		$qlair_popup4.hide();
 		$qlair_popup5.hide();
 
+		$qlair_popup1.time( .05 );
+		$qlair_popup1.moveDown( 96 );
+		$qlair_popup2.time( .05 );
+		$qlair_popup2.moveDown( 96 );
+		$qlair_popup3.time( .05 );
+		$qlair_popup3.moveDown( 96 );
+		$qlair_popup4.time( .05 );
+		$qlair_popup4.moveDown( 96 );
+		$qlair_popup5.time( .05 );
+		$qlair_popup5.moveDown( 96 );
+
 		$alice_magic_power.hide();
 		$alice_magic_power.anim( "idle" );
 	}
