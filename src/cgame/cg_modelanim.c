@@ -63,10 +63,10 @@ void CG_EntityTargeted( int tikihandle, centity_t *cent, refEntity_t *model ) {
 	if ( ground ) {
 		if ( model->renderfx2 & RF2_PENTAGRAM ) {
 			CG_ImpactMark( cgs.media.pentagramDecalShader, trace.endpos, trace.plane.normal,
-				( cg.time * 120 / 1000 ) % 360, 1, 1, 1, 1, qfalse, radius, qtrue, -1, qfalse, 0 );
+				( cg.time % 3000 ) * 0.12f, 1, 1, 1, 1, qfalse, radius, qtrue, -1, qfalse, 0 );
 		} else if ( ( model->renderfx2 & RF2_HIDDEN ) && ( model->renderfx2 & RF2_TARGETED ) ) {
 			CG_ImpactMark( cgs.media.targetedShader, trace.endpos, trace.plane.normal,
-				( cg.time * 120 / 1000 ) % 360, 1, 1, 1, cent->currentState.alpha, qfalse, radius, qtrue, -1, qfalse, 0 );
+				( cg.time % 3000 ) * 0.12f, 1, 1, 1, cent->currentState.alpha, qfalse, radius, qtrue, -1, qfalse, 0 );
 		}
 	}
 

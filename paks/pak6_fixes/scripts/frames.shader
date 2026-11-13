@@ -613,6 +613,7 @@ textures/skin/rib_cage01
 		map textures/skin/rib_cage01.tga
 		blendfunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
 		alphafunc gt0
+		depthwrite
 	}
 	{
 		map textures/detail_shader/detail_bone01.tga

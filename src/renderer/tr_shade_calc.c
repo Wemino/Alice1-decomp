@@ -1624,8 +1624,10 @@ void RB_TikiMesh( tiki_tess_data_t *tiki_tess ) {
 	for ( i = 0; i < numVerts; i++ ) {
 		tess.texCoords[tess.numVertexes + i][0][0] = texCoords[i*2+0];
 		tess.texCoords[tess.numVertexes + i][0][1] = texCoords[i*2+1];
+		* ( unsigned int * ) &tess.vertexColors[tess.numVertexes + i] = * ( unsigned int * ) ent->e.shaderRGBA;
 	}
 
+	tess.vertexColorValid = 1;
 	tess.numVertexes += numVerts;
 }
 
