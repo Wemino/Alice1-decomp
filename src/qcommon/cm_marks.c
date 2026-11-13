@@ -142,7 +142,7 @@ int CM_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projecti
 	numEntities = SV_AreaEntities( mins, maxs, entityList, 30 );
 	for ( j = 0 ; j < numEntities ; j++ ) {
 		ent = SV_GentityNum( entityList[j] );
-		if ( ent->contents && ent->bmodel ) {
+		if ( ent->contents && ent->bmodel && !( ent->svflags & SVF_NOCLIENT ) && !( ent->s.renderfx & RF_DONTDRAW ) ) {
 			cmod = CM_ClipHandleToModel( SV_ClipHandleForEntity( ent ) );
 			leaf = &cmod->leaf;
 			cge->CG_GetInterpState( ent->s.number, origin, angles );
