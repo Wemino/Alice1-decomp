@@ -836,6 +836,14 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 				if ( y + h > mi.rcMonitor.bottom )
 					y = ( mi.rcMonitor.bottom - h );
 			}
+			else
+			{
+				stylebits = WS_POPUP|WS_VISIBLE|WS_SYSMENU;
+				x = mi.rcMonitor.left;
+				y = mi.rcMonitor.top;
+				w = width;
+				h = height;
+			}
 		}
 
 		g_wv.hWnd = CreateWindowEx (
