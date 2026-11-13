@@ -520,6 +520,7 @@ void CG_AttachEntity( refEntity_t *entity, refEntity_t *parent, int tikihandle, 
 
 	entity->scale *= parent->scale;
 	entity->renderfx |= ( parent->renderfx & ~( RF_FLAGS_NOT_INHERITED | RF_LIGHTING_ORIGIN ) );
+	entity->renderfx |= ( parent->renderfx & RF_EXTRALIGHT );
 	entity->renderfx2 |= ( parent->renderfx2 & ~( RF2_TARGETED | RF2_OUTOFRANGE | RF2_SKINCOLOR | RF2_PENTAGRAM | RF2_HIDDEN ) );
 	entity->shadowPlane = parent->shadowPlane;
 	VectorCopy( parent->lightingOrigin, entity->lightingOrigin );
