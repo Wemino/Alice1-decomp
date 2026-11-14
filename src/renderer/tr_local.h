@@ -502,6 +502,7 @@ typedef struct srfGridMesh_s {
 	vec3_t lodOrigin;
 	float  lodRadius;
 	int    lodFixed;
+	int    lodStitched;
 
 	// vertexes
 	int        width;
@@ -1463,6 +1464,9 @@ CURVE TESSELATION
 */
 
 srfGridMesh_t *R_SubdividePatchToGrid( int width, int height, float subdivisions, drawVert_t points[MAX_PATCH_SIZE * MAX_PATCH_SIZE] );
+srfGridMesh_t *R_GridInsertColumn( srfGridMesh_t *grid, int column, int row, vec3_t point, float loderror );
+srfGridMesh_t *R_GridInsertRow( srfGridMesh_t *grid, int row, int column, vec3_t point, float loderror );
+void R_FreeSurfaceGridMesh( srfGridMesh_t *grid );
 
 /*
 ============================================================
