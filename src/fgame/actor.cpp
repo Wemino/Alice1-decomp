@@ -4037,7 +4037,7 @@ void Actor::MakeEnemy( Entity *ent, qboolean force ) {
 	if ( !ent || ( ent == world ) || ( ent == this ) || ( ent->flags & FL_NOTARGET ) || ( ent->takedamage == DAMAGE_NO ) )
 		return;
 
-	if ( !currentEnemy || force ) {
+	if ( !currentEnemy || ( force && ( currentEnemy->edict->s.parent != entnum ) ) ) {
 		currentEnemy = ent;
 		last_enemy_sight_time = level.time;
 	}

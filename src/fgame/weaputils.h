@@ -35,7 +35,7 @@ public:
 	str     fragment_model;
 	float   fragment_time;
 	int     fragment_pieces;
-	Entity *target;
+	EntityPtr target;
 	int     max_turnspeed;
 	float   life;
 	float   minlife;
@@ -120,7 +120,7 @@ inline void Projectile::Archive( Archiver &arc ) {
 	arc.ArchiveString( &fragment_model );
 	arc.ArchiveFloat( &fragment_time );
 	arc.ArchiveInteger( &fragment_pieces );
-	arc.ArchiveObjectPointer( (Class **)&target );
+	arc.ArchiveSafePointer( &target );
 	arc.ArchiveInteger( &max_turnspeed );
 	arc.ArchiveFloat( &life );
 	arc.ArchiveFloat( &minlife );
