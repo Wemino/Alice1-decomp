@@ -745,7 +745,6 @@ void CM_TransformedBoxTrace( trace_t *results, const vec3_t start, const vec3_t 
 	float		halfwidth;
 	float		halfheight;
 	float		t;
-	vec3_t		a;
 
 	if ( !mins ) {
 		mins = vec3_origin;
@@ -819,13 +818,10 @@ void CM_TransformedBoxTrace( trace_t *results, const vec3_t start, const vec3_t 
 	// if the bmodel was rotated and there was a collision
 	if ( rotated && trace.fraction != 1.0 ) {
 		// rotation of bmodel collision plane
-		VectorNegate( angles, a );
-		AngleVectors( a, forward, left, up );
-
 		VectorCopy( trace.plane.normal, temp );
-		trace.plane.normal[0] = DotProduct( temp, forward );
-		trace.plane.normal[1] = DotProduct( temp, left );
-		trace.plane.normal[2] = DotProduct( temp, up );
+		trace.plane.normal[0] = forward[0] * temp[0] + left[0] * temp[1] + up[0] * temp[2];
+		trace.plane.normal[1] = forward[1] * temp[0] + left[1] * temp[1] + up[1] * temp[2];
+		trace.plane.normal[2] = forward[2] * temp[0] + left[2] * temp[1] + up[2] * temp[2];
 	}
 
 	// re-calculate the end position of the trace because the trace.endpos
