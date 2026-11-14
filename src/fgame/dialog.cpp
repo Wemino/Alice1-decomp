@@ -949,8 +949,6 @@ void TriggerRemove::RemoveStuff( Event *ev ) {
 	gentity_t *hit;
 	Entity    *ent;
 	Entity    *dice;
-	Sentient  *owner;
-	Weapon    *weapon;
 	Event     *event;
 
 	num = gi.AreaEntities( absmin, absmax, touch, MAX_GENTITIES );
@@ -975,13 +973,6 @@ void TriggerRemove::RemoveStuff( Event *ev ) {
 				}
 			}
 
-			if ( g_entities[ent->edict->ownerNum].client ) {
-				owner = (Sentient *)g_entities[ent->edict->ownerNum].entity;
-				weapon = owner->GetActiveWeapon( WEAPON_RIGHT );
-				if ( weapon && weapon->isSubclassOf( DemonDice ) ) {
-					weapon->ProcessEvent( EV_Demon_Refund_Mana );
-				}
-			}
 			ent->PostEvent( EV_Remove, FRAMETIME );
 		}
 	}
