@@ -2422,11 +2422,13 @@ void S_MILES_Update( void ) {
 		s_volume->modified = qfalse;
 		music_volume_changed = 1;
 
-		for ( i = 0; i < MAX_MILES_CHANNELS; i++ ) {
-			if ( AIL_3D_sample_status( slots[ i ].handle ) == SMP_PLAYING || slots[ i ].state == 1 ) {
-				vol = S_MILES_GetMasterVolume() / s_lastMasterVolume * slots[ i ].master_vol;
-				slots[ i ].master_vol = vol;
-				AIL_set_3D_sample_volume( slots[ i ].handle, vol * 127.0 );
+		if ( s_lastMasterVolume ) {
+			for ( i = 0; i < MAX_MILES_CHANNELS; i++ ) {
+				if ( AIL_3D_sample_status( slots[ i ].handle ) == SMP_PLAYING || slots[ i ].state == 1 || slots[ i ].state == 3 ) {
+					vol = S_MILES_GetMasterVolume() / s_lastMasterVolume * slots[ i ].master_vol;
+					slots[ i ].master_vol = vol;
+					AIL_set_3D_sample_volume( slots[ i ].handle, vol * 127.0 );
+				}
 			}
 		}
 

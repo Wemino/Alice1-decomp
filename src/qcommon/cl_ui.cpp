@@ -2015,6 +2015,10 @@ void UI_PrintConsole( const char *text ) {
 	}
 
 	if ( !fakk_console ) {
+		if ( cls.uiStarted ) {
+			return;
+		}
+
 		if ( !s_intermediateconsole ) {
 			s_intermediateconsole = new str;
 		}
