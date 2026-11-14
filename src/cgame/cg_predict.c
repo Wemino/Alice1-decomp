@@ -235,7 +235,7 @@ static void CG_InterpolatePlayerStateCamera( void ) {
 	// interpolate fov
 	cg.camera_fov = prev->ps.fov + f * ( next->ps.fov - prev->ps.fov );
 
-	if ( !( cg.snap->ps.pm_flags & PMF_CAMERA_VIEW ) ) {
+	if ( !( cg.snap->ps.pm_flags & PMF_CAMERA_VIEW ) && !( prev->ps.camera_flags & next->ps.camera_flags & CF_CAMERA_BULLETCAM ) ) {
 		return;
 	}
 

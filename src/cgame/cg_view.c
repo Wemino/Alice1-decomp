@@ -82,8 +82,8 @@ static void CG_OffsetThirdPersonView( void ) {
 		( cg.predicted_player_state.camera_flags & CF_CAMERA_BULLETCAM ) &&
 		( cg.snap->ps.pm_type != PM_NOCLIP ) &&
 		!( contents & CONTENTS_LAVA ) ) {
-		VectorCopy( cg.predicted_player_state.camera_angles, target_angles );
-		VectorCopy( cg.predicted_player_state.camera_origin, target_position );
+		VectorCopy( cg.camera_angles, target_angles );
+		VectorCopy( cg.camera_origin, target_position );
 	} else {
 		// see if angles are absolute
 		if ( cg.predicted_player_state.camera_flags & CF_CAMERA_ANGLES_ABSOLUTE ) {

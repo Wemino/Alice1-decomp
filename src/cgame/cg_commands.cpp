@@ -4263,8 +4263,10 @@ void ClientGameCommandManager::EmitterOn( Event *ev ) {
 			emittertime_t *et;
 
 			et = st->GetEmitTime( current_entity_number );
+			if ( !et->active ) {
+				et->last_emit_time = cg.time;
+			}
 			et->active = qtrue;
-			et->last_emit_time = cg.time;
 			et->lerp_emitter = qfalse;
 		}
 	}
@@ -4833,7 +4835,7 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 
 		if ( m_spawnthing->cgd.flags & T_DLIGHT ) {
 			if ( m_spawnthing->cgd.lightstyle >= 0 )
-				CG_LightStyleColor( m_spawnthing->cgd.lightstyle, cg.time, m_spawnthing->dcolor, qfalse );
+				CG_LightStyleColor( m_spawnthing->cgd.lightstyle, m_spawnthing->startoff ? cg.time - et->last_emit_time : cg.time, m_spawnthing->dcolor, qfalse );
 			cgi.R_AddLightToScene( m_spawnthing->cgd.origin,
 				m_spawnthing->cgd.lightIntensity * scale,
 				m_spawnthing->dcolor[0],
