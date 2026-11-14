@@ -1997,7 +1997,7 @@ void CL_Vid_Restart_f( void ) {
 	// unpause so the cgame definately gets a snapshot and renders a frame
 	Cvar_Set( "paused", "0" );
 
-	if ( cls.state != CA_ACTIVE ) {
+	if ( cls.state != CA_ACTIVE && cls.state != CA_CINEMATIC && GetIntroStage() <= 0 ) {
 		MUSIC_NewSoundtrack( "sound/music/intro" );
 	}
 }

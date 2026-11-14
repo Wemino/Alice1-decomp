@@ -1212,6 +1212,7 @@ void CL_PlayCinematic( const char *arg, const char *s ) {
 
 	CL_StartHunkUsers();
 	S_StopAllSounds( qtrue );
+	UI_ClearState();
 	cin = Hunk_AllocateTempMemory( sizeof( cinematics_t ) );
 	memset( cin, 0, sizeof( cinematics_t ) );
 	cin->ROQSize = 0;
@@ -1250,7 +1251,7 @@ void CL_PlayCinematic( const char *arg, const char *s ) {
 		Com_Printf( "trFMV::play(), playing %s\n", arg );
 		cls.state = CA_CINEMATIC;
 		UI_CloseConsole();
-		if ( glConfig.hardwareType == GLHW_RAGEPRO || glConfig.maxTextureSize <= 256 || ( s && s[0] == '2' ) ) {
+		if ( glConfig.hardwareType == GLHW_RAGEPRO || glConfig.maxTextureSize <= 256 ) {
 			cin->interlaced = qtrue;
 		}
 
