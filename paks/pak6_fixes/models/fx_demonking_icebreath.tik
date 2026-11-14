@@ -1,0 +1,63 @@
+TIKI
+setup
+{
+	scale 1
+	path models/fx/fx_demonking_icebreath
+	surface all shader models/fx_boojum_scream
+}
+
+init
+{
+	server
+	{
+		classname Projectile
+		setsize "-4 -4 -4" "4 4 4"
+		speed 800
+		avelocity crandom 50 crandom 50 crandom 50
+		hitdamage 15
+		life 2
+		meansofdeath icewand
+		impactmarkshader boojum_impact_decal
+		impactmarkradius 32
+		impactmarkorientation random
+	}
+	client
+	{
+		originemitter scream_trail
+		(
+			spawnrate 20
+			model icesmoke.spr
+			life 1.5
+			scale 0.5
+			scalerate -2.25
+			fade
+		)
+	}
+}
+
+animations
+{
+	idle	scream.tan
+	{
+		client
+		{
+			first originspawn
+			(
+				count 10
+				model icesmoke.spr
+				avelocity 0 0 0
+				randvel random 1000 crandom 25 crandom 25
+				dietouch
+				fade
+				life 1
+				scale 0.5
+				scalerate 1.2
+			)
+			first swipeon textures/special/iceswipe.tga tag_top tag_right 0.3
+			first swipeon textures/special/iceswipe.tga tag_right tag_bottom 0.3
+			first swipeon textures/special/iceswipe.tga tag_bottom tag_left 0.3
+			first swipeon textures/special/iceswipe.tga tag_left tag_top 0.3
+		}
+	}
+	explode	scream.tan
+}

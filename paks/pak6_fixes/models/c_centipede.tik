@@ -1,0 +1,477 @@
+TIKI
+$define centiworkdir sound/character/centipede
+
+setup
+{
+	scale 1.0
+	radius 96
+	path models/characters/centipede
+	surface material1 shader skin01.tga
+	surface material2 shader skin02.tga
+	surface material3 shader skin03.tga
+	surface material4 shader skin01.tga
+	
+	skelmodel centipede_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-128 -128 0" "128 128 452"
+		statemap ai/c_centipede.st
+		name "Centipede"
+		manatype super
+		visiondistance 8000
+		health 999999
+		fov 360
+		enemy
+		reticlesize 30
+		playerclip
+		turnspeed 10
+		deathshrink
+		immune firesword fire
+		bloodmodel blood_spray.tik
+		painthreshold 1
+		addboundingbox tag_target "-64 -64 -16" "64 64 64" target
+		setbboxdamage target 0
+
+		addboundingbox tag_target "-80 -80 16" "80 80 64" back
+		setbboxdamage back 0
+
+		addboundingbox tag_mouth "-64 -64 -64" "64 64 72" head
+		setbboxdamage head 0
+
+		addboundingbox spine_05 "-40 -40 -64" "40 40 64" torso_top
+		setbboxdamage torso_top 0
+
+		addboundingbox spine_03 "-32 -32 -32" "32 32 32" torso_mid
+		setbboxdamage torso_mid 0
+
+		addboundingbox spine_01 "-48 -48 -64" "48 48 56" torso_bottom
+		setbboxdamage torso_bottom 0
+
+		addboundingbox tail_05 "-40 -40 -16" "40 40 32" tail_mid
+		setbboxdamage tail_mid 0
+
+		addboundingbox tail_07 "-24 -24 -16" "24 24 24" tail_end
+		setbboxdamage tail_end 0
+		
+		surface material4 +nodraw // oldteeth
+		attachmodel c_centipede_teeth_upper.tik tag_teeth_upper 1 "" 0
+		attachmodel c_centipede_teeth_lower.tik tag_teeth_lower 1 "" 0
+
+		cache models/c_larva.tik
+		cache models/prj_centipede_spit.tik
+		
+	}
+	client
+	{
+		originemitter light
+		(
+			dlight 1 0.2 0.2 250 additive additive
+			lightstyle "gfx/light/centipede_lighting.tga"
+			startoff
+			spawnrate 1
+		)
+		tagemitter tag_mouth acid_drops2
+		(
+			spawnrate 20
+			model acid_drip.spr
+			life 3
+			dietouch
+			scalemin 0.2
+			scalemax 1
+			fade
+			offset crandom 10 crandom 10 0
+			accel 0 0 -800
+		)
+		tagemitter tag_mouth acid_drool
+		(
+			spawnrate 80
+			model acid_drip.spr
+			life 3
+			dietouch
+			scale 1
+			randvel crandom 40 crandom 40 random 100
+			scalerate 1.2
+			fade
+			offset crandom 10 crandom 10 0
+			accel 0 0 -800
+			startoff
+		)
+		tagemitter tag_tongue acid_drool2
+		(
+			spawnrate 80
+			model acid_drip.spr
+			life 3
+			dietouch
+			scale 1
+			randvel crandom 80 crandom 80 crandom 200
+			scalerate 1.2
+			fade
+			offset crandom 10 crandom 10 0
+			accel 0 0 -800
+			startoff
+		)
+
+
+		cache $centiworkdir$/attack_crush.wav
+		cache $centiworkdir$/attack_grab_return.wav
+		cache $centiworkdir$/attack_grab_shake.wav
+		cache $centiworkdir$/attack_juggernaught.wav
+		cache $centiworkdir$/attack_pseudocrush.wav
+		cache $centiworkdir$/attack_spit.wav
+		cache $centiworkdir$/attack_spit_buggies.wav
+		cache $centiworkdir$/death_end.wav
+		cache $centiworkdir$/death_start.wav
+		cache $centiworkdir$/death_thrash.wav
+		cache $centiworkdir$/walk.wav
+		cache $centiworkdir$/walk_fast.wav
+		cache $centiworkdir$/run.wav
+		cache $centiworkdir$/idle_yawn.wav
+		cache $centiworkdir$/idle_snarl.wav
+		cache $centiworkdir$/pain_left.wav
+		cache $centiworkdir$/pain_right.wav
+		cache $centiworkdir$/pain_front.wav
+		cache $centiworkdir$/pain_rise_front.wav
+		cache $centiworkdir$/pain_rise_big.wav
+		cache $centiworkdir$/pain_rise_right.wav
+	}
+}
+
+animations
+{
+	death_thrash		death_thrash.ska
+	{
+		client
+		{
+			0 loopsound $centiworkdir$/death_thrash.wav .8 1800
+		}
+	}
+	death_start		death_start.ska
+	{
+		server
+		{
+			18	earthquake 2 0.5 3000 1
+		}
+		client
+		{
+			0 emitteron acid_drool
+			0 emitteron acid_drool2
+			0 sound $centiworkdir$/death_start.wav 0 .8 1800
+		}
+	}
+	death_end		death_end.ska
+	{
+		server
+		{
+			45 setframe 45
+		}
+		client
+		{
+			0 sound $centiworkdir$/death_end.wav 0 .8 1800
+		}
+	}
+	walk			walk.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			0	melee 0.5 "" "" "96 128 64" 200 1
+			5	melee 0.5 "" "" "96 128 64" 200 1
+			10	melee 0.5 "" "" "96 128 64" 200 1
+			15	melee 0.5 "" "" "96 128 64" 200 1
+			20	melee 0.5 "" "" "96 128 64" 200 1
+			25	melee 0.5 "" "" "96 128 64" 200 1
+			30	melee 0.5 "" "" "96 128 64" 200 1
+			35	melee 0.5 "" "" "96 128 64" 200 1
+			40	melee 0.5 "" "" "96 128 64" 200 1
+		}
+		client
+		{
+			0 sound $centiworkdir$/walk.wav 0 1 1800
+		}
+	}
+	walk_fast		walk_fast.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			0	melee 0.5 "" "" "96 128 64" 200 1
+			5	melee 0.5 "" "" "96 128 64" 200 1
+			10	melee 0.5 "" "" "96 128 64" 200 1
+			15	melee 0.5 "" "" "96 128 64" 200 1
+			20	melee 0.5 "" "" "96 128 64" 200 1
+			25	melee 0.5 "" "" "96 128 64" 200 1
+			30	melee 0.5 "" "" "96 128 64" 200 1
+		}
+		client
+		{
+			0 sound $centiworkdir$/walk_fast.wav 0 1 1800
+		}
+	}
+//	run			run.ska
+//	{
+//		server
+//		{
+//			entry setbboxdamage target 0
+//		}
+//		client
+//		{
+//			0 sound $centiworkdir$/run.wav 0 .8 1800
+//		}
+//	}
+	idle_base		idle_base.ska
+	idle_yawn		idle_yawn.ska
+	{
+		client
+		{
+			0 sound $centiworkdir$/idle_yawn.wav 0 .8 1800
+		}
+	}	
+	idle_snarl		idle_snarl.ska
+	{
+		client
+		{
+			0 sound $centiworkdir$/idle_snarl.wav 0 .8 1800
+		}
+	}
+	pain_left		pain_left.ska
+	{
+		server
+		{
+			entry shadow
+			entry setbboxdamage target 0
+		}
+		client
+		{
+			0 sound $centiworkdir$/pain_left.wav 0 .8 1800
+		}
+	}
+	pain_right		pain_right.ska
+	{
+		server
+		{
+			entry shadow
+			entry setbboxdamage target 0
+		}
+		client
+		{
+			0 sound $centiworkdir$/pain_right.wav 0 .8 1800
+		}
+	}
+	pain_front		pain_front.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			entry noshadow
+		}
+		client
+		{
+			entry emitteron light
+			0 sound $centiworkdir$/pain_front.wav 0 .8 1800
+		}
+	}
+	pain_rise_front		pain_rise_front.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			exit shadow
+		}
+		client
+		{
+			0 sound $centiworkdir$/pain_rise_front.wav 0 .8 1800
+			exit emitteroff light
+		}
+	}
+	pain_rise_big		pain_rise_big.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			exit shadow
+		}
+		client
+		{
+			0 sound $centiworkdir$/pain_rise_big.wav 0 .8 1800
+			exit emitteroff light
+		}
+	}
+	pain_rise_right		pain_rise_right.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			exit shadow
+		}
+		client
+		{
+			0 sound $centiworkdir$/pain_rise_right.wav 0 .8 1800
+			exit emitteroff light
+		}
+	}
+	attack_juggernaught	attack_juggernaught.ska		crossblend 500
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			0	earthquake 0.25 0.5 2000 1
+			2	earthquake 0.25 0.5 2000 1
+			4	earthquake 0.25 0.5 2000 1
+			6	earthquake 0.25 0.5 2000 1
+			8	earthquake 0.25 0.5 2000 1
+			10	earthquake 0.25 0.5 2000 1
+			12 	earthquake 0.25 0.5 2000 1
+			14	earthquake 0.25 0.5 2000 1
+		}
+		client
+		{
+			0 loopsound $centiworkdir$/attack_juggernaught.wav .8 1800
+			0 sound $centiworkdir$/run.wav 0 .8 1800
+		}
+	}
+	attack_spit		attack_spit.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			8 proj tag_tongue prj_centipede_spit.tik
+			14 proj tag_tongue prj_centipede_spit.tik
+		}
+		client
+		{
+			6 tagspawn tag_tongue
+			(
+				model acid_drip.spr
+				count 150
+				randvel random 800 crandom 200 crandom 200
+				scale 1
+//				scalerate 1.2
+				life 4
+				dietouch
+				accel 0 0 -400
+//				fade
+			)
+			8 sound $centiworkdir$/attack_spit.wav
+		}
+	}
+	attack_spit_buggies	attack_spit.ska
+	{
+		server
+		{
+			entry setbboxdamage target 0
+			8 spawnactor c_larva.tik tag_tongue 1 1 16 16 25 150
+			12 spawnactor c_larva.tik tag_tongue 1 1 16 16 25 2w50
+		}
+		client
+		{
+			8 sound $centiworkdir$/attack_spit_buggies.wav 0 .8 1800
+		}
+	}
+	attack_crush		attack_crush.ska
+	{
+		server
+		{
+			enter setbboxdamage target 1
+			enter noshadow
+			25 earthquake 1 0.5 2000 1
+			30 melee 25 "" "" "96 128 64" 200 1
+			25 setbboxdamage target 0
+			exit setbboxdamage target 0
+			exit shadow
+		}
+		client
+		{
+			0 sound $centiworkdir$/attack_crush.wav 0 .8 1800
+			entry emitteron light
+			24 emitteroff light
+			exit emitteroff light
+		}
+	}
+	attack_pseudocrush		attack_crush.ska
+	{
+		server
+		{
+//			enter setbboxdamage target 1
+			entry noshadow
+			25 earthquake 1 0.5 2000 1
+			30 melee 25 "" "" "96 128 64" 200 1
+			24 setbboxdamage target 0
+			exit setbboxdamage target 0
+			exit shadow
+		}
+		client
+		{
+			8 sound $centiworkdir$/attack_pseudocrush.wav 0 .8 1800
+			entry emitteron light
+			24 emitteroff light
+			exit emitteroff light
+		}
+	}
+	attack_grab_strike	attack_grab_strike.ska		crossblend 500
+	{
+		server
+		{
+			entry setbboxdamage target 0
+		}
+		client
+		{
+			8 sound $centiworkdir$/attack_grab_strike.wav 0 .8 1800
+		}
+	}
+	attack_grab_return	attack_grab_return.ska		crossblend 500
+	{
+		server
+		{
+			entry setbboxdamage target 0
+		}
+		client
+		{
+			8 sound $centiworkdir$/attack_grab_return.wav 0 .8 1800
+		}
+	}
+	attack_grab_shake		attack_grab_shake.ska		crossblend 500
+	{
+		server
+		{
+			enter setbboxdamage target 0
+			15 notsolid
+			16 letgo
+			17 tossplayer "500 50 250"
+			20 solid
+		}
+		client
+		{
+			0 sound $centiworkdir$/attack_grab_shake.wav 0 .8 1800
+		}
+	}
+}
+
+
+
+/* 
+
+max tag material id's
+---------------------
+
+MATERIAL 100 origin
+MATERIAL 99 tag_tongue
+MATERIAL 98 tag_throat
+MATERIAL 97 tag_lefthand
+MATERIAL 96 tag_righthand
+MATERIAL 95 tag_tail
+MATERIAL 94 tag_mandibles
+MATERIAL 93 tag_target
+MATERIAL 92 tag_spike
+
+*/
+
+/*QUAKED Enemies_Centipede (1 0.5 0) (-64 -64 0) (64 64 256)
+The Mighty Centipede
+
+He'll crush you!! I'm crushing your head...
+*/

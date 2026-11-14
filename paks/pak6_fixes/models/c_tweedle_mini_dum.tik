@@ -1,0 +1,244 @@
+TIKI
+$define dumworkdir sound/character/tweedle/mdum
+setup
+{
+	scale 0.65
+	radius 28
+	path models/characters/tweedledum
+	surface body shader skin01.tga
+	surface top_torso shader skin01.tga
+	surface top_head shader skin01.tga
+	surface material9 shader models/characters/tweedledee/prop
+	skelmodel tweedledum_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize	"-20 -20 0" "20 20 56"
+		statemap ai/c_tweedle_dum.st
+		name "Tweedle_Minidum"
+		manatype small
+		proj_accuracy 0.5
+		proj_leading_accuracy 0.5
+		visiondistance 1000
+		fly 1
+		health 50
+		havething 1 0
+		enemy
+		turnspeed 7
+		deathsink
+		bloodmodel blood_spray.tik
+		cache prj_grenade.tik
+	}
+	client
+	{
+		cache $dumworkdir$/miniwalkstep1.wav
+		cache $dumworkdir$/miniwalkstep2.wav
+		cache $dumworkdir$/minirunstep1.wav
+		cache $dumworkdir$/minirunstep2.wav
+		
+		cache $dumworkdir$/alert01.wav
+		cache $dumworkdir$/alert02.wav
+		cache $dumworkdir$/knife_jump_attack.wav
+		
+		cache $dumworkdir$/russian_jump.wav
+		
+		cache $dumworkdir$/rattle_attack.wav
+		cache $dumworkdir$/prop_out.wav
+		cache $dumworkdir$/prop_loop.wav
+
+		cache $dumworkdir$/fall_impact.wav
+
+		cache $dumworkdir$/pain.wav
+		cache $dumworkdir$/pain_back.wav
+		cache $dumworkdir$/death1.wav
+
+		cache $dumworkdir$/death1a.wav
+	}
+}
+
+animations
+{
+	walk				walk.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/miniwalkstep1.wav 0 .8 128
+			8 sound $dumworkdir$/miniwalkstep2.wav 0 .8 128
+		}
+	}
+	run		  		run.ska
+	{
+		client
+		{
+			2 sound $dumworkdir$/minirunstep1.wav 0 .8 128
+			8 sound $dumworkdir$/minirunstep2.wav 0 .8 128
+		}
+	}
+	run_fast			run_fast.ska
+	{
+		client
+		{
+			2 sound $dumworkdir$/runstep1.wav 0 .8 128
+			8 sound $dumworkdir$/runstep2.wav 0 .8 128
+		}
+	}
+	idle				idle01.ska
+	idle_trans			idle_trans.ska
+	ready				ready_idle.ska
+	alert01			alert01.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/alert01.wav 0 .8 128
+		}
+	}
+	alert02			alert02.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/alert02.wav 0 .8 128
+		}
+	}
+	knife_out			knife_out.ska
+	{
+		server
+		{
+			13 removeattachedmodel tag_sword
+			14 attachmodel w_minidum_knife.tik tag_sword
+		}
+	}
+	knife_attack		knife_attack.ska
+	{
+		server
+		{
+			7 melee 10
+		}
+		client
+		{
+			6 sound $dumworkdir$/knife_jump_attack.wav 0 .8 128
+		}
+	}
+//	knife_attack01 		knife_attack01.ska
+	russian_split		russian_split.ska
+	russian_close		russian_close.ska
+	russian_jump		russian_jump.ska
+	{
+		server
+		{
+			0 resize 0.0 0.6 0.1 1.0 0
+			exit fly 0
+		}
+		client
+		{
+			4 sound $dumworkdir$/russian_jump.wav 0 .8 128
+		}
+	}
+	rattle_out			rattle_out.ska
+	{
+		server
+		{
+			19 removeattachedmodel tag_sword
+			20 attachmodel w_dum_rattle.tik tag_sword
+		}
+	}
+	rattle_attack		rattle_attack.ska
+	{
+		server
+		{
+			7 removeattachedmodel tag_sword
+			8 proj tag_sword prj_grenade.tik 1 1
+		}
+		client
+		{
+			8 sound $dumworkdir$/rattle_attack.wav 0 .8 128
+		}
+	}
+	prop_out			prop_out.ska
+	{
+		client
+		{
+			4 sound $dumworkdir$/prop_out.wav 0 .8 128
+		}
+	}
+	take_off			take_off.ska
+	{
+		client
+		{
+			entry loopsound $dumworkdir$/prop_loop.wav .8 128
+		}
+	}
+	//fly_forward01		fly_forward01.ska
+	fly_forward02		fly_forward02.ska
+	{
+		client
+		{
+			entry loopsound $dumworkdir$/prop_loop.wav .8 128
+		}
+	}
+	//fly_left01			fly_left01.ska
+	//fly_left02			fly_left02.ska
+	//fly_right01			fly_rite01.ska
+	//fly_right02			fly_rite02.ska
+	//fly_back01			fly_back01.ska
+	//fly_back02			fly_back02.ska
+	fall_ready			fall_ready.ska
+	//fall_attack			fall_attack.ska
+	fall_falling		fall_falling.ska
+	fall_impact			fall_impact.ska			crossblend 10
+	{
+		client
+		{
+			0 sound $dumworkdir$/fall_impact.wav 0 .8 128
+			0 originspawn
+			(
+				count 1 min 1 1
+				model models/fx_groundshock.tik
+				color 1 1 1
+				fade
+				life 1
+//				scalerate 2
+				scale 0.5
+			)
+		}
+	}
+	pain				pain01.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/pain.wav 0 .8 128
+		}
+	}
+	pain_back			pain02.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/pain_back.wav 0 .8 128
+		}
+	}
+	death_frozen		death01.ska
+	{
+		server
+		{
+			0 freeze 1
+			5 setframe 5
+		}
+	}
+	death1			death01.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/death1.wav 0 .8 128
+		}	
+	}
+	final_death			final_death.ska
+	{
+		client
+		{
+			0 sound $dumworkdir$/death1.wav 0 .8 128
+		}	
+	}
+}

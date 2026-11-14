@@ -1,0 +1,377 @@
+TIKI
+setup
+{
+	scale 1.4
+	radius 48
+	path models/characters/demon_king
+	surface material1 shader skin01.tga
+	surface material2 shader skin02.tga
+	surface material3 shader skin03.tga
+	skelmodel demonking_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-32 -32 0" "32 32 80"
+		eyeoffset "0 0 72"
+		statemap ai/c_demonking.st
+		name "DemonKing"
+		manatype medium
+		visiondistance 1200
+		proj_accuracy 0.75
+		proj_leading_accuracy 0.75
+		enemy
+		fov 360
+		enemytype demon
+		turnspeed 7
+		deathshrink
+		cache models/fx_demonking_icebreath.tik
+		cache models/prj_demonbreath.tik
+		cache models/fx_lightning_hit.tik
+		bloodmodel blood_spray.tik
+		health 200
+		painthreshold 75
+	}
+	client
+	{
+		cache sound/character/demon/king/king_fly.wav
+		cache sound/character/demon/king/step1.wav
+		cache sound/character/demon/king/step2.wav
+		cache sound/character/demon/king/king_breath1.wav
+		cache sound/character/demon/king/king_attack2.wav
+		cache sound/character/demon/king/king_death.wav
+		cache sound/character/demon/king/king_death2.wav
+		cache sound/character/demon/king/king_melee1.wav
+		cache sound/character/demon/king/king_melee2.wav
+		cache sound/character/demon/king/king_melee3.wav
+		cache sound/character/demon/king/king_pain1.wav
+		cache sound/character/demon/king/king_pain2.wav
+		cache sound/character/demon/king/king_pain3.wav
+		cache sound/character/demon/king/king_idle1.wav
+		cache sound/character/demon/king/king_idle3_1.wav
+		cache sound/character/demon/king/king_idle3_2.wav
+		cache sound/character/demon/king/king_runattack.wav
+		cache sound/character/demon/king/king_runattack_start.wav
+		tagemitter tag_lefthand left_flare
+		(
+			model lightning_flare.spr
+			spawnrate 10
+			velocity 0
+			scale 2
+			fade
+			life 0.2
+			offset 0 0 0
+			startoff
+			randomroll
+		)
+		originemitter flare
+		(
+			spawnrate 1
+			dlight	.5 .1 .1 300
+		)
+		tagemitter tag_righthand left_flare
+		(
+			model lightning_flare.spr
+			spawnrate 10
+			velocity 0
+			scale 2
+			fade
+			life 0.2
+			offset 0 0 0
+			startoff
+			randomroll
+		)
+		tagemitter tag_breath cubes
+		(
+			model icepuff.spr
+			spawnrate 30
+			accel 0 0 -30
+			randvel random 150 crandom 60 crandom 60
+			scalemin 0.05
+			scalemax 0.15
+			scalerate -0.5
+			life 4
+			velocity 100
+			offset crandom 1 crandom 1 crandom 1
+			fade
+			startoff
+		)
+		tagemitter tag_breath smoke
+		(
+			model icesmoke.spr
+			spawnrate 10
+//			count 10
+			model icesmoke.spr
+			avelocity 0 0 0
+			randvel random 1000 crandom 25 crandom 25
+			dietouch
+			fade
+			life 1
+			scale 0.5
+			scalerate 1.2
+			startoff
+		)
+	}
+}
+
+animations
+{
+	attack_1a2			attack_1a2.ska
+	idle				idle_1.ska
+	idle_pose1			idle_pose_1.ska
+	{
+		client
+		{
+			12 sound sound/character/demon/king/king_idle1.wav 0 .6 256
+		}
+	}
+	//idle_pose2			idle_pose_2.ska
+	idle_pose3			idle_pose_3.ska
+	{
+		client
+		{
+			12 sound sound/character/demon/king/king_idle3.wav 0 .6 256
+		}
+	}
+	pain1				pain_1.ska
+	{
+		client
+		{
+			3 sound sound/character/demon/king/king_pain1.wav 0 .6 256
+		}
+	}
+	pain2				pain_2.ska
+	{
+		client
+		{
+			3 sound sound/character/demon/king/king_pain2.wav 0 .6 256
+		}
+	}
+	pain3				pain_3.ska
+	{
+		client
+		{
+			3 sound sound/character/demon/king/king_pain3.wav 0 .6 256
+		}
+	}
+	walk				walk.ska
+	{
+		server
+		{
+			0	earthquake 0.15 1 2000 1
+		}
+		client
+		{
+			0  sound sound/character/demon/king/step1.wav 0 .5 256
+			10 sound sound/character/demon/king/step2.wav 0 .5 256
+		}
+	}
+	run				run.ska
+	{
+		server
+		{
+
+			0 earthquake 0.5 1 2000 1
+
+
+		}
+		client
+		{
+			3 sound sound/character/demon/king/step1.wav 0 .5 256
+			8 sound sound/character/demon/king/step2.wav 0 .5 256
+		}
+	}
+	fly				fly.ska
+	{
+		client
+		{
+			3 sound sound/character/demon/king/king_fly.wav 0 .6 256
+		}
+	}
+	melee1a				attack_1a.ska
+	{
+		server
+		{
+			12 melee 20 "" "impale" "32 125 128" 2 1
+		}
+		client
+		{
+			1 sound sound/character/demon/king/king_melee1.wav 0 .6 256
+		}
+	}
+	melee1a2				attack_1a2.ska
+	melee1b				attack_1b.ska
+	{
+		server
+		{
+			3 melee 20 "" "impale" "32 125 128" 100 1
+		}
+		client
+		{
+			2 sound sound/character/demon/king/king_melee2.wav 0 .6 256
+		}
+	}
+	attack1				attack_2.ska
+	{
+		server
+		{
+			11 proj tag_breath fx_demonking_icebreath.tik
+			12 proj tag_breath fx_demonking_icebreath.tik
+			15 proj tag_breath fx_demonking_icebreath.tik
+			18 proj tag_breath fx_demonking_icebreath.tik
+			21 proj tag_breath fx_demonking_icebreath.tik
+		}
+		client
+		{
+			0 sound sound/character/demon/king/king_breath1.wav 0 .6 256
+			11 emitteron cubes
+			11 emitteron smoke
+			exit emitteroff cubes
+			exit emitteroff smoke
+			11	tagspawn tag_breath
+			(
+				model icesmoke.spr
+				count 10
+				avelocity 0 0 0
+				randvel random 1000 crandom 25 crandom 25
+				dietouch
+				fade
+				life 1
+				scale 0.5
+				scalerate 1.2
+			)
+			15	tagspawn tag_breath
+			(
+				model icesmoke.spr
+				count 10
+				avelocity 0 0 0
+				randvel random 1000 crandom 25 crandom 25
+				dietouch
+				fade
+				life 1
+				scale 0.5
+				scalerate 1.2
+			)
+			21	tagspawn tag_breath
+			(
+				model icesmoke.spr
+				count 10
+				avelocity 0 0 0
+				randvel random 1000 crandom 25 crandom 25
+				dietouch
+				fade
+				life 1
+				scale 0.5
+				scalerate 1.2
+			)
+
+//			11 sound sound/pete_temp/breath2.wav 0 3
+//			12 sound sound/pete_temp/breath2.wav 0 3
+//			15 sound sound/pete_temp/breath2.wav 0 3
+//			18 sound sound/pete_temp/breath2.wav 0 3
+//			21 sound sound/pete_temp/breath2.wav 0 3
+		}
+	}
+	attack2				attack_3.ska
+	{
+		server
+		{
+			10	beamattack tag_lefthand		2 0.1 1 500.0 
+			16	beamattack tag_righthand	2 0.1 1 500.0 
+			18	beamattack tag_lefthand		2 0.1 1 500.0 
+			20	beamattack tag_righthand	2 0.1 1 500.0 
+		}
+		client
+		{
+			0 sound sound/character/demon/king/king_attack2.wav 0 .6 256
+			10 emitteron	left_flare
+//			14 sound sound/pete_temp/lightning.wav 0 3
+			16 emitteron	right_flare
+			19 emitteroff	left_flare
+			21 emitteroff	right_flare
+		}
+	}	
+	run_attack1a			attack_4a.ska
+	{
+		client
+		{
+			0 sound sound/character/demon/king/king_runattack_start.wav 0 .6 256
+		}
+	}
+	run_attack1b			attack_4b.ska
+	{
+		server
+		{
+
+			0 earthquake 0.5 1 2000 1
+
+
+		}
+		client
+		{
+			3 sound sound/character/demon/king/step1.wav 0 .5 256
+			8 sound sound/character/demon/king/step2.wav 0 .5 256
+		}
+	}
+	run_attack1c			attack_4c.ska
+	{
+		server
+		{
+			1 melee 35 "" "impale" "32 125 128" 150 1
+			1 earthquake 1.5 0.5 2000 1
+		}
+		client
+		{
+			0 sound sound/character/demon/king/king_runattack.wav 0 .6 256
+		}
+	}
+	poof		fly.ska
+	{
+		client
+		{
+			0 originspawn
+			(
+				count 100
+				model supra.spr
+				scalemin 0.5
+				scalemax 1
+				fade
+				offset crandom 50 crandom 50 0
+				life 2.5 random 0.5
+				accel 0 0 random 150
+//				fadein 0.2
+			)
+		}
+		server
+		{
+			0 resize 0 0.5 1 0.1 1
+			last remove
+		}
+	}
+	death_frozen	death_2.ska
+	{
+		server
+		{
+			0 freeze 1
+			22 setframe 22
+		}
+	}
+	death_back				death_1.ska
+	{
+		client
+		{
+			0 sound sound/character/demon/king/king_death2.wav 0 .5 256
+		}
+	}
+	death2				death_2.ska
+	{
+		client
+		{
+			0 sound sound/character/demon/king/king_death.wav 0 .5 256
+		}
+	}
+	death_gib			death_gib.ska
+}

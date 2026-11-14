@@ -1,0 +1,60 @@
+TIKI
+setup
+	{
+	scale 1.0
+	radius 8
+	path models/weapons/grenade
+	surface material1 shader skin01.tga
+	}
+
+init
+{
+	server
+	{
+		classname	Projectile
+		setsize 	"-8 -8 -8" "8 8 8"
+		speed 	500
+		hitdamage	5
+		life		2
+		bouncetouch
+		gravity 1.0
+		explosionmodel	fx_grenade_exp.tik
+		cache			fx_grenade_exp.tik
+		name		grenade
+		noshadow
+		avelocity	100 200 300
+	}
+	client
+	{
+		originemitter smoke
+		(
+			dlight 1 0.5 0 150
+			spawnrate 10
+			model firesmoke.spr
+			life 1.5
+			scale 0.1
+			scalerate 1.25
+			offset 0 0 0
+			randvel crandom 10 crandom 10 -20
+			accel 0 0 60
+			fade
+		)
+		originemitter smoke
+		(
+			spawnrate 10
+			model firesmoke.spr
+			life 1.5
+			scale 0.1
+			scalerate 1.25
+			offset 0 0 0
+			randvel crandom 10 crandom 10 -20
+			accel 0 0 60
+			fade
+		)
+	}
+}
+
+animations
+{
+	idle		notmoving.tan
+}

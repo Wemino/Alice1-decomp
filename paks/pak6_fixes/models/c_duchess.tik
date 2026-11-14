@@ -1,0 +1,546 @@
+#define HEAD_TAG        0
+#define TORSO_TAG       1
+#define L_ARM_TAG       2
+#define R_ARM_TAG       3
+#define MOUTH_TAG       4
+
+TIKI
+$define duchessworkdir /sound/character/duchess
+setup
+	{
+	scale 1
+	radius 32
+	path models/characters/duchess
+	surface body_main shader skin01.tga
+	surface body_main shader trail.tga
+	surface body_dress shader skin02.tga
+	surface body_dress shader trail.tga
+	surface head_viel shader models/characters/duchess/veil
+	surface head_viel shader trail.tga
+	surface head_top shader skin01.tga
+	surface head_top shader trail.tga
+	surface head_hat shader skin02.tga
+	surface head_hat shader trail.tga
+	surface cap_head shader brain.tga
+	skelmodel duchess_baseframe.skb
+	}
+
+init
+{
+	server
+	{
+		classname actor
+		statemap ai/c_duchess.st
+		setsize "-32 -32 0" "32 32 128"
+		manatype super
+		enemy
+		health 600
+		painthreshold 50
+		proj_accuracy 0.65
+		proj_leading_accuracy 0.5
+		cache w_peppermill.tik
+		attachmodel w_peppermill.tik tag_weapon 1 "" 0
+		turnspeed 15
+		maxmouthangle 30
+		bloodmodel blood_spray.tik
+		deathsink
+		cache models/prj_pig_baby.tik
+		cache models/prj_pepper.tik
+		surface cap_head +nodraw
+	}
+	client
+	{
+		tagemitter tag_sneeze sneeze
+		(
+			model pepper.spr
+			spawnrate 150
+			accel 0 0 -50
+			scalerate 0.2
+			scalemin 0.9
+			scalemax 1.5
+			life .4
+			velocity 100
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+		tagemitter tag_sneeze sneeze2
+		(
+			model pepper.spr
+			spawnrate 150
+			accel 0 0 -50
+			scalerate 0.2
+			scalemin 1.2
+			scalemax 2.0
+			life .4
+			velocity 100
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+		tagemitter tag_sneeze sneeze3
+		(
+			model pepper.spr
+			spawnrate 150
+			accel 0 0 -50
+			scalerate 0.2
+			scalemin 2.2
+			scalemax 2.8
+			life .4
+			velocity 100
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+
+		tagemitter tag_barrel pepperspray
+		(
+			model pepper.spr
+			spawnrate 40
+			accel 0 0 -100
+			scalerate 0.5
+			scalemin 0.5
+			scalemax 1.2
+			life 1.5
+			velocity 75
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+		tagemitter tag_neck deathspray
+		(
+			model pepper.spr
+			spawnrate 40
+			accel 0 0 -100
+			scalerate 0.5
+			scalemin 0.5
+			scalemax 1.2
+			life 1.5
+			velocity 75
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+		tagemitter tag_neck deathspray2
+		(
+			model meta.spr
+			spawnrate 20
+			accel 0 0 -100
+			scalerate 0.5
+			scalemin 0.2
+			scalemax 0.8
+			life 1.5
+			velocity 60
+			randvel crandom 10 crandom 10 random 50 
+			offset crandom 2 crandom 2 crandom 2
+			fade
+			startoff
+		)
+		tagemitter tag_barrel peppergun
+		(
+			spawnrate 100
+			model pepper.spr
+			randvel random 150 crandom 75 crandom 75
+			accel 0 0 -200
+			scalerate 0.5
+			scalemin 0.5
+			scalemax 1.2
+			dietouch
+			life 2.0 random 1.0
+			fade
+			startoff
+		)
+		cache $duchessworkdir$/walkstep1.wav
+		cache $duchessworkdir$/walkstep2.wav
+		cache $duchessworkdir$/runstep1.wav
+		cache $duchessworkdir$/runstep2.wav
+		cache $duchessworkdir$/walk_normal.wav
+		cache $duchessworkdir$/walk_stop_scream.wav
+		cache $duchessworkdir$/attack_1.wav
+		cache $duchessworkdir$/raise.wav
+		cache $duchessworkdir$/attack_2.wav
+		cache $duchessworkdir$/attack_3.wav
+		cache $duchessworkdir$/attack_4.wav
+		cache $duchessworkdir$/pain1.wav
+		cache $duchessworkdir$/pain2.wav
+		cache $duchessworkdir$/pain3.wav
+		cache $duchessworkdir$/death.wav
+		cache $duchessworkdir$/deathfall1.wav
+		cache $duchessworkdir$/deathfall2.wav
+		cache $duchessworkdir$/sneeze1.wav
+		cache $duchessworkdir$/sneeze2.wav
+		cache $duchessworkdir$/sneeze3.wav
+		cache $duchessworkdir$/sneeze4.wav
+		cache $duchessworkdir$/bite.wav
+		cache $duchessworkdir$/idle_02.wav
+	}
+}
+
+animations
+	{
+	idle_1	 			idle_1.ska
+	idle_2 	     			idle_2.ska
+	{
+		client
+		{
+			25 sound $duchessworkdir$/idle_02.wav 0 .8 384
+		      	53	emitteron  pepperspray
+		      	70	emitteroff pepperspray
+		}
+	}
+	walk_normal 			walk_normal.ska
+	{
+		client
+		{
+			0  sound $duchessworkdir$/walkstep1.wav 0 .8 384
+			10 sound $duchessworkdir$/walkstep2.wav 0 .8 384
+		}
+	}
+	walk_stop_scream 		walk_stop_scream.ska	
+	{
+		client
+		{
+			0  sound $duchessworkdir$/walkstep1.wav 0 .8 384
+			7  sound $duchessworkdir$/walk_stop_scream.wav 0 .8 384
+		}
+	}
+	attack_1			attack_1a.ska
+	{
+		client
+		{
+			4 sound $duchessworkdir$/attack_1.wav 0 .8 384
+		}
+	}
+	raise				attack_1b.ska
+	{
+		server
+		{
+			10	setcontrollerscale 0 1.1
+			11	setcontrollerscale 0 1.2
+			12 	setcontrollerscale 0 1.3
+			13 	setcontrollerscale 0 1.4
+			14 	setcontrollerscale 0 1.5
+			15 	setcontrollerscale 0 1.6
+			16	setcontrollerscale 0 1.7
+			17	setcontrollerscale 0 1.8
+			18 	setcontrollerscale 0 1.9
+			19 	setcontrollerscale 0 2.0
+
+			34	damageenemy 5 tag_pigbaby
+			44	damageenemy 5 tag_pigbaby
+			54	damageenemy 5 tag_pigbaby
+
+			59 	setcontrollerscale 0 2.0
+			60 	setcontrollerscale 0 1.8
+			61 	setcontrollerscale 0 1.7
+			62	setcontrollerscale 0 1.6
+			63 	setcontrollerscale 0 1.5
+			64 	setcontrollerscale 0 1.4
+
+			64	notsolid		// so alice doesn't get stuck
+			64	letgo
+
+			65 	setcontrollerscale 0 1.2
+
+			65	tossplayer "400 100 250"
+
+			66 	setcontrollerscale 0 1.1
+			67 	setcontrollerscale 0 1.0
+
+			72	solid			// set duchess back to solid
+		}
+		client
+		{
+			0 sound $duchessworkdir$/raise.wav 0 .8 384
+			34 sound $duchessworkdir$/bite.wav 0 .8 384
+		}
+	}
+
+	attack_2			attack_2.ska
+	{
+		server
+		{	
+			1	attachmodel fx_duchess_babyspawn.tik tag_pigbaby
+			1	attachmodel prj_pig_baby.tik tag_pigbaby 1 nothing 0 9 1
+			18	removeattachedmodel tag_pigbaby fx_duchess_babyspawn.tik
+			21	removeattachedmodel tag_pigbaby
+			21	proj tag_pigbaby prj_pig_baby.tik
+		}
+		client
+		{
+			19 sound $duchessworkdir$/attack_2.wav 0 .8 384
+		}
+	}
+	attack_3			attack_3.ska
+	{
+		server
+		{
+			1	setcontrollerscale 3 1.2
+			2	setcontrollerscale 3 1.4
+			3 	setcontrollerscale 3 1.6
+			4 	setcontrollerscale 3 1.8
+
+			8	damage_once_start
+			9	melee 15
+			10	melee 15
+			11	melee 15
+			12	melee 15
+			13	damage_once_stop
+
+			13	setcontrollerscale 3 1.8
+			14	setcontrollerscale 3 1.6
+			15	setcontrollerscale 3 1.4
+			16	setcontrollerscale 3 1.2
+			17	setcontrollerscale 3 1.0
+		}
+		client
+		{
+			0 sound $duchessworkdir$/attack_3.wav 0 .8 384
+		}
+	}
+	attack_4			attack_4.ska
+	{
+		server
+		{
+			7 proj tag_barrel prj_pepper.tik
+		}
+		client
+		{
+			0 sound $duchessworkdir$/attack_4.wav 0 .8 384
+			4 tagspawn tag_barrel
+			(
+				count 5
+				model detailsmoke.spr
+				randvel random 50 crandom 75 crandom 75
+				randomroll
+				accel -50 0 50
+				dietouch
+				fade
+				life 1.5 random 0.8
+				scale 0.5
+				scalerate 1.7
+			)
+			4 tagspawn tag_barrel
+			(
+				count 50
+				model pepper.spr
+				randvel random 700 crandom 75 crandom 75
+				accel 0 0 -200
+				scale 0.25
+				scalerate 0.5
+				dietouch
+				life 3.0 random 1.0
+				alpha 0.5
+				fade
+			)
+			4 emitteron peppergun
+			13 emitteroff peppergun
+		}
+	}
+	pain1				pain_1.ska
+	{
+		client
+		{
+			0 sound $duchessworkdir$/pain1.wav 0 .8 384
+		}
+	}
+	pain2				pain_2.ska
+	{
+		client
+		{
+			0 sound $duchessworkdir$/pain2.wav 0 .8 384
+		}
+	}
+	pain3				pain_3.ska
+	{
+		client
+		{
+			0 sound $duchessworkdir$/pain3.wav 0 .8 384
+		}
+	}
+	run				run.ska
+	{
+		client
+		{
+			4  sound $duchessworkdir$/runstep1.wav 0 .8 384
+			11 sound $duchessworkdir$/runstep2.wav 0 .8 384
+		}
+	}
+	run_away			run_away.ska
+	{
+		client
+		{
+			3  sound $duchessworkdir$/runstep1.wav 0 .8 384
+			8  sound $duchessworkdir$/runstep2.wav 0 .8 384
+		}
+	}
+	death_head			death_head.ska
+	death				death_1.ska
+	{
+		server
+		{
+			entry surface all -skin1
+			entry letgo
+			0	weapon_anim 	pepperoff
+			1 tossplayer "-24 -24 35"
+
+			0	setcontrollerscale 0 1.0	//so she doesn't start
+			0	setcontrollerscale 1 1.0	//with scaled body parts
+			0	setcontrollerscale 2 1.0
+			0	setcontrollerscale 3 1.0
+			0	setcontrollerscale 4 1.0
+
+			13 removeattachedmodel tag_weapon
+//			13 attachmodel w_peppermill.tik tag_pepfall 1 "" 0
+			
+			
+			34	setcontrollerscale 0 1.1	//first sneeze
+			35	setcontrollerscale 0 1.2
+
+			64	setcontrollerscale 0 1.25	//second sneeze
+			65	setcontrollerscale 0 1.45
+
+			89	setcontrollerscale 0 1.5	//third sneeze
+			90 	setcontrollerscale 0 1.7
+			108	surface head_top +nodraw
+			108	surface head_viel +nodraw
+			108	surface head_hat +nodraw
+			108	surface cap_head -nodraw
+//			108	spawngib "0 0 64" 0 64 "" death_head material3 material6 material5
+			108	attachmodel fx_bspurt2.tik tag_neck 1 "" 0 5
+
+			118	setcontrollerscale 0 1.7	//after head blow
+			120	setcontrollerscale 0 1.65	//scale back down
+			122	setcontrollerscale 0 1.625
+			124	setcontrollerscale 0 1.60
+			126	setcontrollerscale 0 1.55
+			128	setcontrollerscale 0 1.525
+			130	setcontrollerscale 0 1.50
+			132	setcontrollerscale 0 1.475
+			134	setcontrollerscale 0 1.45
+			136	setcontrollerscale 0 1.425
+			138	setcontrollerscale 0 1.40
+			140	setcontrollerscale 0 1.375
+			142	setcontrollerscale 0 1.35
+			144	setcontrollerscale 0 1.325
+			146	setcontrollerscale 0 1.30
+			148	setcontrollerscale 0 1.275
+			150	setcontrollerscale 0 1.25
+			152	setcontrollerscale 0 1.225
+			154	setcontrollerscale 0 1.20
+			156	setcontrollerscale 0 1.175
+			158	setcontrollerscale 0 1.15
+			160	setcontrollerscale 0 1.125
+			162	setcontrollerscale 0 1.10
+			164	setcontrollerscale 0 1.075
+			166	setcontrollerscale 0 1.05
+			168	setcontrollerscale 0 1.025
+			170	setcontrollerscale 0 1.0
+//			182	surface all +nodraw
+			182 setframe 182
+		}
+		client
+		{
+			0	sound $duchessworkdir$/death.wav 0 .8 384
+			0	emitteroff	peppergun
+			0	emitteron	pepperspray
+			10	emitteroff	pepperspray
+
+			13 	tagspawn	tag_weapon
+			(
+				count 1 min 1 1
+				model models/w_peppermill.tik
+				angles 90 0 0
+				accel 0 0 -400
+				bouncefactor 0.3
+				collision
+				randvel -200 0 -800
+				avelocity 0 200 0
+				life 10
+				velocity 8
+			)
+			31	sound $duchessworkdir$/sneeze1.wav 0 .8 384
+		      	33	emitteron	sneeze
+		      	36	emitteroff	sneeze
+
+			61	sound $duchessworkdir$/sneeze2.wav 0 .8 384
+		      	62	emitteron	sneeze2
+		      	68	emitteroff	sneeze2
+
+			85	sound $duchessworkdir$/sneeze3.wav 0 .8 384
+		      	87	emitteron	sneeze3
+			87 	tagspawn tag_sneeze
+			(
+				count 30 min 20 40
+				model blood.spr
+				randvel random 250 crandom 50 crandom 50
+				life random 1
+				accel 0 0 -50
+				scalerate 0.2
+				scalemin 1.2
+				scalemax 1.8
+				velocity 150
+				offset crandom 2 crandom 2 crandom 2
+				fade
+			)
+			91	tagspawn tag_sneeze
+			(
+				count 1 min 1 1
+				model models/c_duchessbrain.tik
+				angles 0 0 0
+				avelocity 0 -600 0
+				accel 0 0 -400
+				bouncefactor 0.3
+				collision
+				life 15
+				randvel 0 0 100
+				velocity 200			
+				scalerate -0.15
+			)
+		      	93	emitteroff	sneeze3
+
+			103	sound $duchessworkdir$/sneeze4.wav 0 .8 384
+			105 	tagspawn tag_sneeze
+			(
+				count 20 min 10 30
+				model pepper.spr
+				randvel random 250 crandom 50 crandom 50
+				life random 1
+				accel 0 0 -50
+				scalerate 0.2
+				scalemin 2.2
+				scalemax 2.8
+				velocity 150
+				offset crandom 2 crandom 2 crandom 2
+				fade
+			)
+	
+			108	emitteron	deathspray
+			108	emitteron	deathspray2
+
+			145  	sound $duchessworkdir$/deathfall1.wav 0 .8 384
+			176  	sound $duchessworkdir$/deathfall2.wav 0 .8 384
+
+//			182	originspawn
+//			(
+//				count 1 min 1 1
+//				model models/c_duchess_shrivel.tik
+//				life 20
+//				scale 1
+//				hardlink
+//			)			
+			
+		}
+	}
+}
+
+/*QUAKED Enemies_Duchess (1 0.5 0) (-32 -32 0) (32 32 64)
+The Duchess.
+
+She's one Ugly Mo'fo!
+*/

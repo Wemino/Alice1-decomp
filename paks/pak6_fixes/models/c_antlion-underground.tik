@@ -1,0 +1,248 @@
+TIKI
+$define antlionworkdir sound/character/antlion
+
+setup
+{
+	scale 1
+	radius 32
+	path models/characters/antlion
+	surface all shader antlion.tga
+	skelmodel antlion_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-36 -36 0" "36 36 44"
+		statemap ai/c_antlion.st
+		name "Antlion_Underground"
+		manatype medium
+		visiondistance 1000
+		//simplepathfinding
+		enemy
+		health 120
+		turnspeed 15
+		bloodmodel blood_spray_green.tik
+		deathshrink 5
+		aliascache 	snd_idle 	$antlionworkdir$/anl_idle.wav
+	}
+	client
+	{
+		cache $antlionworkdir$/anl_attacksting.wav
+		cache $antlionworkdir$/anl_attkpincers.wav
+		cache $antlionworkdir$/anl_attkslash.wav
+		cache $antlionworkdir$/anl_death1.wav
+		cache $antlionworkdir$/anl_death2.wav
+		cache $antlionworkdir$/anl_death2-b.wav
+		cache $antlionworkdir$/anl_idlebase.wav
+		cache $antlionworkdir$/anl_idleready.wav
+		cache $antlionworkdir$/anl_idleroar.wav
+		cache $antlionworkdir$/anl_lookback.wav
+		cache $antlionworkdir$/anl_painshakeoff.wav
+		cache $antlionworkdir$/anl_painsquirm.wav
+		cache $antlionworkdir$/anl_painstrong.wav
+		
+		tagemitter tag_dirt01 dirt1
+		(
+			model dustball.spr
+			scalemin 0.05
+			scalemax 0.2
+			scalerate 1.5
+			spawnrate 55
+			life 1.0
+			velocity 250
+			randvel crandom 125 crandom 125 crandom 125
+			accel 0 0 -800
+			fade
+			startoff
+		)
+		tagemitter tag_dirt02 dirt2
+		(
+			model dustball.spr
+			scalemin 0.2
+			scalemax 0.4
+			scalerate 1.2
+			spawnrate 55
+			life 0.8
+			velocity 50
+			randvel crandom 55 crandom 55 crandom 55
+			accel 0 0 -100
+			fade
+			startoff
+		)
+		tagemitter tag_dirt03 dirt3
+		(
+			model dustball.spr
+			scalemin 0.05
+			scalemax 0.2
+			scalerate 1.5
+			spawnrate 55
+			life 1.0
+			velocity 250
+			randvel crandom 125 crandom 125 crandom 125
+			accel 0 0 -800
+			fade
+			startoff
+		)
+	}
+}
+
+animations
+{	
+	idle_base		idle_base.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_idlebase.wav 0 .6 128
+		}
+	
+	}
+	
+	ready			idle_ready.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_idlebase.wav 0 .6 128
+		}
+	
+	}
+
+	ready_twitch	ready_idle_02.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_idleroar.wav 0 .6 128
+		}
+		
+	}
+
+	alert01		alert_sniff.ska
+	alert02		alert_lookback.ska
+
+	burrow_up		burrow_up.ska
+	{
+		server
+		{
+			0 show
+			0 solid
+		}
+		client
+		{
+			0 emitteron dirt1
+			0 emitteron dirt2
+			0 emitteron dirt3
+			exit emitteroff dirt1
+			exit emitteroff dirt2
+			exit emitteroff dirt3
+		}
+	}
+	burrow_down		burrow_down.ska
+	{
+		server
+		{
+			last hide
+			last notsolid
+		}
+		client
+		{
+			0 emitteron dirt1
+			0 emitteron dirt2
+			0 emitteron dirt3
+			exit emitteroff dirt1
+			exit emitteroff dirt2
+			exit emitteroff dirt3
+		}
+	}
+
+	walk			walk.ska
+	run			run.ska
+
+	attack_slash	attack_slash.ska
+	{
+		server
+		{
+			9 melee 8
+			17 melee 8
+		}
+		client
+		{
+			0 sound $antlionworkdir$/anl_attkslash.wav 0 .6 128
+		}
+	}
+
+	attack_pincers	attack_pincers.ska
+	{
+		server
+		{
+			8 melee 5
+			14 melee 5
+			19 melee 5
+			25 melee 5
+			30 melee 5
+		}
+		client
+		{
+			0 sound $antlionworkdir$/anl_attkpincers.wav 0 .6 128
+		}
+	}
+
+	attack_sting	attack_sting.ska
+	{
+		server
+		{
+			9 melee 15
+		}
+		client
+		{
+			0 sound $antlionworkdir$/anl_attksting.wav 0 .6 128
+		}
+	}
+
+	pain_shakeoff	pain_shakeoff.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_painshakeoff.wav 0 .6 128
+		}
+	}
+	
+	pain_folding	pain_folding.ska
+	pain_strong		pain_strong.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_painstrong.wav 0 .6 128
+		}
+	}
+
+	death_frozen	death01.ska
+	{
+		server
+		{
+			0 freeze 1
+			9 setframe 9
+		}
+	}
+	death01		death01.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_death1.wav 0 .6 128
+		}
+	}
+	death02		death02.ska
+	{
+		client
+		{
+			0 sound $antlionworkdir$/anl_death2.wav 0 .6 128
+		}
+	}
+}
+
+/*QUAKED Enemies_AntLion-UnderGround (1 0.5 0) (-36 -36 0) (36 36 72) x x x x x x TRIGGER_SPAWNED
+The AntLion!
+
+He's a sneaky fella.
+*/

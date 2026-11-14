@@ -1,0 +1,445 @@
+TIKI
+$define jabberworkdir sound/character/jabberspawn
+setup
+{
+	scale 1
+	radius 30
+	path models/characters/jabberspawn
+	surface material1 shader skin01.tga
+	surface material2 shader models/characters/jabberspawn/jabberteeth	
+	surface material3 shader models/characters/jabberspawn/skin03 // pipe tops
+	surface material4 shader models/fx/fx_caps/cap01 // neck cap
+	surface material5 shader models/characters/jabberspawn/jabberteeth // claws
+	surface material6 shader skin01.tga // head
+	skelmodel jabberspawn_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-52 -52 0" "52 52 74"
+		statemap ai/c_jabberspawn.st
+		name "Jabberspawn-Asleep"
+		manatype medium
+		visiondistance 1000
+		fov 220
+		enemy
+		watchenemy
+		health 200
+		painthreshold 30
+		mass 500
+		turnspeed 6
+		deathsink
+		bloodmodel blood_spray.tik
+	}
+	client
+	{
+		cache $jabberworkdir$/idle_sleep.wav
+		cache $jabberworkdir$/twitch1.wav
+		cache $jabberworkdir$/twitch2.wav
+		cache $jabberworkdir$/twitch3.wav
+		cache $jabberworkdir$/idle1.wav
+		cache $jabberworkdir$/idle2.wav
+		cache $jabberworkdir$/ready.wav
+		
+		cache $jabberworkdir$/alert_lookleft.wav
+		cache $jabberworkdir$/alert_lookright.wav
+		cache $jabberworkdir$/alert_2.wav
+		cache $jabberworkdir$/alert_sleep.wav
+		
+		cache $jabberworkdir$/step1.wav
+		cache $jabberworkdir$/step2.wav
+		cache $jabberworkdir$/attack_tail.wav
+		cache $jabberworkdir$/attack_claw.wav
+		cache $jabberworkdir$/attack_head_charge.wav
+		cache $jabberworkdir$/attack_head_fire.wav
+		cache $jabberworkdir$/defense_lightning.wav
+		
+		cache $jabberworkdir$/jump.wav
+		
+		cache $jabberworkdir$/land.wav
+		cache $jabberworkdir$/attack_pounce_land.wav
+		cache $jabberworkdir$/attack_snap.wav
+		cache $jabberworkdir$/pain_left.wav
+		
+		cache $jabberworkdir$/pain_right.wav
+		cache $jabberworkdir$/pain_strong.wav
+		cache $jabberworkdir$/death01.wav
+		cache $jabberworkdir$/death_flip.wav
+		cache $jabberworkdir$/death_flip.wav
+		cache $jabberworkdir$/death_decap.wav
+		
+		tagemitter tag_pipe01 pipe01_smoke
+		(
+			spawnrate 15
+			//model gsmoke1.spr
+			model redgas.spr
+			//model steam.spr
+			scale .125
+			scalerate 3
+			fade
+			//randomroll
+			life 1 random 0.25
+			randvel random 15 crandom 5 crandom 5
+			offsetalongaxis 5 -5 0
+			alpha .8
+			//startoff
+		)
+
+		tagemitter tag_pipe03 pipe03_smoke
+		(
+			spawnrate 15
+			//model gsmoke1.spr
+			model redgas.spr
+			//model steam.spr
+			scale .125
+			scalerate 3
+			fade
+			//randomroll
+			life 1 random 0.25
+			randvel random 15 crandom 5 crandom 5
+			offsetalongaxis 2 0 0
+			alpha .8
+			//startoff
+		)
+
+		tagemitter tag_pipe04 pipe04_smoke
+		(
+			spawnrate 15
+			//model gsmoke1.spr
+			model redgas.spr
+			//model steam.spr
+			scale .125
+			scalerate 3
+			fade
+			//randomroll
+			life 1 random 0.25
+			randvel random 15 crandom 5 crandom 5
+			offsetalongaxis 1 0 0
+			alpha .8
+			//startoff
+		)
+
+		tagemitter tag_pipe07 pipe07_smoke
+		(
+			spawnrate 15
+			//model gsmoke1.spr
+			model redgas.spr
+			//model steam.spr
+			scale .125
+			scalerate 3
+			fade
+			//randomroll
+			life 1 random 0.25
+			randvel random 15 crandom 5 crandom 5
+			offsetalongaxis 1 .5 1
+			alpha .8
+			//startoff
+		)
+
+		tagemitter tag_throat steaming_death
+		(
+			spawnrate 20
+			//model gsmoke1.spr
+			model redgas.spr
+			//model steam.spr
+			scale .2
+			scalerate 3
+			fade
+			//randomroll
+			life 1 random 0.25
+			randvel random 15 crandom 5 crandom 5
+			offsetalongaxis 1 .5 1
+			alpha .8
+			startoff
+		)
+	}
+}
+
+animations
+{
+	idle				idle_base.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/idle1.wav 0 .6 128
+		}
+	}
+	idle_base			idle_base.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/idle2.wav 0 .6 128
+		}
+	}
+	idle_sleep			idle_sleep.ska
+	{
+		client
+		{
+			0 loopsound $jabberworkdir$/idle_sleep.wav .6 128
+		}
+	}
+	//idle_scratch		idle_scratch.ska	
+	//idle_pipeclean		idle_pipeclean.ska
+	//idle_scan			idle_scan.ska
+	twitch1			idle_scratch.ska	
+	{
+		client
+		{
+			0 sound $jabberworkdir$/twitch1.wav 0 .6 128
+		}
+	}
+	twitch2			idle_pipeclean.ska
+	{
+		client
+		{
+			20 sound $jabberworkdir$/twitch2.wav 0 .6 128
+		}
+	}
+	twitch3			idle_scan.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/twitch3.wav 0 .6 128
+		}
+	}
+	idle_base_2_ready		idle_base_2_ready.ska
+	idle_sleep_2_ready	idle_sleep_2_ready.ska
+	{
+		client
+		{
+			3 sound $jabberworkdir$/alert_2.wav 0 .6 128	
+			9 sound $jabberworkdir$/step2.wav 0 .6 128
+
+		}
+	}
+
+	alert_lookleft		alert_lookleft.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/alert_lookleft.wav 0 .6 128
+			43 sound $jabberworkdir$/alert_2.wav 0 .6 128
+		}
+	}
+	alert_lookright		alert_lookright.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/alert_lookright.wav 0 .6 128
+			35 sound $jabberworkdir$/alert_2.wav 0 .6 128
+		}
+	}
+	alert_sleep			alert_sleep.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/alert_sleep.wav 0 .6 128
+		}
+	}
+	ready				ready.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/ready.wav 0 .6 128
+		}
+	}
+	ready_2_idle_base		ready_2_idle_base.ska
+
+	walk				walk.ska
+	{
+		client
+		{
+			0  sound $jabberworkdir$/step1.wav 0 .6 128
+			10 sound $jabberworkdir$/step2.wav 0 .6 128
+		}
+	}
+	run				run.ska
+	{
+		client
+		{
+			4  sound $jabberworkdir$/step1.wav 0 .6 128
+			13 sound $jabberworkdir$/step2.wav 0 .6 128
+		}
+	}
+	defense_lightning		defense_lightning.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/defense_lightning.wav 0 .6 384
+		}
+	}
+	attack_tail			attack_tail.ska
+	{
+		server
+		{
+			10 melee 10 "" "" "48 130 64"
+		}
+		client
+		{
+			6 sound $jabberworkdir$/attack_tail.wav 0 .6 128
+		}
+	}
+
+	attack_claw			attack_claw.ska
+	{
+		server
+		{
+			7 melee 20 "" "" "48 130 64"
+		}
+		client
+		{
+			5 swipeon textures/special/swipe_lightning tag_claw01 tag_claw02 0.3
+			6 sound $jabberworkdir$/attack_claw.wav 0 .6 128
+			9 swipeoff
+			23 sound $jabberworkdir$/step1.wav 0 .6 128
+		}
+	}
+
+	attack_head_charge	attack_head_charge.ska
+	{
+		client
+		{
+			entry sound $jabberworkdir$/attack_head_charge.wav 0 .6 128
+		}
+	}
+	attack_head_fire		attack_head_fire.ska
+	{
+		server
+		{
+			1 beamattack tag_beam  5  0.5  0  1000.0
+		}
+		client
+		{
+			0 sound $jabberworkdir$/attack_head_fire.wav 0 .6 384
+		}
+	}
+
+	//attack_pounce_leap	attack_pounce_leap.ska
+	//attack_pounce_air		attack_pounce_air.ska
+	//attack_pounce_strike	attack_pounce_strike.ska
+
+	jump				attack_pounce_leap.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/jump.wav 0 .6 128
+		}
+	}
+	fall				attack_pounce_air.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/fall.wav 0 .6 128
+		}
+	}
+	land				attack_pounce_strike.ska		crossblend 50
+	{
+		server
+		{
+			2 melee 20 "" "" "48 130 64"
+		}
+		client
+		{
+			4 sound $jabberworkdir$/land.wav 0 .6 128
+		}
+	}
+	attack_pounce_land	attack_pounce_land.ska			crossblend 50
+	{
+		client
+		{
+			0 sound $jabberworkdir$/attack_pounce_land.wav 0 .6 128
+		}
+	}
+	attack_snap			attack_snap.ska
+	{
+		server
+		{
+			9 melee 10 "" "" "48 130 64"
+		}
+		client
+		{
+			0 sound $jabberworkdir$/attack_snap.wav 0 .6 128
+		}
+	}
+
+	pain_left			pain_left.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/pain_left.wav 0 .6 128
+		}
+	}
+	pain_strong			pain_strong.ska
+	{
+		client
+		{
+			0  sound $jabberworkdir$/pain_strong.wav 0 .6 128
+			6  sound $jabberworkdir$/step1.wav 0 .6 128
+			18 sound $jabberworkdir$/step2.wav 0 .6 128
+		}
+	}
+	pain_right			pain_right.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/pain_right.wav 0 .6 128
+		}
+	}
+	death_frozen		death01.ska
+	{
+		server
+		{
+			
+			0 freeze 1
+			5 setframe 5			
+		}
+	}
+	death01			death01.ska
+	{
+		client
+		{
+			0  sound $jabberworkdir$/death01.wav 0 .6 128
+			30 sound $jabberworkdir$/step1.wav 0 .6 128
+			37 sound $jabberworkdir$/step2.wav 0 .6 128
+			
+		}
+	}
+	death_flip			death_flip.ska
+	{
+		client
+		{
+			0 sound $jabberworkdir$/death_flip.wav 0 .6 128
+			
+		}
+	}
+
+	death_decap			death_decap.ska
+	{
+		server
+		{		
+			0 surface material2 +nodraw
+			0 surface material3 +nodraw
+			0 surface material6 +nodraw
+			0 attachmodel fx_bspurt_jabbercap.tik tag_throat 1 "" 0 5
+			0 attachmodel fx_rgib_jabbercap.tik tag_throat 1 "" 0 5
+		}
+		client
+		{	
+			0 sound $jabberworkdir$/death_decap.wav 0 .6 128
+			0 emitteron steaming_death
+			0 emitteroff pipe01_smoke
+			0 emitteroff pipe03_smoke
+			0 emitteroff pipe04_smoke
+			0 emitteroff pipe07_smoke
+		}
+	}
+}	
+
+/*QUAKED Enemies_Jabberspawn-Asleep (1 0.5 0) (-32 -32 0) (32 32 64) x x x x x x TRIGGER_SPAWNED
+The Jabberspawn, but asleep!
+
+Pesky critters.
+*/

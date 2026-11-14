@@ -1,0 +1,848 @@
+TIKI
+$define queenworkdir sound/character/queen
+setup
+{
+	path models/characters/queen1
+	scale 1.5
+	radius 48
+	surface material1 shader	skin01.tga
+	surface material2 shader	skin02.tga
+	surface material3 shader	skin01.tga
+	surface material4 shader	skin01.tga
+	surface material5 shader	skin01.tga
+	surface material6 shader	skin01.tga
+	surface material13 shader	skin02.tga
+	surface material14 shader	skin02.tga
+	surface material15 shader	skin02.tga
+	surface material16 shader	skin02.tga
+	skelmodel queen1_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-40 -40 -48" "40 40 72"
+		statemap ai/c_queen1.st
+		name Queen1
+		reticlesize 128
+		enemy
+		health 2500
+		gotostage 1
+		visiondistance 2400
+		max_inactive_time 999999
+		part_name queen
+		bloodmodel blood_spray.tik
+		painthreshold 10
+		ignore_deadtime
+		surface material13 +nodraw
+		surface material14 +nodraw
+		surface material15 +nodraw
+		surface material16 +nodraw
+		attachmodel c_queen1_mask.tik tag_mask
+		cache models/blood_spray.tik
+		cache models/prj_queen1_blaster1.tik
+		cache models/fx_lightning_hit.tik
+		cache models/prj_queen_iceball.tik
+		cache models/fx_bspurt5.tik
+		cache models/c_queen1_popup.tik
+		cache models/fx_queen1_sphere.tik
+	}	
+	client
+	{
+		tagemitter tag_mask ice1
+		(
+			model icepuff.spr
+			spawnrate 25
+			scalemin 0.1
+			scalemax 0.5
+			no_deadtime
+			life 6 random
+			dietouch
+			offset crandom 20 -30 random -20
+			fade
+			hardlink
+			startoff
+		)
+		tagemitter tag_mask ice2
+		(
+			model icepuff.spr
+			spawnrate 25
+			scalemin 0.1
+			scalemax 0.3
+			accel 0 0 -400
+			no_deadtime
+			life 3 random 0.5
+			dietouch
+			offset crandom 15 -10 random -15
+			fade
+			startoff
+		)
+		tagemitter tag_mask psionic
+		(
+			model supra_p.spr
+			spawnrate 100
+			fade
+			hardlink
+			no_deadtime
+			life 0.5 random
+			offset crandom 30 0 crandom 30
+			startoff
+		)
+		tagemitter tag_laser03 blast3
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			startoff
+			no_deadtime
+		)
+		tagemitter tag_laser04 blast4
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			no_deadtime
+			startoff
+		)
+		tagemitter tag_laser05 blast5
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			no_deadtime
+			startoff
+		)
+		tagemitter tag_laser06 blast6
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			no_deadtime
+			startoff
+		)
+		tagemitter tag_laser07 blast7
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			no_deadtime
+			startoff
+		)
+		tagemitter tag_laser08 blast8
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			no_deadtime
+			startoff
+		)
+		tagemitter tag_laser09 blast9
+		(
+			model supra.spr
+			spawnrate 500
+			fade
+			randvel 0 crandom 500 crandom 500
+			life 0.25 random 0.1
+			startoff
+			no_deadtime
+		)
+		cache $queenworkdir$/throne_lift.wav
+	
+		cache $queenworkdir$/ready_normal_base.wav
+		cache $queenworkdir$/wounded_normal_base.wav
+
+		cache $queenworkdir$/ready_2_laser.wav
+		cache $queenworkdir$/attack_laser_spitfire.wav
+		cache $queenworkdir$/attack_laser_combo.wav
+		cache $queenworkdir$/attack_laser_sweep.wav
+
+		cache $queenworkdir$/iceblast_powerup.wav
+		cache $queenworkdir$/iceblast_fire.wav
+
+		cache $queenworkdir$/popup_fire.wav
+
+		cache $queenworkdir$/attack_tel_idle.wav
+		cache $queenworkdir$/attack_tel_slam.wav
+		cache $queenworkdir$/attack_tel_squeeze.wav
+
+		cache $queenworkdir$/pain_ready1.wav
+		cache $queenworkdir$/pain_ready2.wav
+		cache $queenworkdir$/pain_ready3.wav
+		cache $queenworkdir$/pain_ready_2_wounded.wav
+
+		cache $queenworkdir$/wounded_laser_sweep.wav
+
+		cache $queenworkdir$/death.wav
+		cache $queenworkdir$/death_pullthrough.wav
+	}
+}
+
+animations
+{	
+	idle_sit_throne				idle_sit_throne.ska
+	thronelift				thronelift.ska
+	{
+		server
+		{
+			60 removeattachedmodel tag_mask
+		}
+		client
+		{
+			41 sound $queenworkdir$/throne_lift.wav 0 .8 1024
+			41 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+		}
+	}
+	ready_normal_base			ready_normal_base.ska
+	{	
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+		}
+	}
+	ready_wounded_base			ready_wounded_base.ska
+
+	attack_normal_popup			attack_normal_popup.ska
+	{	
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024				
+			11 sound $queenworkdir$/popup_fire.wav 0 .8 1024
+		}
+	}
+	attack_wounded_popup			attack_wounded_popup.ska
+	{	
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024				
+			11 sound $queenworkdir$/popup_fire.wav 0 .8 1024
+		}
+	}
+
+	ready_2_laser				ready_2_laser.ska
+	{	
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+			11 sound $queenworkdir$/ready_2_laser.wav 0 .8 1024
+		}
+	}
+	attack_laser_spitfire			attack_laser_spitfire.ska
+	{
+		server
+		{
+			3 proj tag_laser09 prj_queen1_blaster1.tik
+			8 proj tag_laser04 prj_queen1_blaster1.tik
+			12 proj tag_laser07 prj_queen1_blaster1.tik
+			15 proj tag_laser08 prj_queen1_blaster1.tik
+			18 proj tag_laser03 prj_queen1_blaster1.tik
+			18 proj tag_laser05 prj_queen1_blaster1.tik
+			21 proj tag_laser06 prj_queen1_blaster1.tik
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+			3 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			3 emitteron blast9
+			6 emitteroff blast9
+			8 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024	
+			8 emitteron blast4
+			11 emitteroff blast4
+			12 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024	
+			12 emitteron blast7
+			15 emitteroff blast7
+			15 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			15 emitteron blast8
+			18 emitteroff blast8
+			18 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			18 emitteron blast3
+			21 emitteroff blast3
+			18 emitteron blast5
+			21 emitteroff blast5
+			21 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			21 emitteron blast6
+			22 emitteroff blast6
+			exit emitteroff blast9
+			exit emitteroff blast4
+			exit emitteroff blast7
+			exit emitteroff blast8
+			exit emitteroff blast3
+			exit emitteroff blast5
+			exit emitteroff blast6
+		}
+	}
+	attack_laser_combo			attack_laser_combo.ska
+	{
+		server
+		{
+			3 proj tag_laser09 prj_queen1_blaster1.tik
+			9 proj tag_laser04 prj_queen1_blaster1.tik
+			16 proj tag_laser03 prj_queen1_blaster1.tik
+			20 proj tag_laser08 prj_queen1_blaster1.tik
+
+			0 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024			
+			3 sound $queenworkdir$/attack_laser_combo.wav 0 .8 1024
+			3 emitteron blast9
+			5 emitteroff blast9
+			9 sound $queenworkdir$/attack_laser_combo.wav 0 .8 1024
+			9 emitteron blast4
+			11 emitteroff blast4
+			16 sound $queenworkdir$/attack_laser_combo.wav 0 .8 1024
+			16 emitteron blast3
+			18 emitteroff blast3
+			20 sound $queenworkdir$/attack_laser_combo.wav 0 .8 1024
+			20 emitteron blast8
+			22 emitteroff blast8
+
+			0 emitteron blast6
+			24 emitteroff blast6
+			0 emitteron blast7
+			24 emitteroff blast7
+			0 emitteron blast5
+			24 emitteroff blast5
+			exit emitteroff blast9
+			exit emitteroff blast4
+			exit emitteroff blast3
+			exit emitteroff blast8
+			exit emitteroff blast6
+			exit emitteroff blast7
+			exit emitteroff blast5
+		}
+	}
+	attack_laser_sweep			attack_laser_sweep.ska
+	{
+		server
+		{
+//			0 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			4 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			16 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			20 beamattack tag_laser09 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+
+//			0 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			4 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			16 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			20 beamattack tag_laser08 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			8 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			12 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser07 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			8 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			12 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			8 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+//			12 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser05 1 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+//			0 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			4 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			16 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			20 beamattack tag_laser04 1 0.25 1 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+
+//			0 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			4 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			16 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+//			20 beamattack tag_laser03 1 0.25 0 2000 queenbeam4 1 0.125 5 fx_lightning_hit.tik none
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+			0 sound $queenworkdir$/attack_laser_sweep.wav 0 .8 1024
+			8 emitteron blast3
+			16 emitteroff blast3
+			8 emitteron blast9
+			16 emitteroff blast9
+			8 emitteron blast4
+			16 emitteroff blast4
+			8 emitteron blast8
+			16 emitteroff blast8
+
+			0 emitteron blast6
+			8 emitteroff blast6
+			0 emitteron blast7
+			8 emitteroff blast7
+			0 emitteron blast5
+			8 emitteroff blast5
+
+			16 emitteron blast6
+			24 emitteroff blast6
+			16 emitteron blast7
+			24 emitteroff blast7
+			16 emitteron blast5
+			24 emitteroff blast5
+			exit emitteroff blast3
+			exit emitteroff blast9
+			exit emitteroff blast4
+			exit emitteroff blast8
+			exit emitteroff blast6
+			exit emitteroff blast7
+			exit emitteroff blast5
+		}
+	}
+	laser_2_ready				laser_2_ready.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024			
+		}
+	}
+	ready_2_tel					ready_2_tel.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024			
+		}
+	}
+	attack_tel_idle				attack_tel_idle.ska
+	{
+		client
+		{
+			entry emitteron psionic
+			entry sound $queenworkdir$/attack_tel_idle.wav 0 .8 1024			
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024
+			exit emitteroff psionic
+		}
+	}
+	attack_tel_slam_left			attack_tel_slam_left.ska
+	{
+		client
+		{
+			entry emitteron psionic
+			entry sound $queenworkdir$/attack_tel_slam.wav 0 .8 1024
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024	
+			exit emitteroff psionic
+		}
+	}
+	attack_tel_slam_right			attack_tel_slam_right.ska
+	{
+		client
+		{
+			entry emitteron psionic
+			entry sound $queenworkdir$/attack_tel_slam.wav 0 .8 1024
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024	
+			exit emitteroff psionic
+		}
+	}
+	attack_tel_squeeze			attack_tel_squeeze.ska
+	{
+		client
+		{
+			entry sound $queenworkdir$/attack_tel_squeeze.wav 0 .8 1024	
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024	
+		}
+	}
+	attack_tel_iceblast1			attack_tel_iceblast1.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+			0 emitteron ice1
+			0 emitteron ice2
+		}
+	}
+	attack_tel_iceblast2			attack_tel_iceblast2.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+		}
+	}
+	attack_tel_iceblast3			attack_tel_iceblast3.ska
+	{
+		server
+		{
+			15 proj centroid prj_queen_iceball.tik
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+			0 emitteroff ice1
+			0 emitteroff ice2
+			10 sound $queenworkdir$/iceblast_fire.wav 0 .8 1024
+		}
+	}
+	tel_2_ready					tel_2_ready.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/ready_normal_base.wav .8 1024			
+		}
+	}
+	wounded_2_wounded_laser			wounded_2_wounded_laser.ska
+	{	
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024
+			11 sound $queenworkdir$/wounded_2_laser.wav 0 .8 1024
+		}
+	}
+	attack_wounded_laser_spitfire		attack_wounded_laser_spitfire.ska
+	{
+		server
+		{
+			09 proj tag_laser03 prj_queen1_blaster1.tik
+			12 proj tag_laser07 prj_queen1_blaster1.tik
+			15 proj tag_laser08 prj_queen1_blaster1.tik
+			21 proj tag_laser06 prj_queen1_blaster1.tik
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024
+			9 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			09 emitteron blast3
+			11 emitteroff blast3
+			12 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			12 emitteron blast7
+			14 emitteroff blast7
+			15 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			15 emitteron blast8
+			17 emitteroff blast8
+			21 sound $queenworkdir$/attack_laser_spitfire.wav 0 .8 1024
+			21 emitteron blast6
+			23 emitteroff blast6
+			exit emitteroff blast3
+			exit emitteroff blast7
+			exit emitteroff blast8
+			exit emitteroff blast6
+		}
+	}
+	attack_wounded_laser_combo		attack_wounded_laser_combo.ska
+	{
+		server
+		{
+			09 proj tag_laser03 prj_queen1_blaster1.tik
+			15 proj tag_laser08 prj_queen1_blaster1.tik
+
+			0 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser07 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser06 1 0.25 1 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser05 1 0.25 0 2000 queenbeam1 1 0.125 5 fx_lightning_hit.tik none
+
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024			
+			0 sound $queenworkdir$/attack_laser_combo.wav 0 .8 1024
+			0 emitteron blast6
+			24 emitteroff blast6
+			0 emitteron blast7
+			24 emitteroff blast7
+			0 emitteron blast5
+			24 emitteroff blast5
+			exit emitteroff blast6
+			exit emitteroff blast7
+			exit emitteroff blast5
+		}
+	}
+	attack_wounded_laser_sweep		attack_wounded_laser_sweep.ska
+	{
+		server
+		{
+
+			0 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser08 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser07 2 0.25 0 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser06 1 0.25 1 2000 queenbeam2 1 0.125 5 fx_lightning_hit.tik none
+
+			0 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			4 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			8 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			12 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			16 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+			20 beamattack tag_laser03 2 0.25 0 2000 queenbeam3 1 0.125 5 fx_lightning_hit.tik none
+
+		}
+		client
+		{
+			enter emitteron blast3
+			enter emitteron blast6
+			enter emitteron blast7
+			enter emitteron blast8
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024
+			0 sound $queenworkdir$/wounded_laser_sweep.wav 0 .8 1024
+			23 emitteroff blast3
+			23 emitteroff blast6
+			23 emitteroff blast7
+			23 emitteroff blast8
+			exit emitteroff blast3
+			exit emitteroff blast6
+			exit emitteroff blast7
+			exit emitteroff blast8
+		}
+	}
+	wounded_laser_2_wounded			wounded_laser_2_wounded.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	wounded_2_wounded_tel			wounded_2_wounded_tel.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	attack_wounded_tel_idle			attack_wounded_tel_idle.ska
+	{
+		client
+		{
+			entry emitteron psionic
+			entry sound $queenworkdir$/attack_tel_idle.wav 0 .8 1024			
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024
+			exit emitteroff psionic
+		}
+	}
+	attack_wounded_tel_slam_left		attack_wounded_tel_slam_left.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	attack_wounded_tel_slam_right		attack_wounded_tel_slam_right.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	attack_wounded_tel_squeeze		attack_wounded_tel_squeeze.ska
+	{
+		client
+		{
+			entry sound $queenworkdir$/attack_tel_squeeze.wav 0 .8 1024	
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	attack_wounded_tel_iceblast1		attack_wounded_tel_iceblast1.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+			0 emitteron ice1
+			0 emitteron ice2
+		}
+	}
+	attack_wounded_tel_iceblast2		attack_wounded_tel_iceblast2.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+		}
+	}
+	attack_wounded_tel_iceblast3		attack_wounded_tel_iceblast3.ska
+	{
+		server
+		{
+			15 proj centroid prj_queen_iceball.tik
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/iceblast_powerup.wav .8 1024
+			0 emitteroff ice1
+			0 emitteroff ice2
+			10 sound $queenworkdir$/iceblast_fire.wav 0 .8 1024
+		}
+	}
+	wounded_tel_2_wounded			wounded_tel_2_wounded.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+		}
+	}
+	pain_ready1					pain_ready_1.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready1.wav 0 1 1024
+		}
+	}
+	pain_ready2					pain_ready_2.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready2.wav 0 1 1024
+		}
+	}
+	pain_ready3					pain_ready_3.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready3.wav 0 1 1024
+		}
+	}
+
+	pain_ready_2_wounded			pain_ready_2_wounded.ska
+	{
+		server
+		{
+			4 spawngib "0 0 32" 0 32 "material13" death_idle material3
+			4 attachmodel fx_bspurt5.tik tag_gib03
+			8 spawngib "0 0 32" 0 32 "material14" death_idle material4
+			8 attachmodel fx_bspurt5.tik tag_gib04
+			12 spawngib "0 0 32" 0 32 "material15" death_idle material5
+			12 attachmodel fx_bspurt5.tik tag_gib05
+			16 spawngib "0 0 32" 0 32 "material16" death_idle material6
+			16 attachmodel fx_bspurt5.tik tag_gib06
+		}
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024			
+			0 sound $queenworkdir$/pain_ready_2_wounded.wav 0 1 1024
+		}
+	}
+
+	pain_wounded1				pain_wounded_1.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready1.wav 0 1 1024
+		}
+	}
+	pain_wounded2				pain_wounded_2.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready2.wav 0 1 1024
+		}
+	}
+	pain_wounded3				pain_wounded_3.ska
+	{
+		client
+		{
+			0 loopsound $queenworkdir$/wounded_normal_base.wav .8 1024	
+			0 sound $queenworkdir$/pain_ready3.wav 0 1 1024
+		}
+	}
+
+	death						death.ska
+	{
+		server
+		{
+//			4 attachmodel fx_bspurt4.tik tag_gib03
+//			8 attachmodel fx_bspurt4.tik tag_gib04
+//			12 attachmodel fx_bspurt4.tik tag_gib05
+//			16 attachmodel fx_bspurt4.tik tag_gib06
+//			20 attachmodel fx_mspurt.tik tag_pain
+//			90 removeattachedmodel tag_gib03
+//			95 removeattachedmodel tag_gib06
+//			100 removeattachedmodel tag_gib04
+//			105 removeattachedmodel tag_pain
+//			110 removeattachedmodel tag_gib05
+			118 setframe 118
+			last anim death_idle
+		}	
+		client
+		{
+			0 sound $queenworkdir$/death.wav 0 1 1024
+		}
+	}
+	death_idle					death_idle.ska
+	death_pullthrough				death_pullthrough.ska
+	{
+		client
+		{
+			0 sound $queenworkdir$/death_pullthrough.wav 0 .8 1024
+		}
+	}
+}
+
+/*QUAKED Boss_Queen1_Puppet (1 0.5 0) (-32 -32 -32) (32 32 64)
+The first Red Queen
+
+The end is near...
+*/
