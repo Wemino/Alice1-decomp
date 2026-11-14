@@ -7968,6 +7968,8 @@ void Player::ClientThink( Event *ev ) {
 		vangle_changed = qtrue;
 	}
 
+	auto_target = false;
+
 	if ( !deadflag && ( ( movecontrol == MOVECONTROL_USER ) || ( movecontrol == MOVECONTROL_LEGS ) ) ) {
 		UpdateJumpingReticle();
 
@@ -7990,7 +7992,6 @@ void Player::ClientThink( Event *ev ) {
 			}
 
 			outofrange = false;
-			auto_target = false;
 
 			switch ( weapon->GetReticle() ) {
 			case 4:
@@ -8230,6 +8231,7 @@ Player::Player() {
 	bulletcam_speed = 0.3f;
 	reticle1 = NULL;
 	reticle2 = NULL;
+	auto_target = false;
 	bulletcam_lookat = bulletcam_origin;
 	bulletcam_dest = bulletcam_origin;
 	bulletcam_target = bulletcam_lookat;

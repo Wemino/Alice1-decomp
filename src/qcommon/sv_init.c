@@ -634,6 +634,8 @@ before Sys_Quit or Sys_Error
 ================
 */
 void SV_Shutdown( char *finalmsg ) {
+	int		i;
+
 	if ( !com_sv_running || !com_sv_running->integer ) {
 		return;
 	}
@@ -649,6 +651,11 @@ void SV_Shutdown( char *finalmsg ) {
 	SV_ShutdownGameProgs();
 
 	// free current level
+	for ( i = 0 ; i < MAX_CONFIGSTRINGS ; i++ ) {
+		if ( sv.configstrings[i] ) {
+			Z_Free( sv.configstrings[i] );
+		}
+	}
 	memset( &sv, 0, sizeof( sv ) );
 
 	// free server static data
