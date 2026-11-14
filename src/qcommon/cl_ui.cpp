@@ -493,6 +493,10 @@ void UI_DrawIntro( void ) {
 
 		w = re.GetShaderWidth( intro_stage.material->hMat ) * scale;
 		h = re.GetShaderHeight( intro_stage.material->hMat ) * scale;
+		if ( w > right ) {
+			h *= right / w;
+			w = right;
+		}
 
 		re.SetFull2DWindow( qtrue );
 		re.SetColor( color );
@@ -1883,7 +1887,7 @@ void UI_DoIntro_f( void ) {
 
 	case 6:
 	case 100:
-		if ( ui_skiptitle->integer || cls.glconfig.vidWidth > cls.glconfig.vidHeight * 2 || !menuManager.FindMenu( "title" ) ) {
+		if ( ui_skiptitle->integer || cls.glconfig.vidWidth > cls.glconfig.vidHeight * 2 || cls.glconfig.vidWidth < cls.glconfig.vidHeight || !menuManager.FindMenu( "title" ) ) {
 			UI_PushMenu( s_mainmenuname );
 		} else {
 			UI_PushMenu( "title" );
