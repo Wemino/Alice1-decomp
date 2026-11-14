@@ -136,6 +136,8 @@ void MUSIC_UpdateMood( int current, int fallback ) {
 void MUSIC_FreeAllSongs( void ) {
 	MUSIC_StopAllSongs();
 	MUSIC_UpdateMood( mood_none, mood_none );
+	music_volume = 1.0f;
+	new_music_volume = 1.0f;
 	current_soundtrack[0] = 0;
 	music_loaded = 0;
 }
