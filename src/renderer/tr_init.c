@@ -403,7 +403,7 @@ void R_SepiaScreenShot( char *filename, int destwidth, int destheight ) {
 	byte		*src, *dst;
 	int			x, y;
 	int			r, g, b;
-	float		xScale, yScale;
+	int			count;
 	int			xx, yy;
 	float		lum;
 	int			i;
@@ -428,25 +428,25 @@ void R_SepiaScreenShot( char *filename, int destwidth, int destheight ) {
 	R_ReadPixels( ( glConfig.vidWidth - width ) / 2, 0, width, glConfig.vidHeight, source );
 
 	// resample from source
-	xScale = ( float )width / ( destwidth * 4 );
-	yScale = ( float )glConfig.vidHeight / ( destheight * 3 );
 	for ( y = 0 ; y < destheight ; y++ ) {
 		for ( x = 0 ; x < destwidth ; x++ ) {
 			r = g = b = 0;
-			for ( yy = 0 ; yy < 3 ; yy++ ) {
-				for ( xx = 0 ; xx < 4 ; xx++ ) {
-					src = source + 3 * ( width * (int)( (y*3+yy)*yScale ) + (int)( (x*4+xx)*xScale ) );
+			count = 0;
+			for ( yy = y * glConfig.vidHeight / destheight ; yy < ( ( y + 1 ) * glConfig.vidHeight + destheight - 1 ) / destheight ; yy++ ) {
+				for ( xx = x * width / destwidth ; xx < ( ( x + 1 ) * width + destwidth - 1 ) / destwidth ; xx++ ) {
+					src = source + 3 * ( width * yy + xx );
 					r += src[0];
 					g += src[1];
 					b += src[2];
+					count++;
 				}
 			}
 			if ( r > b && r > g ) {
-				lum = r / 12;
+				lum = r / count;
 			} else if ( b > r && b > g ) {
-				lum = b / 12;
+				lum = b / count;
 			} else {
-				lum = g / 12;
+				lum = g / count;
 			}
 			dst = buffer + 18 + 3 * ( y * destwidth + x );
 			dst[0] = lum;
