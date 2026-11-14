@@ -673,9 +673,9 @@ void RB_Light_Sphere_ExactDLights( unsigned char *colors ) {
 		SetHighestFloat( colorout[1], 255.0 );
 		SetHighestFloat( colorout[2], 255.0 );
 
-		r = colorout[0];
-		g = colorout[1];
-		b = colorout[2];
+		r = myftol( colorout[0] );
+		g = myftol( colorout[1] );
+		b = myftol( colorout[2] );
 
 		for ( j = 0; j < backEnd.numSphereDlights; j++ ) {
 			vec3_t diff;
