@@ -1578,7 +1578,7 @@ void R_AddSpriteSurfaces( void ) {
 
 		sprite->fogNum = R_SpriteFogNum( sprite->origin, tr.currentModel->sprite->scale * tr.currentModel->sprite->width * sprite->scale );
 		sprite->shaderNum = tr.currentModel->sprite->shader->sortedIndex;
-		VectorSubtract( sprite->origin, tr.refdef.vieworg, delta );
+		VectorSubtract( sprite->origin, tr.viewParms.or.origin, delta );
 		R_AddSpriteSurf( sprite, tr.currentModel->sprite->shader, DotProduct( delta, delta ) );
 	}
 }
