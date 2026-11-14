@@ -8,6 +8,7 @@
 #include "g_phys.h"
 #include "misc.h"
 #include "worldspawn.h"
+#include "globalcmd.h"
 
 Event EV_DT_Fadetime
 	(
@@ -688,8 +689,9 @@ void TriggerCatMessage::SetSpeech( Event *ev ) {
 }
 
 void TriggerFall::FallToInfinity( Event *ev ) {
-	Entity *other;
-	Event  *event;
+	Entity  *other;
+	Event   *event;
+	CThread *thread;
 
 	other = ev->GetEntity( 1 );
 	if ( other->client ) {
@@ -699,7 +701,11 @@ void TriggerFall::FallToInfinity( Event *ev ) {
 			other->deadflag = DEAD_DYING;
 			gi.SetSaveDisabled( 1 );
 			( (Player *)other )->ForceState( "KILLED_FALLING", NULL );
-			if ( !ExecuteThread( "shrink_alice" ) ) {
+			thread = ExecuteThread( "shrink_alice", qfalse );
+			if ( thread ) {
+				thread->allow_deadtime = false;
+				thread->Start();
+			} else {
 				warning( "FallToInfinity", "could not start thread shrink_alice" );
 			}
 		}
