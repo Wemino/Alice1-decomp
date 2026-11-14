@@ -99,6 +99,8 @@ void G_CleanupGame( void ) {
 	try {
 		gi.DPrintf( "==== CleanupGame ====\n" );
 
+		dialogText.ResetDialog( NULL );
+
 		level.CleanUp();
 	}
 

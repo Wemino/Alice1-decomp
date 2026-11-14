@@ -50,6 +50,10 @@ void View3D::UpdateLocationPrint( int x, int y, const char *s, float alpha, int 
 	m_locationprint = 1;
 }
 
+void View3D::ClearPrint( void ) {
+	m_printfadetime = 0;
+}
+
 void View3D::DrawFades( void ) {
 	re.SetFull2DWindow( qtrue );
 	if ( cls.state == CA_ACTIVE && cl.snap.ps.blend[3] > 0 ) {

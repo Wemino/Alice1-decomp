@@ -2210,6 +2210,7 @@ void UI_ServerLoading( void ) {
 	intro_stage.stage = -1;
 	server_loading = 1;
 	UI_ClearState();
+	view3d->ClearPrint();
 }
 
 int TestListItem::getListItemType( int index ) {

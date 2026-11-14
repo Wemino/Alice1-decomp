@@ -514,6 +514,7 @@ void Level::Archive( Archiver &arc ) {
 }
 
 void Level::Precache( void ) {
+	ExecuteThread( "Func_Sound_Init" );
 }
 
 /*

@@ -35,6 +35,7 @@ public:
 	virtual void Pressed( Event *ev );
 	void         UpdateCenterPrint( const char *s, float alpha );
 	void         UpdateLocationPrint( int x, int y, const char *s, float alpha, int width, int height );
+	void         ClearPrint( void );
 	void         OnDeactivate( Event *ev );
 };
 
