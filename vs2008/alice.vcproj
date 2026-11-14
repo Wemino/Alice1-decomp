@@ -67,7 +67,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="WinMM.Lib WSock32.Lib User32.Lib Gdi32.Lib AdvAPI32.Lib shell32.lib Xinput.lib"
+				AdditionalDependencies="WinMM.Lib WSock32.Lib User32.Lib Gdi32.Lib AdvAPI32.Lib shell32.lib Xinput.lib Imm32.lib"
 				LinkIncremental="2"
 				GenerateManifest="false"
 				GenerateDebugInformation="true"
@@ -151,7 +151,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="WinMM.Lib WSock32.Lib User32.Lib Gdi32.Lib AdvAPI32.Lib shell32.lib Xinput.lib"
+				AdditionalDependencies="WinMM.Lib WSock32.Lib User32.Lib Gdi32.Lib AdvAPI32.Lib shell32.lib Xinput.lib Imm32.lib"
 				LinkIncremental="1"
 				GenerateManifest="false"
 				GenerateDebugInformation="true"

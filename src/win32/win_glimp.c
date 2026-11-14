@@ -872,6 +872,7 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 
 		ShowWindow( g_wv.hWnd, SW_SHOW );
 		UpdateWindow( g_wv.hWnd );
+		ImmAssociateContext( g_wv.hWnd, NULL );
 		ri.Printf( PRINT_ALL, "...created window@%d,%d (%dx%d)\n", x, y, w, h );
 	}
 	else

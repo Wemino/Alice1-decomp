@@ -78,7 +78,7 @@
       <AdditionalIncludeDirectories>..\src\win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>WinMM.Lib;WSock32.Lib;User32.Lib;Gdi32.Lib;AdvAPI32.Lib;shell32.lib;Xinput.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>WinMM.Lib;WSock32.Lib;User32.Lib;Gdi32.Lib;AdvAPI32.Lib;shell32.lib;Xinput.lib;Imm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Windows</SubSystem>
@@ -110,7 +110,7 @@
       <AdditionalIncludeDirectories>..\src\win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>WinMM.Lib;WSock32.Lib;User32.Lib;Gdi32.Lib;AdvAPI32.Lib;shell32.lib;Xinput.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>WinMM.Lib;WSock32.Lib;User32.Lib;Gdi32.Lib;AdvAPI32.Lib;shell32.lib;Xinput.lib;Imm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
       <SubSystem>Windows</SubSystem>
