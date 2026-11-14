@@ -209,7 +209,7 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 
 		// if it is a temporary (shadow) mark, add it immediately and forget about it
 		if ( temporary ) {
-			cgi.R_AddPolyToScene( markShader, mf->numPoints, verts, 0 );
+			cgi.R_AddPolyToScene( markShader, mf->numPoints, verts, RF_DUALENTITY );
 			continue;
 		}
 
@@ -318,10 +318,10 @@ void CG_AddMarks( void ) {
 			}
 		}
 
-		cgi.R_AddPolyToScene( mp->markShader, mp->poly.numVerts, mp->verts, 0 );
+		cgi.R_AddPolyToScene( mp->markShader, mp->poly.numVerts, mp->verts, RF_DUALENTITY );
 	}
 
 	for ( j = 0; j < cg_numPermanentMarks; j++ ) {
-		cgi.R_AddPolyToScene( cg_permanentMarks[j].markShader, cg_permanentMarks[j].poly.numVerts, cg_permanentMarks[j].verts, 0 );
+		cgi.R_AddPolyToScene( cg_permanentMarks[j].markShader, cg_permanentMarks[j].poly.numVerts, cg_permanentMarks[j].verts, RF_DUALENTITY );
 	}
 }
