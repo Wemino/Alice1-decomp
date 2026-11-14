@@ -740,6 +740,7 @@ void QLair_Cinema1()
 
 void QLair_Cinema_Setup()
 	{
+	entity popup;
 
 		// SETUP FARPLANE
 
@@ -763,6 +764,9 @@ void QLair_Cinema_Setup()
 		cam.load( "qlair_bodytx4" );
 		cam.load( "qlair_showq2" );
 		// SETUP OBJECTS
+
+		popup = getentity( "*13" );
+		popup.remove();
 
 		$qlair_popup1.hide();
 		$qlair_popup2.hide();
