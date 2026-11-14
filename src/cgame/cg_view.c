@@ -482,7 +482,12 @@ static int CG_CalcFov( void ) {
 	if ( cg.predicted_player_state.pm_flags & PMF_DRUGVIEW ) {
 		phase = cg.time / 1000.0 * 0.23 * M_PI * 2;
 		v = sin( phase ) * 18;
-		fov_x += v;
+		if ( cg.refdef.width * 3 > cg.refdef.height * 4 ) {
+			fov_x = atan2( cg.refdef.width * tan( atan2( cg.refdef.height * 4.0 / 3.0, x ) + v / 360 * M_PI ), cg.refdef.height * 4.0 / 3.0 );
+			fov_x = fov_x * 360 / M_PI;
+		} else {
+			fov_x += v;
+		}
 		v = sin( phase * 0.5 ) * -21;
 		fov_y += v;
 	} else if ( inwater ) {
@@ -535,8 +540,6 @@ static int CG_CalcViewValues( void ) {
 	// setup portal sky
 	cg.refdef.sky_alpha = cg.sky_alpha;
 	cg.refdef.sky_portal = cg.sky_portal;
-	memcpy( cg.refdef.sky_axis, cg.sky_axis, sizeof( cg.sky_axis ) );
-	VectorCopy( cg.sky_origin, cg.refdef.sky_origin );
 
 	ps = &cg.predicted_player_state;
 
@@ -692,6 +695,8 @@ void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView, qboolean demo
 
 	cg.refdef.time = cg.time;
 	memcpy( cg.refdef.areamask, cg.snap->areamask, sizeof( cg.refdef.areamask ) );
+	memcpy( cg.refdef.sky_axis, cg.sky_axis, sizeof( cg.sky_axis ) );
+	VectorCopy( cg.sky_origin, cg.refdef.sky_origin );
 
 	// update audio positions
 	cgi.S_Respatialize( cg.snap->ps.clientNum, cg.SoundOrg, cg.SoundAxis );
