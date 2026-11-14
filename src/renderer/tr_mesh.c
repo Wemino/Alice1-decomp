@@ -437,12 +437,22 @@ static int R_CullSkelModel( dtiki_t *tiki, refEntity_t *e, skelFrame_t *newFrame
 	vec3_t bounds[2];
 	vec3_t delta;
 	float  newb, oldb;
+	float  scale;
 	int    i;
+
+	scale = tiki_scale;
+	if ( e->useAngles ) {
+		for ( i = 0; i < NUM_BONE_CONTROLLERS; i++ ) {
+			if ( e->bonemod[i].tag >= 0 && e->bonemod[i].scale > 1.0f ) {
+				scale *= e->bonemod[i].scale;
+			}
+		}
+	}
 
 	// cull bounding sphere ONLY if this is not an upscaled entity
 	if ( !e->nonNormalizedAxes ) {
 		if ( oldFrame == newFrame ) {
-			switch ( R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * tiki_scale ) ) {
+			switch ( R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * scale ) ) {
 			case CULL_OUT:
 				tr.pc.c_sphere_cull_md3_out++;
 				return CULL_OUT;
@@ -458,8 +468,8 @@ static int R_CullSkelModel( dtiki_t *tiki, refEntity_t *e, skelFrame_t *newFrame
 		} else {
 			int sphereCull, sphereCullB;
 
-			sphereCull = R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * tiki_scale );
-			sphereCullB = R_CullLocalPointAndRadius( tiki_localorigin, oldFrame->radius * tiki_scale );
+			sphereCull = R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * scale );
+			sphereCullB = R_CullLocalPointAndRadius( tiki_localorigin, oldFrame->radius * scale );
 
 			if ( sphereCull == sphereCullB ) {
 				if ( sphereCull == CULL_OUT ) {
@@ -484,14 +494,14 @@ static int R_CullSkelModel( dtiki_t *tiki, refEntity_t *e, skelFrame_t *newFrame
 	// calculate a bounding box in the current coordinate system
 	for ( i = 0; i < 3; i++ ) {
 		if ( oldFrame == newFrame ) {
-			bounds[0][i] = newFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
-			bounds[1][i] = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
+			bounds[0][i] = newFrame->bounds[0][i] * scale + tiki_localorigin[i];
+			bounds[1][i] = newFrame->bounds[1][i] * scale + tiki_localorigin[i];
 		} else {
-			oldb = oldFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
-			newb = newFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
+			oldb = oldFrame->bounds[0][i] * scale + tiki_localorigin[i];
+			newb = newFrame->bounds[0][i] * scale + tiki_localorigin[i];
 			bounds[0][i] = oldb < newb ? oldb : newb;
-			oldb = oldFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
-			newb = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
+			oldb = oldFrame->bounds[1][i] * scale + tiki_localorigin[i];
+			newb = newFrame->bounds[1][i] * scale + tiki_localorigin[i];
 			bounds[1][i] = oldb > newb ? oldb : newb;
 		}
 		if ( delta[i] > 0 ) {
@@ -715,12 +725,22 @@ int R_CullSkelModel_V2( dtiki_t *tiki, refEntity_t *e, skelFrame_v2_t *newFrame,
 	vec3_t bounds[2];
 	vec3_t delta;
 	float  newb, oldb;
+	float  scale;
 	int    i;
+
+	scale = tiki_scale;
+	if ( e->useAngles ) {
+		for ( i = 0; i < NUM_BONE_CONTROLLERS; i++ ) {
+			if ( e->bonemod[i].tag >= 0 && e->bonemod[i].scale > 1.0f ) {
+				scale *= e->bonemod[i].scale;
+			}
+		}
+	}
 
 	// cull bounding sphere ONLY if this is not an upscaled entity
 	if ( !e->nonNormalizedAxes ) {
 		if ( oldFrame == newFrame ) {
-			switch ( R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * tiki_scale ) ) {
+			switch ( R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * scale ) ) {
 			case CULL_OUT:
 				tr.pc.c_sphere_cull_md3_out++;
 				return CULL_OUT;
@@ -736,8 +756,8 @@ int R_CullSkelModel_V2( dtiki_t *tiki, refEntity_t *e, skelFrame_v2_t *newFrame,
 		} else {
 			int sphereCull, sphereCullB;
 
-			sphereCull = R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * tiki_scale );
-			sphereCullB = R_CullLocalPointAndRadius( tiki_localorigin, oldFrame->radius * tiki_scale );
+			sphereCull = R_CullLocalPointAndRadius( tiki_localorigin, newFrame->radius * scale );
+			sphereCullB = R_CullLocalPointAndRadius( tiki_localorigin, oldFrame->radius * scale );
 
 			if ( sphereCull == sphereCullB ) {
 				if ( sphereCull == CULL_OUT ) {
@@ -762,14 +782,14 @@ int R_CullSkelModel_V2( dtiki_t *tiki, refEntity_t *e, skelFrame_v2_t *newFrame,
 	// calculate a bounding box in the current coordinate system
 	for ( i = 0; i < 3; i++ ) {
 		if ( oldFrame == newFrame ) {
-			bounds[0][i] = newFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
-			bounds[1][i] = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
+			bounds[0][i] = newFrame->bounds[0][i] * scale + tiki_localorigin[i];
+			bounds[1][i] = newFrame->bounds[1][i] * scale + tiki_localorigin[i];
 		} else {
-			oldb = oldFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
-			newb = newFrame->bounds[0][i] * tiki_scale + tiki_localorigin[i];
+			oldb = oldFrame->bounds[0][i] * scale + tiki_localorigin[i];
+			newb = newFrame->bounds[0][i] * scale + tiki_localorigin[i];
 			bounds[0][i] = oldb < newb ? oldb : newb;
-			oldb = oldFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
-			newb = newFrame->bounds[1][i] * tiki_scale + tiki_localorigin[i];
+			oldb = oldFrame->bounds[1][i] * scale + tiki_localorigin[i];
+			newb = newFrame->bounds[1][i] * scale + tiki_localorigin[i];
 			bounds[1][i] = oldb > newb ? oldb : newb;
 		}
 		if ( delta[i] > 0 ) {
