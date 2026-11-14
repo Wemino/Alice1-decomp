@@ -319,7 +319,7 @@ void R_Sphere_BuildDLights( spherel_t **lights ) {
 		}
 
 		VectorSubtract( backEnd.refdef.dlights[i].origin, backEnd.sphereOrigin, delta );
-		if ( VectorLength( delta ) > backEnd.refdef.dlights[i].radius + backEnd.sphereRadius ) {
+		if ( VectorLength( delta ) > backEnd.refdef.dlights[i].radius + backEnd.sphereRadius * 2 ) {
 			continue;
 		}
 
