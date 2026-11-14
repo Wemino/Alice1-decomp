@@ -1684,6 +1684,7 @@ void PM_GroundTrace( void ) {
 	// slopes that are too steep will not be considered onground
 	if ( trace.plane.normal[2] < REAL_min_walk_normal ) {
 		vec3_t oldvel;
+		vec3_t oldorg;
 		float  d;
 
 		if ( pm->debugLevel ) {
@@ -1693,11 +1694,13 @@ void PM_GroundTrace( void ) {
 		// if they can't slide down the slope, let them
 		// walk (sharp crevices)
 		VectorCopy( pm->ps->velocity, oldvel );
+		VectorCopy( pm->ps->origin, oldorg );
 		VectorSet( pm->ps->velocity, 0, 0, -1 / pml.frametime );
 		PM_SlideMove( qfalse );
 
 		d = VectorLength( pm->ps->velocity );
 		VectorCopy( oldvel, pm->ps->velocity );
+		VectorCopy( oldorg, pm->ps->origin );
 
 		if ( d > ( 0.1f / pml.frametime ) ) {
 			pm->ps->groundEntityNum = ENTITYNUM_NONE;
