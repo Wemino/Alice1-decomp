@@ -809,6 +809,8 @@ void CL_SendCmd( void ) {
 
 	// don't send commands if paused
 	if ( com_sv_running->integer && paused->integer ) {
+		cl.mouseDx[cl.mouseIndex] = 0;
+		cl.mouseDy[cl.mouseIndex] = 0;
 		return;
 	}
 

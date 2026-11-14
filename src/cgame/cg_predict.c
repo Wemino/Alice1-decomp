@@ -497,7 +497,7 @@ void CG_PredictPlayerState( void ) {
 		}
 
 		// if our feet are falling, don't try to move
-		if ( cg_pmove.ps->feetfalling && ( cg_pmove.waterlevel < 2 ) ) {
+		if ( cg_pmove.ps->feetfalling && ( cg_pmove.waterlevel < 2 ) && cg_pmove.ps->pm_time ) {
 			cg_pmove.cmd.forwardmove = 0;
 			cg_pmove.cmd.rightmove = 0;
 		}
