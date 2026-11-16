@@ -683,6 +683,46 @@ void CL_InitKeyCommands( void ) {
 
 /*
 ===================
+CL_AddKeyCommands
+===================
+*/
+static void CL_AddKeyCommands( int key, char *kb, qboolean down, unsigned time ) {
+	int i;
+	char button[1024], *buttonPtr;
+	char	cmd[1024];
+
+	buttonPtr = button;
+	for ( i = 0; ; i++ ) {
+		if ( kb[i] == ';' || !kb[i] ) {
+			*buttonPtr = '\0';
+			if ( button[0] == '+') {
+				// button commands add keynum and time as parms so that multiple
+				// sources can be discriminated and subframe corrected
+				if ( down ) {
+					Com_sprintf (cmd, sizeof(cmd), "%s %i %i\n", button, key, time);
+				} else {
+					Com_sprintf (cmd, sizeof(cmd), "-%s %i %i\n", button+1, key, time);
+				}
+				Cbuf_AddText (cmd);
+			} else {
+				// down-only command
+				Cbuf_AddText (button);
+				Cbuf_AddText ("\n");
+			}
+			buttonPtr = button;
+			while ( (kb[i] <= ' ' || kb[i] == ';') && kb[i] != 0 ) {
+				i++;
+			}
+		}
+		*buttonPtr++ = kb[i];
+		if ( !kb[i] ) {
+			break;
+		}
+	}
+}
+
+/*
+===================
 CL_KeyEvent
 
 Called by the system for both key up and key down events
@@ -690,7 +730,6 @@ Called by the system for both key up and key down events
 */
 void CL_KeyEvent (int key, qboolean down, unsigned time) {
 	char	*kb;
-	char	cmd[1024];
 	qboolean	menuUp;
 	int		cinematic;
 
@@ -797,24 +836,19 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 			kb = altkeys[key].binding;
 			altkeys[key].down = qfalse;
 			if ( kb && kb[0] == '+' ) {
-				// button commands add keynum and time as parms so that multiple
-				// sources can be discriminated and subframe corrected
-				Com_sprintf (cmd, sizeof(cmd), "-%s %i %i\n", kb+1, key, time);
-				Cbuf_AddText (cmd);
+				CL_AddKeyCommands( key, kb, qfalse, time );
 			}
 		}
 		if ( ctrlkeys[key].down ) {
 			kb = ctrlkeys[key].binding;
 			ctrlkeys[key].down = qfalse;
 			if ( kb && kb[0] == '+' ) {
-				Com_sprintf (cmd, sizeof(cmd), "-%s %i %i\n", kb+1, key, time);
-				Cbuf_AddText (cmd);
+				CL_AddKeyCommands( key, kb, qfalse, time );
 			}
 		}
 		kb = keys[key].binding;
 		if ( kb && kb[0] == '+') {
-			Com_sprintf (cmd, sizeof(cmd), "-%s %i %i\n", kb+1, key, time);
-			Cbuf_AddText (cmd);
+			CL_AddKeyCommands( key, kb, qfalse, time );
 		}
 		return;
 	}
@@ -836,8 +870,7 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 	kb = altkeys[key].binding;
 	if ( kb && altkeys[key].down ) {
 		if ( kb[0] == '+' ) {
-			Com_sprintf (cmd, sizeof(cmd), "%s %i %i\n", kb, key, time);
-			Cbuf_AddText (cmd);
+			CL_AddKeyCommands( key, kb, qtrue, time );
 		} else {
 			Cbuf_AddText (kb);
 			Cbuf_AddText ("\n");
@@ -847,8 +880,7 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 	kb = ctrlkeys[key].binding;
 	if ( kb && ctrlkeys[key].down ) {
 		if ( kb[0] == '+' ) {
-			Com_sprintf (cmd, sizeof(cmd), "%s %i %i\n", kb, key, time);
-			Cbuf_AddText (cmd);
+			CL_AddKeyCommands( key, kb, qtrue, time );
 		} else {
 			Cbuf_AddText (kb);
 			Cbuf_AddText ("\n");
@@ -863,8 +895,7 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 		}
 		return;
 	} else if (kb[0] == '+') {
-		Com_sprintf (cmd, sizeof(cmd), "%s %i %i\n", kb, key, time);
-		Cbuf_AddText (cmd);
+		CL_AddKeyCommands( key, kb, qtrue, time );
 		return;
 	} else {
 		// down-only command
@@ -876,7 +907,6 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 
 void CL_Key_ForceCommand( int key, unsigned time ) {
 	char	*kb;
-	char	cmd[1024];
 
 	if ( cls.state != CA_DISCONNECTED ) {
 		kb = keys[key].binding;
@@ -886,8 +916,7 @@ void CL_Key_ForceCommand( int key, unsigned time ) {
 					, Key_KeynumToString( key ) );
 			}
 		} else if (kb[0] == '+') {
-			Com_sprintf (cmd, sizeof(cmd), "%s %i %i\n", kb, key, time);
-			Cbuf_AddText (cmd);
+			CL_AddKeyCommands( key, kb, qtrue, time );
 		} else {
 			// down-only command
 			Cbuf_AddText (kb);

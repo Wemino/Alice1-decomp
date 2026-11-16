@@ -715,7 +715,10 @@ void SV_Autosavegame_f( void ) {
 }
 
 void SV_GameMap_f( void ) {
-	char	*map;
+	char	*spawnpos;
+	char	map[MAX_QPATH];
+	char	mapname[MAX_QPATH];
+	char	expanded[MAX_QPATH];
 
 	if ( Cmd_Argc() != 2 ) {
 		Com_Printf( "USAGE: gamemap <map>\n" );
@@ -723,9 +726,24 @@ void SV_GameMap_f( void ) {
 	}
 
 	Com_DPrintf( "SV_GameMap(%s)\n", Cmd_Argv( 1 ) );
+
+	Com_sprintf( map, sizeof( map ), "%s", Cmd_Argv( 1 ) );
+
+	spawnpos = strchr( map, '$' );
+	if ( spawnpos ) {
+		Q_strncpyz( mapname, map, spawnpos - map + 1 );
+	} else {
+		strcpy( mapname, map );
+	}
+
+	Com_sprintf( expanded, sizeof( expanded ), "maps/%s.bsp", mapname );
+	if ( FS_ReadFile( expanded, NULL ) == -1 ) {
+		Com_Printf( "Can't find map %s\n", expanded );
+		return;
+	}
+
 	strcpy( svs.gameName, "current" );
 
-	map = Cmd_Argv( 1 );
 	if ( !strcmp( map, "fortress1$fortress1_start1" ) ) {
 		Sys_UnlockAchievement( 45 );
 	} else if ( strstr( map, "potears1" ) ) {
