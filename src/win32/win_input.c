@@ -141,6 +141,8 @@ typedef struct DIPROPDWORD {
 #define DIMOFS_BUTTON0			(FIELD_OFFSET(DIMOUSESTATE, rgbButtons) + 0)
 #define DIMOFS_BUTTON1			(FIELD_OFFSET(DIMOUSESTATE, rgbButtons) + 1)
 #define DIMOFS_BUTTON2			(FIELD_OFFSET(DIMOUSESTATE, rgbButtons) + 2)
+#define DIMOFS_BUTTON3			(FIELD_OFFSET(DIMOUSESTATE, rgbButtons) + 3)
+#define DIMOFS_Z				FIELD_OFFSET(DIMOUSESTATE, lZ)
 
 typedef struct IDirectInputDeviceA IDirectInputDeviceA;
 
@@ -538,6 +540,23 @@ void IN_DIMouse( int *mx, int *my ) {
 			else
 				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MOUSE3, qfalse, 0, NULL );
 			break;
+
+		case DIMOFS_BUTTON3:
+			if ( od.dwData & 0x80 )
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MOUSE4, qtrue, 0, NULL );
+			else
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MOUSE4, qfalse, 0, NULL );
+			break;
+
+		case DIMOFS_Z:
+			if ( (int)od.dwData > 0 ) {
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MWHEELUP, qtrue, 0, NULL );
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MWHEELUP, qfalse, 0, NULL );
+			} else if ( (int)od.dwData < 0 ) {
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MWHEELDOWN, qtrue, 0, NULL );
+				Sys_QueEvent( od.dwTimeStamp, SE_KEY, K_MWHEELDOWN, qfalse, 0, NULL );
+			}
+			break;
 		}
 	}
 
@@ -551,14 +570,6 @@ void IN_DIMouse( int *mx, int *my ) {
 	}
 	*mx = state.lX;
 	*my = state.lY;
-
-	if ( state.lZ > 0 ) {
-		Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELUP, qtrue, 0, NULL );
-		Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELUP, qfalse, 0, NULL );
-	} else if ( state.lZ < 0 ) {
-		Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELDOWN, qtrue, 0, NULL );
-		Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, K_MWHEELDOWN, qfalse, 0, NULL );
-	}
 }
 
 static qboolean g_rawMouse;

@@ -1228,6 +1228,7 @@ void CL_PlayCinematic( const char *arg, const char *s ) {
 	}
 
 	SV_Shutdown( "" );
+	Cvar_Set( "paused", "0" );
 	cin->setIntroStage = 0;
 	if ( s && s[0] == '2' ) {
 		cin->setIntroStage = 1;

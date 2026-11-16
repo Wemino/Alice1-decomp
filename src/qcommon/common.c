@@ -103,6 +103,7 @@ void Com_Printf( const char *fmt, ... ) {
 	va_list		argptr;
 	char		msg[MAXPRINTMSG];
 	char		*s;
+	static qboolean	opening_qconsole = qfalse;
 
 	va_start (argptr,fmt);
 	vsprintf (msg,fmt,argptr);
@@ -129,20 +130,28 @@ void Com_Printf( const char *fmt, ... ) {
 
 	// logfile
 	if ( com_logfile && com_logfile->integer ) {
-		if ( !logfile ) {
+		if ( !logfile && !opening_qconsole ) {
 			struct tm *newtime;
 			time_t aclock;
+
+			opening_qconsole = qtrue;
 
 			time( &aclock );
 			newtime = localtime( &aclock );
 
 			logfile = FS_FOpenTextFileWrite( "qconsole.log" );
-			Com_Printf( "logfile opened on %s\n", asctime( newtime ) );
-			if ( com_logfile->integer > 1 ) {
-				// force it to not buffer so we get valid
-				// data even if we are crashing
-				FS_ForceFlush(logfile);
+			if ( logfile ) {
+				Com_Printf( "logfile opened on %s\n", asctime( newtime ) );
+				if ( com_logfile->integer > 1 ) {
+					// force it to not buffer so we get valid
+					// data even if we are crashing
+					FS_ForceFlush(logfile);
+				}
+			} else {
+				Cvar_Set( "logfile", "0" );
 			}
+
+			opening_qconsole = qfalse;
 		}
 		if ( logfile && FS_Initialized()) {
 			FS_Write(s, strlen(s), logfile);

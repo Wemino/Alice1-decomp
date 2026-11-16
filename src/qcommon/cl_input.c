@@ -802,6 +802,8 @@ Called every frame to builds and sends a command packet to the server.
 =================
 */
 void CL_SendCmd( void ) {
+	usercmd_t	cmd;
+
 	// don't send any message if not connected
 	if ( cls.state < CA_CONNECTED ) {
 		return;
@@ -811,6 +813,9 @@ void CL_SendCmd( void ) {
 	if ( com_sv_running->integer && paused->integer ) {
 		cl.mouseDx[cl.mouseIndex] = 0;
 		cl.mouseDy[cl.mouseIndex] = 0;
+		Com_Memset( &cmd, 0, sizeof( cmd ) );
+		CL_CmdButtons( &cmd );
+		CL_KeyMove( &cmd );
 		return;
 	}
 
