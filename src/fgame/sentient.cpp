@@ -2707,6 +2707,7 @@ void Sentient::StopOnFire( Event *ev ) {
 	}
 
 	on_fire = qfalse;
+	CancelEventsOfType( EV_Sentient_OnFire );
 }
 
 void Sentient::Loaded( void ) {

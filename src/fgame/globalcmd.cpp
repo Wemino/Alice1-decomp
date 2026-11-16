@@ -1231,7 +1231,7 @@ void CThread::RandomFloat( Event *ev ) {
 }
 
 void CThread::RandomInteger( Event *ev ) {
-	ev->ReturnInteger( G_Random( ev->GetInteger( 1 ) ) );
+	ev->ReturnFloat( (int)G_Random( ev->GetInteger( 1 ) ) );
 }
 
 void CThread::SetLightStyle( Event *ev ) {

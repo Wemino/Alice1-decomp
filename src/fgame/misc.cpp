@@ -19,6 +19,7 @@
 #include "navigate.h"
 #include "item.h"
 #include "g_spawn.h"
+#include "weaputils.h"
 
 /*****************************************************************************/
 /*QUAKED func_remove (0.75 0.75 0.75) ?
@@ -601,12 +602,12 @@ void Teleporter::StartTeleport( Event *ev ) {
 	if ( in_use )
 		return;
 
-	in_use = qtrue;
-
 	other = ev->GetEntity( 1 );
 
-	if ( !other )
+	if ( !other || other->isSubclassOf( Projectile ) )
 		return;
+
+	in_use = qtrue;
 
 	if ( spawnflags & NO_EFFECTS ) {
 		event = new Event( EV_Teleporter_Teleport );
@@ -644,8 +645,10 @@ void Teleporter::Teleport( Event *ev ) {
 
 	other = ev->GetEntity( 1 );
 
-	if ( !other || ( other == world ) )
+	if ( !other || ( other == world ) ) {
+		in_use = qfalse;
 		return;
+	}
 
 	dest = G_FindTarget( NULL, Target() );
 	if ( !dest ) {
@@ -733,7 +736,7 @@ void Teleporter::StopTeleport( Event *ev ) {
 
 	other = ev->GetEntity( 1 );
 
-	if ( other->isSubclassOf( Sentient ) ) {
+	if ( other && other->isSubclassOf( Sentient ) ) {
 		other->flags &= ~FL_IMMOBILE;
 		other->takedamage = DAMAGE_AIM;
 	}
@@ -754,7 +757,7 @@ Teleporter::Teleporter() {
 	}
 
 	//respondto = spawnflags ^ ( TRIGGER_PLAYERS | TRIGGER_MONSTERS | TRIGGER_PROJECTILES );
-	respondto = spawnflags ^ ( TRIGGER_PLAYERS | TRIGGER_MONSTERS );
+	respondto = ( spawnflags ^ ( TRIGGER_PLAYERS | TRIGGER_MONSTERS ) ) & ~TRIGGER_PROJECTILES;
 
 	in_use = qfalse;
 }
