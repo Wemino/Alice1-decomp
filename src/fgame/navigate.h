@@ -478,7 +478,7 @@ void PathFinder<Heuristic>::GenerateSuccessors( PathNode *BestNode ) {
 
 		case IN_OPEN:
 			// if our new g value is < node's then reset node's parent to point to BestNode
-			if ( g < node->g ) {
+			if ( ( g < node->g ) && heuristic.validpath( BestNode, i ) ) {
 				node->Parent = BestNode;
 				node->g = g;
 				node->f = g + node->h;
@@ -487,7 +487,7 @@ void PathFinder<Heuristic>::GenerateSuccessors( PathNode *BestNode ) {
 
 		case IN_CLOSED:
 			// if our new g value is < Old's then reset Old's parent to point to BestNode
-			if ( g < node->g ) {
+			if ( ( g < node->g ) && heuristic.validpath( BestNode, i ) ) {
 				node->Parent = BestNode;
 				node->g = g;
 				node->f = g + node->h;
@@ -554,7 +554,7 @@ void PathFinder<Heuristic>::PropagateDown( PathNode *node ) {
 		child = AI_GetNode( path->node );
 
 		movecost = g + heuristic.cost( node, c );
-		if ( movecost < child->g ) {
+		if ( ( movecost < child->g ) && heuristic.validpath( node, c ) ) {
 			child->g = movecost;
 			child->f = child->g + child->h;
 			child->Parent = node;
@@ -576,7 +576,7 @@ void PathFinder<Heuristic>::PropagateDown( PathNode *node ) {
 			// we stop the propagation when the g value of the child is equal or better than
 			// the cost we're propagating
 			movecost = parent->g + path->moveCost;
-			if ( movecost < child->g ) {
+			if ( ( movecost < child->g ) && heuristic.validpath( parent, c ) ) {
 				child->g = movecost;
 				child->f = child->g + child->h;
 				child->Parent = parent;
@@ -638,10 +638,10 @@ public:
 		}
 
 		if ( path->door ) {
-			Door *door;
+			Entity *door;
 
-			door = (Door *)G_GetEntity( path->door );
-			if ( !door->CanBeOpenedBy( G_GetEntity( entnum ) ) ) {
+			door = G_GetEntity( path->door );
+			if ( door && door->isSubclassOf( Door ) && !( (Door *)door )->CanBeOpenedBy( G_GetEntity( entnum ) ) ) {
 				return qfalse;
 			}
 		}
