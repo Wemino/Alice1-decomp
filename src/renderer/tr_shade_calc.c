@@ -749,18 +749,15 @@ void RB_CalcAlphaFromEntity( unsigned char *dstColors )
 void RB_CalcAlphaFromOneMinusEntity( unsigned char *dstColors )
 {
 	int	i;
-	byte	alpha;
 
 	if ( !backEnd.currentEntity )
 		return;
-
-	alpha = 0xff - backEnd.currentEntity->e.shaderRGBA[3];
 
 	dstColors += 3;
 
 	for ( i = 0; i < tess.numVertexes; i++, dstColors += 4 )
 	{
-		*dstColors = 0xff - alpha;
+		*dstColors = 0xff - backEnd.currentEntity->e.shaderRGBA[3];
 	}
 }
 

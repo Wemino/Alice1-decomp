@@ -72,7 +72,7 @@ init
 			spawnrate 1
 			dlight	.5 .1 .1 300
 		)
-		tagemitter tag_righthand left_flare
+		tagemitter tag_righthand right_flare
 		(
 			model lightning_flare.spr
 			spawnrate 10

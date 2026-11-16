@@ -779,6 +779,11 @@ static void ComputeColors( shaderStage_t *pStage ) {
 			tess.svars.colors[i][3] = tess.vertexColors[i][3];
 		}
 		break;
+	case AGEN_ONE_MINUS_VERTEX:
+		for ( i = 0; i < tess.numVertexes; i++ ) {
+			tess.svars.colors[i][3] = 255 - tess.vertexColors[i][3];
+		}
+		break;
 	case AGEN_CONSTANT:
 		RB_CalcAlphaFromConstant( (unsigned char *)tess.svars.colors, pStage->constantColor[3] );
 		break;

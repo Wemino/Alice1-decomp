@@ -942,7 +942,6 @@ void CG_ModelAnim( centity_t *cent ) {
 		case 2:
 			model.customShader = cgi.R_RegisterShader( "powerups/iceblock1" );
 			model.shaderRGBA[2] = model.shaderRGBA[1] = model.shaderRGBA[0] = frac * 255;
-			model.shaderRGBA[3] = frac * 76;
 			model.renderfx |= RF_CUSTOMSHADERPASS;
 			cgi.R_AddRefEntityToScene( &model );
 			model.renderfx &= ~RF_CUSTOMSHADERPASS;

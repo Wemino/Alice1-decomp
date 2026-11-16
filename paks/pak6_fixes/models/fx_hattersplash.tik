@@ -33,7 +33,7 @@ animations
 
 	 client
 	  {
-	  first originspawn splash1
+	  entry originspawn splash1
         (
        count 6
        model httrhmist.spr
@@ -47,7 +47,7 @@ animations
 	 fade
         )
 
-	  first originspawn splash3
+	  entry originspawn splash3
         (
        count 18
        model httrdrop.spr
@@ -61,7 +61,7 @@ animations
 	 fade
         )
 
-      first originspawn splashrings
+      entry originspawn splashrings
         (
         count 7
         model httrripple.spr
