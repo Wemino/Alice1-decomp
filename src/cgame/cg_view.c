@@ -347,13 +347,12 @@ static void CG_InterpolateView( void ) {
 
 	if ( cg.lerpCameraTime || ( !( cg.predicted_player_state.pm_flags & PMF_CAMERA_VIEW ) ) ) {
 		// interpolate the camera
+		VectorAdd( cg.currentViewAngles, cg.currentViewDelta, delta_angles );
+		AnglesSubtract( target_angles, delta_angles, delta_angles );
+		VectorAdd( cg.currentViewDelta, delta_angles, delta_angles );
 		if ( cg.lerpCameraTime ) {
-			AnglesSubtract( target_angles, cg.currentViewAngles, delta_angles );
-			VectorClear( cg.currentViewDelta );
+			VectorCopy( delta_angles, cg.currentViewDelta );
 		} else {
-			VectorAdd( cg.currentViewAngles, cg.currentViewDelta, delta_angles );
-			AnglesSubtract( target_angles, delta_angles, delta_angles );
-			VectorAdd( cg.currentViewDelta, delta_angles, delta_angles );
 			VectorScale( delta_angles, 1.0f - scale, cg.currentViewDelta );
 		}
 		VectorSubtract( target_position, cg.currentViewPos, delta_position );

@@ -204,12 +204,16 @@ void RB_ShadowTessEnd( void ) {
 		qglCullFace( GL_FRONT );
 		qglStencilOp( GL_KEEP, GL_KEEP, GL_INCR );
 
+		qglBegin( GL_TRIANGLES );
 		R_RenderShadowEdges();
+		qglEnd();
 
 		qglCullFace( GL_BACK );
 		qglStencilOp( GL_KEEP, GL_KEEP, GL_DECR );
 
+		qglBegin( GL_TRIANGLES );
 		R_RenderShadowEdges();
+		qglEnd();
 	} else {
 		qglCullFace( GL_BACK );
 		qglStencilOp( GL_KEEP, GL_KEEP, GL_INCR );
