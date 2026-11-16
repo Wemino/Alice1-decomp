@@ -487,6 +487,10 @@ qboolean Netchan_Process( netchan_t *chan, msg_t *msg ) {
 	int			fragmentStart, fragmentLength;
 	qboolean	fragmented;
 
+	if ( msg->cursize > MAX_PACKETLEN ) {
+		return qfalse;
+	}
+
 	// XOR unscramble all data in the packet after the header
 	Netchan_UnScramblePacket( msg );
 
@@ -600,7 +604,7 @@ qboolean Netchan_Process( netchan_t *chan, msg_t *msg ) {
 			return qfalse;
 		}
 
-		if ( chan->fragmentLength > msg->maxsize ) {
+		if ( chan->fragmentLength + 4 > msg->maxsize ) {
 			Com_Printf( "%s:fragmentLength %i > msg->maxsize\n"
 				, NET_AdrToString (chan->remoteAddress ),
 				chan->fragmentLength );

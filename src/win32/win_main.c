@@ -73,11 +73,12 @@ void Sys_Quit( void ) {
 	timeEndPeriod( 1 );
 	IN_Shutdown();
 	Sys_DestroyConsole();
-	Z_Shutdown();
 
 	if ( com_launchAlice2 ) {
 		Com_OpenAlice2URL();
 	}
+
+	Z_Shutdown();
 
 	exit (0);
 }

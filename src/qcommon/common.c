@@ -378,8 +378,8 @@ char *CopyString( const char *in ) {
 }
 
 void Info_Print( const char *s ) {
-	char	key[512];
-	char	value[512];
+	char	key[MAX_INFO_STRING];
+	char	value[MAX_INFO_STRING];
 	char	*o;
 	int		l;
 

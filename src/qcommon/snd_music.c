@@ -189,6 +189,7 @@ int MUSIC_LoadSoundtrackFile( const char *name ) {
 		}
 
 		argc = 1;
+		memset( args, 0, sizeof( args ) );
 		strcpy( args[0], token );
 		while ( 1 ) {
 			CL_UpdateLoadingScreen();
@@ -202,12 +203,14 @@ int MUSIC_LoadSoundtrackFile( const char *name ) {
 				token[sizeof( args[0] ) - 1] = 0;
 			}
 
-			strcpy( args[argc++], token );
+			if ( argc < 16 ) {
+				strcpy( args[argc++], token );
+			}
 		}
 
 		if ( !Q_stricmp( args[0], "path" ) ) {
 			strcpy( dirpath, args[1] );
-			if ( dirpath[strlen( dirpath ) - 1] != '/' || dirpath[strlen( dirpath ) - 1] != '\\' ) {
+			if ( dirpath[0] && ( dirpath[strlen( dirpath ) - 1] != '/' || dirpath[strlen( dirpath ) - 1] != '\\' ) ) {
 				strcat( dirpath, "/" );
 			}
 		} else if ( args[0][0] == '!' ) {
@@ -242,14 +245,13 @@ int MUSIC_LoadSoundtrackFile( const char *name ) {
 				strcat( fullpath, args[1] );
 			} else {
 				strcpy( fullpath, dirpath );
-				strcat( fullpath, args[1] );
-				strncpy( songname, args[0], strlen( args[0] ) - 4 );
-				songname[strlen( args[0] ) - 4] = 0;
+				strcat( fullpath, args[0] );
+				COM_StripExtension( args[0], songname );
 			}
 
 			if ( music_numsongs < MAX_MUSIC_SONGS ) {
-				strcpy( music_songs[music_numsongs].name, songname );
-				strcpy( music_songs[music_numsongs].path, fullpath );
+				Q_strncpyz( music_songs[music_numsongs].name, songname, sizeof( music_songs[music_numsongs].name ) );
+				Q_strncpyz( music_songs[music_numsongs].path, fullpath, sizeof( music_songs[music_numsongs].path ) );
 				music_songs[music_numsongs].flags = 0;
 				music_songs[music_numsongs].fadetime = 1.0f;
 				music_songs[music_numsongs].volume = 1.0f;
@@ -339,7 +341,7 @@ __declspec( dllexport ) cdapfn_t CDAPFN0506_MUSIC_NewSoundtrack = { CDAPFN_MAGIC
 void MUSIC_NewSoundtrack( const char *name ) {
 	if ( s_soundStarted ) {
 		if ( Q_stricmp( name, current_soundtrack ) ) {
-			strcpy( current_soundtrack, name );
+			Q_strncpyz( current_soundtrack, name, sizeof( current_soundtrack ) );
 			if ( Q_stricmp( current_soundtrack, "none" ) && Q_stricmp( current_soundtrack, "" ) ) {
 				music_active = 1;
 				CL_UpdateLoadingScreen();

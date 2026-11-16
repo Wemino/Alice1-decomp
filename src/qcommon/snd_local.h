@@ -171,7 +171,7 @@ extern	int	music_currentsong;
 extern	int	music_nextmood;
 extern	int	music_fallback_mood;
 extern	int	music_numsongs;
-extern	char	current_soundtrack[];
+extern	char	current_soundtrack[128];
 extern	float	old_music_volume;
 extern	float	music_volume;
 extern	float	new_music_volume;

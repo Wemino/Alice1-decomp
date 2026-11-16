@@ -1062,7 +1062,11 @@ const char *CL_GetCurrentWeaponsStringCommand( void ) {
 	str[0] = 0;
 
 	if ( cl.snap.ps.activeItems[ITEM_NAME_WEAPON_DUAL] >= 0 ) {
-		Com_sprintf( str, sizeof( str ), "use \"%s\" dual", CL_ConfigString( cl.snap.ps.activeItems[ITEM_NAME_WEAPON_DUAL] + CS_ITEMS ) );
+		left = CL_ConfigString( cl.snap.ps.activeItems[ITEM_NAME_WEAPON_DUAL] + CS_ITEMS );
+		if ( strpbrk( left, "\";\r\n" ) ) {
+			return "holster\n";
+		}
+		Com_sprintf( str, sizeof( str ), "use \"%s\" dual", left );
 		return str;
 	}
 
@@ -1072,6 +1076,10 @@ const char *CL_GetCurrentWeaponsStringCommand( void ) {
 
 	if ( cl.snap.ps.activeItems[ITEM_NAME_WEAPON_RIGHT] >= 0 ) {
 		right = CL_ConfigString( cl.snap.ps.activeItems[ITEM_NAME_WEAPON_RIGHT] + CS_ITEMS );
+	}
+
+	if ( strpbrk( left, "\";\r\n" ) || strpbrk( right, "\";\r\n" ) ) {
+		return "holster\n";
 	}
 
 	if ( strlen( left ) && strlen( right ) ) {

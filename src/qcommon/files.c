@@ -442,6 +442,10 @@ fileHandle_t FS_FOpenFileWrite( const char *filename ) {
 		Com_Error( ERR_FATAL, "Filesystem call made without initialization\n" );
 	}
 
+	if ( strstr( filename, ".." ) || strstr( filename, "::" ) ) {
+		return 0;
+	}
+
 	f = FS_HandleForFile();
 	fsh[f].zipFile = qfalse;
 
@@ -471,6 +475,10 @@ fileHandle_t FS_FOpenFileWrite( const char *filename ) {
 fileHandle_t FS_FOpenTextFileWrite( const char *qpath ) {
 	char			*ospath;
 	fileHandle_t	f;
+
+	if ( strstr( qpath, ".." ) || strstr( qpath, "::" ) ) {
+		return 0;
+	}
 
 	f = FS_HandleForFile();
 	fsh[f].zipFile = qfalse;
@@ -506,6 +514,10 @@ fileHandle_t FS_FOpenFileAppend( const char *filename ) {
 
 	if ( !fs_searchpaths ) {
 		Com_Error( ERR_FATAL, "Filesystem call made without initialization\n" );
+	}
+
+	if ( strstr( filename, ".." ) || strstr( filename, "::" ) ) {
+		return 0;
 	}
 
 	f = FS_HandleForFile();
@@ -614,13 +626,11 @@ int FS_FOpenFileRead( const char *filename, fileHandle_t *file, qboolean uniqueF
 	}
 
 	if ( filename[1] == ':' ) {
-		if ( fs_restrict->integer ) {
-			l = strlen( filename );
-			if ( strcmp( filename + l - 4, ".cfg" ) && strcmp( filename + l - 3, SAVEGAME_SERVER_EXTENSION )
-				&& strcmp( filename + l - 3, SAVEGAME_GAME_EXTENSION ) && strcmp( filename + l - 3, SAVEGAME_PERSISTANT_EXTENSION )
-				&& strcmp( filename + l - 3, SAVEGAME_IMAGE_EXTENSION ) ) {
-				goto searchpaths;
-			}
+		l = strlen( filename );
+		if ( strcmp( filename + l - 4, ".cfg" ) && strcmp( filename + l - 3, SAVEGAME_SERVER_EXTENSION )
+			&& strcmp( filename + l - 3, SAVEGAME_GAME_EXTENSION ) && strcmp( filename + l - 3, SAVEGAME_PERSISTANT_EXTENSION )
+			&& strcmp( filename + l - 3, SAVEGAME_IMAGE_EXTENSION ) ) {
+			goto searchpaths;
 		}
 		strncpy( copypath, filename, sizeof( copypath ) );
 		copypath[sizeof( copypath ) - 1] = 0;

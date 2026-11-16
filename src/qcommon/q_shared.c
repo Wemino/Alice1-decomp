@@ -786,8 +786,8 @@ key and returns the associated value, or an empty string.
 ===============
 */
 char *Info_ValueForKey( const char *s, const char *key ) {
-	char        pkey[512];
-	static char value[2][512]; // use two buffers so compares
+	char        pkey[MAX_INFO_STRING];
+	static char value[2][MAX_INFO_STRING]; // use two buffers so compares
 							   // work without stomping on each other
 	static int valueindex;
 	char      *o;
@@ -833,8 +833,8 @@ char *Info_ValueForKey( const char *s, const char *key ) {
 
 void Info_RemoveKey( char *s, const char *key ) {
 	char *start;
-	char  pkey[512];
-	char  value[512];
+	char  pkey[MAX_INFO_STRING];
+	char  value[MAX_INFO_STRING];
 	char *o;
 
 	if ( strlen( s ) >= MAX_INFO_STRING ) {
@@ -928,7 +928,7 @@ void Info_SetValueForKey( char *s, const char *key, const char *value ) {
 
 	Com_sprintf( newi, sizeof( newi ), "\\%s\\%s", key, value );
 
-	if ( strlen( newi ) + strlen( s ) > MAX_INFO_STRING ) {
+	if ( strlen( newi ) + strlen( s ) >= MAX_INFO_STRING ) {
 		Com_Printf( "Info string length exceeded\n" );
 		return;
 	}

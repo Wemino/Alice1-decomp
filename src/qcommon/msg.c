@@ -138,6 +138,9 @@ int MSG_ReadBits( msg_t *msg, int bits ) {
 		if ( msg->bit == 0 ) {
 			msg->readcount++;
 		}
+		if ( msg->readcount > msg->cursize ) {
+			break;
+		}
 		get = 8 - msg->bit;
 		if ( get > (bits - valueBits) ) {
 			get = (bits - valueBits);

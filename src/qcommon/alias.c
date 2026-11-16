@@ -311,6 +311,10 @@ AliasListNode_t *Alias_ListFindNode( AliasList_t *list, const char *alias ) {
 	}
 
 	len = strlen( alias );
+	if ( len + 1 > MAX_ALIAS_NAME_LENGTH ) {
+		return NULL;
+	}
+
 	for ( i = 0; i < len; i++ ) {
 		convalias[i] = tolower( alias[i] );
 	}

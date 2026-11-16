@@ -55,6 +55,9 @@ void CL_DeltaEntity (msg_t *msg, clSnapshot_t *frame, int newnum, entityState_t 
 	if ( state->number == (MAX_GENTITIES-1) ) {
 		return;		// entity was delta removed
 	}
+	if ( state->modelindex >= MAX_MODELS || state->loopSound >= MAX_SOUNDS || state->parent >= MAX_GENTITIES ) {
+		Com_Error( ERR_DROP, "CL_DeltaEntity: bad entity state for entity %i", state->number );
+	}
 	cl.parseEntitiesNum++;
 	frame->numEntities++;
 }
@@ -203,6 +206,9 @@ void CL_ParseSnapshot( msg_t *msg ) {
 
 	// get the reliable sequence acknowledge number
 	clc.reliableAcknowledge = MSG_ReadLong( msg );
+	if ( clc.reliableAcknowledge < clc.reliableSequence - MAX_RELIABLE_COMMANDS ) {
+		clc.reliableAcknowledge = clc.reliableSequence;
+	}
 
 	// read in the new snapshot to a temporary buffer
 	// we will only copy to cl.snap if it is valid
@@ -251,6 +257,9 @@ void CL_ParseSnapshot( msg_t *msg ) {
 
 	// read areamask
 	len = MSG_ReadByte( msg );
+	if ( len > (int)sizeof( newSnap.areamask ) ) {
+		Com_Error( ERR_DROP, "CL_ParseSnapshot: invalid areamask size %i", len );
+	}
 	MSG_ReadData( msg, &newSnap.areamask, len);
 
 	// read playerinfo
@@ -324,6 +333,7 @@ void CL_SystemInfoChanged( void ) {
 	const char		*s;
 	char			key[MAX_STRING_CHARS];
 	char			value[MAX_STRING_CHARS];
+	cvar_t			*var;
 
 	systemInfo = cl.gameState.stringData + cl.gameState.stringOffsets[ CS_SYSTEMINFO ];
 	cl.serverId = atoi( Info_ValueForKey( systemInfo, "sv_serverid" ) );
@@ -348,6 +358,10 @@ void CL_SystemInfoChanged( void ) {
 		Info_NextPair( &s, key, value );
 		if ( !key[0] ) {
 			break;
+		}
+		var = Cvar_FindVar( key );
+		if ( !var || !( var->flags & CVAR_SYSTEMINFO ) ) {
+			continue;
 		}
 		Cvar_Set( key, value );
 	}

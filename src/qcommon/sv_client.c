@@ -633,6 +633,10 @@ void SV_ExecuteClientMessage( client_t *cl, msg_t *msg ) {
 	serverId = MSG_ReadLong( msg );
 	cl->messageAcknowledge = MSG_ReadLong( msg );
 	cl->reliableAcknowledge = MSG_ReadLong( msg );
+	if ( cl->reliableAcknowledge < cl->reliableSequence - MAX_RELIABLE_COMMANDS ) {
+		cl->reliableAcknowledge = cl->reliableSequence;
+		return;
+	}
 
 	// if this is a usercmd from a previous gamestate,
 	// ignore it or retransmit the current gamestate
