@@ -463,7 +463,7 @@ void UIFAKKLoadGameClass::LoadGame( Event *ev ) {
 		if ( ( index > 0 ) && ( index <= getNumItems() ) ) {
 			str name = GetItem( index )->getListItemString( 3 );
 
-			Com_sprintf( command, sizeof( command ), "loadgame %s\n", name.c_str() );
+			Com_sprintf( command, sizeof( command ), "loadgame \"%s\"\n", name.c_str() );
 			Cbuf_AddText( command );
 		}
 
@@ -525,6 +525,12 @@ void UIFAKKLoadGameClass::SetupFiles( void ) {
 			continue;
 		}
 		FS_FCloseFile( f );
+
+		save.mapName[sizeof( save.mapName ) - 1] = 0;
+		save.saveName[sizeof( save.saveName ) - 1] = 0;
+		if ( Q_stricmp( Com_GetArchiveFileName( save.saveName, SAVEGAME_SERVER_EXTENSION ), filename.c_str() ) ) {
+			continue;
+		}
 
 		date = str( save.serverTime / 1000 );
 		number = str( save.time );

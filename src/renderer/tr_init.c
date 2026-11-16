@@ -597,16 +597,15 @@ void R_ScreenShot_f (void) {
 		// again, because recording demo avis can involve
 		// thousands of shots
 		if ( lastNumber == -1 ) {
-			// scan for a free number
-			for ( lastNumber = 0 ; lastNumber <= 9999 ; lastNumber++ ) {
-				R_ScreenshotFilename( lastNumber, checkname );
-
-				if ( ri.FS_ReadFile( checkname, NULL ) <= 0 ) {
-					break; // file doesn't exist
-				}
-			}
-		} else {
+			lastNumber = 0;
+		}
+		// scan for a free number
+		for ( ; lastNumber <= 9999 ; lastNumber++ ) {
 			R_ScreenshotFilename( lastNumber, checkname );
+
+			if ( ri.FS_ReadFile( checkname, NULL ) <= 0 ) {
+				break; // file doesn't exist
+			}
 		}
 
 		if ( lastNumber == 10000 ) {

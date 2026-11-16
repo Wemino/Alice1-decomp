@@ -296,6 +296,7 @@ void DialogText::ParseEntryFile( const char *filename, char *buffer ) {
 	const char  *token;
 	DialogEntry *entry;
 	char         text[4096];
+	int          len;
 
 	script = buffer;
 	token = COM_GetToken( &script, qtrue );
@@ -322,11 +323,20 @@ void DialogText::ParseEntryFile( const char *filename, char *buffer ) {
 		}
 
 		strcpy( text, token );
-		do {
-			strcat( text, " " );
-			token = COM_GetToken( &script, qfalse );
-			strcat( text, token );
-		} while ( *token );
+		for ( len = strlen( text ); *script && ( *script != '\n' ); script++ ) {
+			if ( len >= (int)sizeof( text ) - 2 ) {
+				continue;
+			}
+			if ( ( *script > ' ' ) || ( *script < 0 ) ) {
+				text[len++] = *script;
+			} else if ( text[len - 1] != ' ' ) {
+				text[len++] = ' ';
+			}
+		}
+		if ( text[len - 1] != ' ' ) {
+			text[len++] = ' ';
+		}
+		text[len] = 0;
 
 		entry->SetText( text );
 		entry->next = entries;

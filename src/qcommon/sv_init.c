@@ -340,6 +340,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 
 		// allocate the snapshot entities on the hunk
 		svs.snapshotEntities = Hunk_Alloc( sizeof(entityState_t)*svs.numSnapshotEntities );
+		svs.nextSnapshotEntities = 0;
 
 		// wipe the entire per-level structure
 		for ( i = 0 ; i < MAX_CONFIGSTRINGS ; i++ ) {
