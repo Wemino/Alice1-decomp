@@ -1623,7 +1623,7 @@ ui/control/audio_options
 	cull disable
 	{
 		nodepthtest
-		map ui/control/audio_options.tga
+		clampmap ui/control/audio_options.tga
 		alphaGen wave sin .7 .35 0.3 .2
 //		blendfunc GL_SRC_ALPHA GL_ONE
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA
@@ -1637,7 +1637,7 @@ ui/control/control_options
 	cull disable
 	{
 		nodepthtest
-		map ui/control/control_options.tga
+		clampmap ui/control/control_options.tga
 		alphaGen wave sin .7 .35 0.5 .2
 //		blendfunc GL_SRC_ALPHA GL_ONE
 		blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA

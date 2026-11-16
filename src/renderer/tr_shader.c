@@ -2909,7 +2909,7 @@ shader_t *R_FindShader( const char *name, int lightmapIndex, int mipRawImage, in
 		//
 		Q_strncpyz( fileName, name, sizeof( fileName ) );
 		COM_DefaultExtension( fileName, sizeof( fileName ), ".tga" );
-		image = R_FindImageFile( fileName, mipRawImage, picmip, qfalse, wrap ? GL_REPEAT : GL_CLAMP_TO_EDGE );
+		image = R_FindImageFile( fileName, mipRawImage, picmip, shader.lightmapIndex == LIGHTMAP_2D, wrap ? GL_REPEAT : GL_CLAMP_TO_EDGE );
 		if ( !image ) {
 			ri.Printf( PRINT_WARNING, "Couldn't find image for shader %s\n", name );
 			shader.defaultShader = qtrue;
@@ -3112,7 +3112,7 @@ qhandle_t RE_RefreshStaticShaderNoMip( const char *name, const char *newimage ) 
 		}
 
 		sh->stages[0]->bundle[0].image[0] = NULL;
-		image = R_FindImageFile( fileName, qfalse, qfalse, qfalse, GL_CLAMP_TO_EDGE );
+		image = R_FindImageFile( fileName, qfalse, qfalse, qtrue, GL_CLAMP_TO_EDGE );
 		if ( image ) {
 			image->useCount++;
 		}
