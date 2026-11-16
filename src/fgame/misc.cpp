@@ -736,7 +736,6 @@ void Teleporter::StopTeleport( Event *ev ) {
 	if ( other->isSubclassOf( Sentient ) ) {
 		other->flags &= ~FL_IMMOBILE;
 		other->takedamage = DAMAGE_AIM;
-		other->showModel();
 	}
 
 	//if ( !( spawnflags & NO_EFFECTS ) )
