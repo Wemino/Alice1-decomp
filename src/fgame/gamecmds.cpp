@@ -118,7 +118,7 @@ void G_Say( gentity_t *ent, qboolean team, qboolean arg0 ) {
 	strcat( text, "\n" );
 
 	if ( dedicated->integer ) {
-		gi.SendServerCommand( NULL, "print \"%s\"", text );
+		gi.Printf( "%s", text );
 	}
 
 	for ( j = 0; j < game.maxclients; j++ ) {
@@ -133,7 +133,7 @@ void G_Say( gentity_t *ent, qboolean team, qboolean arg0 ) {
 			}
 		}
 
-		gi.SendServerCommand( NULL, "print \"%s\"", text );
+		gi.SendServerCommand( j, "print \"%s\"", text );
 	}
 }
 
@@ -252,7 +252,7 @@ qboolean G_ScriptCmd( gentity_t *ent ) {
 	argc = 0;
 	for ( i = 1; i < gi.argc(); i++ ) {
 		if ( argc < 32 ) {
-			strncpy( args[argc], gi.argv( i ), 64 );
+			Q_strncpyz( args[argc], gi.argv( i ), sizeof( args[argc] ) );
 			argv[argc] = args[argc];
 			argc++;
 		}

@@ -1115,6 +1115,9 @@ void CThread::KillEnt( Event *ev ) {
 	}
 
 	ent = G_GetEntity( num );
+	if ( !ent ) {
+		return;
+	}
 	ent->Damage( world, world, ent->max_health + 25, vec_zero, vec_zero, vec_zero, 0, 0, 0 );
 }
 
@@ -1134,6 +1137,9 @@ void CThread::RemoveEnt( Event *ev ) {
 	}
 
 	ent = G_GetEntity( num );
+	if ( !ent ) {
+		return;
+	}
 	ent->PostEvent( Event( EV_Remove ), 0 );
 }
 

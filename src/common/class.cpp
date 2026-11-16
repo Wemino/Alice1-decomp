@@ -446,8 +446,9 @@ void Class::warning( const char *function, const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	if ( getClassID() ) {
 		CLASS_DPrintf( "%s::%s : %s\n", getClassID(), function, text );
@@ -461,8 +462,9 @@ void Class::error( const char *function, const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	if ( getClassID() ) {
 		CLASS_Error( ERR_DROP, "%s::%s : %s\n", getClassID(), function, text );

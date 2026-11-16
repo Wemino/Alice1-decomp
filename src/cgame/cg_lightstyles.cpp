@@ -403,7 +403,7 @@ void CG_SetLightStyle( int num, const char *s ) {
 		t = 0;
 		if ( r ) {
 			r++;
-			while ( ( r[k] >= 'a' ) && ( r[k] <= 'z' ) ) {
+			while ( ( k < MAX_LIGHTSTYLE_LENGTH ) && ( r[k] >= 'a' ) && ( r[k] <= 'z' ) ) {
 				t = (float)( r[k] - 'a' ) * 127.5f / 12.5;
 				if ( t > 255 ) {
 					t = 255.0f;
@@ -422,7 +422,7 @@ void CG_SetLightStyle( int num, const char *s ) {
 		t = 0;
 		if ( g ) {
 			g++;
-			while ( ( g[k] >= 'a' ) && ( g[k] <= 'z' ) ) {
+			while ( ( k < MAX_LIGHTSTYLE_LENGTH ) && ( g[k] >= 'a' ) && ( g[k] <= 'z' ) ) {
 				t = (float)( g[k] - 'a' ) * 127.5f / 12.5;
 				if ( t > 255 ) {
 					t = 255.0f;
@@ -441,7 +441,7 @@ void CG_SetLightStyle( int num, const char *s ) {
 		t = 0;
 		if ( b ) {
 			b++;
-			while ( ( b[k] >= 'a' ) && ( b[k] <= 'z' ) ) {
+			while ( ( k < MAX_LIGHTSTYLE_LENGTH ) && ( b[k] >= 'a' ) && ( b[k] <= 'z' ) ) {
 				t = (float)( b[k] - 'a' ) * 127.5f / 12.5;
 				if ( t > 255 ) {
 					t = 255.0f;
@@ -460,7 +460,7 @@ void CG_SetLightStyle( int num, const char *s ) {
 		t = 255;
 		if ( a ) {
 			a++;
-			while ( ( a[k] >= 'a' ) && ( a[k] <= 'z' ) ) {
+			while ( ( k < MAX_LIGHTSTYLE_LENGTH ) && ( a[k] >= 'a' ) && ( a[k] <= 'z' ) ) {
 				t = (float)( a[k] - 'a' ) * 127.5f / 25;
 				if ( t > 255 ) {
 					t = 255.0f;

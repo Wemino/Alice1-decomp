@@ -300,7 +300,7 @@ void CG_MultiBeamAddPoints( vec3_t start, vec3_t end, int numsegments, int flags
 	float  length;
 	int    i;
 
-	if ( ptctr > MAX_SUBPOINTS )
+	if ( ptctr >= MAX_SUBPOINTS - 1 )
 		return;
 
 	if ( addstartpoint ) {
@@ -318,7 +318,7 @@ void CG_MultiBeamAddPoints( vec3_t start, vec3_t end, int numsegments, int flags
 	for ( i = 1; i < numsegments; i++ ) {
 		Vector newpt;
 
-		if ( ptctr > MAX_SUBPOINTS )
+		if ( ptctr >= MAX_SUBPOINTS - 1 )
 			return;
 
 		randdir = Vector( crandom(), crandom(), crandom() );
@@ -430,7 +430,7 @@ static void CG_MultiBeamSubdivide( centity_t *cent ) {
 		CG_Subdivide( pt1, pt2, pt3, out1, out2, out3 );
 		CG_Subdivide( pt1, out1, out2, out4, out5, out6 );
 
-		if ( ( ptctr + 4 ) > MAX_SUBPOINTS )
+		if ( ( ptctr + 8 ) > MAX_SUBPOINTS )
 			break;
 
 		// Save the points

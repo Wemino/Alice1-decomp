@@ -1176,6 +1176,10 @@ Item *Sentient::giveItem( str itemname, int amount ) {
 			set_the_model = qtrue;
 		}
 		assert( cls );
+		if ( !checkInheritance( &Item::ClassInfo, cls ) ) {
+			gi.DPrintf( "Could not spawn an item called '%s'\n", itemname.c_str() );
+			return NULL;
+		}
 		item = (Item *)cls->newInstance();
 
 		if ( !item ) {

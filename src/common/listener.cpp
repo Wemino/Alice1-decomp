@@ -1946,7 +1946,7 @@ inline qboolean Listener::CheckEventFlags( Event *event ) {
 		}
 
 		// don't allow console cheats during deathmatch unless the server says it's ok.
-		if ( ( event->info.flags & EV_CHEAT ) && deathmatch->integer && !sv_cheats->integer ) {
+		if ( ( event->info.flags & EV_CHEAT ) && ( deathmatch->integer || ( maxclients->integer > 1 ) ) && !sv_cheats->integer ) {
 			if ( isSubclassOf( Entity ) ) {
 				Entity *ent;
 

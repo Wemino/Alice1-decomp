@@ -32,11 +32,10 @@ void CG_ParseServerinfo( void ) {
 
 	mapname = Info_ValueForKey( info, "mapname" );
 
-	spawnpos = strchr( mapname, '$' );
+	Q_strncpyz( map, mapname, sizeof( map ) );
+	spawnpos = strchr( map, '$' );
 	if ( spawnpos ) {
-		Q_strncpyz( map, mapname, spawnpos - mapname + 1 );
-	} else {
-		strcpy( map, mapname );
+		*spawnpos = 0;
 	}
 
 	Com_sprintf( cgs.mapname, sizeof( cgs.mapname ), "maps/%s.bsp", map );

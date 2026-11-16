@@ -468,7 +468,7 @@ void ViewMaster::SetModelEvent( Event *ev ) {
 	if ( ( mdl[1] != ':' ) && Q_stricmpn( mdl, "models", 6 ) ) {
 		strcpy( str, "models/" );
 	}
-	strcat( str, mdl );
+	Q_strcat( str, sizeof( str ), mdl );
 
 	event = new Event( EV_ViewThing_SetModel );
 	event->AddString( str );
