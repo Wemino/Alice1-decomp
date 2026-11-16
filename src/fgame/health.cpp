@@ -106,6 +106,8 @@ void Mana::PickupMana( Event *ev ) {
 		}
 
 		if ( ItemPickup( other, qfalse ) ) {
+			CancelEventsOfType( EV_Mana_StartMorph );
+
 			if ( !mana_only ) {
 				other->health += amount;
 				if ( other->health > other->max_health ) {

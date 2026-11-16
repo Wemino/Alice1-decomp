@@ -308,9 +308,9 @@ static void R_ModeList_f( void )
 	int i;
 
 	ri.Printf( PRINT_ALL, "\n" );
-	for ( i = 0; i < s_numVidModes; i++ )
+	for ( i = 0; i < g_NumValidRes; i++ )
 	{
-		ri.Printf( PRINT_ALL, "%s\n", r_vidModes[i].description );
+		ri.Printf( PRINT_ALL, "Mode %2i: %ix%i\n", i, g_ValidResolutions[i].width, g_ValidResolutions[i].height );
 	}
 	ri.Printf( PRINT_ALL, "\n" );
 }

@@ -752,7 +752,7 @@ qhandle_t RE_RegisterModel( const char *name ) {
 	//
 	for ( hModel = 1 ; hModel < tr.numModels; hModel++ ) {
 		mod = &tr.models[hModel];
-		if ( !strcmp( mod->name, name ) ) {
+		if ( !Q_stricmp( mod->name, name ) ) {
 			if ( r_registration_active && mod->r_sequence != r_sequencenumber ) {
 				R_CacheModel( mod );
 			}
