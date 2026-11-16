@@ -128,7 +128,7 @@ void Z_TouchMemory( void ) {
 
 	for ( i = 0 ; i < TAG_NUM_TOTAL_TAGS ; i++ ) {
 		for ( block = mem_blocks[ i ].next ; block != &mem_blocks[ i ] ; block = block->next ) {
-			for ( j = 0 ; j < block->size >> 2 ; j++ ) {
+			for ( j = 0 ; j < block->size >> 2 ; j += 64 ) {
 				sum += ((int *)block)[j];
 			}
 		}

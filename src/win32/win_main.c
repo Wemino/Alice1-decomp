@@ -13,6 +13,9 @@
 
 static char		sys_cmdline[MAX_STRING_CHARS];
 
+__declspec( dllexport ) DWORD NvOptimusEnablement = 1;
+__declspec( dllexport ) int AmdPowerXpressRequestHighPerformance = 1;
+
 /*
 ==================
 Sys_BeginProfiling
