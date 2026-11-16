@@ -264,7 +264,7 @@ void RB_ShadowFinish( void ) {
     qglLoadIdentity ();
 
 	qglColor3f( 0.6f, 0.6f, 0.6f );
-	GL_State( GLS_DEPTHMASK_TRUE | GLS_SRCBLEND_DST_COLOR | GLS_DSTBLEND_ZERO );
+	GL_State( GLS_SRCBLEND_DST_COLOR | GLS_DSTBLEND_ZERO );
 
 //	qglColor3f( 1, 0, 0 );
 //	GL_State( GLS_DEPTHMASK_TRUE | GLS_SRCBLEND_ONE | GLS_DSTBLEND_ZERO );
@@ -278,6 +278,10 @@ void RB_ShadowFinish( void ) {
 
 	qglColor4f(1,1,1,1);
 	qglDisable( GL_STENCIL_TEST );
+
+	if ( backEnd.viewParms.isPortal ) {
+		qglEnable (GL_CLIP_PLANE0);
+	}
 }
 
 

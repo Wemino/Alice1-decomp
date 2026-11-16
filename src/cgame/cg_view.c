@@ -336,7 +336,7 @@ static void CG_InterpolateView( void ) {
 	}
 
 	if ( cg.lerpCameraTime ) {
-		scale = cg.lerpCameraTime / cg.snap->ps.camera_time;
+		scale = cg.lerpCameraTime / cg.predicted_player_state.camera_time;
 		cg.lerpCameraTime -= timedelta;
 		if ( cg.lerpCameraTime < 0 )
 			cg.lerpCameraTime = 0;

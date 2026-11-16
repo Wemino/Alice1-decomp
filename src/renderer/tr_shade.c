@@ -1349,6 +1349,7 @@ void RB_EndSurface( void ) {
 
 	if ( tess.shader == tr.shadowShader ) {
 		RB_ShadowTessEnd();
+		tess.numIndexes = 0;
 		return;
 	}
 
