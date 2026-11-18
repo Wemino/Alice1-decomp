@@ -427,7 +427,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 
 			msg = ge->error_message;
 			ge->error_message = NULL;
-			Com_Error( ERR_DROP, msg );
+			Com_Error( ERR_DROP, "%s", msg );
 		}
 
 		SV_ArchivePersistantFile( qtrue );
@@ -443,7 +443,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 
 				msg = ge->error_message;
 				ge->error_message = NULL;
-				Com_Error( ERR_DROP, msg );
+				Com_Error( ERR_DROP, "%s", msg );
 			}
 			svs.time += 100;
 		}
@@ -470,7 +470,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 
 					msg = ge->error_message;
 					ge->error_message = NULL;
-					Com_Error( ERR_DROP, msg );
+					Com_Error( ERR_DROP, "%s", msg );
 				}
 				if ( denied ) {
 					// this generally shouldn't happen, because the client
@@ -526,7 +526,7 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 
 					msg = ge->error_message;
 					ge->error_message = NULL;
-					Com_Error( ERR_DROP, msg );
+					Com_Error( ERR_DROP, "%s", msg );
 				}
 				if ( denied ) {
 					SV_DropClient( client, denied );

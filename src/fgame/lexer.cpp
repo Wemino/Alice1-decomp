@@ -60,6 +60,10 @@ float Lexer::LexNumber( void ) {
 	do {
 		token[len] = c;
 		len++;
+		if ( len >= (int)sizeof( token ) - 1 ) {
+			token[0] = 0;
+			ParseError( "Token too large" );
+		}
 		pos++;
 		c = *pos;
 	} while ( ( c >= '0' && c <= '9' ) || c == '.' );
@@ -76,6 +80,10 @@ void Lexer::LexName( void ) {
 	do {
 		token[len] = c;
 		len++;
+		if ( len >= (int)sizeof( token ) - 1 ) {
+			token[0] = 0;
+			ParseError( "Token too large" );
+		}
 		pos++;
 		c = *pos;
 	} while ( ( c >= 'a' && c <= 'z' ) || ( c >= 'A' && c <= 'Z' ) || c == '_' || ( c >= '0' && c <= '9' ) );
@@ -135,6 +143,10 @@ void Lexer::LexPreprocessor( void ) {
 	do {
 		token[len] = c;
 		len++;
+		if ( len >= (int)sizeof( token ) - 1 ) {
+			token[0] = 0;
+			ParseError( "Token too large" );
+		}
 		pos++;
 		c = *pos;
 	} while ( ( c >= 'a' && c <= 'z' ) || ( c >= 'A' && c <= 'Z' ) || c == '_' || ( c >= '0' && c <= '9' ) );
@@ -147,8 +159,9 @@ void Lexer::ParseError( const char *error, ... ) {
 	char    string[1024];
 
 	va_start( argptr, error );
-	vsprintf( string, error, argptr );
+	_vsnprintf( string, sizeof( string ) - 1, error, argptr );
 	va_end( argptr );
+	string[sizeof( string ) - 1] = 0;
 
 	gi.Printf( "%s(%i) : %s\n", program->s_file.c_str(), line, string );
 
@@ -215,6 +228,10 @@ void Lexer::LexString( void ) {
 
 		token[len] = c;
 		len++;
+		if ( len >= (int)sizeof( token ) - 1 ) {
+			token[0] = 0;
+			ParseError( "Token too large" );
+		}
 	} while ( 1 );
 }
 
@@ -249,6 +266,10 @@ void Lexer::LexEntity( void ) {
 		pos++;
 		c = *pos;
 		len++;
+		if ( len >= (int)sizeof( token ) - 1 ) {
+			token[0] = 0;
+			ParseError( "Token too large" );
+		}
 	} while ( ( c >= 'a' && c <= 'z' ) || ( c >= 'A' && c <= 'Z' ) || c == '_' || ( c >= '0' && c <= '9' ) );
 	token[len] = 0;
 

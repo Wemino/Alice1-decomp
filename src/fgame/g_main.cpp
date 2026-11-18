@@ -62,8 +62,9 @@ void G_Error( int level, const char *fmt, ... ) {
 	char    error[4096];
 
 	va_start( argptr, fmt );
-	vsprintf( error, fmt, argptr );
+	_vsnprintf( error, sizeof( error ) - 1, fmt, argptr );
 	va_end( argptr );
+	error[sizeof( error ) - 1] = 0;
 
 	assert( 0 );
 
@@ -578,7 +579,7 @@ qboolean G_ArchiveLevel( const char *filename, qboolean autosave, qboolean loadi
 		}
 
 		if ( arc.Loading() ) {
-			gi.cvar_set( "skill", skill_value.c_str() );
+			gi.cvar_set( "skill", va( "%d", atoi( skill_value.c_str() ) ) );
 		}
 
 		// archive Level
@@ -622,6 +623,10 @@ qboolean G_ArchiveLevel( const char *filename, qboolean autosave, qboolean loadi
 
 		// archive all the entities
 		arc.ArchiveInteger( &globals.num_entities );
+		if ( arc.Loading() && ( ( globals.num_entities < game.maxclients ) || ( globals.num_entities > game.maxentities ) ) ) {
+			globals.num_entities = game.maxclients;
+			arc.FileError( "Invalid entity count." );
+		}
 		arc.ArchiveInteger( &num );
 
 		if ( arc.Saving() ) {
@@ -923,6 +928,10 @@ void G_ExitLevel( void ) {
 	// kill the sounds
 	Com_sprintf( command, sizeof( command ), "stopsound\n" );
 	gi.SendConsoleCommand( command );
+
+	if ( strpbrk( level.nextmap.c_str(), "\";\r\n" ) ) {
+		level.nextmap = "";
+	}
 
 	Com_sprintf( command, sizeof( command ), "gamemap \"%s\"\n", level.nextmap.c_str() );
 	gi.SendConsoleCommand( command );
@@ -1314,8 +1323,7 @@ void G_ClientDisconnect( gentity_t *ent ) {
 			return;
 		}
 
-		delete ent->entity;
-		ent->entity = NULL;
+		ent->entity->PostEvent( EV_Remove, 0 );
 	}
 
 	catch ( const char *error ) {
@@ -1402,8 +1410,9 @@ void Com_Error( int level, const char *error, ... ) {
 	char    text[4096];
 
 	va_start( argptr, error );
-	vsprintf( text, error, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, error, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	gi.Error( level, "%s", text );
 }
@@ -1413,8 +1422,9 @@ void Sys_Error( const char *error, ... ) {
 	char    text[4096];
 
 	va_start( argptr, error );
-	vsprintf( text, error, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, error, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	gi.Error( ERR_FATAL, "%s", text );
 }
@@ -1424,8 +1434,9 @@ void Com_Printf( const char *msg, ... ) {
 	char    text[4096];
 
 	va_start( argptr, msg );
-	vsprintf( text, msg, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, msg, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	gi.DPrintf( "%s", text );
 }

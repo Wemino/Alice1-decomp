@@ -378,7 +378,7 @@ qboolean TikiScript::LoadFile( const char *name, qboolean quiet ) {
 		return qfalse;
 	}
 	// create our own space
-	buffer = (char *)Z_Malloc( length );
+	buffer = (char *)Z_Malloc( length + 1 );
 	// copy the file over to our space
 	memcpy( (void *)buffer, tempbuf, length );
 	// free the file
@@ -397,7 +397,7 @@ qboolean TikiScript::ProcessCommand( qboolean crossline ) {
 	char arg2[MAXTOKEN];
 	int  i;
 
-	sscanf( script_p, "%c%s %s %s\n", &marker, command, arg1, arg2 );
+	sscanf( script_p, "%c%255s %255s %255s\n", &marker, command, arg1, arg2 );
 	if ( !Q_stricmp( command, "define" ) ) {
 		AddMacro( arg1, arg2 );
 		SkipToEOL();

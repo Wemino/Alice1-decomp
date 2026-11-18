@@ -2389,17 +2389,21 @@ void Actor::Archive( Archiver &arc ) {
 			new_dialog_node->next = NULL;
 
 			arc.ArchiveString( &alias_name );
-			strcpy( new_dialog_node->alias_name, alias_name.c_str() );
+			Q_strncpyz( new_dialog_node->alias_name, alias_name.c_str(), sizeof( new_dialog_node->alias_name ) );
 
 			arc.ArchiveInteger( &new_dialog_node->random_flag );
 			arc.ArchiveFloat( &new_dialog_node->random_percent );
 			arc.ArchiveInteger( &new_dialog_node->number_of_parms );
+			if ( ( new_dialog_node->number_of_parms < 0 ) || ( new_dialog_node->number_of_parms > MAX_DIALOG_PARMS ) ) {
+				arc.FileError( "Invalid dialog parameter count %d.", new_dialog_node->number_of_parms );
+				return;
+			}
 
 			for ( current_parm = 0; current_parm < new_dialog_node->number_of_parms; current_parm++ ) {
 				arc.ArchiveByte( &new_dialog_node->parms[current_parm].type );
 
 				arc.ArchiveString( &parm );
-				strcpy( new_dialog_node->parms[current_parm].parm, parm.c_str() );
+				Q_strncpyz( new_dialog_node->parms[current_parm].parm, parm.c_str(), sizeof( new_dialog_node->parms[0].parm ) );
 			}
 
 			arc.ArchiveByte( &more );
@@ -8557,7 +8561,7 @@ void Actor::AddDialog( Event *ev ) {
 
 	if ( dialog_node != NULL ) {
 		// Add the alias name to the dialog
-		strcpy( dialog_node->alias_name, ev->GetString( 1 ) );
+		Q_strncpyz( dialog_node->alias_name, ev->GetString( 1 ), sizeof( dialog_node->alias_name ) );
 
 		// Add all the other parameters to the dialog
 		AddDialogParms( dialog_node, ev );
@@ -8642,7 +8646,7 @@ void Actor::AddDialogParms( DialogNode_t *dialog_node, Event *ev ) {
 			current_parm++;
 
 			if ( dialog_node->number_of_parms < MAX_DIALOG_PARMS ) {
-				strcpy( dialog_node->parms[dialog_node->number_of_parms].parm, token );
+				Q_strncpyz( dialog_node->parms[dialog_node->number_of_parms].parm, token, sizeof( dialog_node->parms[0].parm ) );
 				dialog_node->parms[dialog_node->number_of_parms].type = parm_type;
 				dialog_node->number_of_parms++;
 			} else {

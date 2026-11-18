@@ -33,6 +33,11 @@ void Game::Archive( Archiver &arc ) {
 
 	arc.ArchiveInteger( &maxentities );
 	arc.ArchiveInteger( &maxclients );
+	if ( arc.Loading() && ( ( maxclients < ::maxclients->integer ) || ( maxclients > ::maxentities->integer ) ) ) {
+		maxclients = ::maxclients->integer;
+		arc.FileError( "Invalid client count." );
+		return;
+	}
 
 	if ( arc.Loading() ) {
 		G_AllocGameData();

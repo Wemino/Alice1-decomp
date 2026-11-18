@@ -37,7 +37,7 @@ extern glconfig_t glConfig;
 
 typedef struct {
 	int					status;
-	byte				file[65536];
+	byte				file[65536 + 8];
 	byte				*buf;
 	int					startTime;
 	long				tfps;
@@ -78,7 +78,7 @@ typedef struct {
 	long				xOff;
 	long				yOff;
 	long				normalBuffer0;
-	short				sbuf[32768];
+	short				sbuf[65536];
 	unsigned int		roq_id;
 	long				roq_flags;
 	long				roqF0;
@@ -1048,6 +1048,10 @@ redump:
 	case ROQ_QUAD_INFO:
 		if ( cin->numQuads == -1 ) {
 			readQuadInfo( framedata );
+			if ( cin->ysize > DEFAULT_CIN_HEIGHT || cin->xsize * cin->ysize / 16 + cin->xsize * cin->ysize / 64 + 64 > 16384 ) {
+				cin->status = FMV_EOF;
+				return;
+			}
 			setupQuad( cin->xOff, cin->yOff );
 			cin->startTime = Com_Milliseconds();
 		}
@@ -1246,6 +1250,12 @@ void CL_PlayCinematic( const char *arg, const char *s ) {
 	RoQID = (unsigned short)( cin->file[0] ) + (unsigned short)( cin->file[1] ) * 256;
 	if ( RoQID == 0x1084 ) {
 		RoQ_init();
+		if ( cin->RoQFrameSize > 65536 ) {
+			Com_DPrintf( "roq_size>65536\n" );
+			cin->status = FMV_EOF;
+			RoQShutdown();
+			return;
+		}
 		FS_Read( cin->file, cin->RoQFrameSize + 8, cin->iFile );
 		Sys_BeginStreamedFile( cin->iFile, 0x10000 );
 		cin->status = FMV_PLAY;

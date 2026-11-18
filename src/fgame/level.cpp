@@ -606,6 +606,9 @@ gentity_t *Level::AllocEdict( Entity *ent ) {
 	gentity_t *edict;
 
 	if ( spawn_entnum >= 0 ) {
+		if ( spawn_entnum >= globals.max_entities ) {
+			gi.Error( ERR_DROP, "Level::AllocEdict: bad entity number %d", spawn_entnum );
+		}
 		edict = &g_entities[spawn_entnum];
 		spawn_entnum = -1;
 

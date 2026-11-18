@@ -512,9 +512,14 @@ qboolean SV_ArchiveServerFile( qboolean loading, qboolean autosave ) {
 		}
 
 		FS_Read( &save, sizeof( save ), f );
-		strncpy( svs.mapName, save.mapName, sizeof( svs.mapName ) );
-		svs.time = save.serverTime;
 		FS_FCloseFile( f );
+		save.mapName[sizeof( save.mapName ) - 1] = 0;
+		if ( strpbrk( save.mapName, "\";\r\n" ) ) {
+			Com_Printf( "Couldn't read %s\n", filename );
+			return qfalse;
+		}
+		Q_strncpyz( svs.mapName, save.mapName, sizeof( svs.mapName ) );
+		svs.time = save.serverTime;
 	}
 
 	return qtrue;
@@ -531,7 +536,7 @@ void SV_Loadbrokengame_f( void ) {
 	name = Cmd_Argv( 1 );
 	Com_Printf( "Loading broken game...%s\n", name );
 
-	if ( strstr( name, ".." ) || strstr( name, "/" ) || strstr( name, "\\" ) ) {
+	if ( strstr( name, ".." ) || strpbrk( name, "/\\;\"" ) ) {
 		Com_Printf( "Bad savedir.\n" );
 		return;
 	}
@@ -573,7 +578,7 @@ void SV_Loadgame_f( void ) {
 	name = Cmd_Argv( 1 );
 	Com_Printf( "Loading game...%s\n", name );
 
-	if ( strstr( name, ".." ) || strstr( name, "/" ) || strstr( name, "\\" ) ) {
+	if ( strstr( name, ".." ) || strpbrk( name, "/\\;\"" ) ) {
 		Com_Printf( "Bad savedir.\n" );
 		return;
 	}
@@ -675,7 +680,7 @@ void SV_SaveGame( const char *gamename, qboolean autosave ) {
 		SV_SavegameFilename( mname, name, sizeof( name ) );
 	}
 
-	if ( strstr( name, ".." ) || strstr( name, "/" ) || strstr( name, "\\" ) ) {
+	if ( strstr( name, ".." ) || strpbrk( name, "/\\;\"" ) ) {
 		Com_DPrintf( "Bad savedir.\n" );
 		savegame_result = SAVE_BADNAME;
 		return;

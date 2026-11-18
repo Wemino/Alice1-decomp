@@ -111,7 +111,7 @@ void R_CacheModel( model_t *mod ) {
 R_LoadMD3
 =================
 */
-static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_name ) {
+static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, int length, const char *mod_name ) {
 	int					i, j;
 	md3Header_t			*pinmodel;
     md3Frame_t			*frame;
@@ -135,6 +135,10 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 
 	mod->type = MOD_MESH;
 	size = LittleLong(pinmodel->ofsEnd);
+	if ( size < (int)sizeof( md3Header_t ) || size > length ) {
+		ri.Printf( PRINT_WARNING, "R_LoadMD3: %s has a bad size\n", mod_name );
+		return qfalse;
+	}
 	mod->dataSize += size;
 	mod->md3[lod] = ri.Hunk_Alloc( size );
 
@@ -152,6 +156,13 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 
 	if ( mod->md3[lod]->numFrames < 1 ) {
 		ri.Printf( PRINT_WARNING, "R_LoadMD3: %s has no frames\n", mod_name );
+		return qfalse;
+	}
+
+	if ( mod->md3[lod]->ofsFrames < 0 || mod->md3[lod]->numFrames > ( size - mod->md3[lod]->ofsFrames ) / (int)sizeof( md3Frame_t ) ||
+		mod->md3[lod]->ofsTags < 0 || mod->md3[lod]->numTags < 0 || mod->md3[lod]->numTags > ( size - mod->md3[lod]->ofsTags ) / (int)sizeof( md3Tag_t ) / mod->md3[lod]->numFrames ||
+		mod->md3[lod]->ofsSurfaces < 0 || mod->md3[lod]->ofsSurfaces > size ) {
+		ri.Printf( PRINT_WARNING, "R_LoadMD3: %s has bad offsets\n", mod_name );
 		return qfalse;
 	}
 
@@ -200,6 +211,13 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 		if ( surf->numTriangles*3 > SHADER_MAX_INDEXES ) {
 			ri.Error (ERR_DROP, "R_LoadMD3: %s has more than %i triangles on a surface (%i)",
 				mod_name, SHADER_MAX_INDEXES / 3, surf->numTriangles );
+		}
+
+		if ( (byte *)mod->md3[lod] + size - (byte *)surf < (int)sizeof( *surf ) || !memchr( surf->name, 0, sizeof( surf->name ) ) ||
+			surf->ofsEnd <= 0 || surf->ofsEnd > (byte *)mod->md3[lod] + size - (byte *)surf ||
+			surf->ofsShaders < 0 || surf->numShaders < 0 || surf->numShaders > ( surf->ofsEnd - surf->ofsShaders ) / (int)sizeof( md3Shader_t ) ) {
+			ri.Printf( PRINT_WARNING, "R_LoadMD3: %s has a bad surface\n", mod_name );
+			return qfalse;
 		}
 
 		// change to surface identifier
@@ -268,7 +286,7 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 R_LoadMD4
 =================
 */
-static qboolean R_LoadMD4( model_t *mod, void *buffer, const char *mod_name ) {
+static qboolean R_LoadMD4( model_t *mod, void *buffer, int length, const char *mod_name ) {
 	int					i, j, k;
 	md4Header_t			*pinmodel, *md4;
     md4Frame_t			*frame;
@@ -292,6 +310,10 @@ static qboolean R_LoadMD4( model_t *mod, void *buffer, const char *mod_name ) {
 
 	mod->type = MOD_MD4;
 	size = LittleLong(pinmodel->ofsEnd);
+	if ( size < (int)sizeof( md4Header_t ) || size > length ) {
+		ri.Printf( PRINT_WARNING, "R_LoadMD4: %s has a bad size\n", mod_name );
+		return qfalse;
+	}
 	mod->dataSize += size;
 	md4 = mod->md4 = ri.Hunk_Alloc( size );
 
@@ -725,6 +747,7 @@ asked for again.
 qhandle_t RE_RegisterModel( const char *name ) {
 	model_t		*mod;
 	unsigned	*buf;
+	int			length;
 	int			lod;
 	int			ident;
 	qboolean	loaded;
@@ -853,7 +876,7 @@ qhandle_t RE_RegisterModel( const char *name ) {
 			strcat( filename, namebuf );
 		}
 
-		ri.FS_ReadFile( filename, (void **)&buf );
+		length = ri.FS_ReadFile( filename, (void **)&buf );
 		if ( !buf ) {
 			continue;
 		}
@@ -862,7 +885,7 @@ qhandle_t RE_RegisterModel( const char *name ) {
 
 		ident = LittleLong(*(unsigned *)buf);
 		if ( ident == MD4_IDENT ) {
-			loaded = R_LoadMD4( mod, buf, name );
+			loaded = R_LoadMD4( mod, buf, length, name );
 			lod = MD3_MAX_LODS;
 		} else {
 			if ( ident != MD3_IDENT ) {
@@ -870,7 +893,7 @@ qhandle_t RE_RegisterModel( const char *name ) {
 				goto fail;
 			}
 
-			loaded = R_LoadMD3( mod, lod, buf, name );
+			loaded = R_LoadMD3( mod, lod, buf, length, name );
 		}
 
 		ri.FS_FreeFile (buf);

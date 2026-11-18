@@ -1280,7 +1280,7 @@ void R_AddSkelSurfaces_V2( trRefEntity_t *ent, model_t *model, dtiki_t *tiki, qb
 
 		// don't add third_person objects if not viewing through a portal
 		if ( !personalModel ) {
-			if ( ( ent->e.surfaces[j] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 ) {
+			if ( ( ent->e.surfaces[j] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 && ( ent->e.surfaces[j] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum < MAX_TIKI_SKINS - 1 ) {
 				skinNum = ( ent->e.surfaces[j] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum;
 				R_AddDrawSurf( (void *)surface, tr.shaders[dsurf->hShader[skinNum]], fogNum, qfalse );
 				R_AddDrawSurf( (void *)surface, tr.shaders[dsurf->hShader[skinNum + 1]], fogNum, qfalse );
@@ -1705,7 +1705,7 @@ void R_AddSkelSurfaces( trRefEntity_t *ent, model_t *model, dtiki_t *tiki, qbool
 
 		// don't add third_person objects if not viewing through a portal
 		if ( !personalModel ) {
-			if ( ( ent->e.surfaces[j] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 ) {
+			if ( ( ent->e.surfaces[j] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 && ( ent->e.surfaces[j] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum < MAX_TIKI_SKINS - 1 ) {
 				skinNum = ( ent->e.surfaces[j] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum;
 				R_AddDrawSurf( (void *)surface, tr.shaders[dsurf->hShader[skinNum]], fogNum, qfalse );
 				R_AddDrawSurf( (void *)surface, tr.shaders[dsurf->hShader[skinNum + 1]], fogNum, qfalse );
@@ -1881,7 +1881,7 @@ void R_AddTikiSurfaces( trRefEntity_t *ent ) {
 
 		// don't add third_person objects if not viewing through a portal
 		if ( !personalModel ) {
-			if ( ( ent->e.surfaces[i] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 ) {
+			if ( ( ent->e.surfaces[i] & MDL_SURFACE_CROSSFADE_SKINS ) && dsurf->numskins > 1 && ( ent->e.surfaces[i] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum < MAX_TIKI_SKINS - 1 ) {
 				skinNum = ( ent->e.surfaces[i] & MDL_SURFACE_SKINOFFSET_BIT1 ) + ent->e.skinNum;
 				R_AddDrawSurf( (void *)&tess_surfaces[tess_surface_index], tr.shaders[dsurf->hShader[skinNum]], fogNum, qfalse );
 				R_AddDrawSurf( (void *)&tess_surfaces[tess_surface_index], tr.shaders[dsurf->hShader[skinNum + 1]], fogNum, qfalse );

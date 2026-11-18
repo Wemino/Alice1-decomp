@@ -150,7 +150,7 @@ qboolean FileRead::Read( void *dest, size_t size ) {
 		return qfalse;
 	}
 
-	if ( ( pos + size ) > ( buffer + length ) ) {
+	if ( size > length - ( pos - buffer ) ) {
 		return qfalse;
 	}
 
@@ -232,8 +232,9 @@ void Archiver::FileError( const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	fileerror = qtrue;
 	Close();
@@ -312,6 +313,10 @@ qboolean Archiver::Read( const char *name, qboolean harderror ) {
 
 	// setup out class pointers
 	ArchiveInteger( &num );
+	if ( ( num < 0 ) || ( num > (int)readfile.Length() ) ) {
+		FileError( "Invalid object count %d.", num );
+		return qfalse;
+	}
 	classpointerList.Resize( num );
 	null = NULL;
 	for ( i = 1; i <= num; i++ ) {
@@ -380,7 +385,9 @@ inline size_t Archiver::ReadSize( void ) {
 
 	s = 0;
 	if ( !fileerror ) {
-		readfile.Read( &s, sizeof( s ) );
+		if ( !readfile.Read( &s, sizeof( s ) ) ) {
+			FileError( "Unexpected end of file." );
+		}
 		s = LittleLong( s );
 	}
 
@@ -407,9 +414,11 @@ inline int Archiver::ReadType( void ) {
 	int t;
 
 	if ( !fileerror ) {
-		readfile.Read( &t, sizeof( t ) );
+		if ( readfile.Read( &t, sizeof( t ) ) ) {
+			return LittleLong( t );
+		}
 
-		return LittleLong( t );
+		FileError( "Unexpected end of file." );
 	}
 
 	return ARC_NULL;
@@ -449,8 +458,8 @@ inline void Archiver::ArchiveData( int type, void *data, size_t size ) {
 		CheckType( type );
 #endif
 
-		if ( !fileerror && size ) {
-			readfile.Read( data, size );
+		if ( !fileerror && size && !readfile.Read( data, size ) ) {
+			FileError( "Unexpected end of file." );
 		}
 	} else {
 #ifndef NDEBUG
@@ -711,11 +720,14 @@ void Archiver::ArchiveString( str *string ) {
 
 		if ( !fileerror ) {
 			s = ReadSize();
+			if ( !fileerror && s > readfile.Length() ) {
+				FileError( "Invalid string size of %d.", s );
+			}
 			if ( !fileerror ) {
 				data = new char[s + 1];
 				if ( data ) {
-					if ( s ) {
-						readfile.Read( data, s );
+					if ( s && !readfile.Read( data, s ) ) {
+						FileError( "Unexpected end of file." );
 					}
 					data[s] = 0;
 
@@ -761,6 +773,7 @@ Class *Archiver::ReadObject( void ) {
 	cls = getClass( classname.c_str() );
 	if ( !cls ) {
 		FileError( "Invalid class %s.", classname.c_str() );
+		return NULL;
 	}
 
 	isent = checkInheritance( &Entity::ClassInfo, cls );
@@ -780,6 +793,14 @@ Class *Archiver::ReadObject( void ) {
 
 	ArchiveInteger( &index );
 	objstart = readfile.Pos();
+
+	if ( !fileerror && ( ( index <= 0 ) || ( index > classpointerList.NumObjects() ) ) ) {
+		FileError( "Invalid object index %d.", index );
+	}
+	if ( fileerror ) {
+		level.spawn_entnum = -1;
+		return NULL;
+	}
 
 
 	obj = (Class *)cls->newInstance();
@@ -858,6 +879,13 @@ void Archiver::ArchiveObject( Class *obj ) {
 
 		ArchiveInteger( &index );
 		objstart = readfile.Pos();
+
+		if ( !fileerror && ( ( index <= 0 ) || ( index > classpointerList.NumObjects() ) ) ) {
+			FileError( "Invalid object index %d.", index );
+		}
+		if ( fileerror ) {
+			return;
+		}
 
 		gi.UpdateLoadingScreen();
 		obj->Archive( *this );

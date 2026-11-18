@@ -367,8 +367,9 @@ char *va( char *format, ... ) {
 	index++;
 
 	va_start( argptr, format );
-	vsprintf( buf, format, argptr );
+	_vsnprintf( buf, sizeof( string[0] ) - 1, format, argptr );
 	va_end( argptr );
+	buf[sizeof( string[0] ) - 1] = 0;
 
 	return buf;
 }
@@ -443,6 +444,9 @@ skipwhite:
 				}
 				data++;
 			} else if ( c == '\"' || !c ) {
+				if ( !c ) {
+					data--;
+				}
 				com_token[len] = 0;
 				*data_p = data;
 				return com_token;
@@ -573,6 +577,9 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks ) {
 		while ( 1 ) {
 			c = *data++;
 			if ( c == '\"' || !c ) {
+				if ( !c ) {
+					data--;
+				}
 				com_token[len] = 0;
 				*data_p = (char *)data;
 				return com_token;
@@ -725,9 +732,10 @@ void Com_sprintf( char *dest, int size, const char *fmt, ... ) {
 	va_list argptr;
 
 	va_start( argptr, fmt );
-	len = vsprintf( bigbuffer, fmt, argptr );
+	len = _vsnprintf( bigbuffer, sizeof( bigbuffer ) - 1, fmt, argptr );
 	va_end( argptr );
-	if ( len >= size )
+	bigbuffer[sizeof( bigbuffer ) - 1] = 0;
+	if ( len < 0 || len >= size )
 		Com_Printf( "Com_sprintf: overflow of %i in %i\n", len, size );
 	Q_strncpyz( dest, bigbuffer, size );
 }

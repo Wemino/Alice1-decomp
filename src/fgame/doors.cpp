@@ -717,7 +717,7 @@ void Door::TryOpen( Event *ev ) {
 	key = "";
 
 	if ( Message().length() ) {
-		gi.centerprintf( other->edict, Message().c_str() );
+		gi.centerprintf( other->edict, "%s", Message().c_str() );
 		Sound( sound_message, CHAN_VOICE );
 	}
 

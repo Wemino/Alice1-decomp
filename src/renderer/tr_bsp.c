@@ -127,6 +127,9 @@ static	void R_LoadLightmaps( gamelump_t *lump ) {
 
 	// create all the lightmaps
 	tr.numLightmaps = lump->length / (LIGHTMAP_SIZE * LIGHTMAP_SIZE * 3);
+	if ( tr.numLightmaps > MAX_LIGHTMAPS ) {
+		ri.Error( ERR_DROP, "LoadMap: too many lightmaps in %s", s_worldData.name );
+	}
 
 	// if we are in r_vertexLight mode, we don't need the lightmaps at all
 	if ( r_vertexLight->integer || glConfig.hardwareType == GLHW_PERMEDIA2 ) {
@@ -217,10 +220,17 @@ static	void R_LoadVisibility( gamelump_t *lump ) {
 	if ( !len ) {
 		return;
 	}
+	if ( len < 8 ) {
+		ri.Error( ERR_DROP, "R_LoadVisibility: funny lump size" );
+	}
 	buf = lump->buffer;
 
 	s_worldData.numClusters = LittleLong( ((int *)buf)[0] );
 	s_worldData.clusterBytes = LittleLong( ((int *)buf)[1] );
+	if ( s_worldData.numClusters < 0 || ( s_worldData.numClusters && ( s_worldData.clusterBytes <= 0 || s_worldData.numClusters > ( len - 8 ) / s_worldData.clusterBytes ||
+		s_worldData.clusterBytes < ( s_worldData.numClusters + 7 ) >> 3 ) ) ) {
+		ri.Error( ERR_DROP, "R_LoadVisibility: funny lump size" );
+	}
 
 	// CM_Load should have given us the vis data to share, so
 	// we don't need to allocate another copy
@@ -269,6 +279,9 @@ void R_LoadSphereLights( gamelump_t *l ) {
 		out->intensity = LittleFloat( &in->intensity );
 		out->spot_light = LittleLong( in->spot_light );
 		out->needs_trace = LittleLong( in->needs_trace );
+		if ( LittleLong( in->leaf ) < 0 || LittleLong( in->leaf ) >= s_worldData.numnodes - s_worldData.numDecisionNodes ) {
+			ri.Error( ERR_DROP, "LoadMap: bad spherelight leaf in %s\n", s_worldData.name );
+		}
 		out->leaf = &s_worldData.nodes[ s_worldData.numDecisionNodes + LittleLong( in->leaf ) ];
 		out->falloff = LittleFloat( &in->falloff );
 	}
@@ -301,7 +314,14 @@ void R_LoadSphereLightVis( gamelump_t *l ) {
 
 	leaf = &s_worldData.nodes[ s_worldData.numDecisionNodes ];
 	while ( count ) {
-		for ( i = 0; vis[ i ] != -1; i++ ) {
+		for ( i = 0; i < count && vis[ i ] != -1; i++ ) {
+			if ( vis[ i ] < 0 || vis[ i ] >= tr.numSLights ) {
+				ri.Error( ERR_DROP, "LoadMap: bad spherelight number in %s\n", s_worldData.name );
+			}
+		}
+
+		if ( i == count || leaf == &s_worldData.nodes[ s_worldData.numnodes ] ) {
+			ri.Error( ERR_DROP, "LoadMap: funny lump size in spherelight vis data for %s\n", s_worldData.name );
 		}
 
 		if ( !i ) {
@@ -423,6 +443,9 @@ static void ParseFace( dsurface_t *ds, drawVert_t *verts, msurface_t *surf, int 
 	indexes += LittleLong( ds->firstIndex );
 	for ( i = 0 ; i < numIndexes ; i++ ) {
 		((int *)((byte *)cv + cv->ofsIndices ))[i] = LittleLong( indexes[ i ] );
+		if ( LittleLong( indexes[ i ] ) < 0 || LittleLong( indexes[ i ] ) >= LittleLong( ds->numVerts ) ) {
+			ri.Error( ERR_DROP, "Bad index in face surface" );
+		}
 	}
 
 	// take the plane information from the lightmap vector
@@ -472,6 +495,9 @@ static void ParseMesh ( dsurface_t *ds, drawVert_t *verts, msurface_t *surf ) {
 
 	width = LittleLong( ds->patchWidth );
 	height = LittleLong( ds->patchHeight );
+	if ( width < 0 || height < 0 || width > MAX_PATCH_SIZE || height > MAX_PATCH_SIZE ) {
+		ri.Error( ERR_DROP, "ParseMesh: bad size" );
+	}
 
 	verts += LittleLong( ds->firstVert );
 	numPoints = width * height;
@@ -1282,6 +1308,7 @@ static	void R_LoadSurfaces( gamelump_t *surfs, gamelump_t *verts, gamelump_t *in
 	int			*indexes;
 	int			count;
 	int			numFaces, numMeshes, numTriSurfs, numFlares;
+	int			numVerts, numIndexes;
 	int			i;
 
 	numFaces = 0;
@@ -1302,12 +1329,21 @@ static	void R_LoadSurfaces( gamelump_t *surfs, gamelump_t *verts, gamelump_t *in
 	if ( indexLump->length % sizeof(*indexes))
 		ri.Error (ERR_DROP, "LoadMap: funny lump size in %s",s_worldData.name);
 
+	numVerts = verts->length / sizeof(*dv);
+	numIndexes = indexLump->length / sizeof(*indexes);
+
 	out = ri.Hunk_Alloc ( count * sizeof(*out) );
 
 	s_worldData.surfaces = out;
 	s_worldData.numsurfaces = count;
 
 	for ( i = 0 ; i < count ; i++, in++, out++ ) {
+		if ( ( LittleLong( in->surfaceType ) == MST_PLANAR || LittleLong( in->surfaceType ) == MST_TRIANGLE_SOUP ) &&
+			( LittleLong( in->firstVert ) < 0 || LittleLong( in->numVerts ) < 0 || LittleLong( in->firstVert ) > numVerts - LittleLong( in->numVerts ) ||
+			LittleLong( in->firstIndex ) < 0 || LittleLong( in->numIndexes ) < 0 || LittleLong( in->firstIndex ) > numIndexes - LittleLong( in->numIndexes ) ) ) {
+			ri.Error( ERR_DROP, "LoadMap: bad surface in %s", s_worldData.name );
+		}
+
 		switch ( LittleLong( in->surfaceType ) ) {
 		case MST_PATCH:
 			ParseMesh ( in, dv, out );
@@ -1375,6 +1411,9 @@ static	void R_LoadSubmodels( gamelump_t *l ) {
 
 		out->firstSurface = s_worldData.surfaces + LittleLong( in->firstSurface );
 		out->numSurfaces = LittleLong( in->numSurfaces );
+		if ( LittleLong( in->firstSurface ) < 0 || out->numSurfaces < 0 || LittleLong( in->firstSurface ) > s_worldData.numsurfaces - out->numSurfaces ) {
+			ri.Error( ERR_DROP, "LoadMap: bad submodel in %s", s_worldData.name );
+		}
 
 		R_WeldFacePoints( out->firstSurface, out->numSurfaces );
 	}
@@ -1433,6 +1472,9 @@ static	void R_LoadNodesAndLeafs (gamelump_t *nodeLump, gamelump_t *leafLump) {
 		}
 
 		p = LittleLong(in->planeNum);
+		if ( p < 0 || p >= s_worldData.numplanes ) {
+			ri.Error( ERR_DROP, "LoadMap: bad plane number in %s", s_worldData.name );
+		}
 		out->plane = s_worldData.planes + p;
 
 		out->contents = CONTENTS_NODE;	// differentiate from leafs
@@ -1440,6 +1482,9 @@ static	void R_LoadNodesAndLeafs (gamelump_t *nodeLump, gamelump_t *leafLump) {
 		for (j=0 ; j<2 ; j++)
 		{
 			p = LittleLong (in->children[j]);
+			if ( ( p >= 0 && p >= numNodes ) || ( p < 0 && -1 - p >= numLeafs ) ) {
+				ri.Error( ERR_DROP, "LoadMap: bad node child in %s", s_worldData.name );
+			}
 			if (p >= 0)
 				out->children[j] = s_worldData.nodes + p;
 			else
@@ -1467,6 +1512,10 @@ static	void R_LoadNodesAndLeafs (gamelump_t *nodeLump, gamelump_t *leafLump) {
 		out->firstmarksurface = s_worldData.marksurfaces +
 			LittleLong(inLeaf->firstLeafSurface);
 		out->nummarksurfaces = LittleLong(inLeaf->numLeafSurfaces);
+		if ( out->cluster < -1 || out->cluster >= MAX_MAP_LEAFS || LittleLong( inLeaf->firstLeafSurface ) < 0 || out->nummarksurfaces < 0 ||
+			LittleLong( inLeaf->firstLeafSurface ) > s_worldData.nummarksurfaces - out->nummarksurfaces ) {
+			ri.Error( ERR_DROP, "LoadMap: bad leaf in %s", s_worldData.name );
+		}
 	}
 
 	// chain decendants
@@ -1528,6 +1577,9 @@ static	void R_LoadMarksurfaces (gamelump_t *l)
 	for ( i=0 ; i<count ; i++)
 	{
 		j = LittleLong(in[i]);
+		if ( j < 0 || j >= s_worldData.numsurfaces ) {
+			ri.Error( ERR_DROP, "LoadMap: bad surface number in %s", s_worldData.name );
+		}
 		out[i] = s_worldData.surfaces + j;
 	}
 }

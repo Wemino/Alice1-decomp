@@ -160,7 +160,8 @@ sfx_t *S_FindName( const char *name, int sequence ) {
 
 	if ( i == s_numSfx ) {
 		if ( s_numSfx == MAX_SFX ) {
-			Com_Error( ERR_FATAL, "S_FindName: out of sfx_t" );
+			Com_DPrintf( "S_FindName: out of sfx_t\n" );
+			return NULL;
 		}
 		s_numSfx++;
 	}

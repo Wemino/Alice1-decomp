@@ -110,6 +110,11 @@ void CMod_LoadSubmodels( gamelump_t *l ) {
 			continue;	// world model doesn't need other info
 		}
 
+		if( LittleLong( in->firstBrush ) < 0 || LittleLong( in->numBrushes ) < 0 || LittleLong( in->firstBrush ) > cm.numBrushes - LittleLong( in->numBrushes ) ||
+			LittleLong( in->firstSurface ) < 0 || LittleLong( in->numSurfaces ) < 0 || LittleLong( in->firstSurface ) > cm.numSurfaces - LittleLong( in->numSurfaces ) ) {
+			Com_Error( ERR_DROP, "CMod_LoadSubmodels: bad submodel %i", i );
+		}
+
 		// make a "leaf" just to hold the model's brushes and surfaces
 		out->leaf.numLeafBrushes = LittleLong( in->numBrushes );
 		if( out->leaf.numLeafBrushes ) {
@@ -162,10 +167,16 @@ void CMod_LoadNodes( gamelump_t *l ) {
 
 	for( i = 0; i < count; i++, out++, in++ )
 	{
+		if( LittleLong( in->planeNum ) < 0 || LittleLong( in->planeNum ) >= cm.numPlanes ) {
+			Com_Error( ERR_DROP, "CMod_LoadNodes: bad planeNum: %i", LittleLong( in->planeNum ) );
+		}
 		out->plane = cm.planes + LittleLong( in->planeNum );
 		for( j = 0; j < 2; j++ )
 		{
 			child = LittleLong( in->children[ j ] );
+			if( ( child >= 0 && child >= count ) || ( child < 0 && -1 - child >= cm.numLeafs ) ) {
+				Com_Error( ERR_DROP, "CMod_LoadNodes: bad child: %i", child );
+			}
 			out->children[ j ] = child;
 		}
 	}
@@ -215,6 +226,9 @@ void CMod_LoadBrushes( gamelump_t *l ) {
 	for( i = 0; i < count; i++, out++, in++ ) {
 		out->sides = cm.brushsides + LittleLong( in->firstSide );
 		out->numsides = LittleLong( in->numSides );
+		if( LittleLong( in->firstSide ) < 0 || out->numsides < 0 || LittleLong( in->firstSide ) > cm.numBrushSides - out->numsides || LittleLong( in->firstSide ) > cm.numBrushSides - 6 ) {
+			Com_Error( ERR_DROP, "CMod_LoadBrushes: bad sides: %i", out->numsides );
+		}
 
 		out->shaderNum = LittleLong( in->shaderNum );
 		if( out->shaderNum < 0 || out->shaderNum >= cm.numShaders ) {
@@ -225,6 +239,11 @@ void CMod_LoadBrushes( gamelump_t *l ) {
 		CM_BoundBrush( out );
 	}
 
+	for( i = 0; i < cm.numLeafBrushes; i++ ) {
+		if( cm.leafbrushes[ i ] < 0 || cm.leafbrushes[ i ] >= count ) {
+			Com_Error( ERR_DROP, "CMod_LoadBrushes: bad leaf brush: %i", cm.leafbrushes[ i ] );
+		}
+	}
 }
 
 /*
@@ -260,10 +279,20 @@ void CMod_LoadLeafs( gamelump_t *l )
 		out->firstLeafSurface = LittleLong( in->firstLeafSurface );
 		out->numLeafSurfaces = LittleLong( in->numLeafSurfaces );
 
+		if( out->cluster < -1 || out->cluster >= MAX_MAP_LEAFS || out->area < -1 ||
+			out->firstLeafBrush < 0 || out->numLeafBrushes < 0 || out->firstLeafBrush > cm.numLeafBrushes - out->numLeafBrushes ||
+			out->firstLeafSurface < 0 || out->numLeafSurfaces < 0 || out->firstLeafSurface > cm.numLeafSurfaces - out->numLeafSurfaces ) {
+			Com_Error( ERR_DROP, "CMod_LoadLeafs: bad leaf %i", i );
+		}
+
 		if( out->cluster >= cm.numClusters )
 			cm.numClusters = out->cluster + 1;
 		if( out->area >= cm.numAreas )
 			cm.numAreas = out->area + 1;
+	}
+
+	if( cm.numAreas > MAX_MAP_AREAS ) {
+		Com_Error( ERR_DROP, "CMod_LoadLeafs: MAX_MAP_AREAS exceeded" );
 	}
 
 	cm.areas = Hunk_Alloc( cm.numAreas * sizeof( *cm.areas ) );
@@ -370,6 +399,12 @@ void CMod_LoadLeafSurfaces( gamelump_t *l )
 		}
 	}
 
+	for( i = 0; i < count; i++ ) {
+		if( cm.leafsurfaces[ i ] < 0 || cm.leafsurfaces[ i ] >= cm.numSurfaces ) {
+			Com_Error( ERR_DROP, "CMod_LoadLeafSurfaces: bad leaf surface: %i", cm.leafsurfaces[ i ] );
+		}
+	}
+
 	if ( !CDAPFN0506_CMod_LoadLeafSurfaces.type ) {
 		CDAPFN0506_CMod_LoadLeafSurfaces.func();
 	}
@@ -401,6 +436,9 @@ void CMod_LoadBrushSides( gamelump_t *l )
 
 	for( i = 0; i < count; i++, in++, out++ ) {
 		num = LittleLong( in->planeNum );
+		if( num < 0 || num >= cm.numPlanes ) {
+			Com_Error( ERR_DROP, "CMod_LoadBrushSides: bad planeNum: %i", num );
+		}
 		out->plane = &cm.planes[ num ];
 		out->shaderNum = LittleLong( in->shaderNum );
 		if( out->shaderNum < 0 || out->shaderNum >= cm.numShaders ) {
@@ -430,6 +468,7 @@ CMod_LoadVisibility
 #define	VIS_HEADER	8
 void CMod_LoadVisibility( gamelump_t *l ) {
 	byte	*buf;
+	int		i;
 
 	if( !l->length ) {
 		cm.clusterBytes = ( cm.numClusters + 31 ) & ~31;
@@ -437,12 +476,24 @@ void CMod_LoadVisibility( gamelump_t *l ) {
 		Com_Memset( cm.visibility, 255, cm.clusterBytes );
 		return;
 	}
+	if( l->length < VIS_HEADER ) {
+		Com_Error( ERR_DROP, "CMod_LoadVisibility: funny lump size" );
+	}
 	buf = l->buffer;
 
 	cm.vised = qtrue;
 	cm.visibility = Hunk_Alloc( l->length );
 	cm.numClusters = LittleLong( ( ( int * )buf )[ 0 ] );
 	cm.clusterBytes = LittleLong( ( ( int * )buf )[ 1 ] );
+	if( cm.numClusters < 0 || ( cm.numClusters && ( cm.clusterBytes <= 0 || cm.numClusters > ( l->length - VIS_HEADER ) / cm.clusterBytes ||
+		cm.clusterBytes < ( cm.numClusters + 7 ) >> 3 ) ) ) {
+		Com_Error( ERR_DROP, "CMod_LoadVisibility: funny lump size" );
+	}
+	for( i = 0; i < cm.numLeafs; i++ ) {
+		if( cm.leafs[ i ].cluster >= cm.numClusters ) {
+			Com_Error( ERR_DROP, "CMod_LoadVisibility: bad leaf cluster" );
+		}
+	}
 	Com_Memcpy( cm.visibility, buf + VIS_HEADER, l->length - VIS_HEADER );
 }
 
@@ -484,6 +535,9 @@ void CMod_LoadPatches( gamelump_t *surfs, gamelump_t *verts ) {
 		}
 
 		shaderNum = LittleLong( in->shaderNum );
+		if( shaderNum < 0 || shaderNum >= cm.numShaders ) {
+			Com_Error( ERR_DROP, "CMod_LoadPatches: bad shaderNum: %i", shaderNum );
+		}
 		if( !( cm.shaders[ shaderNum ].contentFlags & CONTENTS_SOLID ) && !( cm.shaders[ shaderNum ].contentFlags & CONTENTS_PLAYERCLIP ) &&
 			!( cm.shaders[ shaderNum ].contentFlags & CONTENTS_MONSTERCLIP ) && !( cm.shaders[ shaderNum ].contentFlags & CONTENTS_CAMERACLIP ) &&
 			!( cm.shaders[ shaderNum ].contentFlags & CONTENTS_WEAPONCLIP ) ) {

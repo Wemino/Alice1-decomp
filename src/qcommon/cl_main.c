@@ -1109,8 +1109,9 @@ void CL_RefPrintf( int print_level, const char *fmt, ...) {
 	char		msg[MAXPRINTMSG];
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	if ( print_level == PRINT_ALL ) {
 		Com_Printf ("%s", msg);
@@ -2050,7 +2051,7 @@ void CL_ConnectionlessPacket( netadr_t from, msg_t *msg ) {
 
 	// challenge from the server we are connecting to
 	if ( !Q_stricmp(c, "challengeResponse") ) {
-		if ( cls.state != CA_CONNECTING ) {
+		if ( cls.state != CA_CONNECTING || !NET_CompareAdr( from, clc.serverAddress ) ) {
 			Com_Printf( "Unwanted challenge response received.  Ignored.\n" );
 		} else {
 			// start sending challenge repsonse instead of challenge request packets

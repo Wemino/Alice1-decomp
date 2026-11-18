@@ -199,7 +199,7 @@ void SV_DropClient( client_t *drop, const char *reason ) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 
 	// add the disconnect command
@@ -313,7 +313,7 @@ void SV_ClientEnterWorld( client_t *client, usercmd_t *cmd ) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 }
 
@@ -405,7 +405,20 @@ SV_UpdateUserinfo_f
 ==================
 */
 static void SV_UpdateUserinfo_f( client_t *cl ) {
+	char	ip[MAX_INFO_STRING];
+	int		len;
+
+	Q_strncpyz( ip, Info_ValueForKey( cl->userinfo, "ip" ), sizeof( ip ) );
 	Q_strncpyz( cl->userinfo, Cmd_Argv(1), sizeof(cl->userinfo) );
+	do {
+		len = strlen( cl->userinfo );
+		Info_RemoveKey( cl->userinfo, "ip" );
+	} while ( (int)strlen( cl->userinfo ) != len );
+	Info_SetValueForKey( cl->userinfo, "ip", ip );
+	if ( !Info_ValueForKey( cl->userinfo, "ip" )[0] ) {
+		SV_DropClient( cl, "userinfo string length exceeded" );
+		return;
+	}
 
 	// call prog code to allow overrides
 	ge->ClientUserinfoChanged( cl->gentity, cl->userinfo );
@@ -415,7 +428,7 @@ static void SV_UpdateUserinfo_f( client_t *cl ) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 
 	SV_UserinfoChanged( cl );
@@ -455,7 +468,7 @@ void SV_ExecuteClientCommand( client_t *cl, const char *s ) {
 
 			msg = ge->error_message;
 			ge->error_message = NULL;
-			Com_Error( ERR_DROP, msg );
+			Com_Error( ERR_DROP, "%s", msg );
 		}
 	}
 }
@@ -494,7 +507,7 @@ static qboolean SV_ClientCommand( client_t *cl, msg_t *msg ) {
 	// the command, we will stop processing the rest of the packet,
 	// including the usercmd.  This causes flooders to lag themselves
 	// but not other people
-	if ( !com_cl_running->integer &&
+	if ( cl->netchan.remoteAddress.type != NA_LOOPBACK &&
 		sv_floodProtect->integer &&
 		svs.time < cl->nextReliableTime ) {
 		// ignore any other text messages from this client but let them keep playing
@@ -530,7 +543,7 @@ void SV_ClientThink (client_t *cl, usercmd_t *cmd) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 }
 
@@ -633,7 +646,7 @@ void SV_ExecuteClientMessage( client_t *cl, msg_t *msg ) {
 	serverId = MSG_ReadLong( msg );
 	cl->messageAcknowledge = MSG_ReadLong( msg );
 	cl->reliableAcknowledge = MSG_ReadLong( msg );
-	if ( cl->reliableAcknowledge < cl->reliableSequence - MAX_RELIABLE_COMMANDS ) {
+	if ( cl->reliableAcknowledge < cl->reliableSequence - MAX_RELIABLE_COMMANDS || cl->reliableAcknowledge > cl->reliableSequence ) {
 		cl->reliableAcknowledge = cl->reliableSequence;
 		return;
 	}
@@ -709,6 +722,10 @@ void SV_DirectConnect( netadr_t from ) {
 	Com_DPrintf ("SVC_DirectConnect ()\n");
 
 	Q_strncpyz( userinfo, Cmd_Argv(1), sizeof(userinfo) );
+	do {
+		i = strlen( userinfo );
+		Info_RemoveKey( userinfo, "ip" );
+	} while ( (int)strlen( userinfo ) != i );
 
 	version = atoi( Info_ValueForKey( userinfo, "protocol" ) );
 	if ( version != PROTOCOL_VERSION ) {
@@ -741,6 +758,10 @@ void SV_DirectConnect( netadr_t from ) {
 	} else {
 		// force the "ip" info key to "localhost"
 		Info_SetValueForKey( userinfo, "ip", "localhost" );
+	}
+	if ( !Info_ValueForKey( userinfo, "ip" )[0] ) {
+		NET_OutOfBandPrint( NS_SERVER, from, "print\nUserinfo string length exceeded.\n" );
+		return;
 	}
 
 	newcl = &temp;
@@ -825,7 +846,7 @@ gotnewcl:
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 
 	if ( denied ) {

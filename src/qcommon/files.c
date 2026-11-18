@@ -881,8 +881,9 @@ void FS_Printf( fileHandle_t h, const char *fmt, ... ) {
 	char		msg[MAXPRINTMSG];
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	FS_Write(msg, strlen(msg), h);
 }

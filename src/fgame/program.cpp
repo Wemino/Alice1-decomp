@@ -145,8 +145,20 @@ int Program::AllocString( void ) {
 }
 
 void Program::FreeString( int index ) {
+	if ( ( index < 0 ) || ( index >= 1024 ) ) {
+		return;
+	}
+
 	strings[index].inuse = false;
 	strings[index].value.CapLength( 0 );
+}
+
+localstr_t &Program::StringAt( int index ) {
+	if ( ( index < 0 ) || ( index >= 1024 ) ) {
+		gi.Error( ERR_DROP, "Program::StringAt : Invalid string %d\n", index );
+	}
+
+	return strings[index];
 }
 
 int Program::CountUsedStrings( void ) {
@@ -246,7 +258,7 @@ def_t::def_t( type_t *t, const str &n ) {
 def_t *Program::GetDef( type_t *type, const char *name, def_t *scope, bool allocate, Lexer *lexer ) {
 	def_t *def;
 	int    ofs;
-	char   element[64];
+	char   element[68];
 
 	for ( def = def_head.next; def; def = def->next ) {
 		if ( !strcmp( def->name.c_str(), name ) ) {
@@ -262,6 +274,10 @@ def_t *Program::GetDef( type_t *type, const char *name, def_t *scope, bool alloc
 
 	if ( !allocate ) {
 		return NULL;
+	}
+
+	if ( numpr_globals + 3 > MAX_REGS ) {
+		gi.Error( ERR_DROP, "Exceeded max script variables." );
 	}
 
 	def = new def_t;
@@ -407,6 +423,10 @@ void type_t::Archive( Archiver &arc ) {
 	arc.ArchiveObject( def );
 	arc.ArchiveObjectPointer( (Class **)&aux_type );
 	arc.ArchiveInteger( &num_parms );
+	if ( arc.Loading() && ( num_parms > MAX_PARMS ) ) {
+		arc.FileError( "Invalid parameter count %d.", num_parms );
+		return;
+	}
 	arc.ArchiveInteger( &min_parms );
 	for ( i = 0; i < num_parms; i++ ) {
 		arc.ArchiveObjectPointer( (Class **)&parm_types[i] );
@@ -573,6 +593,10 @@ void Program::Archive( Archiver &arc ) {
 	arc.ArchiveObject( &type_function );
 
 	arc.ArchiveInteger( &numpr_globals );
+	if ( arc.Loading() && ( numpr_globals < 0 || numpr_globals > MAX_REGS ) ) {
+		arc.FileError( "Invalid global count %d.", numpr_globals );
+		return;
+	}
 	arc.ArchiveRaw( pr_globals, sizeof( pr_globals ) );
 	arc.ArchiveInteger( &locals_start );
 	arc.ArchiveInteger( &locals_end );
@@ -582,8 +606,16 @@ void Program::Archive( Archiver &arc ) {
 	}
 
 	arc.ArchiveInteger( &numstatements );
+	if ( arc.Loading() && ( numstatements < 0 || numstatements > MAX_STATEMENTS ) ) {
+		arc.FileError( "Invalid statement count %d.", numstatements );
+		return;
+	}
 	arc.ArchiveRaw( statements, sizeof( statements[0] ) * numstatements );
 	arc.ArchiveInteger( &numfunctions );
+	if ( arc.Loading() && ( numfunctions < 0 || numfunctions > MAX_FUNCTIONS ) ) {
+		arc.FileError( "Invalid function count %d.", numfunctions );
+		return;
+	}
 	for ( i = 0; i < numfunctions; i++ ) {
 		arc.ArchiveObject( &functions[i] );
 	}

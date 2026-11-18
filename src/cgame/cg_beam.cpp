@@ -150,7 +150,7 @@ int CreateNewBeamEntity( int owner, float life ) {
 	}
 
 	// find the oldest beam and overwrite it.
-	oldest = -1;
+	oldest = 0;
 	oldest_time = 999999999;
 
 	for ( i = 0; i < MAX_BEAM_BACKUP; i++ ) {

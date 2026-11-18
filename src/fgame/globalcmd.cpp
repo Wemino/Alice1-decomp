@@ -744,7 +744,7 @@ void CThread::EventWaitForDialog( Event *ev ) {
 }
 
 void CThread::CPrint( Event *ev ) {
-	gi.centerprintf( &g_entities[0], ev->GetString( 1 ) );
+	gi.centerprintf( &g_entities[0], "%s", ev->GetString( 1 ) );
 }
 
 void CThread::Print( Event *ev ) {

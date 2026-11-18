@@ -654,7 +654,7 @@ inline void Entity::Archive( Archiver &arc ) {
 	arc.ArchiveInteger( &tempInt );
 
 	if ( arc.Loading() ) {
-		if ( tempInt == -1 ) {
+		if ( ( tempInt < 0 ) || ( tempInt >= globals.max_entities ) ) {
 			groundentity = NULL;
 		} else {
 			groundentity = &g_entities[tempInt];
@@ -672,7 +672,7 @@ inline void Entity::Archive( Archiver &arc ) {
 	arc.ArchiveInteger( &tempInt );
 
 	if ( arc.Loading() ) {
-		if ( tempInt == -1 ) {
+		if ( ( tempInt < 0 ) || ( tempInt >= globals.max_entities ) ) {
 			lastgroundentity = NULL;
 		} else {
 			lastgroundentity = &g_entities[tempInt];
@@ -683,6 +683,10 @@ inline void Entity::Archive( Archiver &arc ) {
 	arc.ArchiveInteger( &groundcontents );
 
 	arc.ArchiveInteger( &numchildren );
+	if ( arc.Loading() && ( ( numchildren < 0 ) || ( numchildren > MAX_MODEL_CHILDREN ) ) ) {
+		numchildren = 0;
+		arc.FileError( "Invalid child count." );
+	}
 	for ( i = 0; i < MAX_MODEL_CHILDREN; i++ ) {
 		arc.ArchiveInteger( &children[i] );
 	}

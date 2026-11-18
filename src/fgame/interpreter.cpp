@@ -20,7 +20,7 @@ void Interpreter::ThreadCall( Interpreter *source, dfunction_t *newf, int args )
 		switch ( localstack_type[i] ) {
 		case ev_string:
 			localstack[i] = program->AllocString();
-			program->strings[localstack[i]].value = program->strings[source->localstack[start + i]].value;
+			program->strings[localstack[i]].value = program->StringAt( source->localstack[start + i] ).value;
 			break;
 
 		case ev_vector:
@@ -61,6 +61,12 @@ void Interpreter::Archive( Archiver &arc ) {
 	Listener::Archive( arc );
 
 	arc.ArchiveInteger( &pr_depth );
+	if ( arc.Loading() && ( ( pr_depth < 0 ) || ( pr_depth > MAX_STACK_DEPTH ) ) ) {
+		pr_depth = 0;
+		arc.FileError( "Invalid script stack." );
+		return;
+	}
+
 	for ( i = 0; i < pr_depth; i++ ) {
 		arc.ArchiveInteger( &pr_stack[i].s );
 		arc.ArchiveObjectPointer( (Class **)&pr_stack[i].f );
@@ -71,6 +77,11 @@ void Interpreter::Archive( Archiver &arc ) {
 	arc.ArchiveRaw( localstack, sizeof( localstack ) );
 	arc.ArchiveInteger( &localstack_used );
 	arc.ArchiveInteger( &localstack_base );
+	if ( arc.Loading() && ( ( localstack_used < 0 ) || ( localstack_used > LOCALSTACK_SIZE ) ) ) {
+		localstack_used = 0;
+		arc.FileError( "Invalid script stack." );
+		return;
+	}
 	arc.ArchiveBool( &pr_trace );
 	arc.ArchiveObjectPointer( (Class **)&pr_xfunction );
 	arc.ArchiveInteger( &pr_xstatement );
@@ -187,8 +198,9 @@ void Interpreter::RunError( const char *error, ... ) {
 	char    string[1024];
 
 	va_start( argptr, error );
-	vsprintf( string, error, argptr );
+	_vsnprintf( string, sizeof( string ) - 1, error, argptr );
 	va_end( argptr );
+	string[sizeof( string ) - 1] = 0;
 
 	StackTrace();
 	Com_Printf( "%s\n", string );
@@ -364,7 +376,7 @@ Event *Interpreter::EventForFunction( dfunction_t *func, int args ) {
 	ev->SetLineNumber( program->statements[instruction_pointer].linenumber );
 
 	start = localstack_used - args;
-	for ( i = 0, k = 0; i < args; i += func->parm_size[k], k++ ) {
+	for ( i = 0, k = 0; ( i < args ) && ( k < MAX_PARMS ); i += func->parm_size[k], k++ ) {
 		arg = &localstack[start + i];
 		if ( ( func->parm_type[k] != localstack_type[start + i] ) && ( func->parm_type[k] != ev_vector ) &&
 			( localstack_type[start + i] != ev_float ) ) {
@@ -375,7 +387,7 @@ Event *Interpreter::EventForFunction( dfunction_t *func, int args ) {
 
 		switch ( func->parm_type[k] ) {
 		case ev_string:
-			ev->AddString( program->strings[*arg].value );
+			ev->AddString( program->StringAt( *arg ).value );
 			break;
 
 		case ev_float:
@@ -440,20 +452,33 @@ void Interpreter::Execute( Event *ev ) {
 
 	while ( !doneProcessing && !threadDying ) {
 		instruction_pointer++;
+		if ( ( instruction_pointer < 0 ) || ( instruction_pointer >= program->numstatements ) ) {
+			RunError( "Execute: invalid statement %d\n", instruction_pointer );
+		}
+
 		st = &program->statements[instruction_pointer];
 		if ( st->a < 0 ) {
+			if ( ( (unsigned)( localstack_base - st->a ) > LOCALSTACK_SIZE - 3 ) && ( st->op != OP_GOTO ) ) {
+				RunError( "Execute: invalid local %d\n", st->a );
+			}
 			a = (eval_t *)&localstack[localstack_base - st->a];
 		} else {
 			a = (eval_t *)&program->pr_globals[st->a];
 		}
 
 		if ( st->b < 0 ) {
+			if ( ( (unsigned)( localstack_base - st->b ) > LOCALSTACK_SIZE - 3 ) && ( st->op != OP_IF ) && ( st->op != OP_IFNOT ) ) {
+				RunError( "Execute: invalid local %d\n", st->b );
+			}
 			b = (eval_t *)&localstack[localstack_base - st->b];
 		} else {
 			b = (eval_t *)&program->pr_globals[st->b];
 		}
 
 		if ( st->c < 0 ) {
+			if ( (unsigned)( localstack_base - st->c ) > LOCALSTACK_SIZE - 3 ) {
+				RunError( "Execute: invalid local %d\n", st->c );
+			}
 			c = (eval_t *)&localstack[localstack_base - st->c];
 		} else {
 			c = (eval_t *)&program->pr_globals[st->c];
@@ -482,17 +507,17 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_ADD_S:
-			program->strings[c->string].value = program->strings[a->string].value + program->strings[b->string].value;
+			program->StringAt( c->string ).value = program->StringAt( a->string ).value + program->StringAt( b->string ).value;
 			break;
 
 		case OP_ADD_FS:
 			sprintf( text, "%d", (int)a->_float );
-			program->strings[c->string].value = text + program->strings[b->string].value;
+			program->StringAt( c->string ).value = text + program->StringAt( b->string ).value;
 			break;
 
 		case OP_ADD_SF:
 			sprintf( text, "%d", (int)b->_float );
-			program->strings[c->string].value = program->strings[a->string].value + text;
+			program->StringAt( c->string ).value = program->StringAt( a->string ).value + text;
 			break;
 
 		case OP_SUB_F:
@@ -574,7 +599,7 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_NOT_S:
-			s = &program->strings[a->string].value;
+			s = &program->StringAt( a->string ).value;
 			c->_float = !s || !s->length();
 			break;
 
@@ -595,7 +620,7 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_EQ_S:
-			c->_float = !program->strings[a->string].value.cmp( program->strings[b->string].value );
+			c->_float = !program->StringAt( a->string ).value.cmp( program->StringAt( b->string ).value );
 			break;
 
 		case OP_EQ_E:
@@ -615,7 +640,7 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_NE_S:
-			c->_float = program->strings[a->string].value.cmp( program->strings[b->string].value );
+			c->_float = program->StringAt( a->string ).value.cmp( program->StringAt( b->string ).value );
 			break;
 
 		case OP_NE_E:
@@ -672,7 +697,7 @@ void Interpreter::Execute( Event *ev ) {
 			if ( st->b == OFS_RETURN ) {
 				b->_int = 0;
 			}
-			program->strings[b->string] = program->strings[a->string];
+			program->StringAt( b->string ) = program->StringAt( a->string );
 			break;
 
 		case OP_STORE_V:
@@ -689,9 +714,9 @@ void Interpreter::Execute( Event *ev ) {
 			if ( a->_float == n ) {
 				sprintf( text, "%d", n );
 			} else {
-				sprintf( text, "%f", a->_float );
+				Com_sprintf( text, sizeof( text ), "%f", a->_float );
 			}
-			program->strings[b->string].value = text;
+			program->StringAt( b->string ).value = text;
 			break;
 
 		case OP_IFNOT:
@@ -711,8 +736,12 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_THREAD:
-			if ( !a->function ) {
+			if ( ( a->function <= 0 ) || ( a->function >= program->numfunctions ) ) {
 				RunError( "NULL function" );
+			}
+
+			if ( ( st->b < 0 ) || ( st->b > localstack_used ) ) {
+				RunError( "Execute: locals stack underflow\n" );
 			}
 
 			newf = &program->functions[a->function];
@@ -737,8 +766,12 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_CALL:
-			if ( !a->function ) {
+			if ( ( a->function <= 0 ) || ( a->function >= program->numfunctions ) ) {
 				RunError( "NULL function" );
+			}
+
+			if ( ( st->b < 0 ) || ( st->b > localstack_used ) ) {
+				RunError( "Execute: locals stack underflow\n" );
 			}
 
 			newf = &program->functions[a->function];
@@ -760,8 +793,12 @@ void Interpreter::Execute( Event *ev ) {
 			break;
 
 		case OP_CALL_OBJ:
-			if ( !a->function ) {
+			if ( ( a->function <= 0 ) || ( a->function >= program->numfunctions ) ) {
 				RunError( "NULL function" );
+			}
+
+			if ( ( st->c < 0 ) || ( st->c > localstack_used ) ) {
+				RunError( "Execute: locals stack underflow\n" );
 			}
 
 			newf = &program->functions[a->function];
@@ -852,7 +889,7 @@ void Interpreter::Execute( Event *ev ) {
 			if ( a->_float == n ) {
 				sprintf( text, "%d", n );
 			} else {
-				sprintf( text, "%f", a->_float );
+				Com_sprintf( text, sizeof( text ), "%f", a->_float );
 			}
 			localstack_type[localstack_used] = ev_string;
 			n = program->AllocString();
@@ -885,7 +922,7 @@ void Interpreter::Execute( Event *ev ) {
 			}
 			localstack_type[localstack_used] = ev_string;
 			n = program->AllocString();
-			program->strings[n].value = program->strings[a->string].value;
+			program->strings[n].value = program->StringAt( a->string ).value;
 			localstack[localstack_used] = n;
 			localstack_used++;
 			break;

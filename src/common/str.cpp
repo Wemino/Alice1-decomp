@@ -346,12 +346,14 @@ void str::snprintf( char *dst, int size, const char *fmt, ... ) {
 	va_list argptr;
 
 	va_start( argptr, fmt );
-	len = vsprintf( buffer, fmt, argptr );
+	len = _vsnprintf( buffer, sizeof( buffer ) - 1, fmt, argptr );
 	va_end( argptr );
+	buffer[sizeof( buffer ) - 1] = 0;
 
 	assert( len < size );
 
 	strncpy( dst, buffer, size - 1 );
+	dst[size - 1] = 0;
 }
 
 #ifdef _WIN32

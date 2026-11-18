@@ -815,6 +815,10 @@ static void LoadFTX( const char *name, byte **pic, int *width, int *height, qboo
 		header.height = LittleLong( header.height );
 		header.width = LittleLong( header.width );
 	}
+	if ( header.width <= 0 || header.height <= 0 || header.height > 0x7fffffff / 4 / header.width ) {
+		ri.FS_FCloseFile( h );
+		return;
+	}
 	*height = header.height;
 	*width = header.width;
 	*hasAlpha = header.has_alpha;
@@ -844,6 +848,7 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 	int		row, column;
 	byte	*buf_p;
 	byte	*buffer;
+	int		length;
 	TargaHeader	targa_header;
 	byte		*targa_rgba;
 
@@ -852,9 +857,12 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 	//
 	// load the file
 	//
-	ri.FS_ReadFile ( ( char * ) name, (void **)&buffer);
+	length = ri.FS_ReadFile ( ( char * ) name, (void **)&buffer);
 	if (!buffer) {
 		return;
+	}
+	if ( length < 18 ) {
+		ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
 	}
 
 	buf_p = buffer;
@@ -904,6 +912,14 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 	columns = targa_header.width;
 	rows = targa_header.height;
 	numPixels = columns * rows;
+
+	if ( columns <= 0 || rows <= 0 || rows > 0x7fffffff / 4 / columns ) {
+		ri.Error( ERR_DROP, "LoadTGA: bad image size %ix%i in file '%s'\n", columns, rows, name );
+	}
+
+	if ( ( targa_header.image_type == 2 || targa_header.image_type == 3 ) && 18 + targa_header.id_length + numPixels * ( targa_header.pixel_size / 8 ) > length ) {
+		ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
+	}
 
 	if (width)
 		*width = columns;
@@ -975,8 +991,14 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 		for(row=rows-1; row>=0; row--) {
 			pixbuf = targa_rgba + row*columns*4;
 			for(column=0; column<columns; ) {
+				if ( buf_p >= buffer + length ) {
+					ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
+				}
 				packetHeader= *buf_p++;
 				packetSize = 1 + (packetHeader & 0x7f);
+				if ( buffer + length - buf_p < ( ( packetHeader & 0x80 ) ? 1 : packetSize ) * ( targa_header.pixel_size / 8 ) ) {
+					ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
+				}
 				if (packetHeader & 0x80) {        // run-length packet
 					switch (targa_header.pixel_size) {
 						case 24:
@@ -1086,7 +1108,7 @@ void R_LoadImage( const char *name, byte **pic, int *width, int *height, qboolea
 	}
 
 	if ( !Q_stricmp( name+len-4, ".tga" ) ) {
-		strncpy( altname, name, MAX_QPATH );
+		Q_strncpyz( altname, name, sizeof( altname ) );
 		len = strlen( altname );
 		altname[len-3] = 'f';
 		altname[len-2] = 't';
@@ -1820,7 +1842,7 @@ image_t *R_RefreshImageFile( const char *name, qboolean mipmap, qboolean allowPi
 		return NULL;
 	}
 
-	strncpy( imagename, name, MAX_QPATH );
+	Q_strncpyz( imagename, name, sizeof( imagename ) );
 	hash = generateHashValue( name );
 	for ( image = hashTable[hash]; image; image = image->next ) {
 		if ( !strcmp( name, image->imgName ) ) {

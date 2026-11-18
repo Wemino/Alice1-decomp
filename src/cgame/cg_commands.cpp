@@ -2232,8 +2232,11 @@ void ClientGameCommandManager::SetPhysicsRate( Event *ev ) {
 
 	if ( !rate.icmp( rate, "every" ) )
 		m_spawnthing->cgd.flags2 |= T2_PHYSICS_EVERYFRAME;
-	else
+	else {
 		m_spawnthing->cgd.physicsRate = atof( rate );
+		if ( m_spawnthing->cgd.physicsRate < 1 )
+			m_spawnthing->cgd.physicsRate = 1;
+	}
 }
 
 //===============
@@ -4463,8 +4466,8 @@ void ClientGameCommandManager::AliasCache( Event *ev ) {
 	parmbuffer[0] = 0;
 
 	for ( i = 3; i <= ev->NumArgs(); i++ ) {
-		strcat( parmbuffer, ev->GetToken( i ) );
-		strcat( parmbuffer, " " );
+		Q_strcat( parmbuffer, sizeof( parmbuffer ), ev->GetToken( i ) );
+		Q_strcat( parmbuffer, sizeof( parmbuffer ), " " );
 	}
 
 	AliasResource( current_tiki, ev->GetString( 1 ), ev->GetString( 2 ), parmbuffer );
@@ -4488,8 +4491,8 @@ void ClientGameCommandManager::Alias( Event *ev ) {
 	parmbuffer[0] = 0;
 
 	for ( i = 3; i <= ev->NumArgs(); i++ ) {
-		strcat( parmbuffer, ev->GetToken( i ) );
-		strcat( parmbuffer, " " );
+		Q_strcat( parmbuffer, sizeof( parmbuffer ), ev->GetToken( i ) );
+		Q_strcat( parmbuffer, sizeof( parmbuffer ), " " );
 	}
 
 	AliasResource( current_tiki, ev->GetString( 1 ), ev->GetString( 2 ), parmbuffer );
@@ -5472,7 +5475,7 @@ void CG_Emitter( centity_t *cent ) {
 
 		if ( et->last_emit_time > 0 ) {
 			dtime = cg.time - et->last_emit_time;
-			while ( dtime > emitter->spawnRate ) {
+			while ( ( emitter->spawnRate > 0 ) && ( dtime > emitter->spawnRate ) ) {
 				dtime -= emitter->spawnRate;
 				commandManager.SpawnTempModel( 1, emitter );
 				et->last_emit_time = cg.time;

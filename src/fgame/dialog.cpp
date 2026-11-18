@@ -126,6 +126,11 @@ void DialogText::LoadEntries( const char *file ) {
 	char *buffer;
 	int   i;
 
+	if ( strlen( file ) >= MAX_OSPATH ) {
+		warning( "LoadEntries", "dialog text file name too long" );
+		return;
+	}
+
 	COM_FileName( file, name );
 	strcpy( filename, "dialog/" );
 	for ( i = 0; i < MAX_OSPATH; i++ ) {
@@ -134,7 +139,7 @@ void DialogText::LoadEntries( const char *file ) {
 			break;
 		}
 	}
-	strcat( filename, name );
+	Q_strcat( filename, sizeof( filename ), name );
 	COM_DefaultExtension( filename, sizeof( filename ), ".TLK" );
 
 	if ( gi.FS_ReadFile( filename, (void **)&buffer, qtrue ) != -1 ) {
@@ -520,9 +525,9 @@ void SmashableWall::BreakingEffect( vec3_t dir, Entity *other ) {
 	Entity     *ent;
 	Event      *event;
 
-	sprintf( models[0], "obj_debris_%s1.tik", breakModel.c_str() );
-	sprintf( models[1], "obj_debris_%s2.tik", breakModel.c_str() );
-	sprintf( models[2], "obj_debris_%s3.tik", breakModel.c_str() );
+	Com_sprintf( models[0], sizeof( models[0] ), "obj_debris_%s1.tik", breakModel.c_str() );
+	Com_sprintf( models[1], sizeof( models[1] ), "obj_debris_%s2.tik", breakModel.c_str() );
+	Com_sprintf( models[2], sizeof( models[2] ), "obj_debris_%s3.tik", breakModel.c_str() );
 
 	for ( i = 0; i < breakPieces; i++ ) {
 		org.x = absmin.x + G_Random( size.x );

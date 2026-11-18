@@ -115,13 +115,14 @@ void EV_Print( FILE *event_file, const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	if ( event_file )
-		fprintf( event_file, text );
+		fprintf( event_file, "%s", text );
 	else
-		EVENT_Printf( text );
+		EVENT_Printf( "%s", text );
 }
 
 EventVar::EventVar( const char *text ) {
@@ -1042,7 +1043,7 @@ void Event::PrintEvent( Event *event ) {
 
 	if ( !g_watch->integer || ( obj->isSubclassOf( Entity ) && ( g_watch->integer == ( (Entity *)obj )->entnum ) ) ) {
 		if ( g_showevents->integer == 2 ) {
-			EVENT_DebugPrintf( text.c_str() );
+			EVENT_DebugPrintf( "%s", text.c_str() );
 		} else {
 			EVENT_DPrintf( "%s", text.c_str() );
 		}
@@ -1078,9 +1079,9 @@ void Event::PrintEvent( Event *event ) {
 	text += "\n";
 
 	if ( g_showevents->integer == 2 ) {
-		EVENT_DebugPrintf( text.c_str() );
+		EVENT_DebugPrintf( "%s", text.c_str() );
 	} else {
-		EVENT_DPrintf( text.c_str() );
+		EVENT_DPrintf( "%s", text.c_str() );
 	}
 }
 #endif
@@ -1741,8 +1742,9 @@ void Event::Error( const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	switch ( GetSource() ) {
 	default:
@@ -1889,7 +1891,7 @@ void Event::Archive( Archiver &arc ) {
 		if ( arc.Loading() ) {
 			returntype = new EventArgDef;
 		}
-		arc.ArchiveObject( (Class *)&returntype );
+		arc.ArchiveObject( returntype );
 	}
 }
 #endif

@@ -271,7 +271,7 @@ void Player::useWeapon( const char *weaponname, weaponhand_t hand ) {
 	}
 
 	// Check to see if player has the weapon
-	if ( !weapon ) {
+	if ( !weapon || !weapon->isSubclassOf( Weapon ) ) {
 		warning( "Player::useWeapon", "Player does not have weapon %s", weaponname );
 		return;
 	}

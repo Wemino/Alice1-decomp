@@ -520,9 +520,9 @@ void Trigger::ActivateTargets( Event *ev ) {
 		// HACK HACK HACK
 		// if it is a camera, pass in default player
 		if ( !other->isClient() ) {
-			gi.centerprintf( &g_entities[0], message.c_str() );
+			gi.centerprintf( &g_entities[0], "%s", message.c_str() );
 		} else {
-			gi.centerprintf( other->edict, message.c_str() );
+			gi.centerprintf( other->edict, "%s", message.c_str() );
 		}
 		if ( Noise().length() ) {
 			other->Sound( noise.c_str(), CHAN_VOICE );
@@ -1676,7 +1676,7 @@ void TriggerDamageTargets::DamageTargets( Event *ev ) {
 	// print the message
 	//
 	if ( message.length() && other && other->isClient() ) {
-		gi.centerprintf( other->edict, message.c_str() );
+		gi.centerprintf( other->edict, "%s", message.c_str() );
 		if ( Noise().length() ) {
 			other->Sound( Noise().c_str(), CHAN_VOICE );
 		}

@@ -73,8 +73,9 @@ void SV_GameSendServerCommand( int clientNum, const char *fmt, ... ) {
 	char		text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	if ( clientNum == -1 ) {
 		SV_SendServerCommand( NULL, "%s", text );
@@ -287,8 +288,12 @@ int TIKI_Handle_For_ModelIndex( int modelindex ) {
 	char		name[ MAX_OSPATH ];
 	int			handle;
 
+	if ( modelindex < 0 || modelindex >= MAX_MODELS ) {
+		return -1;
+	}
+
 	s = sv.configstrings[ CS_MODELS + modelindex ];
-	strcpy( name, COM_Parse( &s ) );
+	Q_strncpyz( name, COM_Parse( &s ), sizeof( name ) );
 	handle = TIKI_handles[ modelindex ];
 	if ( !handle ) {
 		return -1;
@@ -726,6 +731,11 @@ const char *PF_NameForNum( int modelindex ) {
 int PF_ModelIndex( const char *name ) {
 	int		index;
 
+	if ( strlen( name ) >= MAX_QPATH ) {
+		Com_DPrintf( "Model name exceeds MAX_QPATH\n" );
+		return 0;
+	}
+
 	index = SV_ModelIndex( name );
 	if ( strlen( name ) >= 3 && !Q_stricmp( name + strlen( name ) - 3, "tik" ) ) {
 		if ( !TIKI_handles[ index ] ) {
@@ -746,6 +756,11 @@ void PF_setmodel( gentity_t *ent, const char *name ) {
 
 	if ( !name ) {
 		Com_Error( ERR_DROP, "PF_setmodel: NULL" );
+	}
+
+	if ( strlen( name ) >= MAX_QPATH ) {
+		Com_DPrintf( "Model name exceeds MAX_QPATH\n" );
+		return;
 	}
 
 	if ( name[0] == '*' ) {
@@ -770,38 +785,40 @@ void PF_centerprintf( gentity_t *ent, const char *fmt, ... ) {
 	char		msg[1024];
 	va_list		argptr;
 
-	if ( ent->s.number > sv_maxclients->integer ) {
+	if ( ent->s.number >= sv_maxclients->integer ) {
 		return;
 	}
 
 	va_start( argptr, fmt );
-	vsprintf( msg, fmt, argptr );
+	_vsnprintf( msg, sizeof( msg ) - 1, fmt, argptr );
 	va_end( argptr );
+	msg[sizeof( msg ) - 1] = 0;
 
 	if ( strlen( msg ) > 256 ) {
 		Com_DPrintf( "Centerprint text exceeds buffer size\n" );
 	}
 
-	strncpy( svs.clients[ ent->s.number ].centerprint, msg, 256 );
+	Q_strncpyz( svs.clients[ ent->s.number ].centerprint, msg, sizeof( svs.clients[ ent->s.number ].centerprint ) );
 }
 
 void PF_locationprintf( gentity_t *ent, int x, int y, const char *fmt, ... ) {
 	char		msg[1024];
 	va_list		argptr;
 
-	if ( ent->s.number > sv_maxclients->integer ) {
+	if ( ent->s.number >= sv_maxclients->integer ) {
 		return;
 	}
 
 	va_start( argptr, fmt );
-	vsprintf( msg, fmt, argptr );
+	_vsnprintf( msg, sizeof( msg ) - 1, fmt, argptr );
 	va_end( argptr );
+	msg[sizeof( msg ) - 1] = 0;
 
 	if ( strlen( msg ) > 256 ) {
 		Com_DPrintf( "Locationprint text exceeds buffer size\n" );
 	}
 
-	strncpy( svs.clients[ ent->s.number ].centerprint, msg, 256 );
+	Q_strncpyz( svs.clients[ ent->s.number ].centerprint, msg, sizeof( svs.clients[ ent->s.number ].centerprint ) );
 	svs.clients[ ent->s.number ].locationprint_x = x;
 	svs.clients[ ent->s.number ].locationprint_y = y;
 	svs.clients[ ent->s.number ].locationprint = qtrue;
@@ -841,7 +858,7 @@ void SV_ShutdownGameProgs( void ) {
 	ge = NULL;
 
 	if ( error[ 0 ] ) {
-		Com_Error( ERR_DROP, error );
+		Com_Error( ERR_DROP, "%s", error );
 	}
 }
 
@@ -993,7 +1010,7 @@ void SV_InitGameProgs( void ) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 
 	// clear all gentity pointers that might still be set from
@@ -1027,7 +1044,7 @@ qboolean SV_GameCommand( void ) {
 
 		msg = ge->error_message;
 		ge->error_message = NULL;
-		Com_Error( ERR_DROP, msg );
+		Com_Error( ERR_DROP, "%s", msg );
 	}
 
 	return result;

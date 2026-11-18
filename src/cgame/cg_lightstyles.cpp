@@ -95,6 +95,7 @@ static qboolean LoadTGA( const char *name, byte **pic, int *width, int *height, 
 	int         row, column;
 	byte       *buf_p;
 	byte       *buffer;
+	int         length;
 	TargaHeader targa_header;
 	byte       *targa_rgba;
 	byte        targa_palette[256 * 4];
@@ -106,7 +107,7 @@ static qboolean LoadTGA( const char *name, byte **pic, int *width, int *height, 
 	//
 	// load the file
 	//
-	cgi.FS_ReadFile( name, (void **)&buffer, qtrue );
+	length = cgi.FS_ReadFile( name, (void **)&buffer, qtrue );
 	if ( !buffer ) {
 		cgi.DPrintf( "TGA File not found: %s\n", name );
 		return qfalse;
@@ -147,6 +148,13 @@ static qboolean LoadTGA( const char *name, byte **pic, int *width, int *height, 
 	columns = targa_header.width;
 	rows = targa_header.height;
 	numPixels = columns * rows;
+
+	if ( columns <= 0 || rows <= 0 || rows > 0x7fffffff / 4 / columns || targa_header.colormap_length > 256 ||
+		18 + targa_header.id_length + targa_header.colormap_length * ( targa_header.colormap_size == 4 ? 4 : 3 ) + ( targa_header.image_type == 10 ? 0 : numPixels * ( targa_header.pixel_size / 8 ) ) > length ) {
+		cgi.DPrintf( "LoadTGA: bad image size in %s\n", name );
+		cgi.FS_FreeFile( buffer );
+		return qfalse;
+	}
 
 	if ( width )
 		*width = columns;
@@ -227,8 +235,12 @@ static qboolean LoadTGA( const char *name, byte **pic, int *width, int *height, 
 		for ( row = rows - 1; row >= 0; row-- ) {
 			pixbuf = targa_rgba + row * columns * 4;
 			for ( column = 0; column < columns; ) {
+				if ( buf_p >= buffer + length )
+					goto breakOut;
 				packetHeader = *buf_p++;
 				packetSize = 1 + ( packetHeader & 0x7f );
+				if ( buffer + length - buf_p < ( ( packetHeader & 0x80 ) ? 1 : packetSize ) * ( targa_header.pixel_size == 32 ? 4 : 3 ) )
+					goto breakOut;
 				if ( packetHeader & 0x80 ) { // run-length packet
 					switch ( targa_header.pixel_size ) {
 					case 32:
@@ -322,7 +334,7 @@ void createLightstyleFromTGA( int num, const char *filename ) {
 		width = MAX_LIGHTSTYLE_LENGTH;
 	}
 
-	strncpy( cg_lightstyle[num].name, filename, MAX_LIGHTSTYLE_NAME_LENGTH );
+	Q_strncpyz( cg_lightstyle[num].name, filename, sizeof( cg_lightstyle[num].name ) );
 	cg_lightstyle[num].hasalpha = hasalpha;
 	cg_lightstyle[num].length = width;
 
@@ -348,7 +360,7 @@ void CG_SetLightStyle( int num, const char *s ) {
 
 	len = strlen( s );
 
-	if ( !Q_stricmp( &s[len - 4], ".tga" ) ) {
+	if ( ( len >= 4 ) && !Q_stricmp( &s[len - 4], ".tga" ) ) {
 		createLightstyleFromTGA( num, s );
 		return;
 	}

@@ -223,6 +223,8 @@ void HUD_WeaponFoldout::Draw( void ) {
 			if ( weapon == weaponBindNum ) {
 				weapon = -1;
 			}
+		} else {
+			weapon = -1;
 		}
 	}
 

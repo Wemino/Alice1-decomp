@@ -321,6 +321,9 @@ void Sys_SendPacket( int length, const void *data, netadr_t to ) {
 	NetadrToSockadr( &to, &addr );
 
 	if( usingSocks && to.type == NA_IP ) {
+		if( length > (int)sizeof( socksBuf ) - 10 ) {
+			return;
+		}
 		socksBuf[0] = 0;	// reserved
 		socksBuf[1] = 0;
 		socksBuf[2] = 0;	// fragment (not fragmented)

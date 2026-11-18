@@ -637,7 +637,7 @@ void Item::Pickup( Event *ev ) {
 void Item::setName( const char *i ) {
 	item_name = i;
 	item_index = gi.itemindex( i );
-	strcpy( edict->entname, i );
+	Q_strncpyz( edict->entname, i, sizeof( edict->entname ) );
 }
 
 str Item::getName( void ) {

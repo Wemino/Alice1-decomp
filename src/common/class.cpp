@@ -284,13 +284,14 @@ void CLASS_Print( FILE *class_file, const char *fmt, ... ) {
 	char    text[1024];
 
 	va_start( argptr, fmt );
-	vsprintf( text, fmt, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, fmt, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	if ( class_file )
-		fprintf( class_file, text );
+		fprintf( class_file, "%s", text );
 	else
-		CLASS_DPrintf( text );
+		CLASS_DPrintf( "%s", text );
 }
 
 qboolean Class::inheritsFrom( const char *name ) {

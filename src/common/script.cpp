@@ -141,9 +141,13 @@ void Script::RestorePosition( scriptmarker_t *mark ) {
 	assert( mark );
 
 	tokenready = mark->tokenready;
-	script_p = buffer + mark->offset;
+	if ( ( mark->offset < 0 ) || ( mark->offset > length ) ) {
+		script_p = end_p;
+	} else {
+		script_p = buffer + mark->offset;
+	}
 	line = mark->line;
-	strcpy( token, mark->token );
+	Q_strncpyz( token, mark->token, sizeof( token ) );
 
 	assert( script_p <= end_p );
 	if ( script_p > end_p ) {

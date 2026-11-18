@@ -458,6 +458,9 @@ void PathFinder<Heuristic>::GenerateSuccessors( PathNode *BestNode ) {
 	for ( i = 0; i < BestNode->numChildren; i++ ) {
 		path = &BestNode->Child[i];
 		node = AI_GetNode( path->node );
+		if ( !node ) {
+			continue;
+		}
 
 		// g(Successor)=g(BestNode)+cost of getting from BestNode to Successor
 		g = BestNode->g + heuristic.cost( BestNode, i );
@@ -552,6 +555,9 @@ void PathFinder<Heuristic>::PropagateDown( PathNode *node ) {
 	for ( c = 0; c < n; c++ ) {
 		path = &node->Child[c];
 		child = AI_GetNode( path->node );
+		if ( !child ) {
+			continue;
+		}
 
 		movecost = g + heuristic.cost( node, c );
 		if ( ( movecost < child->g ) && heuristic.validpath( node, c ) ) {
@@ -572,6 +578,9 @@ void PathFinder<Heuristic>::PropagateDown( PathNode *node ) {
 		for ( c = 0; c < n; c++ ) {
 			path = &parent->Child[c];
 			child = AI_GetNode( path->node );
+			if ( !child ) {
+				continue;
+			}
 
 			// we stop the propagation when the g value of the child is equal or better than
 			// the cost we're propagating
@@ -648,7 +657,7 @@ public:
 
 		n = AI_GetNode( path->node );
 
-		if ( node->nodeflags & AI_JUMP && n->nodeflags & AI_JUMP && !getCanJump() )
+		if ( !n || ( node->nodeflags & AI_JUMP && n->nodeflags & AI_JUMP && !getCanJump() ) )
 			return qfalse;
 
 		if ( n && ( n->occupiedTime > level.time ) && ( n->entnum != entnum ) ) {

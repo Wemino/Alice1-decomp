@@ -214,10 +214,14 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 		}
 
 		// otherwise save it persistantly
-		if ( permanent )
+		if ( permanent ) {
+			if ( cg_numPermanentMarks >= MAX_MARK_POLYS ) {
+				return;
+			}
 			mark = &cg_permanentMarks[cg_numPermanentMarks++];
-		else
+		} else {
 			mark = CG_AllocMark();
+		}
 		mark->time = cg.time;
 		mark->alphaFade = alphaFade;
 		mark->markShader = markShader;

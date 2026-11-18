@@ -132,6 +132,12 @@ wavinfo_t GetWavinfo (char *name, byte *wav, int wavlength)
 		return info;
 	}
 
+	if (info.width < 1)
+	{
+		Com_Printf("Bad sample width\n");
+		return info;
+	}
+
 // find data chunk
 	FindChunk("data");
 	if (!data_p)

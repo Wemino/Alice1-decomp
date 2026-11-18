@@ -135,7 +135,7 @@ PathNode *AI_FindNode( const char *name ) {
 }
 
 PathNode *AI_GetNode( int num ) {
-	if ( ( num < 0 ) || ( num > MAX_PATHNODES ) ) {
+	if ( ( num < 0 ) || ( num >= MAX_PATHNODES ) ) {
 		assert( false );
 		return NULL;
 	}
@@ -417,8 +417,10 @@ void PathNode::Archive( Archiver &arc ) {
 	arc.ArchiveInteger( &nodenum );
 	if ( arc.Loading() ) {
 		assert( nodenum <= MAX_PATHNODES );
-		if ( nodenum > MAX_PATHNODES ) {
+		if ( ( nodenum < 0 ) || ( nodenum >= MAX_PATHNODES ) ) {
 			arc.FileError( "Node exceeds max path nodes" );
+			nodenum = 0;
+			return;
 		}
 	}
 	arc.ArchiveInteger( &nodeflags );
@@ -445,8 +447,10 @@ void PathNode::Archive( Archiver &arc ) {
 	arc.ArchiveInteger( &numChildren );
 	if ( arc.Loading() ) {
 		assert( numChildren <= NUM_PATHSPERNODE );
-		if ( numChildren > NUM_PATHSPERNODE ) {
+		if ( ( numChildren < 0 ) || ( numChildren > NUM_PATHSPERNODE ) ) {
 			arc.FileError( "Exceeded num paths per node" );
+			numChildren = 0;
+			return;
 		}
 	}
 	for ( i = 0; i < numChildren; i++ ) {
@@ -1532,7 +1536,7 @@ void PathSearch::Archive( Archiver &arc ) {
 			arc.FileError( "Exceeded max path nodes" );
 		}
 
-		for ( i = 0; i < num; i++ ) {
+		for ( i = 0; ( i < num ) && arc.NoErrors(); i++ ) {
 			arc.ReadObject();
 		}
 

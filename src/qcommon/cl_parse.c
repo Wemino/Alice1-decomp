@@ -72,6 +72,7 @@ void CL_ParsePacketEntities( msg_t *msg, clSnapshot_t *oldframe, clSnapshot_t *n
 	int			newnum;
 	entityState_t	*oldstate;
 	int			oldindex, oldnum;
+	int			lastnum;
 
 	newframe->parseEntitiesNum = cl.parseEntitiesNum;
 	newframe->numEntities = 0;
@@ -91,6 +92,7 @@ void CL_ParsePacketEntities( msg_t *msg, clSnapshot_t *oldframe, clSnapshot_t *n
 		}
 	}
 
+	lastnum = -1;
 	while ( 1 ) {
 		// read the entity index number
 		newnum = MSG_ReadBits( msg, GENTITYNUM_BITS );
@@ -102,6 +104,11 @@ void CL_ParsePacketEntities( msg_t *msg, clSnapshot_t *oldframe, clSnapshot_t *n
 		if ( msg->readcount > msg->cursize ) {
 			Com_Error (ERR_DROP,"CL_ParsePacketEntities: end of message");
 		}
+
+		if ( newnum <= lastnum ) {
+			Com_Error( ERR_DROP, "CL_ParsePacketEntities: entity %i out of order", newnum );
+		}
+		lastnum = newnum;
 
 		while ( oldnum < newnum ) {
 			// one or more entities from the old packet are unchanged
@@ -206,7 +213,7 @@ void CL_ParseSnapshot( msg_t *msg ) {
 
 	// get the reliable sequence acknowledge number
 	clc.reliableAcknowledge = MSG_ReadLong( msg );
-	if ( clc.reliableAcknowledge < clc.reliableSequence - MAX_RELIABLE_COMMANDS ) {
+	if ( clc.reliableAcknowledge < clc.reliableSequence - MAX_RELIABLE_COMMANDS || clc.reliableAcknowledge > clc.reliableSequence ) {
 		clc.reliableAcknowledge = clc.reliableSequence;
 	}
 

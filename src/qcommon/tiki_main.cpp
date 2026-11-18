@@ -171,7 +171,7 @@ dtiki_t         *TIKI_FillTIKIStructureSkel_V2( dloaddef_t *ld, const char *name
 dtiki_t         *TIKI_FillTIKIStructureSkel( dloaddef_t *ld, const char *name, int *defsize );
 void             TIKI_ParseAnimations( dloaddef_t *ld, const char *path );
 qboolean         TIKI_LoadTIKIfile( const char *path, dtiki_t **ptiki, int *defsize );
-qboolean         TIKI_RefreshCachedTIKI( dtiki_t *tiki );
+qboolean         TIKI_RefreshCachedTIKI( dtiki_t *tiki, int size );
 qboolean         TIKI_LoadCachedTIKIfile( const char *path, dtiki_t **ptiki, int *size );
 qboolean         TIKI_LoadTIKI( const char *path, tikicache_t *cache );
 int              TIKI_GetBoneDependencies( skelHeader_t *skel, int boneNum, int *boneList );
@@ -755,9 +755,29 @@ static tikiHeader_t *TIKI_SplitTwoSidedTriangles( tikiHeader_t *pheader, int *si
 	return header;
 }
 
+static qboolean TIKI_CheckSurface( byte *surf, int size, int numVerts, int numTriangles, int ofsTriangles, int ofsCollapse, int ofsEnd ) {
+	int *triangles;
+	int  i;
+
+	if ( ofsEnd <= 0 || ofsEnd > size || numVerts < 0 || numTriangles < 0 || ofsTriangles < 0 || ofsTriangles > ofsEnd ||
+		numTriangles > ( ofsEnd - ofsTriangles ) / ( 3 * (int)sizeof( int ) ) || ofsCollapse < 0 || ofsCollapse > ofsEnd || numVerts > ( ofsEnd - ofsCollapse ) / (int)sizeof( int ) ) {
+		return qfalse;
+	}
+
+	triangles = (int *)( surf + ofsTriangles );
+	for ( i = 0; i < numTriangles * 3; i++ ) {
+		if ( triangles[i] < 0 || triangles[i] >= numVerts ) {
+			return qfalse;
+		}
+	}
+
+	return qtrue;
+}
+
 qboolean TIKI_LoadAnimTan( tikiHeader_t *pheader, const char *path, tancache_t *cache, int size ) {
 	tikiSurface_t *surf;
 	int            i;
+	int            ofs;
 	int            version;
 
 	version = LittleLong( pheader->version );
@@ -771,18 +791,19 @@ qboolean TIKI_LoadAnimTan( tikiHeader_t *pheader, const char *path, tancache_t *
 		TIKI_SwapAnimTan( pheader );
 	}
 
-	pheader = TIKI_SplitTwoSidedTriangles( pheader, &size );
-
-	surf = (tikiSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
+	ofs = pheader->ofsSurfaces;
 	for ( i = 0; i < pheader->numSurfaces; i++ ) {
-		if ( surf->numVerts > SHADER_MAX_VERTEXES ) {
-			TIKI_Error( "TIKI_LoadAnimTan: %s has more than %i verts on a surface (%i)", path, SHADER_MAX_VERTEXES, surf->numVerts );
+		surf = (tikiSurface_t *)( (byte *)pheader + ofs );
+		if ( ofs < 0 || ofs > size - (int)sizeof( tikiSurface_t ) ||
+			!TIKI_CheckSurface( (byte *)surf, size - ofs, surf->numVerts, surf->numTriangles, surf->ofsTriangles, surf->ofsCollapseMap, surf->ofsEnd ) ) {
+			TIKI_Error( "TIKI_LoadAnimTan: %s has a bad surface\n", path );
+			Z_Free( pheader );
+			return qfalse;
 		}
-		if ( surf->numTriangles * 3 > SHADER_MAX_INDEXES ) {
-			TIKI_Error( "TIKI_LoadAnimTan: %s has more than %i triangles on a surface (%i)", path, SHADER_MAX_INDEXES / 3, surf->numTriangles );
-		}
-		surf = (tikiSurface_t *)( (byte *)surf + surf->ofsEnd );
+		ofs += surf->ofsEnd;
 	}
+
+	pheader = TIKI_SplitTwoSidedTriangles( pheader, &size );
 
 	if ( pheader->numFrames <= 0 ) {
 		Z_Free( pheader );
@@ -917,6 +938,7 @@ qboolean TIKI_LoadSkel( const char *path, skelcache_t *cache ) {
 	int            size;
 	int            version;
 	int            i;
+	int            ofs;
 
 	size = FS_FOpenFileRead( path, &file, qfalse, qtrue );
 	if ( !file ) {
@@ -948,15 +970,16 @@ qboolean TIKI_LoadSkel( const char *path, skelcache_t *cache ) {
 		TIKI_SwapSkel( pheader );
 	}
 
-	surf = (skelSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
+	ofs = pheader->ofsSurfaces;
 	for ( i = 0; i < pheader->numsurfaces; i++ ) {
-		if ( surf->numVerts > SHADER_MAX_VERTEXES ) {
-			TIKI_Error( "TIKI_LoadSkel: %s has more than %i verts on a surface (%i)", path, SHADER_MAX_VERTEXES, surf->numVerts );
+		surf = (skelSurface_t *)( (byte *)pheader + ofs );
+		if ( ofs < 0 || ofs > size - (int)sizeof( skelSurface_t ) ||
+			!TIKI_CheckSurface( (byte *)surf, size - ofs, surf->numVerts, surf->numTriangles, surf->ofsTriangles, surf->ofsCollapse, surf->ofsEnd ) ) {
+			TIKI_Error( "TIKI_LoadSkel: %s has a bad surface\n", path );
+			Z_Free( pheader );
+			return qfalse;
 		}
-		if ( surf->numTriangles * 3 > SHADER_MAX_INDEXES ) {
-			TIKI_Error( "TIKI_LoadSkel: %s has more than %i triangles on a surface (%i)", path, SHADER_MAX_INDEXES / 3, surf->numTriangles );
-		}
-		surf = (skelSurface_t *)( (byte *)surf + surf->ofsEnd );
+		ofs += surf->ofsEnd;
 	}
 
 	if ( pheader->numbones > TIKI_SKEL_MAXBONES ) {
@@ -1671,8 +1694,8 @@ qboolean TIKI_ParseSetup( dloaddef_t *ld, const char *path ) {
 				TIKI_Error( "TIKI_ParseSetup: skelmodel called twice on %s, skipping line.\n", token, path );
 			} else {
 				token = ld->tikiFile.GetToken( qfalse );
-				strcpy( ld->skelname, ld->path );
-				strcat( ld->skelname, token );
+				Q_strncpyz( ld->skelname, ld->path, sizeof( ld->skelname ) );
+				Q_strcat( ld->skelname, sizeof( ld->skelname ), token );
 				ld->skelIndex = TIKI_RegisterSkel( ld->skelname );
 				if ( ld->skelIndex < 0 ) {
 					return qfalse;
@@ -1680,7 +1703,7 @@ qboolean TIKI_ParseSetup( dloaddef_t *ld, const char *path ) {
 			}
 		} else if ( !Q_stricmp( token, "path" ) ) {
 			token = ld->tikiFile.GetToken( qfalse );
-			strcpy( ld->path, token );
+			Q_strncpyz( ld->path, token, sizeof( ld->path ) - 1 );
 			c = ld->path[strlen( ld->path ) - 1];
 			if ( c != '/' && c != '\\' ) {
 				strcat( ld->path, "/" );
@@ -1704,13 +1727,18 @@ qboolean TIKI_ParseSetup( dloaddef_t *ld, const char *path ) {
 			}
 
 			if ( i == ld->numloadsurfaces ) {
+				if ( i == 24 ) {
+					TIKI_Error( "TIKI_ParseSetup: too many surfaces in %s.\n", path );
+					ld->tikiFile.SkipToEOL();
+					continue;
+				}
 				flags = 0;
 				ld->numloadsurfaces++;
 			} else {
 				flags = ld->loadsurfaces[i].flags;
 			}
 
-			strcpy( ld->loadsurfaces[i].name, token );
+			Q_strncpyz( ld->loadsurfaces[i].name, token, sizeof( ld->loadsurfaces[i].name ) );
 			while ( ld->tikiFile.TokenAvailable( qfalse ) ) {
 				token = ld->tikiFile.GetToken( qfalse );
 				if ( !Q_stricmp( token, "flags" ) ) {
@@ -1724,11 +1752,11 @@ qboolean TIKI_ParseSetup( dloaddef_t *ld, const char *path ) {
 					} else {
 						token = ld->tikiFile.GetToken( qfalse );
 						if ( strstr( token, "." ) ) {
-							strcpy( name, ld->path );
-							strcat( name, token );
-							strcpy( ld->loadsurfaces[i].shader[ld->loadsurfaces[i].numskins], name );
+							Q_strncpyz( name, ld->path, sizeof( name ) );
+							Q_strcat( name, sizeof( name ), token );
+							Q_strncpyz( ld->loadsurfaces[i].shader[ld->loadsurfaces[i].numskins], name, MAX_SHADERNAME );
 						} else {
-							strcpy( ld->loadsurfaces[i].shader[ld->loadsurfaces[i].numskins], token );
+							Q_strncpyz( ld->loadsurfaces[i].shader[ld->loadsurfaces[i].numskins], token, MAX_SHADERNAME );
 						}
 						ld->loadsurfaces[i].numskins++;
 					}
@@ -3598,6 +3626,7 @@ qboolean TIKI_LoadSkel_V2( const char *path, skelcache_t *cache ) {
 	int            size;
 	int            version;
 	int            i;
+	int            ofs;
 
 	size = FS_FOpenFileRead( path, &file, qfalse, qtrue );
 	if ( !file ) {
@@ -3629,15 +3658,16 @@ qboolean TIKI_LoadSkel_V2( const char *path, skelcache_t *cache ) {
 		TIKI_SwapSkel( pheader );
 	}
 
-	surf = (skelSurface_t *)( (byte *)pheader + pheader->ofsSurfaces );
+	ofs = pheader->ofsSurfaces;
 	for ( i = 0; i < pheader->numsurfaces; i++ ) {
-		if ( surf->numVerts > SHADER_MAX_VERTEXES ) {
-			TIKI_Error( "TIKI_LoadSkel: %s has more than %i verts on a surface (%i)", path, SHADER_MAX_VERTEXES, surf->numVerts );
+		surf = (skelSurface_t *)( (byte *)pheader + ofs );
+		if ( ofs < 0 || ofs > size - (int)sizeof( skelSurface_t ) ||
+			!TIKI_CheckSurface( (byte *)surf, size - ofs, surf->numVerts, surf->numTriangles, surf->ofsTriangles, surf->ofsCollapse, surf->ofsEnd ) ) {
+			TIKI_Error( "TIKI_LoadSkel: %s has a bad surface\n", path );
+			Z_Free( pheader );
+			return qfalse;
 		}
-		if ( surf->numTriangles * 3 > SHADER_MAX_INDEXES ) {
-			TIKI_Error( "TIKI_LoadSkel: %s has more than %i triangles on a surface (%i)", path, SHADER_MAX_INDEXES / 3, surf->numTriangles );
-		}
-		surf = (skelSurface_t *)( (byte *)surf + surf->ofsEnd );
+		ofs += surf->ofsEnd;
 	}
 
 	if ( pheader->numbones > TIKI_SKEL_MAXBONES ) {
@@ -4629,8 +4659,8 @@ void TIKI_ParseAnimations( dloaddef_t *ld, const char *path ) {
 				} else {
 					strcpy( anim->alias, token );
 					token = ld->tikiFile.GetToken( qfalse );
-					strcpy( anim->name, ld->path );
-					strcat( anim->name, token );
+					Q_strncpyz( anim->name, ld->path, sizeof( anim->name ) );
+					Q_strcat( anim->name, sizeof( anim->name ), token );
 					anim->handle = TIKI_RegisterAnim( anim->name );
 					anim->num_client_cmds = 0;
 					anim->num_server_cmds = 0;
@@ -4812,9 +4842,60 @@ qboolean TIKI_LoadTIKIfile( const char *path, dtiki_t **ptiki, int *defsize ) {
 	return qtrue;
 }
 
-qboolean TIKI_RefreshCachedTIKI( dtiki_t *tiki ) {
+static qboolean TIKI_CheckCachedCmds( dtiki_t *tiki, int size, int ofs, int num ) {
+	dtikicmd_t *cmds;
+	int         i, j;
+
+	if ( num < 0 || ofs < 0 || num > ( size - ofs ) / (int)sizeof( dtikicmd_t ) ) {
+		return qfalse;
+	}
+
+	cmds = (dtikicmd_t *)( (byte *)tiki + ofs );
+	for ( i = 0; i < num; i++, ofs += sizeof( dtikicmd_t ) ) {
+		if ( cmds[i].num_args < 0 || cmds[i].num_args > MAX_ARGS_PER_CMD ) {
+			return qfalse;
+		}
+
+		for ( j = 0; j < cmds[i].num_args; j++ ) {
+			if ( cmds[i].ofs_args[j] < -ofs || cmds[i].ofs_args[j] >= size - ofs ) {
+				return qfalse;
+			}
+		}
+	}
+
+	return qtrue;
+}
+
+qboolean TIKI_RefreshCachedTIKI( dtiki_t *tiki, int size ) {
 	dtikianimdef_t *animdef;
+	dtikisurface_t *surf;
 	int             i;
+
+	if ( ( (byte *)tiki )[size - 1] || tiki->num_anims < 0 || tiki->num_anims > ( size - (int)sizeof( dtiki_t ) ) / (int)sizeof( int ) + 1 ||
+		tiki->num_surfaces < 0 || tiki->ofs_surfaces < 0 || tiki->num_surfaces > ( size - tiki->ofs_surfaces ) / (int)sizeof( dtikisurface_t ) ||
+		!TIKI_CheckCachedCmds( tiki, size, tiki->ofs_client_initcmds, tiki->num_client_initcmds ) ||
+		!TIKI_CheckCachedCmds( tiki, size, tiki->ofs_server_initcmds, tiki->num_server_initcmds ) ) {
+		return qfalse;
+	}
+
+	surf = (dtikisurface_t *)( (byte *)tiki + tiki->ofs_surfaces );
+	for ( i = 0; i < tiki->num_surfaces; i++ ) {
+		if ( surf[i].numskins < 0 || surf[i].numskins > MAX_TIKI_SKINS ) {
+			return qfalse;
+		}
+	}
+
+	for ( i = 0; i < tiki->num_anims; i++ ) {
+		if ( tiki->ofs_animdefs[i] < 0 || tiki->ofs_animdefs[i] > size - (int)sizeof( dtikianimdef_t ) ) {
+			return qfalse;
+		}
+
+		animdef = (dtikianimdef_t *)( (byte *)tiki + tiki->ofs_animdefs[i] );
+		if ( !TIKI_CheckCachedCmds( tiki, size, tiki->ofs_animdefs[i] + animdef->ofs_client_cmds, animdef->num_client_cmds ) ||
+			!TIKI_CheckCachedCmds( tiki, size, tiki->ofs_animdefs[i] + animdef->ofs_server_cmds, animdef->num_server_cmds ) ) {
+			return qfalse;
+		}
+	}
 
 	if ( tiki->skelName[0] ) {
 		tiki->skelIndex = TIKI_RegisterSkel( tiki->skelName );
@@ -4828,6 +4909,9 @@ qboolean TIKI_RefreshCachedTIKI( dtiki_t *tiki ) {
 	for ( i = 0; i < tiki->num_anims; i++ ) {
 		animdef = (dtikianimdef_t *)( (byte *)tiki + tiki->ofs_animdefs[i] );
 		animdef->handle = TIKI_RegisterAnim( animdef->fullname );
+		if ( animdef->handle < 0 ) {
+			return qfalse;
+		}
 		tancache[animdef->handle].numuses++;
 	}
 
@@ -4851,8 +4935,9 @@ qboolean TIKI_LoadCachedTIKIfile( const char *path, dtiki_t **ptiki, int *size )
 
 	FS_Read( &version, sizeof( version ), file );
 	version = LittleLong( version );
-	if ( version != 1 ) {
+	if ( version != 1 || length < (int)( sizeof( version ) + sizeof( dtiki_t ) ) ) {
 		TIKI_Error( "TIKI_LoadCachedTIKI %s is too old, skipping\n", path );
+		FS_FCloseFile( file );
 		return qfalse;
 	}
 
@@ -4865,7 +4950,7 @@ qboolean TIKI_LoadCachedTIKIfile( const char *path, dtiki_t **ptiki, int *size )
 		TIKI_SwapCachedTIKI( tiki );
 	}
 
-	if ( !TIKI_RefreshCachedTIKI( tiki ) ) {
+	if ( !TIKI_RefreshCachedTIKI( tiki, length ) ) {
 		Z_Free( tiki );
 		return qfalse;
 	}

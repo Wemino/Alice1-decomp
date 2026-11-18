@@ -99,6 +99,10 @@ def_t *Compiler::Statement( opcode_t *op, def_t *var_a, def_t *var_b ) {
 		var_c = NULL;
 		statement->c = 0;
 	} else {
+		if ( program->numpr_globals + 3 > MAX_REGS ) {
+			lexer.ParseError( "Exceeded max script variables." );
+		}
+
 		var_c = new def_t;
 		var_c->localofs = var_c->ofs = program->numpr_globals;
 		var_c->type = op->type_c->type;
@@ -323,6 +327,10 @@ def_t *Compiler::ParseImmediate( void ) {
 		} else {
 			lexer.ParseError( "weird immediate type" );
 		}
+	}
+
+	if ( program->numpr_globals + 3 > MAX_REGS ) {
+		lexer.ParseError( "Exceeded max script variables." );
 	}
 
 	cn = new def_t;

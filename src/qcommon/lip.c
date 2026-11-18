@@ -24,6 +24,10 @@ int load_lip_info( const char *name ) {
 	char		token[MAX_TOKEN_CHARS];
 	int			i;
 
+	if ( strlen( name ) < 4 || strlen( name ) >= MAX_QPATH ) {
+		return -1;
+	}
+
 	info = &lip_infos[current_lip_info];
 	index = current_lip_info;
 

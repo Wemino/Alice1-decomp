@@ -106,8 +106,9 @@ void Com_Printf( const char *fmt, ... ) {
 	static qboolean	opening_qconsole = qfalse;
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	if ( rd_buffer ) {
 		if ((strlen (msg) + strlen(rd_buffer)) > (rd_buffersize - 1)) {
@@ -164,8 +165,9 @@ void Com_WidgetPrintf( const char *widgetName, const char *fmt, ... ) {
 	char		msg[MAXPRINTMSG];
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	if ( com_dedicated && !com_dedicated->integer ) {
 		UI_WidgetPrint( widgetName, msg );
@@ -188,8 +190,9 @@ void Com_DPrintf( const char *fmt, ...) {
 	}
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	Com_Printf ("%s", msg);
 }
@@ -203,14 +206,21 @@ void Com_DebugPrintf( const char *fmt, ...) {
 	}
 
 	va_start (argptr,fmt);
-	vsprintf (msg,fmt,argptr);
+	_vsnprintf (msg,sizeof(msg)-1,fmt,argptr);
 	va_end (argptr);
+	msg[sizeof(msg)-1] = 0;
 
 	Sys_DebugPrint( msg );
 }
 
 void Com_OpenAlice2URL( void ) {
 	FILE	*f;
+	int		len;
+
+	len = strlen( s_Alice2URL->string );
+	if ( len < 4 || Q_stricmp( s_Alice2URL->string + len - 4, ".exe" ) || s_Alice2URL->string[0] == '\\' || s_Alice2URL->string[0] == '/' ) {
+		return;
+	}
 
 	f = fopen( s_Alice2URL->string, "rb" );
 	if ( !f ) {
@@ -684,6 +694,10 @@ void Com_WriteConfig_f( void ) {
 
 	Q_strncpyz( filename, Cmd_Argv(1), sizeof( filename ) );
 	COM_DefaultExtension( filename, sizeof( filename ), ".cfg" );
+	if ( strlen( filename ) < 4 || Q_stricmp( filename + strlen( filename ) - 4, ".cfg" ) ) {
+		Com_Printf( "writeconfig: only .cfg files can be written\n" );
+		return;
+	}
 	Com_Printf( "Writing %s.\n", filename );
 	Com_WriteConfigToFile( filename );
 }
@@ -930,8 +944,9 @@ void Com_Error( int code, const char *fmt, ... ) {
 	com_errorEntered = qtrue;
 
 	va_start (argptr,fmt);
-	vsprintf (com_errorMessage,fmt,argptr);
+	_vsnprintf (com_errorMessage,sizeof(com_errorMessage)-1,fmt,argptr);
 	va_end (argptr);
+	com_errorMessage[sizeof(com_errorMessage)-1] = 0;
 
 	if ( code == ERR_DISCONNECT ) {
 		CL_AbnormalDisconnect();

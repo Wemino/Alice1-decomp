@@ -207,7 +207,7 @@ void G_ShowTrace( trace_t *trace, gentity_t *passent, const char *reason ) {
 		level.time, pass.c_str(), trace->fraction, hit.c_str(), reason ? reason : "" );
 
 	if ( sv_traceinfo->integer == 3 ) {
-		gi.DebugPrintf( text.c_str() );
+		gi.DebugPrintf( "%s", text.c_str() );
 	} else {
 		gi.DPrintf( "%s", text.c_str() );
 	}
@@ -971,9 +971,11 @@ char *ClientTeam( gentity_t *ent ) {
 		return value;
 
 	if ( DM_FLAG( DF_MODELTEAMS ) )
-		COM_StripExtension( Info_ValueForKey( ent->client->pers.userinfo, "model" ), value );
+		Q_strncpyz( value, Info_ValueForKey( ent->client->pers.userinfo, "model" ), sizeof( value ) );
 	else if ( DM_FLAG( DF_SKINTEAMS ) )
-		COM_StripExtension( Info_ValueForKey( ent->client->pers.userinfo, "skin" ), value );
+		Q_strncpyz( value, Info_ValueForKey( ent->client->pers.userinfo, "skin" ), sizeof( value ) );
+
+	COM_StripExtension( value, value );
 
 	return ( value );
 }
@@ -1124,6 +1126,9 @@ void G_ArchiveEdict( Archiver &arc, gentity_t *edict ) {
 	arc.ArchiveInteger( &edict->s.renderfx );
 	arc.ArchiveInteger( &edict->s.renderfx2 );
 	arc.ArchiveInteger( &edict->s.bindparent );
+	if ( arc.Loading() && ( ( (unsigned)edict->s.parent >= MAX_GENTITIES ) || ( (unsigned)edict->s.bindparent >= MAX_GENTITIES ) ) ) {
+		arc.FileError( "Invalid entity parent." );
+	}
 	arc.ArchiveVec4( edict->s.quat );
 	arc.ArchiveRaw( &edict->s.mat, sizeof( edict->s.mat ) );
 

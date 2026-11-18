@@ -278,6 +278,10 @@ void NET_SendLoopPacket (netsrc_t sock, int length, const void *data, netadr_t t
 	i = loop->send & (MAX_LOOPBACK-1);
 	loop->send++;
 
+	if ( length > MAX_PACKETLEN ) {
+		length = MAX_PACKETLEN;
+	}
+
 	Com_Memcpy (loop->msgs[i].data, data, length);
 	loop->msgs[i].datalen = length;
 }
@@ -325,8 +329,9 @@ void NET_OutOfBandPrint( netsrc_t sock, netadr_t adr, const char *format, ... ) 
 	string[3] = -1;
 
 	va_start( argptr, format );
-	vsprintf( string+4, format, argptr );
+	_vsnprintf( string+4, sizeof( string ) - 5, format, argptr );
 	va_end( argptr );
+	string[sizeof( string ) - 1] = 0;
 
 	// send the datagram
 	NET_SendPacket( sock, strlen( string ), string, adr );

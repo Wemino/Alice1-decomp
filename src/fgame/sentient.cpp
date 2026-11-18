@@ -1259,7 +1259,7 @@ void Sentient::useWeapon( const char *weaponname, weaponhand_t hand ) {
 	weapon = (Weapon *)FindItem( weaponname );
 
 	// If it exists, then make the change to the slot number specified
-	if ( weapon ) {
+	if ( weapon && weapon->isSubclassOf( Weapon ) ) {
 		ChangeWeapon( weapon, hand );
 	}
 }
@@ -2282,7 +2282,7 @@ void Sentient::ArchivePersistantData( Archiver &arc ) {
 			if ( name != "none" ) {
 				Weapon *weapon;
 				weapon = (Weapon *)FindItem( name );
-				if ( weapon ) {
+				if ( weapon && weapon->isSubclassOf( Weapon ) ) {
 					ChangeWeapon( weapon, (weaponhand_t)i );
 				}
 			}

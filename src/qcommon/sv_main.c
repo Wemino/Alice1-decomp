@@ -104,8 +104,9 @@ void SV_SendServerCommand(client_t *cl, const char *fmt, ...) {
 	}
 
 	va_start (argptr,fmt);
-	vsprintf ((char *)message, fmt,argptr);
+	_vsnprintf ((char *)message, sizeof(message)-1, fmt,argptr);
 	va_end (argptr);
+	message[sizeof(message)-1] = 0;
 
 	if ( cl != NULL ) {
 		SV_AddServerCommand( cl, (char *)message );
@@ -720,7 +721,7 @@ void SV_Frame( int msec ) {
 
 			msg = ge->error_message;
 			ge->error_message = NULL;
-			Com_Error( ERR_DROP, msg );
+			Com_Error( ERR_DROP, "%s", msg );
 		}
 	}
 

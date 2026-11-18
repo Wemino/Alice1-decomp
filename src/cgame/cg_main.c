@@ -231,8 +231,9 @@ void Com_Error( int level, const char *error, ... ) {
 	char    text[1024];
 
 	va_start( argptr, error );
-	vsprintf( text, error, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, error, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	cgi.Error( level, "%s", text );
 }
@@ -242,8 +243,9 @@ void Com_Printf( const char *msg, ... ) {
 	char    text[1024];
 
 	va_start( argptr, msg );
-	vsprintf( text, msg, argptr );
+	_vsnprintf( text, sizeof( text ) - 1, msg, argptr );
 	va_end( argptr );
+	text[sizeof( text ) - 1] = 0;
 
 	cgi.Printf( "%s", text );
 }

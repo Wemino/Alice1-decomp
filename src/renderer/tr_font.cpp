@@ -246,6 +246,9 @@ fontheader_t *R_LoadFont( const char *name ) {
 					break;
 				}
 				header->indirection[i] = atoi( token );
+				if ( header->indirection[i] < -1 || header->indirection[i] > 255 ) {
+					header->indirection[i] = -1;
+				}
 			}
 			if ( error ) {
 				break;

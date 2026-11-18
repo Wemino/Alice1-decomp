@@ -7411,7 +7411,12 @@ void Player::ArchivePersistantData( Archiver &arc ) {
 		arc.ArchiveString( &name );
 		if ( arc.Loading() ) {
 			if ( name != "none" ) {
-				holsteredWeapons[i] = (Weapon *)FindItem( name );
+				Item *item;
+
+				item = FindItem( name );
+				if ( item && item->isSubclassOf( Weapon ) ) {
+					holsteredWeapons[i] = (Weapon *)item;
+				}
 			}
 		}
 	}

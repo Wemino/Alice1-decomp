@@ -227,6 +227,7 @@ public:
 	int          AllocString( void );
 	int          CopyString( const char *string );
 	int          CountUsedStrings( void );
+	localstr_t  &StringAt( int index );
 	type_t      *FindType( type_t *type );
 	float        GetFloat( int ofs );
 	int          getInteger( int ofs );

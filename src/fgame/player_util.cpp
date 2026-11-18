@@ -139,6 +139,9 @@ void Player::KillEnt( Event *ev ) {
 	}
 
 	ent = G_GetEntity( num );
+	if ( !ent ) {
+		return;
+	}
 	ent->Damage( world, world, ent->max_health + 25, origin, vec_zero, vec_zero, 0, 0, 0 );
 }
 
@@ -161,6 +164,9 @@ void Player::RemoveEnt( Event *ev ) {
 	}
 
 	ent = G_GetEntity( num );
+	if ( !ent ) {
+		return;
+	}
 	ent->PostEvent( Event( EV_Remove ), 0 );
 }
 
@@ -460,7 +466,7 @@ void Player::CheshireCatHelp( Event *ev ) {
 		return;
 	}
 
-	if ( ev->NumArgs() < 1 ) {
+	if ( ev->NumArgs() < 1 || ( ev->GetSource() == EV_FROM_CONSOLE && maxclients->integer > 1 ) ) {
 		if ( cat_message == "" ) {
 			if ( waterlevel > 0 ) {
 				alias = GetRandomAlias( "cat_water" );

@@ -1568,11 +1568,11 @@ void RB_TikiMesh( tiki_tess_data_t *tiki_tess ) {
 			return;
 		}
 	}
-	if ( numVerts > surface->numVerts ) {
+	if ( numVerts > surface->numVerts || surface->numVerts > (int)( sizeof( collapse ) / sizeof( collapse[0] ) ) ) {
 		numVerts = surface->numVerts;
 	}
 
-	RB_CheckOverflow( numVerts, surface->numTriangles );
+	RB_CheckOverflow( numVerts, surface->numTriangles * 3 );
 
 	RB_LerpTikiVertexes( surface, oldSurface, newFrame, oldFrame, backlerp, tiki_localorigin, tiki_scale, numVerts );
 
@@ -1883,7 +1883,7 @@ void RB_SkelMesh( skelSurface_t *surf ) {
 			return;
 		}
 	}
-	if ( render_count > surf->numVerts ) {
+	if ( render_count > surf->numVerts || surf->numVerts > (int)( sizeof( collapse ) / sizeof( collapse[0] ) ) ) {
 		render_count = surf->numVerts;
 	}
 
