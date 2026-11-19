@@ -133,7 +133,7 @@ void TikiScript::SkipExtendedComment( void ) {
 	}
 
 	while ( ( script_p < end_p ) && ( ( script_p + 1 ) < end_p ) ) {
-		if ( ( *script_p == '*' ) && ( *( script_p + 1 ) == '\\' ) ) {
+		if ( ( *script_p == '*' ) && ( *( script_p + 1 ) == '/' ) ) {
 			break;
 		}
 		script_p++;
@@ -433,10 +433,9 @@ void TikiScript::SkipNonToken( qboolean crossline ) {
 	while ( AtComment() ) {
 		if ( AtExtendedComment() ) {
 			SkipExtendedComment();
-		} else {
-			SkipToEOL();
-			SkipWhiteSpace( crossline );
 		}
+		SkipToEOL();
+		SkipWhiteSpace( crossline );
 
 		if ( error ) {
 			return;
