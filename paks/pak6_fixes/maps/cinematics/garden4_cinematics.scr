@@ -1,0 +1,534 @@
+float worldpos = 1;
+float boulderpos = 1;
+
+// newentity = spawn( entityname, keyname1, value1, keyname2, value2, keyname3, value3, keyname4, value4 );
+
+void Spawn_NewTrigger()
+	{
+		entity newtrigger;
+		//vector torg;
+
+		//torg = '-1418, -1066, -4448';
+
+		$newtrigger = spawn( "trigger_once", "thread", "Ice_Fall3", "spawnflags", "1536", "targetname", "remove_me" );
+		$newtrigger.origin( '-1418 -1066 -4448' );
+	}
+//vector qorg;
+
+//qorg = $body.getorigin();
+
+//$body.origin( qorg );
+
+void Garden4_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+
+void Cave_End_First()
+	{
+		wait( .2 );
+		trigger( "$cave_endq1" );
+		$cave_endb1.moveDown( 420 );
+		$cave_endb1.time( 1.1 );
+		wait( .2 );
+		$cave_endb2.moveDown( 404 );
+		$cave_endb2.time( 1.3 );
+		wait( 2 );
+		trigger( "$cave_quake1" );
+		$cave_boulder1.moveDown( 450 );
+		$cave_boulder1.time( 1.5 );
+		wait( .5 );
+		$cave_boulder2.moveDown( 444 );
+		$cave_boulder2.time( 1.7 );
+		waitfor( $cave_boulder2 );
+	}
+
+void Garden4_Boulder_End()
+	{
+		trigger( "$end_boulder_quake1" );
+		trigger( "$boulder_end1" );
+		$boulder_end1.setsize( '0 0 0', '0 0 0' );
+	}
+
+void Garden4_Boulder_End2()
+	{
+		trigger( "$end_boulder_quake2" );
+		trigger( "$boulder_end2" );
+	}
+
+void Garden4_Shake_World()
+	{
+		while( worldpos == 1 )
+			{
+				trigger( "$world_quake1" );
+				wait( 20 );
+			}
+	}
+
+
+void Garden4_Marble()
+	{
+		skipthread( "Null" );
+		worldpos = 0;
+		$ice_marble1.show();
+		Garden4_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_watch_marble1" );
+		$alice_watch1.follow( $garden4_path3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		trigger( "$ice_marble1" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 4 );
+		$dialog_watch1.follow( $garden4_path3x );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$break_floor9.remove();
+		$break_floor8.remove();
+		$break_floor7.remove();
+		$break_floor6.remove();
+		$fakeplayer.warpto( "$alice_watch_marble2" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Garden4_End_SmashWall()
+	{
+		$boulder3.notsolid();
+		$boulder4.notsolid();
+		$brokenwall01.notsolid();
+		$brokenwall01.moveDown( 700 );
+		$brokenwall01.rotateX( -20 );
+		$brokenwall01.rotateZ( 15 );
+		$brokenwall01.time( .5 );
+		$brokenwall01.playsound( "sound/ambience/special/thronebreak2.wav" );
+		wait( .1 );
+		$brokenwall02.notsolid();
+		$brokenwall02.moveDown( 700 );
+		$brokenwall02.rotateX( -12 );
+		$brokenwall02.rotateZ( 17 );
+		$brokenwall02.time( .4 );
+		wait( .1 );
+		$brokenwall03.notsolid();
+		$brokenwall03.moveDown( 720 );
+		$brokenwall03.rotateX( -24 );
+		$brokenwall03.rotateZ( 12 );
+		$brokenwall03.time( 1 );
+		wait( .2 );
+		$brokenwall04.notsolid();
+		$brokenwall04.moveDown( 700 );
+		$brokenwall04.rotateX( -16 );
+		$brokenwall04.rotateZ( 15 );
+		$brokenwall04.time( .3 );
+		wait( .1 );
+		$brokenwall05.notsolid();
+		$brokenwall05.moveDown( 700 );
+		$brokenwall05.rotateX( -19 );
+		$brokenwall05.rotateZ( 17 );
+		$brokenwall05.time( .4 );
+		$brokenwall05.playsound( "sound/ambience/special/thronebreak3.wav" );
+		wait( .2 );
+		$brokenwall06.notsolid();
+		$brokenwall06.moveDown( 700 );
+		$brokenwall06.rotateX( -16 );
+		$brokenwall06.rotateZ( 21 );
+		$brokenwall06.time( .3 );
+		wait( .2 );
+		$brokenwall07.notsolid();
+		$brokenwall07.moveDown( 700 );
+		$brokenwall07.rotateX( -23 );
+		$brokenwall07.rotateZ( 19 );
+		$brokenwall07.time( .2 );
+		wait( .1 );
+		$brokenwall08.notsolid();
+		$brokenwall08.moveDown( 700 );
+		$brokenwall08.rotateX( -17 );
+		$brokenwall08.rotateZ( 24 );
+		$brokenwall08.time( .4 );
+	}
+
+void Garden4_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "garden4_path1" );
+		cam.load( "garden4_path2" );
+		cam.load( "garden4_path3" );
+		cam.load( "garden4_path4" );
+		cam.load( "garden4_newp1" );
+		cam.load( "garden4_newp2" );
+		cam.load( "garden4_newp3" );
+		cam.load( "garden4_path3x" );
+		cam.load( "garden4_newp4" );
+		cam.load( "garden4_portalw1" );
+
+		// SETUP ACTORS
+		$caterpillar_actor1.ai_off();
+		$caterpillar_actor1.anim( "idle_base" );
+		$caterpillar_actor1.maxmouthangle( 45 );
+		$ice_marble1.hide();
+
+		// SETUP OBJECTS
+
+		$portal_cover.hide();
+		$portal_object.hide();
+		$portal_cover.bind( $portal_object );
+		$portal_trigger.bind( $portal_object );
+		$portal_trigger.nottriggerable();
+		$portal_object.rotateY( 48 );
+		$portal_object.notsolid();
+	}
+
+void Garden4_CrushIce4()
+	{
+		$break_floor6.playsound( "sound/ambience/special/thronebreak1.wav" );
+		$break_floor6.rotateZ( 55 );
+		$break_floor6.rotateX( -45 );
+		$break_floor6.moveDown( 2400 );
+		$break_floor6.time( 6 );
+		$break_floor9.rotateZ( 45 );
+		$break_floor9.rotateX( -55 );
+		$break_floor9.moveDown( 2400 );
+		$break_floor9.time( 6.4 );
+		wait( 8 );
+		$boulder4.remove();
+	}
+
+void Garden4_CrushIce3()
+	{
+		$break_floor8.playsound( "sound/ambience/special/thronebreak3.wav" );
+		$break_floor8.rotateZ( 55 );
+		$break_floor8.rotateX( -45 );
+		$break_floor8.moveDown( 2400 );
+		$break_floor8.time( 6 );
+		$break_floor7.rotateZ( 45 );
+		$break_floor7.rotateX( -55 );
+		$break_floor7.moveDown( 2400 );
+		$break_floor7.time( 6.4 );
+		wait( 8 );
+		$boulder3.remove();
+	}
+
+
+void Ice_Fall3()
+	{
+		$remove_me.remove();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/cheshire_cat/vo/cat014.wav" );
+		trigger( "$boulder3" );
+		$boulder3.playsound( "sound/ambience/background/ice_crack1.wav", 8, .7, "levelwide" );
+		$boulder3.setsize( '0 0 0', '0 0 0' );
+		trigger( "$weapon_quake" );
+		wait( 1 );
+		trigger( "$boulder4" );
+		$boulder4.playsound( "sound/ambience/background/ice_crack3.wav", 8, .7, "levelwide" );
+		$boulder4.setsize( '0 0 0', '0 0 0' );
+	}
+
+void Garden4_CrushIce1()
+	{
+		$break_floor1.playsound( "sound/ambience/special/thronebreak2.wav" );
+		$break_floor1.rotateZ( 55 );
+		$break_floor1.rotateX( -45 );
+		$break_floor1.moveDown( 2400 );
+		$break_floor1.time( 6 );
+		$break_floor2.rotateZ( 45 );
+		$break_floor2.rotateX( -55 );
+		$break_floor2.moveDown( 2400 );
+		$break_floor2.time( 6.4 );
+		wait( 8 );
+		$boulder1.remove();
+	}
+
+void Ice_Fall1()
+	{
+		trigger( "$boulder1" );
+		trigger( "$ice_quake1" );
+		$ice_fall1_trigger1.nottriggerable();
+	}
+
+void Garden4_CrushIce2()
+	{
+		$break_floor3.playsound( "sound/ambience/special/thronebreak1.wav" );
+		$break_floor3.rotateZ( 55 );
+		$break_floor3.rotateX( -45 );
+		$break_floor3.moveDown( 2400 );
+		$break_floor3.time( 6 );
+		$break_floor4.rotateZ( 45 );
+		$break_floor4.rotateX( -55 );
+		$break_floor4.moveDown( 2400 );
+		$break_floor4.time( 6.4 );
+		wait( .5 );
+		$break_floor5.playsound( "sound/ambience/special/thronebreak3.wav" );
+		$break_floor5.rotateZ( 55 );
+		$break_floor5.rotateX( -45 );
+		$break_floor5.moveDown( 2400 );
+		$break_floor5.time( 6 );
+		wait( 8 );
+		$boulder2.remove();
+	}
+
+void Ice_Fall2()
+	{
+		trigger( "$boulder2" );
+		trigger( "$ice_quake2" );
+	}
+
+void Garden4_Caterpillar_Anims1()
+	{
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 5 );
+		$caterpillar_actor1.anim( "idle_smoke" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 3 );
+		$caterpillar_actor1.anim( "talk06" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 8 );
+		$caterpillar_actor1.anim( "talk04" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk01" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 8 );
+		$caterpillar_actor1.anim( "idle_adjust" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk01" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk03" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+
+	}
+
+void Garden4_Caterpillar_Anims2()
+	{
+		$caterpillar_actor1.anim( "talk04" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk05" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk06" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk07" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk01" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk03" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk02" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 8 );
+		$caterpillar_actor1.anim( "idle_adjust" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk04" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk06" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk02" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk07" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 4 );
+		$caterpillar_actor1.anim( "talk03" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "talk01" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+
+	}
+
+void Garden4_Alice_Anims1()
+	{
+		$fakeplayer.headwatch( $caterpillar_actor1, 4 );
+		wait( .1 );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 2 );
+		$fakeplayer.anim( "idle_stand_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+	}
+
+void Garden4_Alice_Anims2()
+	{
+		$fakeplayer.headwatch( $caterpillar_actor1, 4 );
+		wait( .1 );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 3 );
+		$fakeplayer.anim( "idle_stand_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 12 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+
+	}
+
+void Caterpillar_Last_Anims()
+	{
+		$caterpillar_actor1.anim( "portal_smoke" );
+		wait( 4 );
+		drugview(1);
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 5 );
+		$caterpillar_actor1.anim( "idle_smoke" );
+		waitfor( $caterpillar_actor1 );
+		$caterpillar_actor1.anim( "idle_base" );
+		wait( 3 );
+		$caterpillar_actor1.anim( "idle_adjust" );
+		waitfor( $caterpillar_actor1 );
+	}
+
+void G4_CatEnd()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $garden4_newp4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl006.wav" );
+		waitForDialog( $caterpillar_actor1, .2 );
+		thread Caterpillar_Last_Anims();
+		wait( 5 );
+		$portal_object.show();
+		$portal_cover.show();
+		$portal_object.followpath( $portal_path, "ignoreangles" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		drugview(0);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 4 );
+		$portal_trigger.triggerable();
+	}
+
+void Skipthread_G4()
+	{
+		skipthread( "Null" );
+		killthread( "Garden4_StartCinema1" );
+		killthread( "Garden4_Alice_Anims2" );
+		killthread( "Garden4_Alice_Anims1" );
+		killthread( "Garden4_Caterpillar_Cinema1" );
+		killthread( "Garden4_Caterpillar_Anims1" );
+		killthread( "Garden4_Caterpillar_Anims2" );
+		thread G4_CatEnd();
+	}
+
+
+void Garden4_Caterpillar_Cinema1()
+	{
+		$fakeplayer.warpto( "$alice_pos1" );
+		thread Garden4_Caterpillar_Anims1();
+		thread Garden4_Alice_Anims1();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl001.wav" );
+		waitForDialog( $caterpillar_actor1, .3 );
+		$dialog_watch1.follow( $garden4_path2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2025.wav" );
+		waitForDialog( $fakeplayer, .4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl002.wav" );
+		waitForDialog( $caterpillar_actor1, .5 );
+		$alice_watch1.follow( $garden4_newp1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		thread Garden4_Alice_Anims2();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2026.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		$dialog_watch1.follow( $garden4_newp2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl003.wav" );
+		waitForDialog( $caterpillar_actor1, .4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2027.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		thread Garden4_Caterpillar_Anims2();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl004.wav" );
+		waitForDialog( $caterpillar_actor1, .4 );
+		$alice_watch1.follow( $garden4_newp3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2028.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		$dialog_watch1.follow( $garden4_path4 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl005.wav" );
+		waitForDialog( $caterpillar_actor1, .3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl006.wav" );
+		waitForDialog( $caterpillar_actor1, .2 );
+		skipthread( "Null" );
+		thread Caterpillar_Last_Anims();
+		wait( 5 );
+		$portal_object.show();
+		$portal_cover.show();
+		$portal_object.followpath( $portal_path, "ignoreangles" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $garden4_portalw1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 8 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$portal_trigger.triggerable();
+		End_Cinematic_Fast();
+		drugview(0);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Garden4_StartCinema1()
+	{
+		Garden4_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_G4" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $garden4_path1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		thread Garden4_Caterpillar_Cinema1();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+	}

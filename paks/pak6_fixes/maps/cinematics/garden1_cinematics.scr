@@ -286,6 +286,7 @@ void G1_C1_End()
 		$player.give( "w_turtleshell.tik" );
 		$fakeplayer.warpto( "$turtle_waterpos1" );
 		$turtle_actor.remove();
+		$alice_shell_fire.remove();
 		$push_start1.remove();
 		End_Cinematic_Fast();
 		level_ai( 1 );

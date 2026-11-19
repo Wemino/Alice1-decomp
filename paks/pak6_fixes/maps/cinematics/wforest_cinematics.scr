@@ -1,0 +1,595 @@
+// VOID
+
+float humpty_counter = 0;
+
+void WForest_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void ES_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait(.5);
+		level_ai( 0 );
+		$cavegate.remove();
+		$cat_actor3.remove();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_Eyestaff()
+	{
+		skipthread( "Null" );
+		killthread( "Alice_Gets_Eyestaff" );
+		thread ES_End();
+	}
+
+void Alice_Gets_Eyestaff()
+	{
+		WForest_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		skipthread( "Skipthread_Eyestaff" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait(.5);
+
+		$fakeplayer.warpto( "$alice_eyestaff_pos1" );
+		$cat_actor3.anim( "sit_idle1" );
+		$alice_watch1.follow( $wforest_gatecam1x );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$cat_actor3.warpto( "$cat_eyestaff_pos1" );
+		$cat_actor3.show();
+		$cat_actor3.fadein( 2.0, 1.0 );
+		$cat_actor3.playsound( "sound/character/cheshire_cat/appear.wav" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor3.playdialog( "sound/character/cheshire_cat/vo/catz221.wav" );
+		waitForDialog( $cat_actor3, 1 );
+		$dialog_watch1.follow( $wforest_gatecam1 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		$cat_actor3.fade( 2.0, 0.0 );
+		$cat_actor3.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 4.5 );
+		$cavegate.loopsound( "sound/ambience/special/portcullis_loop.wav", .4, "levelwide" );
+		$cavegate.moveDown( 152 );
+		$cavegate.time( 4 );
+		waitfor( $cavegate );
+		$cavegate.stoploopsound();
+		$cavegate.playsound( "sound/ambience/special/door_slam2.wav", 8, .3, "levelwide" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait(.5);
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+	void wallkilled()
+	{
+
+		$alice_destory_wall_trigger.nottriggerable();
+		$player.nodamage();
+		$splodeme.anim("shoot");
+		wait(0.5);
+		$splodeme2.anim("shoot");
+
+		$debris1.time(1);
+		$debris2.time(1);
+		$debris3.time(1);
+		$debris4.time(1);
+		$debris5.time(1);
+		$debris6.time(1);
+		$debris7.time(1);
+
+
+		$debris1.notsolid();
+		$debris2.notsolid();
+		$debris3.notsolid();
+		$debris4.notsolid();
+		$debris5.notsolid();
+		$debris6.notsolid();
+		$debris7.notsolid();
+
+		$debris1.rotateX(50);
+		$debris2.rotateY(50);
+		$debris3.rotateZ(50);
+		$debris4.rotateX(-50);
+		$debris5.rotateY(-50);
+		$debris6.rotateZ(-50);
+		$debris7.rotateX(50);
+
+		$debris1.moveSouth(1800);
+		$debris2.moveSouth(1800);
+		$debris3.moveSouth(1800);
+		$debris4.moveSouth(1800);
+		$debris5.moveSouth(1800);
+		$debris6.moveSouth(1800);
+		$debris7.moveSouth(1800);
+
+		$debris1.moveWest(300);
+		$debris2.moveWest(500);
+		$debris3.moveWest(400);
+
+		$debris5.moveEast(300);
+		$debris6.moveEast(700);
+		$debris7.moveEast(600);
+
+		$debris1.moveDown(300);
+		$debris2.moveDown(400);
+		$debris3.moveDown(500);
+		$debris4.moveDown(300);
+		$debris5.moveDown(200);
+		$debris6.moveDown(300);
+		$debris7.moveDown(400);
+		wait(1);
+
+		$debris1.remove();
+		$debris2.remove();
+		$debris3.remove();
+		$debris4.remove();
+		$debris5.remove();
+		$debris6.remove();
+		$debris7.remove();
+
+	$player.takedamage();
+		$hedge_door1.rotateYdownto( -65 );
+			$hedge_door2.rotateYupto( 65 );
+			$hedge_door1.time( 4 );
+			$hedge_door2.time( 4 );
+		wait( 4 );
+
+
+}
+
+void Alice_Destroy_Wall()
+{
+	skipthread( "Null" );
+	level_ai( 0 );
+	WForest_Cinematic_Fakeplayer();
+	Start_Cinematic();
+
+
+	//skipthread( "" );
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait(.5);
+	$alice_watch1.follow( $wforest_jdm2 );
+	$alice_watch1.cut();
+	cuecamera( $alice_watch1, 0 );
+
+	//$gryphon_actor1.rendereffects( "+queenlight" );
+	//$gryphon_actor1.stealthshader(1);
+	//$gryphon_actor1.show();
+	$fakeplayer.warpto("$alice_wall_posx1" );
+	cam_fadein( 1, 0, 0, 0, 1, 0 );
+	wait(1);
+	$fakeplayer.headwatch($alicelookwall );
+
+	//wait(0.2);
+//	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	//	wait(.5);
+	//	$alice_watch1.camerafov(20, 0);
+	//	$alice_watch1.follow( $wforest_jdm1 );
+	//	$alice_watch1.cut();
+	//	cuecamera( $alice_watch1, 0 );
+	//	drugview(1);
+	//	cam_fadein( 1, 0, 0, 0, 1, 0 );
+	//	$alice_watch1.camerafov(45, 3);
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(3);
+	$fakeplayer.playdialog( "sound/character/gryphon/vo/gry006a.wav" );
+	waitForDialog( $fakeplayer, .3 );
+	$player.give( "w_eyestaff.tik");
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait(2);
+	//$gryphon_actor1.remove();
+	cam_fadein( 1, 0, 0, 0, 1, 0 );
+	//drugview(0);
+	End_Cinematic_Fast();
+	$wall_clip.remove();
+	level_ai( 1 );
+}
+
+
+void Spawn_ME2()
+	{
+		wait( 10 );
+		trigger( "$get_me1" );
+
+	}
+
+void Spawn_ME1()
+	{
+		wait( 10 );
+		trigger( "$get_me2" );
+	}
+
+void Cat_WallTalk()
+	{
+	}
+
+void C1Chess_End()
+	{
+
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_chess_pos" );
+		$cat_actor2.remove();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_C1Chess()
+	{
+		skipthread( "Null" );
+		killthread( "Cat_ChessTalk" );
+		killthread( "Cat_ChessAnims" );
+		killthread( "Alice_ChessAnims" );
+		thread C1Chess_End();
+	}
+
+void Cat_ChessAnims()
+	{
+		$fakeplayer.watchoffset( '0 0 -6' );
+		$cat_actor2.watchoffset( '0 0 56' );
+		$cat_actor2.anim( "sit_idle1" );
+		$cat_actor2.headwatch( $fakeplayer, 3 );
+		wait( 2 );
+		$cat_actor2.anim( "sit_talk2" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_idle1" );
+		wait( 7.5 );
+		$cat_actor2.anim( "sit_talk3" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_idle1" );
+	}
+
+void Alice_ChessAnims()
+	{
+		$fakeplayer.anim( "idle_stand" );
+		wait( 6 );
+		$fakeplayer.anim( "idle_stand_headtilt" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 4 );
+		$fakeplayer.anim( "idle_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 2 );
+		$fakeplayer.headwatch( $alice_chess_look, 2 );
+		wait( 6 );
+	}
+
+void Cat_ChessTalk()
+	{
+		WForest_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_chess_pos" );
+		$fakeplayer.anim( "idle_stand" );
+		skipthread( "Skipthread_C1Chess" );
+		$cat_actor2.show();
+		$fakeplayer.headwatch( $alice_chess_look, 4 );
+		$alice_watch1.follow( $wforest_catp2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$cat_actor2.fadein( 2.0, 1.0 );
+		thread Cat_ChessAnims();
+		thread Alice_ChessAnims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor2.playdialog( "sound/character/cheshire_cat/vo/catz224.wav" );
+		waitForDialog( $cat_actor2, .3 );
+		$fakeplayer.headwatch( $cat_actor2, 4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2033.wav" );
+		waitForDialog( $fakeplayer, .3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor2.playdialog( "sound/character/cheshire_cat/vo/catz226.wav" );
+		waitForDialog( $cat_actor2, .3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 1 );
+		$cat_actor2.remove();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Cat1_Dialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor2.playdialog( "sound/character/cheshire_cat/vo/catz222.wav" );
+		waitForDialog( $cat_actor2, 1 );
+	}
+
+void C1Start_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_actor2.warpto( "$cat_chess_pos" );
+		$cat_actor2.anim( "sit_idle" );
+		$cat_actor2.hide();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_C1Start()
+	{
+		skipthread( "Null" );
+		killthread( "Cat1_Start" );
+		killthread( "Cat1_Dialog" );
+		thread C1Start_End();
+	}
+
+void Cat1_Start()
+	{
+		waitForPlayer();
+		WForest_Cinematic_Fakeplayer();
+		level_ai( 0 );
+		Start_Cinematic();
+
+		skipthread( "Skipthread_C1Start" );
+		$cat_actor2.headwatch( $fakeplayer, 3 );
+		cam_fadein( 2, 0, 0, 0, 1, 0 );
+		$alice_watch1.follow( $wforest_catp1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		wait( .5 );
+		$cat_actor2.show();
+		$cat_actor2.fadein( 2.0, 1.0 );
+		$cat_actor2.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait( 1 );
+		thread Cat1_Dialog();
+		$cat_actor2.anim( "sit_idle1" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_talk1" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_idle1" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_talk2" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_smile_open" );
+		waitfor( $cat_actor2 );
+		$cat_actor2.anim( "sit_idle1" );
+		//$cat_actor2.fade( 2.0, 0.0 );
+		wait( .5 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_actor2.warpto( "$cat_chess_pos" );
+		$cat_actor2.anim( "sit_idle" );
+		$cat_actor2.hide();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 2 );
+
+	}
+
+void Humpty_Loop()
+	{
+		while( 1 )
+			{
+				$humpty_actor1.anim( "idle_hand" );
+				wait( 8 );
+				$humpty_actor1.anim( "idle_hand_ash" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand" );
+				wait( 4 );
+				$humpty_actor1.anim( "idle_hand_poke" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand_smokein" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand_smokeout" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand" );
+				wait( 8 );
+				$humpty_actor1.anim( "cigar_2_mouth" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_mouth" );
+				wait( 15 );
+				$humpty_actor1.anim( "idle_mouth_stretch" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "cigar_2_hand" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand" );
+				wait( 4 );
+				$humpty_actor1.anim( "idle_hand_ash" );
+				waitfor( $humpty_actor1 );
+				$humpty_actor1.anim( "idle_hand" );
+				wait( 2 );
+			}
+	}
+
+void Open_Humpty_Door()
+	{
+		if( humpty_counter == 1)
+		{
+		$secretdoorbutton.notsolid();
+		$secretdoorbutton.moveWest( 24 );
+		$secretdoorbutton.time( 2 );
+		trigger( "$button_sound1" );
+		waitfor( $secretdoorbutton );
+		trigger( "$secretdoor_sound1" );
+		$secretdoor.openportal();
+		$secretdoor.moveUp( 96 );
+		$secretdoor.time( 4 );
+		waitfor( $secretdoor );
+		}
+	}
+
+void WForest_Cinematics_Init()
+	{
+		// SETUP CAMERA PATHS
+
+		cam.load( "wforest_path1" );
+		cam.load( "wforest_path2" );
+		cam.load( "wforest_path3" );
+		cam.load( "wforest_path4" );
+		cam.load( "wforest_walice1" );
+		cam.load( "wforest_catp1" );
+		cam.load( "wforest_catp2" );
+		cam.load( "wforest_jdm1" );
+		cam.load( "wforest_jdm2" );
+		cam.load( "wforest_gatecam1" );
+		cam.load( "wforest_gatecam1x" );
+
+		// SETUP ACTORS
+
+		$cat_actor1.maxmouthangle( 45 );
+		$cat_actor1.hide();
+		$cat_actor1.ai_off();
+		$cat_actor1.notsolid();
+		$cat_actor1.alpha( 0.0 );
+		$cat_actor1.warpto( "$cat_cater_pos" );
+
+		$cat_actor2.maxmouthangle( 45 );
+		$cat_actor2.hide();
+		$cat_actor2.ai_off();
+		$cat_actor2.notsolid();
+		$cat_actor2.alpha( 0.0 );
+		$cat_actor2.warpto( "$cat_pos_start_first" );
+
+		$cat_actor3.maxmouthangle( 45 );
+		$cat_actor3.hide();
+		$cat_actor3.ai_off();
+		$cat_actor3.notsolid();
+		$cat_actor3.alpha( 0.0 );
+		$cat_actor3.warpto( "$cat_eyestaff_pos1" );
+
+	}
+
+void Give_Eyestaff()
+	{
+		$wf_cinematrigger1.triggerable();
+	}
+
+void Hedge_Maze_Entrance()
+	{
+	//	level_ai( 0 );
+	//	WForest_Cinematic_Fakeplayer();
+	//	Start_Cinematic();
+	//	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	//	wait( .5 );
+	//	$alice_watch1.follow( $wforest_path4 );
+	//	$alice_watch1.cut();
+	//	cuecamera( $alice_watch1, 0 );
+	//	$fakeplayer.warpto( "$alice_hedge1" );
+	//	$fakeplayer.walkto_pathnode( "$alice_hedge2" );
+	//	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	//	$hedge_door1.rotateYdownto( -65 );
+	//	$hedge_door2.rotateYupto( 65 );
+	//	$hedge_door1.time( 4 );
+	//	$hedge_door2.time( 4 );
+	//	wait( 4 );
+		map( "hedge1$hedge1_start1" );
+	}
+
+void WF1_End()
+	{
+		$wf_cinematrigger1.remove();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_pos1" );
+		$chessgate.moveUp( 192 );
+		$chessgate.time( .1);
+		$cat_chess_trigger.triggerable();
+		$cat_actor1.remove();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_WF1()
+	{
+		skipthread( "Null" );
+		killthread( "WForest_Cinema1" );
+		thread WF1_End();
+	}
+
+void WForest_Cinema1()
+	{
+		$wf_cinematrigger1.remove();
+		WForest_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_WF1" );
+		level_ai( 0 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $wforest_path1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.warpto( "$alice_pos1" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$fakeplayer.anim( "idle_shrug" );
+		$fakeplayer.headwatch( $caterpillar_actor1, 4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl007.wav" );
+		waitForDialog( $caterpillar_actor1, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl008.wav" );
+		waitForDialog( $caterpillar_actor1, 1 );
+		$dialog_watch1.follow( $wforest_path2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2031.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$caterpillar_actor1.playdialog( "sound/character/caterpillar/vo/cpl009.wav" );
+		waitForDialog( $caterpillar_actor1, .4 );
+		$alice_watch1.follow( $wforest_walice1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		//$cat_actor1.show();
+		//$cat_actor1.fadein( 2.0, 1.0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2032.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		//$fakeplayer.headwatch( $cat_actor1, 3 );
+		//$cat_actor1.anim( "sit_idle2" );
+		//$cat_actor1.headwatch( $fakeplayer, 2 );
+		//dialogtext.dt_clear();
+		//dialogtext.dt_fadetime(4);
+		//$cat_actor1.playdialog( "sound/character/cheshire_cat/vo/catz221.wav" );
+		//waitForDialog( $cat_actor1, .2 );
+		$cat_message1.triggerable();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $wforest_path3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		skipthread( "Null" );
+		$chessgate.moveUp( 192 );
+		$chessgate.playsound( "sound/world/door/chess_gate1.wav" );
+		$chessgate.time( 4.2 );
+		$cat_chess_trigger.triggerable();
+		wait( 4 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$cat_actor1.remove();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}

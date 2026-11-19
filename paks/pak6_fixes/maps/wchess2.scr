@@ -571,8 +571,10 @@ void ckt_End()
 	
 	// Actors
 	$w_king.warpto( "$w_king_dest1" );
+	$w_king.solid();
 	$w_rook1.warpto( "$w_rook1_dest1" );
 	$w_rook2.warpto( "$w_rook2_dest1" );
+	$kings_pawn.remove();
 	
 	
 	// Clear letterbox and return player control

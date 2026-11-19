@@ -41,6 +41,7 @@ float level_airship_engaged         = 0.0;
 float level_airship_cardguard2_dead = 0.0;
 float level_airship_cardguard3_dead = 0.0;
 float level_got_key                 = 0.0;
+float level_badtrack2_down          = 0.0;
 float elder_gnome_anim				= 0.0;
 
 void Pandemonium_Cinematics_Init()
@@ -1032,6 +1033,7 @@ void BadTrack1_Rocks_Thread()
 
 void BadTrack2_Thread()
 	{
+	level_badtrack2_down = 1.0;
 //	wait( 2.0 );
 
 	trigger( "$badtrack2_quake" );
@@ -1705,19 +1707,23 @@ void Minecart_Skipthread()
 	$fakeplayer.turntoangle( 270 );
 	waitfor( $fakeplayer );
 
-	$badtrack2_piece1.time( 0.1 );
-	$badtrack2_piece2.time( 0.1 );
-	$badtrack2_piece3.time( 0.1 );
-	$badtrack2_piece4.time( 0.1 );
-	$badtrack2_piece5.time( 0.1 );
+	if ( level_badtrack2_down == 0 )
+		{
+		$badtrack2_piece1.time( 0.1 );
+		$badtrack2_piece2.time( 0.1 );
+		$badtrack2_piece3.time( 0.1 );
+		$badtrack2_piece4.time( 0.1 );
+		$badtrack2_piece5.time( 0.1 );
 
-	$badtrack2_piece1.moveDown( 1280 );
-	$badtrack2_piece2.moveDown( 1280 );
-	$badtrack2_piece3.rotateXdown( 20 );
-	$badtrack2_piece4.rotateXdown( 30 );
-	$badtrack2_piece5.moveDown( 1280 );
-	waitfor( $badtrack2_piece5 );
+		$badtrack2_piece1.moveDown( 1280 );
+		$badtrack2_piece2.moveDown( 1280 );
+		$badtrack2_piece3.rotateXdown( 20 );
+		$badtrack2_piece4.rotateXdown( 30 );
+		$badtrack2_piece5.moveDown( 1280 );
+		waitfor( $badtrack2_piece5 );
+		}
 
+	$minecart_alice.hide();
 	$minecart.remove();
 
 	$minecart_fake.show();

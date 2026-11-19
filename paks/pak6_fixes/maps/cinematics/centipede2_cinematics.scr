@@ -1,0 +1,317 @@
+// VOID
+
+float teethpos = 0;
+
+void GTeaPickup()
+	{
+		//$cat_actor1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cat_actor1.playdialog( "sound/character/cheshire_cat/vo/cat026.wav" );
+		waitForDialog( $cat_actor1, 1 );
+		//$cat_actor1.playsound( "sound/character/cheshire_cat/appear.wav" );
+	}
+
+void Centipede2_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "centipede2_path1" );
+		cam.load( "centipede2_path2" );
+		cam.load( "centipede2_path3" );
+		cam.load( "centipede2_path4" );
+		cam.load( "centipede2_path5" );
+		cam.load( "centipede2_path6" );
+		cam.load( "centipede2_path7" );
+		cam.load( "centipede2_jump1a" );
+
+		// SETUP ACTORS
+		$ant_guard4.ai_off();
+
+		$cat_actor1.maxmouthangle( 45 );
+		$cat_actor1.hide();
+		$cat_actor1.notsolid();
+		$cat_actor1.alpha( 0.0 );
+		$cat_actor1.ai_off();
+	}
+
+void GotoCentipedeCam()
+	{
+		skipthread( "Null" );
+		$cent_grab_cam.follow( $cent_grab1 );
+		$cent_grab_cam.watch( "$player" );
+		$cent_grab_cam.cut();
+		cuecamera( $cent_grab_cam );
+	}
+
+ void GotoPlayerCam()
+	{
+		cueplayer( 0 );
+	}
+
+void Centipede2_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Grow_Loop()
+	{
+		$fakeplayer.headwatch( $alice_grow_watch1, 4 );
+		wait( .1 );
+		trigger( "$alice_grow_quake1" );
+		$fakeplayer.playsound( "sound/ambience/special/alice_grow2.wav", 8, 1, "levelwide" );
+		float growcount = 1;
+
+		for( growcount = 1; growcount < 8; growcount = growcount + .07)
+			{
+				$fakeplayer.scale(growcount);
+				wait( .1 );
+			}
+	}
+
+void Alice_Cent1_Anims1()
+	{
+		$fakeplayer.anim( "idle_stand" );
+		wait( 3 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( .1 );
+	}
+
+void Alice_Cent1_Anims2()
+	{
+		$fakeplayer.anim( "eat_mushroom" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "ready" );
+		wait( .1 );
+	}
+
+void Cat_Anims1()
+	{
+		$cat_actor1.anim( "sit_idle1" );
+		waitfor( $cat_actor1 );
+		$cat_actor1.anim( "sit_talk1" );
+		waitfor( $cat_actor1 );
+		$cat_actor1.anim( "sit_idle1" );
+	}
+
+void Grow_Dialog2()
+	{
+		thread Cat_Anims1();
+		$cat_actor1.setenemy( $alice_grow_watch1 );
+		$cat_actor1.watchenemy( 1 );
+		$cat_actor1.headwatch( $alice_grow_watch1, 4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor1.playdialog( "sound/character/cheshire_cat/vo/catz220.wav" );
+		waitForDialog( $cat_actor1, .3 );
+	}
+
+void Grow_Dialog1()
+	{
+		thread Cat_Anims1();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor1.playdialog( "sound/character/cheshire_cat/vo/catz219.wav" );
+		waitForDialog( $cat_actor1, .3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2030.wav" );
+		wait( 1.5 );
+		$fakeplayer.headwatch( $spike06tip, 4 );
+		waitForDialog( $fakeplayer, .3 );
+	}
+
+void Centipede2_Grow_Alice()
+	{
+		$cat_actor1.anim( "sit_idle1" );
+		$alice_grow_watch1.followpath( $t7, "loop", "normalangles" );
+		Centipede2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Null" );
+		$cat_actor1.headwatch( $fakeplayer, 4 );
+		$fakeplayer.headwatch( $cat_actor1, 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_actor1.show();
+		$cat_actor1.fadein( 2.0, 1.0 );
+		$cat_actor1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$fakeplayer.warpto( "alice_pos2" );
+		$shroom_watch1.follow( $centipede2_path4 );
+		$shroom_watch1.cut();
+		cuecamera( $shroom_watch1, 0 );
+		thread Alice_Cent1_Anims1();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		Grow_Dialog1();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.anim( "ready" );
+		$alice_watch1.follow( $centipede2_path5 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		Alice_Cent1_Anims2();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$shroom_watch1.follow( $centipede2_path7 );
+		$shroom_watch1.cut();
+		cuecamera( $shroom_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread Grow_Dialog2();
+		thread Grow_Loop();
+		wait( 5 );
+		map( "wforest$wforest_start1" );
+		End_Cinematic_Fast();
+	}
+
+
+
+void Centipede2_Teeth_Chatter()
+	{
+		while( teethpos == 0 )
+			{
+				$teeth_bottom.loopsound( "sound/ambience/special/nutcracker.wav", 2, "1024" );
+				$teeth_bottom.moveDown( 48 );
+				$teeth_top.moveUp( 32 );
+				$teeth_bottom.time( .5 );
+				$teeth_top.time( .5 );
+				waitfor( $teeth_bottom );
+				$teeth_bottom.moveUp( 48 );
+				$teeth_top.moveDown( 32 );
+				$teeth_bottom.time( .5 );
+				$teeth_top.time( .5 );
+				waitfor( $teeth_bottom);
+			}
+		$teeth_bottom.stoploopsound();
+		$teeth_bottom.moveDown( 48 );
+		$teeth_bottom.time( .2 );
+		$teeth_top.moveUp( 48 );
+		$teeth_top.time( .2 );
+	}
+
+void Centipede2_End()
+	{
+	}
+
+void Centipede2_AntAnims()
+	{
+		$ant_guard1.anim( "alert_1" );
+		waitfor( $ant_guard1 );
+		$ant_guard1.anim( "idle" );
+		$ant_guard3.anim( "alert_2" );
+		waitfor( $ant_guard3 );
+		$ant_guard3.anim( "alert_1" );
+		$ant_guard1.anim( "alert_2" );
+		waitfor( $ant_guard1 );
+		$ant_guard3.anim( "idle" );
+		$ant_guard1.anim( "idle" );
+	}
+
+void Centipede2_AntShooter()
+	{
+		$ant_guard4.ai_off();
+		//$ant_guard4.anim( "attack_3_fire_idle" );
+		$ant_guard4.setenemy( $fakeplayer );
+		$ant_guard4.watchenemy( 1 );
+		$ant_guard4.ai_off();
+
+		while ( 1 )
+		{
+			$ant_gaurd4.lookat( $fakeplayer );
+			wait( .01 );
+		}
+
+	}
+
+void Centipede2_MinHealth_Reset()
+	{
+		$player.minhealth( 0 );
+	}
+
+void C2_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$teeth_bottom.moveDown( 48 );
+		$teeth_bottom.time( .2 );
+		$teeth_top.moveUp( 48 );
+		$teeth_top.time( .2 );
+		$fakeplayer.warpto( "$alice_slide_pos1" );
+		wait( .1 );
+		$no_back1.solid();
+		$no_back1.show();
+		$ant_trigger1.triggerable();
+		$fakeplayer.anim( "jump" );
+		wait( .5 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		End_Cinematic_Fast();
+		$player.minhealth( 30 );
+		wait( 1 );
+		teethpos = 1;
+	}
+
+void Skipthread_C2()
+	{
+		skipthread( "Null" );
+		killthread( "Centipede2_Start" );
+		killthread( "Centipede2_AntAnims" );
+		thread C2_End();
+	}
+
+void Centipede2_Start()
+	{
+		thread Centipede2_Teeth_Chatter();
+		waitForPlayer();
+		Centipede2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_C2" );
+		$alice_watch1.follow( $centipede2_path1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		$fakeplayer.anim( "idle_shrug" );
+		wait( 6 );
+		thread Centipede2_AntAnims();
+		$dialog_watch1.follow( $centipede2_path2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		//cam_fadein( 1, 1, 1, 1, 1, 0 );
+		$fakeplayer.walkto_pathnode( "$alice_pos1" );
+		wait( 4 );
+		//thread Centipede2_AntShooter();
+		$ant_guard4.warpto( "$ant_shoot_pos1" );
+		$ant_guard4.anim( "attack_3_fire_idle" );
+		$alice_watch1.follow( $centipede2_path3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		waitfor( $fakeplayer );
+		$ant_guard2.walkto_pathnode( "$ant_push_pos1" );
+		waitfor( $ant_guard2 );
+		$ant_guard2.anim( "attack_2_start" );
+		waitfor( $ant_guard2 );
+		$fakeplayer.playsound( "sound/character/alice/pain4.wav" );
+		$ant_guard2.anim( "idle" );
+		$ant_trigger1.triggerable();
+		$fakeplayer.anim( "slide" );
+		$cat_actor1.playsound( "sound/character/alice/death_fall.wav", 8, .6, "levelwide" );
+		$dialog_watch1.follow( $centipede2_jump1a );
+		$dialog_watch1.cut();
+		$dialog_watch1.watch( "$fakeplayer" );
+		cuecamera( $dialog_watch1, 0 );
+		teethpos = 1;
+		wait( 3 );
+		$fakeplayer.warpto( "$alice_slide_pos1" );
+		wait( .5 );
+		$no_back1.solid();
+		$no_back1.show();
+		End_Cinematic_Fast();
+		wait( .1 );
+		$player.minhealth( 30 );
+		wait( 1 );
+		//$player.full_stats();
+	}

@@ -1,0 +1,698 @@
+// VOID
+
+void Hatter1_World_Init();
+void Dormouse_Thread();
+void Rabbit_Beam_Thread();
+void ChildClockwork_Thread();
+void Clock_Osc_Buttons_Thread();
+void Clock_Whirler_Thread();
+void Spew_Finger_Gibs_Thread();
+void Spew_Finger_Gib1_Thread();
+void Spew_Finger_Gib2_Thread();
+void Spew_Finger_Gib3_Thread();
+void Spew_Finger_Gib4_Thread();
+void Spew_Finger_Gib5_Thread();
+void Fingers_Init_Thread();
+void Fingers_Thread();
+void Drop_Finger_Gears_Thread();
+void Conveyor1_Thread();
+void Conveyor2_Thread();
+void Conveyor1_Doors_Thread();
+void Conveyor2_Doors_Thread();
+void Conveyor3_Doors_Thread();
+void Child_Cage_Init_Thread();
+void Child_Cage_Thread();
+void Child_Cage_Open_TopDoors_Thread();
+void Child_Cage_Close_TopDoors_Thread();
+void Child_Cage_Doors_Thread();
+void Grabber_Thread();
+void Dunk_Thread();
+void Port_Cine();
+
+float gryph_door = 0.0;
+float machine_started = 0.0;
+
+void mirror_cat()
+{
+	$mirror_cat.fadein(2.0, 1.0 );
+	$mirror_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	//$mirror_cat.headwatch( $player );
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$mirror_cat.playdialog( "sound/character/cheshire_cat/vo/catz306.wav" );
+	waitForDialog( $mirror_cat );
+	wait(4);
+	$mirror_cat.fade(2.0, 0.0 );
+	$mirror_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	$mirror_cat.remove();
+}
+
+void hatter_cat()
+{
+	$hatter_cat.fadein(2.0, 1.0 );
+	$hatter_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$hatter_cat.headwatch( $player );
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$hatter_cat.playdialog( "sound/character/cheshire_cat/vo/catz316.wav" );
+	waitForDialog( $hatter_cat );
+	wait(1);
+	$hatter_cat.fade(2.0, 0.0 );
+	$hatter_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	$hatter_cat.remove();
+}
+
+void Hatter1_Cinematics_Init()
+	{
+		// SETUP CAMERA PATHS
+		cam.load( "hatter1_path1" );
+		cam.load( "hatter1_path2" );
+		cam.load( "hatter1_path3" );
+		cam.load( "hatter1_path4" );
+		cam.load( "hatter1_jpath1" );
+		cam.load( "hatter1_jpath2" );
+		cam.load( "hatter1_jpath3" );
+		cam.load( "hatter1_jpath4" );
+		cam.load( "hatter1_jpath5" );
+		cam.load( "hatter1_jpath6" );
+		cam.load( "hatter1_jpath7" );
+		cam.load( "hatter1_jpath8" );
+		cam.load( "hatter_jpath9" );
+		cam.load( "hatter1_jpath10" );
+		cam.load( "hatter1_jpath11" );
+		cam.load( "hatter1_jdm1" );
+		cam.load( "hatter1_jdm2" );
+		cam.load( "hatter1_jdm3" );
+		cam.load( "hatter1_end1" );
+		cam.load( "hatter1_end2" );
+		cam.load( "hatter1_end3" );
+
+		// SETUP CINEMA ACTORS
+		$hare_actor1.ai_off();
+		$mouse_actor1.ai_off();
+		$gryphon_actor1.ai_off();
+
+		$spray1.hide();
+		$spray2.hide();
+		$spray3.hide();
+		$spray4.hide();
+		$spray5.hide();
+
+		$loco_hatter_key.rotateYupto(180);
+	}
+
+void Hatter1_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void PC1_End()
+	{
+			$loco_hatter_key.time(0.5);
+			$loco_hatter_key.rotateY(1080);
+			trigger( "$port_bent" );
+			wait(0.4);
+			cam_fadeout( 1, 1, 1, 1, 1, 0 );
+			wait(0.1);
+			$loco_hatter_key.rotateY(0);
+			wait(0.4);
+			wait(0.5);
+			$loco_hatter_key.moveDown(130);
+			wait(1);
+			trigger( "$hatter_door" );
+			cam_fadein( 1, 0, 0, 0, 0, 0 );
+			End_Cinematic_Fast();
+			level_ai(1);
+			$loco_hatter.hide();
+			trigger( "$autodoor1" );
+			trigger( "$autodoor2" );
+			trigger( "$autodoor3" );
+	}
+
+
+void Skipthread_PC1()
+	{
+		skipthread( "Null" );
+		killthread( "Port_Cine" );
+		thread PC1_End();
+	}
+
+
+void Port_Cine()
+	{
+	level_ai(0);
+	$hatter_cat_trigger.triggerable();
+	Start_Cinematic();
+	skipthread( "Skipthread_PC1" );
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1 );
+	$alice_watch1.follow( $hatter1_jdm1 );
+	$alice_watch1.cut();
+	cuecamera( $alice_watch1, 0 );
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	trigger( "$port_bent" );
+	wait(4);
+	cam_fadeout( 1, 0, 0, 0, 1, 0 );
+	wait( 1 );
+	$alice_watch1.follow( $hatter1_jdm2 );
+	$alice_watch1.cut();
+	cuecamera( $alice_watch1, 0 );
+	$loco_hatter.show();
+	wait(1);
+	$loco_hatter.anim( "stand_base" );
+	cam_fadein( 0.1, 0, 0, 0, 0, 0 );
+	wait(2);
+	$loco_hatter.anim( "stand_alert02" );
+	wait(1.55);
+	$loco_hatter.anim( "attack_cane" );
+	wait(0.7);
+	$loco_hatter_key.time(0.5);
+	$loco_hatter_key.rotateY(1080);
+	$loco_hatter_key.playsound( "sound/ambience/special/key_turn.wav", 8, 1, "levelwide" );
+	wait(0.4);
+	$loco_hatter.anim( "stand_base" );
+	wait(0.1);
+	$loco_hatter_key.rotateY(0);
+	wait(0.4);
+	$alice_watch1.follow( $hatter1_jdm3 );
+	$alice_watch1.cut();
+	cuecamera( $alice_watch1, 0 );
+	wait(0.5);
+	$loco_hatter_key.moveDown(130);
+	wait(1);
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait(1.1);
+	trigger( "$hatter_door" );
+	cam_fadein( 1, 0, 0, 0, 0, 0 );
+	End_Cinematic_Fast();
+	level_ai(1);
+	$loco_hatter.hide();
+	trigger( "$autodoor1" );
+	trigger( "$autodoor2" );
+	trigger( "$autodoor3" );
+
+	}
+
+void HG1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$donna_hunt.remove();
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_pos2" );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+		trigger( "$spider_spawn3" );
+		$ragebox1.bind($rage_gear);
+		$rage_gear.time(8);
+		$rage_gear.moveDown(300);
+		if( gryph_door == 0.0)
+			{
+				$post_gryph_door.openportal();
+				$post_gryph_door.remove();
+
+				//trigger( "$post_gryph_door" );
+			}
+	}
+
+void Skipthread_HG1()
+	{
+		skipthread( "Null" );
+		killthread( "Hatter1_Cinema2" );
+		thread HG1_End();
+	}
+
+void Hatter1_Cinema2()
+	{
+		//setlightstyle( 0, "abcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyxabcbaxyzyx" );
+
+		//$clock_light.rendereffects( "+lightstylestaticlight" );
+		//$clock_light.lightRadius( 300 );
+		//$clock_light.lightStyle( 0 );
+		//$clock_light.lightRed( 15 );
+		//$clock_light.lightGreen( 15 );
+		//$clock_light.lightBlue( 15 );
+
+		//$clock_light.lightOff();
+
+		$clock_hour_hand.rotateY(17);
+		$clock_minute_hand.rotateY(-32);
+
+		Hatter1_Cinematic_Fakeplayer();
+		level_ai( 0 );
+
+
+
+
+
+Start_Cinematic();
+
+		skipthread( "Skipthread_HG1" );
+		$fakeplayer.walkto_pathnode( "$alice_pos2" );
+		wait( .5 );
+
+
+		cam_fadeout( 1, 1, 1, 1, 1, 0 );
+		wait( 1 );
+		$alice_watch1.follow( $hatter1_path2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( 1, 1, 1, 1, 1, 0 );
+		wait(4);
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3016.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry001.wav" );
+		waitForDialog( $gryphon_actor1, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3017.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		$dialog_watch1.follow( $hatter1_path3 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry002.wav" );
+		waitForDialog( $gryphon_actor1, .2 );
+		$alice_watch1.follow( $hatter1_path4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3018.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry003.wav" );
+		//$clock_light.lightOn();
+		wait(1.6);
+		$fakeplayer.headwatch( $clock_light );
+		waitForDialog( $gryphon_actor1, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3019.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		level_ai( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		// + MBJ
+		$donna_hunt.remove();
+		// - MBJ
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		trigger( "$spider_spawn3" );
+				$post_gryph_door.openportal();
+				$post_gryph_door.remove();
+		//trigger( "$post_gryph_door" );
+		gryph_door = 1.0;
+
+		$ragebox1.bind($rage_gear);
+		$rage_gear.time(8);
+		$rage_gear.moveDown(400);
+	}
+
+void MD1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		if( machine_started == 0.0 )
+			{
+				thread Fingers_Init_Thread();
+				thread Conveyor1_Thread();
+				thread Conveyor2_Thread();
+				thread Child_Cage_Init_Thread();
+				wait( .5 );
+			}
+		if( machine_started < 2.0 )
+			{
+				thread Grabber_Thread();
+				thread Clock_Osc_Buttons_Thread();
+				thread Clock_Whirler_Thread();
+			}
+		thread Dormouse_Thread();
+		thread Rabbit_Beam_Thread();
+		$hare_actor1.remove();
+		$fake_hare.show();
+		thread Dunk_Thread();
+		$fakeplayer.warpto( "$alice_watch_hare" );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_MD1()
+	{
+		skipthread( "Null" );
+		killthread( "Hatter1_Cinema1" );
+		thread MD1_End();
+	}
+
+void End_End()
+{
+
+
+	trigger( "$exit_door1" );
+	$exit_level.triggerable();
+	End_Cinematic_Fast();
+
+
+
+
+}
+
+void Skipthread_End()
+{
+		skipthread( "Null" );
+		killthread( "Hatter1_End" );
+		thread End_End();
+
+}
+
+void Hatter1_End()
+{
+
+	//Hatter1_Cinematic_Fakeplayer();
+	Start_Cinematic();
+	level_ai( 0 );
+	wait( .5 );
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1 );
+	$clockcamera.follow( $hatter1_end1 );
+	$clockcamera.cut();
+	cuecamera( $clockcamera, 0 );
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	$clockmin.time(6);
+	$clockhr.time(6);
+	$clockmin.rotateXupto(0);
+	$clockhr.rotateXdownto(-90);
+	$clock_minute_hand.time(6);
+	$clock_hour_hand.time(6);
+	$clock_minute_hand.rotateYupto(0);
+	$clock_hour_hand.rotateYupto(90);
+	$monkeyass666.time(6);
+	$monkeyass667.time(6);
+	$monkeyass666.rotateXupto(0);
+	$monkeyass667.rotateXupto(0);
+	$gear1.rotateZ(0);
+	$gear2.rotateZ(0);
+	$gear3.rotateZ(0);
+	skipthread( "Skipthread_End" );
+	wait(6);
+
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	//trigger( "$gong");
+	wait(2.5);
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	//trigger( "$gong");
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 2.0 );
+	$clockcamera.follow( $hatter1_end2 );
+	$clockcamera.cut();
+	cuecamera( $clockcamera, 0 );
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	wait(0.5);
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	//trigger( "$gong");
+	wait(2.5);
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	//trigger( "$gong");
+	wait( 2.5 );
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	wait(2.5);
+	$clockcamera.playsound("sound/ui/controls_c.wav");
+	wait(2.5);
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait(1);
+	$clockcamera.follow( $hatter1_end3 );
+	$clockcamera.cut();
+	cuecamera( $clockcamera, 0 );
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	wait(4.5);
+	skipthread( "Null" );
+	trigger( "$exit_door1" );
+	wait(1);
+	//trigger( "$gong");
+
+
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1 );
+	End_Cinematic_Fast();
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+
+
+	$exit_level.triggerable();
+
+
+
+
+}
+
+
+void Hatter1_Cinema1()
+	{
+		Hatter1_Cinematic_Fakeplayer();
+		// MACHINE NEW POS
+		// MACHINE2 NEW POS
+		level_ai( 0 );
+		Start_Cinematic();
+		skipthread( "Skipthread_MD1" );
+
+		wait( .5 );
+		cam_fadeout( 1, 1, 1, 1, 1, 0 );
+		wait( 1 );
+		$fake_watch.followpath( $fake_watch_start, "loop", "ignoreangles" );
+		$fakeplayer.warpto( "$alice_start_node" );
+		$fakeplayer.walkto_pathnode( "$alice_watch_machine" );
+		$alice_watch1.follow( $hatter1_jpath1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		// MACHINE THREADS START
+		thread Fingers_Init_Thread();
+		thread Conveyor1_Thread();
+		thread Conveyor2_Thread();
+		thread Child_Cage_Init_Thread();
+		machine_started = 1.0;
+		// MACHINE THREADS END
+		$spray1.hide();
+		$spray2.hide();
+		$spray3.hide();
+		$spray4.hide();
+		$spray5.hide();
+		$rabbit_beam1.deactivate();
+		$rabbit_beam2.deactivate();
+		$dormouse_steam.fade( 1.0, 0.0 );
+
+
+		cam_fadein( 1, 1, 1, 1, 1, 0 );
+		waitfor( $fakeplayer );
+		$fakeplayer.headwatch( $grabber_pincher1 );
+		//wait( 3 );
+		// MACHINE2 THREADS START
+		thread Grabber_Thread();
+		thread Clock_Osc_Buttons_Thread();
+		thread Clock_Whirler_Thread();
+		machine_started = 2.0;
+		// MACHINE2 THREADS END
+		wait(11);
+		$alice_watch1.follow( $hatter1_jpath2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		wait(2);
+
+
+		$fakeplayer.walkto_pathnode( "$alice_watch_machine2" );
+		waitfor( $fakeplayer );
+		$fakeplayer.headwatch( $fake_watch );
+		wait( 8 );
+		cam_fadeout( 1, 1, 1, 1, 1, 0 );
+		wait(1);
+
+		$alice_watch1.follow( $hatter1_jpath3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( 1, 1, 1, 1, 1, 0 );
+
+
+		$hare_actor1.anim( "talk02" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$hare_actor1.playdialog( "sound/character/march_hare/vo/mhare001.wav" );
+		wait(1.85);
+		$hare_actor1.anim( "idle_base" );
+		waitForDialog( $hare_actor1, 1 );
+		wait(1);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mouse_actor1.playdialog( "sound/character/dormouse/vo/drms001.wav" );
+		wait(2);
+		$mouse_actor1.anim( "giveustea");
+		wait( 2 );
+		$mouse_actor1.anim( "idle_base");
+		waitForDialog( $mouse_actor1, 1 );
+
+		$alice_watch1.follow( $hatter1_jpath4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$hare_actor1.playdialog( "sound/character/march_hare/vo/mhare002.wav" );
+		wait(2);
+		$hare_actor1.anim( "idle_base_struggle" );
+		wait(2);
+		$hare_actor1.anim( "idle_base" );
+		waitForDialog( $hare_actor1, 1 );
+
+		$alice_watch1.follow( $hatter1_jpath10 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mouse_actor1.playdialog( "sound/character/dormouse/vo/drms002.wav" );
+		wait(1);
+		$mouse_actor1.anim( "idle_base_twich");
+		wait( 2 );
+		$mouse_actor1.anim( "idle_base");
+
+
+		waitForDialog( $mouse_actor1, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+
+		$alice_watch1.follow( $hatter1_jpath11 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3012.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		wait(2);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+
+		$alice_watch1.follow( $hatter_jpath9 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+
+
+		$hare_actor1.playdialog( "sound/character/march_hare/vo/mhare003.wav" );
+		$hare_actor1.anim( "talk03" );
+		wait(1.85);
+		$hare_actor1.anim( "talk01");
+		wait(1.85);
+		$hare_actor1.anim( "talk02");
+		wait(1.85);
+		$hare_actor1.anim( "talk03" );
+		wait(1.85);
+		$hare_actor1.anim( "idle_base");
+		waitForDialog( $hare_actor1, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+
+		$alice_watch1.follow( $hatter1_jpath6 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+
+
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3014.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$hare_actor1.playdialog( "sound/character/march_hare/vo/mhare004.wav" );
+		waitForDialog( $hare_actor1, 1 );
+
+
+
+
+
+
+
+		//////////////////////////
+		$fakeplayer.walkto_pathnode( "$alice_watch_mouse" );
+
+
+
+		$alice_watch1.follow( $hatter1_jpath7 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+		wait(1);
+		$fakeplayer.headwatch( $mouse_actor1 );
+		$fakeplayer.walkto_pathnode( "$alice_watch_mouse" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3015.wav" );
+		wait(1);
+		$fakeplayer.headwatch( $mouse_actor1 );
+		$fakeplayer.walkto_pathnode( "$alice_watch_mouse" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mouse_actor1.playdialog( "sound/character/dormouse/vo/drms003.wav" );
+		wait(2);
+		$mouse_actor1.anim( "giveustea");
+		wait( 2 );
+		$mouse_actor1.anim( "idle_base");
+
+
+		waitForDialog( $mouse_actor1, 1 );
+
+		$fakeplayer.walkto_pathnode( "$alice_watch_hare" );
+
+		$alice_watch1.follow( $hatter1_jpath8 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+		wait(3);
+		$fakeplayer.headwatch( $hare_actor1 );
+		$fakeplayer.walkto_pathnode( "$alice_watch_hare" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$hare_actor1.playdialog( "sound/character/march_hare/vo/mhare005.wav" );
+		$hare_actor1.anim( "talk03" );
+				wait(1.85);
+		$hare_actor1.anim( "idle_base");
+
+
+		waitForDialog( $hare_actor1, 1 );
+
+		$alice_watch1.follow( $hatter1_jpath5 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mouse_actor1.playdialog( "sound/character/dormouse/vo/drms004.wav" );
+		waitForDialog( $mouse_actor1, 1 );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+
+		thread Dormouse_Thread();
+		thread Rabbit_Beam_Thread();
+		$hare_actor1.remove();
+		$fake_hare.show();
+		wait(3);
+		thread Dunk_Thread();
+	}
+
+
+
+
+

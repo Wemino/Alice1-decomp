@@ -1,0 +1,1299 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+// include me if this map has a cinematic script
+//#include "template_cinemas.scr"
+
+void actor_init_thread();
+void pre_player_init_thread();
+void post_player_init_thread();
+
+// additional function definitions here
+void enemy_group1_thread();
+void enemy_group2_thread();
+void enemy_group3_thread();
+void enemy_group4_thread();
+void enemy_group5_thread();
+void enemy_group6_thread();
+void cinema_beheading_thread();
+void cinema_beheading_alice_walk1_thread();
+void blade_behead_thread();
+void cinema_spec_knight1_thread();
+void cinema_spec_pawn1_thread();
+void cinema_spec_bishop1_thread();
+void cinema_spec_rook1_thread();
+void enemy_group7_thread();
+void enemy_group8_thread();
+void enemy_group9_thread();
+void enemy_group10_thread();
+void cinema_king_battle_thread();
+void cinema_king_killed_thread();
+void king_revived_queen_thread();
+void king_bridge_down_thread();
+void king_bishop1_thread();
+void king_bishop2_thread();
+void king_knight1_thread();
+void king_knight2_thread();
+void king_rook1_thread();
+void king_rook2_thread();
+
+void Centipede2_ME3()
+	{
+		wait( 1 );
+		trigger( "$get_me1" );
+	}
+
+void Centipede2_ME2()
+	{
+		wait( 1 );
+		trigger( "$get_me3" );
+	}
+
+void Centipede2_ME1()
+	{
+		wait( 1 );
+		trigger( "$get_me2" );
+	}
+
+void main()
+{
+	thread Func_Sound_Init();
+	// initial actor commands (ai_off, nodamage, etc.)
+	// nothing in this thread should pause exection - no waits, waitfors, pause, etc
+	thread actor_init_thread();
+
+	// include me if this map has cinematics
+	//thread cinematic_init_thread();
+
+	// stuff we really want to happen before the player is spawned (global variables set)
+	// nothing in this thread should pause exection - no waits, waitfors, pause, etc
+	// this thread should be kept as trim as possible
+	thread pre_player_init_thread();
+
+	// set the sound track before the player is spawned
+	soundtrack( "sound/music/rchess1.mus" );
+
+	// let the player be spawned in now
+	waitForPlayer();
+
+	// set the music to normal (unless otherwise desired)
+	music( "normal", "normal" );
+
+	// stuff that can happen after the player is in
+	// anything that would pause execution should be put at the end of the function
+	thread post_player_init_thread();
+
+	// if there is a cinematic that starts at the begining of a map,
+	// this is the spot to call it
+	//thread template_intro_cinema();
+
+	// any additional starting/initialization functions can go here if desired
+}
+
+void actor_init_thread()
+{
+
+	// HIDE FIRE
+
+	$asylum_hatter.remove();
+	//$asylum_alice.anim( "death_faint" );
+	$asylum_alice.setframe( 54, "death_faint");
+	$bishop1_fire.hide();
+	$bishop2_fire.hide();
+	$knight1_fire.hide();
+	$knight2_fire.hide();
+	$rook1_fire.hide();
+	$rook2_fire.hide();
+	$r_king_fire.hide();
+
+	$spec_knight1.ai_off();
+	$spec_rook1.ai_off();
+	$spec_pawn1.ai_off();
+	$spec_bishop1.ai_off();
+
+	$r_king_beheader.ai_off();
+	$w_queen_head.ai_off();
+	$w_queen_body.ai_off();
+
+	$r_king.ai_off();
+	$r_king.hide();
+//	$r_king.scale( 0.05 );
+	$r_king.nodamage();
+
+	$king_bishop1.notsolid();
+	$king_bishop1.hide();
+	$king_bishop1.ai_off();
+
+	$king_bishop2.notsolid();
+	$king_bishop2.hide();
+	$king_bishop2.ai_off();
+
+	$revived_queen_effect.hide();
+	$kings_pawn.notsolid();
+	$kings_pawn.hide();
+	$kings_pawn.ai_off();
+
+	$portal_hatter.ai_off();
+	$portal_hatter.notsolid();
+	$portal_hatter.hide();
+	$portal_hatter.nodamage();
+
+}
+
+void pre_player_init_thread()
+{
+	$skycamera.rendereffects( "+skyorigin" );
+
+	// +ADDED MBJ
+	$bridge_monster_clip.notsolid();
+	// -ADDED MBJ
+
+	$locked_doors.lock();
+
+	$waterwheel.rotateX( 45 );
+	$begin_lamps.rotateZupto( 270 );
+
+	// INITIALIZE DIALOG WINDOWS
+	Init_Dialog();
+
+	// LOAD CAMERA PATHS
+	cam.load( "rchess1_queen_camera1" );
+	cam.load( "rchess1_queen_camera2" );
+	cam.load( "rchess1_queen_camera3" );
+	cam.load( "rchess1_queen_camera4" );
+	cam.load( "rchess1_king_camera1" );
+	cam.load( "rchess1_king_camera2" );
+	cam.load( "rchess1_king_camera3" );
+	cam.load( "rchess1_king_camera4" );
+	cam.load( "rchess1_king_camera5" );
+	cam.load( "rchess1_portal" );
+	cam.load( "rchess1_funhouse" );
+	cam.load( "rchess1_kmpx1" );
+	cam.load( "rchess1_kmpx2" );
+	cam.load( "rchess1_kmpx3" );
+	cam.load( "rchess1_kmpx4" );
+}
+
+void post_player_init_thread()
+{
+	$waterwheel.jumptoent( $waterwheel_start );
+
+	$w_queen_head.surface( "body", "+nodraw" );
+	$w_queen_body.surface( "head", "+nodraw" );
+
+//	$w_queen_head.anim( "idle_base" );
+//	$w_queen_body.anim( "idle_base" );
+
+	$w_queen_head.anim( "idle_struggle01" );
+	$w_queen_body.anim( "idle_struggle01" );
+
+	$king_bridge_chains.bind( $king_bridge );
+
+	$portal_alice.bind( $queener );
+	$portal_alice.hide();
+	$portal_alice.notsolid();
+
+	$exit_portal.hide();
+	$exit_portal.notsolid();
+
+	$portal_hatter.bind( $queener );
+	$revived_queen.bind( $queener );
+	$kings_pawn.bind( $queener );
+	$queener.jumptoent( $queener_way1 );
+	wait( 0.1 );
+	$portal_hatter.unbind();
+
+//	$revived_queen.alpha( 0.0 );
+	$revived_queen.hide();
+	$revived_queen.notsolid();
+	$kings_pawn.hide();
+	$kings_pawn.notsolid();
+	$kings_pawn_shrink.hide();
+	$kings_pawn_shrink.notsolid();
+}
+
+void enemy_group1_thread()
+{
+	trigger( "$spawn_enemy_group1" );
+	wait( 0.1 );
+	$enemy_group1.attackplayer();
+}
+
+void enemy_group2_thread()
+{
+	trigger( "$spawn_enemy_group2" );
+	wait( 0.1 );
+	$enemy_group2.attackplayer();
+}
+
+void enemy_group3_thread()
+{
+	trigger( "$spawn_enemy_group3" );
+	wait( 0.1 );
+	$enemy_group3.attackplayer();
+}
+
+void enemy_group4_thread()
+{
+	trigger( "$spawn_enemy_group4" );
+	wait( 0.1 );
+	$enemy_group4.attackplayer();
+}
+
+void enemy_group5_thread()
+{
+	$enemy_group3_trigger.remove();
+
+	trigger( "$spawn_enemy_group5" );
+	wait( 0.1 );
+	$enemy_group5.attackplayer();
+}
+
+void enemy_group6_thread()
+{
+	trigger( "$spawn_enemy_group6" );
+	wait( 0.1 );
+	$enemy_group6.attackplayer();
+}
+
+
+
+void cbt_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+
+	// Player Position
+	$fakeplayer.warpto( "$beheading_node1" );
+
+	// Events
+	$blade.time( 0.1 );
+	$blade.movetoposition( '1344 2998 88' );
+
+	// Actors
+	$w_queen_head.anim( "gib_head" );
+	$w_queen_body.anim( "death_silent" );
+	wait( 0.3 );
+	$w_queen_head.setframe( 6 );
+	wait( 0.45 );
+	$w_queen_body.setframe( 15 );
+
+	$spec_exit_door.open( $spec_knight1 );
+
+	// start the specs leaving
+	thread cinema_spec_knight1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_bishop1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_rook1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_pawn1_thread();
+
+	$r_king_beheader.remove();
+
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+	// Post Cine Events
+
+	}
+
+void Skipthread_cbt()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_beheading_thread" );
+		thread cbt_End();
+	}
+
+
+void cinema_beheading_thread()
+{
+	level_ai( 0 );
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+
+	skipthread( "Skipthread_cbt" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+
+	wait( 0.5 );
+
+	thread cinema_beheading_alice_walk1_thread();
+
+	// queen face -> blade closeup
+	$queen_camera1.follow( $rchess1_queen_camera1 );
+	$queen_camera1.cut();
+	cuecamera( $queen_camera1 );
+
+	cam_fadein( 1.0, 0, 0, 0, 1, 0 );
+
+	wait( 5.0 );
+
+	cam_fadeout( 0.2, 1, 1, 1, 1, 0 );
+	wait( 0.2 );
+
+	// side angle: struggle02 and blade rising
+	$queen_camera2.follow( $rchess1_queen_camera2 );
+	$queen_camera2.cut();
+	$queen_camera2.watch( "$blade" );
+	cuecamera( $queen_camera2 );
+
+	cam_fadein( 0.1, 1, 1, 1, 1, 0 );
+
+//	$w_queen_head.anim( "idle_struggle01" );
+//	$w_queen_body.anim( "idle_struggle01" );
+
+	$w_queen_head.anim( "idle_struggle02" );
+	$w_queen_body.anim( "idle_struggle02" );
+	wait( 1 );
+	$w_queen_head.anim( "idle_struggle01" );
+	$w_queen_body.anim( "idle_struggle01" );
+
+	$blade.time( 3.0 );
+	$blade.moveUp( 48 );
+	$blade.playsound( "sound/world/mover/guillotine_rise.wav" );
+	waitfor( $blade );
+	wait( 0.5 );
+
+	cam_fadeout( 0.2, 1, 1, 1, 1, 0 );
+	wait( 0.2 );
+
+	// close up of blade and queen in background
+	$queen_camera3.follow( $rchess1_queen_camera3 );
+	$queen_camera3.cut();
+	cuecamera( $queen_camera3 );
+
+	cam_fadein( 0.2, 1, 1, 1, 1, 0 );
+	wait( 1.0 );
+	$w_queen_head.anim( "idle_struggle02" );
+	$w_queen_body.anim( "idle_struggle02" );
+	wait( 1.0 );
+	$w_queen_head.anim( "idle_struggle01" );
+	$w_queen_body.anim( "idle_struggle01" );
+	wait( 1.0 );
+
+//	$r_king_beheader.anim( "talk3" );
+//	wait( 2.5 );
+//	$r_king_beheader.anim( "idle" );
+
+	$r_king_beheader.anim( "attack_1" );
+	wait( 1 );
+	$r_king_beheader.anim( "idle" );
+
+
+	cam_fadeout( 0.1, 1, 1, 1, 1, 0 );
+	wait( 0.1 );
+
+	$w_queen_head.anim( "idle_base" );
+	$w_queen_body.anim( "idle_base" );
+
+	// side angle of head blade falling, king doing a strike anim and head rolling of
+	$queen_camera4.follow( $rchess1_queen_camera4 );
+	$queen_camera4.cut();
+	cuecamera( $queen_camera4 );
+
+	cam_fadein( 0.1, 1, 1, 1, 1, 0 );
+
+	thread blade_behead_thread();
+	wait( 0.3 );
+
+	$w_queen_head.anim( "gib_head" );
+	$w_queen_body.anim( "death_decapitation" );
+	wait( 0.3 );
+
+	// FIXME: add blood
+
+	$w_queen_head.setframe( 6 );
+	wait( 0.45 );
+	$w_queen_body.anim( "death_decapitation" );
+	$w_queen_body.setframe( 15 );
+
+	wait( 1.0 );
+
+	cam_fadeout( 3.0, 0, 0, 0, 1, 0 );
+	wait( 1.0 );
+
+	$spec_exit_door.open( $spec_knight1 );
+
+	// start the specs leaving
+	thread cinema_spec_knight1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_bishop1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_rook1_thread();
+	wait( 1.0 );
+
+	thread cinema_spec_pawn1_thread();
+
+	$r_king_beheader.remove();
+
+	$w_queen_body.anim( "death_silent" );
+	wait( .75 );
+	$w_queen_body.setframe( 15 );
+
+	End_Cinematic_Fast();
+	level_ai( 1 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+}
+
+
+
+
+
+void cinema_beheading_alice_walk1_thread()
+	{
+	$fakeplayer.walkto_pathnode( "$beheading_node1" );
+	waitfor( $fakeplayer );
+
+	$fakeplayer.turntoangle( 360 );
+	waitfor( $fakeplayer );
+
+	}
+
+
+
+
+
+void blade_behead_thread()
+{
+	$blade.time( 0.5 );
+	$blade.moveDown( 96 );
+	$blade.playsound( "sound/world/mover/guillotine.wav" );
+	waitfor( $blade );
+}
+
+void cinema_spec_knight1_thread()
+{
+	$spec_knight1.walkto_pathnode( "$spec_dest1" );
+	waitfor( $spec_knight1 );
+
+	$spec_knight1.remove();
+}
+
+void cinema_spec_pawn1_thread()
+{
+	$spec_pawn1.walkto_pathnode( "$spec_dest1" );
+	waitfor( $spec_pawn1 );
+
+	$spec_pawn1.remove();
+}
+
+void cinema_spec_bishop1_thread()
+{
+	$spec_bishop1.walkto_pathnode( "$spec_dest1" );
+	waitfor( $spec_bishop1 );
+
+	$spec_bishop1.remove();
+}
+
+void cinema_spec_rook1_thread()
+{
+	$spec_rook1.walkto_pathnode( "$spec_dest1" );
+	waitfor( $spec_rook1 );
+
+	$spec_rook1.remove();
+}
+
+void enemy_group7_thread()
+{
+	trigger( "$spawn_enemy_group7" );
+	wait( 0.1 );
+	$enemy_group7.attackplayer();
+}
+
+void enemy_group8_thread()
+{
+	trigger( "$spawn_enemy_group8" );
+	wait( 0.1 );
+	$enemy_group8.attackplayer();
+}
+
+void enemy_group9_thread()
+{
+	trigger( "$spawn_enemy_group9" );
+	wait( 0.1 );
+	$enemy_group9.attackplayer();
+}
+
+void enemy_group10_thread()
+{
+	trigger( "$spawn_enemy_group10" );
+	wait( 0.1 );
+	$enemy_group10.attackplayer();
+}
+
+
+void ckbt_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+
+	// Player Position
+	$fakeplayer.warpto( "$alice_king_dest1" );
+
+	// Events
+	$king_bridge_chains.rotateXup( 65 );
+	$king_bridge.rotateXdown( 80 );
+	$king_bridge.stoploopsound();
+
+	// Actors
+	$king_clip.jumptoent( $king_clip_way1 );
+	$r_king.killthread( "cinema_king_killed_thread" );
+	$r_king.show();
+	$r_king.takedamage();
+
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+	// Post Cine Events
+	$r_king.ai_on();
+	$r_king.attackplayer();
+	trigger( "$get_me1" );
+
+	}
+
+void Skipthread_ckbt()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_king_battle_thread" );
+		thread ckbt_End();
+	}
+
+
+void ckbt2_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+
+	// Player Position
+	$fakeplayer.warpto( "$alice_king_dest1" );
+
+	// Events
+	$king_bridge.stoploopsound();
+
+	// Actors
+	$king_clip.jumptoent( $king_clip_way1 );
+	$r_king.killthread( "cinema_king_killed_thread" );
+	$r_king.scale( 1 );
+	$r_king.setsize( '-24 -24 0', '24 24 128' );
+	$r_king.solid();
+	$r_king.show();
+	$r_king.takedamage();
+
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+	// Post Cine Events
+	$r_king.ai_on();
+	$r_king.attackplayer();
+	trigger( "$get_me1" );
+
+	}
+
+
+void Skipthread_ckbt2()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_king_battle_thread" );
+		thread ckbt2_End();
+	}
+
+void rking_grow_thread()
+{
+	$r_king.scale( .05 );
+	$r_king.show();
+	$r_king_fire.show();
+	$r_king_fire.anim( "on" );
+	$r_king.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float rking_scale = 0;
+
+		for( rking_scale = .05; rking_scale < 1.05; rking_scale = rking_scale + .05 )
+			{
+				$r_king.scale(rking_scale);
+				wait(.05);
+			}
+	$r_king.setsize( '-24 -24 0', '24 24 128' );
+	$r_king.solid();
+	$r_king_fire.remove();
+}
+
+void cinema_king_battle_thread()
+{
+	level_ai( 0 );
+	$player.bosslevel( 1 );
+	$player.killdemons();
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+
+	skipthread( "Skipthread_ckbt" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$fakeplayer.warpto( "alice_king_dest1" );
+
+	$king_camera1.follow( $rchess1_king_camera1 );
+	$king_camera1.cut();
+	cuecamera( $king_camera1 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( 1.0 );
+
+	$fakeplayer.turntoangle( 180 );
+
+	$king_bridge_chains.time( 4.0 );
+	$king_bridge.time( 4.0 );
+	$king_bridge_chains.rotateXup( 65 );
+	$king_bridge.rotateXdown( 80 );
+	$king_bridge.loopsound( "sound/ambience/special/drawbridge.wav" );
+
+	skipthread( "Skipthread_ckbt2" );
+
+	waitfor( $king_bridge );
+	$king_bridge.stoploopsound();
+	$king_bridge.playsound( "sound/ambience/special/door_slam2.wav" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$king_camera2.follow( $rchess1_king_camera2 );
+	$king_camera2.cut();
+	cuecamera( $king_camera2 );
+
+	$king_clip.jumptoent( $king_clip_way1 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+
+	$fakeplayer.turntoangle( 0 );
+
+	$r_king.killthread( "cinema_king_killed_thread" );
+	thread rking_grow_thread();
+
+	$r_king.takedamage();
+
+	wait( 5.5 );
+
+	End_Cinematic_Fast();
+	level_ai( 1 );
+
+	$r_king.ai_on();
+	$r_king.attackplayer();
+	trigger( "$get_me1" );
+	}
+
+
+void ckkt_End()
+	{
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	End_Cinematic_Fast();
+	map( "funhouse$funhouse_start1" );
+	}
+
+void Skipthread_ckkt()
+	{
+		skipthread( "Null" );
+		killthread( "cinema_king_killed_thread" );
+		thread ckkt_End();
+	}
+
+
+// OLD VERSION - NOT USED
+/*
+void cinema_king_killed_thread()
+{
+	float scalecount = .1;
+	float pawnscale = .1;
+
+	level_ai( 0 );
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+
+	skipthread( "Skipthread_ckkt" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	// save some polys
+	$peanut_gallary.remove();
+
+	$king_clip.remove();
+
+	trigger( "$spawn_king_knight1" );
+	trigger( "$spawn_king_knight2" );
+	trigger( "$spawn_king_rook1" );
+	trigger( "$spawn_king_rook2" );
+	wait( 0.1 );
+
+	$king_knight1.ai_off();
+	$king_knight2.ai_off();
+	$king_rook1.ai_off();
+	$king_rook2.ai_off();
+
+	$fakeplayer.warpto( "alice_king_dest2" );
+
+	$king_camera3.follow( $rchess1_king_camera3 );
+	$king_camera3.cut();
+	cuecamera( $king_camera3 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	// FIXME: queener isn't reaching dest!!!!
+	$queener.followpath( $queener_path1 );
+	waitfor( $queener );
+
+	$queener.jumptoent( $t2 );
+//	$queener.origin( "4864 2944 128" );
+
+	$king_camera3.watch( "$fakeplayer" );
+
+	$fakeplayer.walkto_pathnode( "$alice_king_dest3" );
+	waitfor( $fakeplayer );
+
+	$fakeplayer.walkto_pathnode( "$alice_king_dest4" );
+	waitfor( $fakeplayer );
+
+	thread king_bridge_down_thread();
+
+	$fakeplayer.anim( "darkened_lookingglass" );
+	wait( 1 );
+	$fakeplayer.anim( "ready" );
+
+	$kings_pawn.notsolid();
+	$kings_pawn.scale( .1 );
+	$kings_pawn.show();
+
+	for(pawnscale = .1; pawnscale < 1; pawnscale = pawnscale + .1)
+		{
+		$kings_pawn.scale(pawnscale);
+		wait(.05);
+		}
+	$kings_pawn.scale(1);
+	pawnscale = 1;
+
+	$kings_pawn_shrink.show();
+	$kings_pawn.remove();
+//	$kings_pawn_shrink.anim( "pain1" );
+//	wait( 1 );
+
+//	for(pawnscale = 1; pawnscale > .1; pawnscale = pawnscale - .1)
+//		{
+//		$kings_pawn_shrink.scale( pawnscale );
+//		wait( .05 );
+//		}
+	$kings_pawn_shrink.remove();
+
+	// FIXME: add an effect
+
+	$revived_queen_effect.anim( "on" );
+
+	$revived_queen.anim( "walk" );
+	wait( 0.1 );
+
+	$revived_queen.scale( 0.1 );
+	$revived_queen.show();
+//	$revived_queen.solid();
+
+	for(scalecount = .1; scalecount < 1; scalecount = scalecount + .1)
+		{
+		$revived_queen.scale(scalecount);
+		wait(.05);
+		}
+	$revived_queen.scale(1);
+
+	$revived_queen_effect.anim( "off" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$exit_portal.solid();
+	$exit_portal.show();
+
+	$king_camera4.follow( $rchess1_king_camera4 );
+	$king_camera4.cut();
+	cuecamera( $king_camera4 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+
+	thread king_knight1_thread();
+	wait( 0.5 );
+
+	thread king_knight2_thread();
+	wait( 0.5 );
+
+	thread king_rook1_thread();
+	wait( 0.5 );
+
+	thread king_rook2_thread();
+	wait( 0.5 );
+
+	thread king_revived_queen_thread();
+	wait( 8.0 );
+
+	// alice gets sucked into funhouse
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$fakeplayer.hide();
+	$portal_alice.show();
+	$portal_alice.solid();
+	$portal_alice_parent.rotateX( 45 );
+	$portal_alice_parent.rotateY( -100 );
+
+	$king_camera5.follow( $rchess1_king_camera5 );
+	$king_camera5.watch( "$portal_alice" );
+	$king_camera5.cut();
+	cuecamera( $king_camera5 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	$portal_alice_parent.followpath( $portal_alice_path1, "ignoreangles"  );
+	waitfor( $portal_alice_parent );
+
+	wait( 1.0 );
+
+	map( "funhouse$funhouse_start1" );
+
+//	End_Cinematic_Fast();
+//	level_ai( 1 );
+}
+*/
+
+
+void cinema_king_killed_thread()
+{
+	float scalecount = .1;
+	float pawnscale = .1;
+	float alicehealth;
+
+	alicehealth = $player.gethealth();
+	if ( alicehealth <= 0 )
+		return;
+
+	level_ai( 0 );
+	$player.bosslevel( 0 );
+
+	Cine_Fakeplayer();
+	Start_Cinematic();
+	skipthread( "Skipthread_ckkt" );
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+	$r_king.remove();
+	// save some polys
+	$peanut_gallary.remove();
+
+	$king_clip.remove();
+
+	trigger( "$spawn_king_knight1" );
+	trigger( "$spawn_king_knight2" );
+	trigger( "$spawn_king_rook1" );
+	trigger( "$spawn_king_rook2" );
+	wait( 0.1 );
+
+	$king_knight1.ai_off();
+	$king_knight1.hide();
+	$king_knight2.ai_off();
+	$king_knight2.hide();
+	$king_rook1.ai_off();
+	$king_rook1.hide();
+	$king_rook2.ai_off();
+	$king_rook2.hide();
+
+	$fakeplayer.warpto( "alice_king_dest2" );
+
+	$king_camera3.follow( $rchess1_kmpx3 );
+	$king_camera3.cut();
+	cuecamera( $king_camera3, 0 );
+
+	//$king_camera3.follow( $rchess1_king_camera3 );
+	//$king_camera3.cut();
+	//cuecamera( $king_camera3 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$queener.followpath( $queener_path1 );
+	$queener.loopsound( "sound/ambience/special/redchess_platform.wav", 1, "levelwide" );
+	waitfor( $queener );
+	$queener.stoploopsound();
+	$queener.playsound( "sound/ambience/special/door_slam2.wav" ,8, .5, "levelwide" );
+
+	$queener.jumptoent( $t2 );
+
+	//$king_camera3.watch( "$fakeplayer" );
+
+	$fakeplayer.walkto_pathnode( "$alice_king_dest3" );
+	wait( 2 );
+
+	$queen_camera4.follow( $rchess1_kmpx4 );
+	$queen_camera4.cut();
+	cuecamera( $queen_camera4, 0 );
+
+	waitfor( $fakeplayer );
+
+	$fakeplayer.walkto_pathnode( "$alice_king_dest4" );
+	waitfor( $fakeplayer );
+	$portal_hatter.unbind();
+	//thread king_bridge_down_thread();
+
+	// +ADDED MBJ
+	$bridge_monster_clip.solid();
+	// -ADDED MBJ
+
+	$fakeplayer.anim( "darkened_lookingglass" );
+	wait( 1 );
+	$fakeplayer.anim( "ready" );
+
+	$kings_pawn.scale( .05 );
+	$kings_pawn.show();
+
+	for(pawnscale = .05; pawnscale < 1; pawnscale = pawnscale + .05)
+		{
+		$kings_pawn.scale(pawnscale);
+		wait(.05);
+		}
+	$kings_pawn.scale(1);
+	pawnscale = 1;
+
+	$kings_pawn.anim( "pain1" );
+	wait( 1 );
+
+	$fakeplayer.headwatch( $kings_pawn, 6 );
+	for(pawnscale = 1; pawnscale > .05; pawnscale = pawnscale - .05)
+		{
+		$kings_pawn.scale( pawnscale );
+		wait( .05 );
+		}
+	$kings_pawn.remove();
+
+	$revived_queen_effect.show();
+	$revived_queen_effect.anim( "on" );
+	$revived_queen_effect.playsound( "sound/character/gnome/elder/vanish.wav", 8, 1, "levelwide" );
+
+	$revived_queen.anim( "walk" );
+	wait( 0.1 );
+	$fakeplayer.headwatch( $revived_queen, 6 );
+	$revived_queen.scale( 0.05 );
+	$revived_queen.show();
+
+	for(scalecount = .05; scalecount < 1; scalecount = scalecount + .05)
+		{
+		$revived_queen.scale(scalecount);
+		wait(.05);
+		}
+	$revived_queen.scale(1);
+
+	$revived_queen_effect.anim( "off" );
+	$revived_queen_effect.remove();
+
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$king_camera4.follow( $rchess1_kmpx1 );
+	$king_camera4.cut();
+	cuecamera( $king_camera4, 0 );
+	//$revived_queen.remove();
+
+	//$king_camera4.follow( $rchess1_king_camera4 );
+	//$king_camera4.cut();
+	//cuecamera( $king_camera4 );
+
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+
+	wait( 2 );
+	thread king_knight2_thread();
+	wait( 0..6 );
+
+	thread king_rook2_thread();
+	wait( 0.4 );
+
+	thread king_bishop2_thread();
+	wait( 0.5 );
+
+	thread king_rook1_thread();
+	wait( 0.7 );
+
+	thread king_bishop1_thread();
+	wait( 0.5 );
+
+	thread king_knight1_thread();
+	wait( 0.3 );
+
+	thread king_revived_queen_thread();
+	wait( 1.0 );
+
+
+
+	// alice gets sucked into funhouse!
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+
+	$queen_camera3.follow( $rchess1_kmpx2 );
+	$queen_camera3.cut();
+	cuecamera( $queen_camera3, 0 );
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( 1.5 );
+	$king_knight1.walkto_pathnode( "$knight1_attack_posx1" );
+	wait( .5 );
+	$king_knight2.walkto_pathnode( "$knight2_attack_posx1" );
+	wait( 1 );
+	cam_fadeout( 0.5, 0, 0, 0, 1, 0 );
+	wait( 0.5 );
+	$fakeplayer.hide();
+	$portal_alice.show();
+	$portal_alice.anim( "ready" );
+	// Set up funhouse fall cam for quick cut
+	$king_camera4.follow( $rchess1_funhouse );
+	$king_camera4.stop();
+	$king_camera5.follow( $rchess1_portal );
+	$king_camera5.cut();
+	cuecamera( $king_camera5 );
+	cam_fadein( 0.5, 0, 0, 0, 1, 0 );
+	wait( 1.5 );
+	// Hatter flashes in
+	cam_fadeout( 0.2, 1, 1, 1, 1, 0 );
+	wait( 0.2 );
+	$portal_hatter.headwatch( $portal_alice, 8 );
+	$portal_hatter.setenemy( $fakeplayer );
+	$portal_hatter.watchenemy( 1 );
+	wait( .1);
+	$portal_hatter.show();
+	$portal_hatter.anim( "stand_2_ready" );
+	wait( .1 );
+	//$portal_hatter.headwatch( $fakeplayer, 8 );
+	//$portal_hatter.lookat( $portal_alice );
+	cam_fadein( 0.1, 1, 1, 1, 1, 0 );
+	wait( 1.4 );
+
+	// Hatter hit, portal flashes in
+	//cam_fadeout( 0.2, 1, 1, 1, 1, 0 );
+	//wait( 0.2 );
+	//$exit_portal.solid();
+	//$exit_portal.show();
+	$portal_hatter.anim( "attack_bitchslap" );
+	//cam_fadein( 0.1, 1, 1, 1, 1, 0 );
+	wait( .8 );
+	$portal_alice.animonce( "death_faint" );
+	waitfor( $portal_hatter );
+	$portal_hatter.anim( "ready" );
+	wait( 2 );
+	// Flash and falling into portal
+
+
+
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1 );
+	//$portal_hatter.hide();
+	//$king_camera5.watch( "$portal_alice" );
+	//$portal_alice.followpath( $portal_alice_path1, "normalangles"  );
+	//$portal_alice.anim( "death_falling2" );
+	//wait( .1 );
+	//cam_fadein( 0.1, 1, 1, 1, 1, 0 );
+	//wait( 5 );
+	// Funhouse fall and fade
+	//cam_fadeout( 0.4, 1, 1, 1, 1, 0 );
+	$king_camera4.cut();
+	cuecamera( $king_camera4 );
+	$king_camera4.continue();
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	drugview( 1 );
+	wait( 11 );
+
+	map( "funhouse$funhouse_start1" );
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void king_revived_queen_thread()
+{
+	$revived_queen.time( 3.0 );
+
+	$revived_queen.moveWest( 192 );
+	waitfor( $revived_queen );
+
+	$revived_queen.moveWest( 128 );
+	$revived_queen.moveDown( 64 );
+	waitfor( $revived_queen );
+
+	$revived_queen.moveWest( 192 );
+	waitfor( $revived_queen );
+
+//	$revived_queen.time( 1.75 );
+//	$revived_queen.movetoent( $revived_queen_way1 );
+//	waitfor( $revived_queen );
+
+//	$revived_queen.time( 1.0 );
+//	$revived_queen.movetoent( $revived_queen_way2 );
+//	waitfor( $revived_queen );
+
+//	$revived_queen.time( 1.5 );
+//	$revived_queen.movetoent( $revived_queen_way3 );
+//	waitfor( $revived_queen );
+}
+
+void king_bridge_down_thread()
+{
+	$king_bridge_chains.time( 3.0 );
+	$king_bridge.time( 3.0 );
+	$king_bridge_chains.rotateXdown( 65 );
+
+	// +ADDED MBJ
+	$king_bridge.rotateXdownto( 0 );
+	// -ADDED MBJ
+
+	//$king_bridge.rotateXup( 80 );
+	$king_bridge.loopsound( "sound/ambience/special/drawbridge.wav" );
+	waitfor( $king_bridge );
+	$king_bridge.stoploopsound();
+	$king_bridge.playsound( "sound/ambience/special/door_slam2.wav" );
+}
+
+void king_bishop2_thread()
+{
+
+	$king_bishop2.warpto( "$king_bishop2_destx1" );
+	$king_bishop2.scale( .05 );
+	$king_bishop2.show();
+	$bishop2_fire.show();
+	$bishop2_fire.anim( "on" );
+	$bishop2_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float bishop2_scale = 0;
+
+		for( bishop2_scale = .05; bishop2_scale < 1.05; bishop2_scale = bishop2_scale + .05 )
+			{
+				$king_bishop2.scale(bishop2_scale);
+				wait(.05);
+			}
+	$bishop2_fire.remove();
+}
+
+void king_bishop1_thread()
+{
+	$king_bishop1.warpto( "$king_bishop1_destx1" );
+	$king_bishop1.scale( .05 );
+	$king_bishop1.show();
+	$bishop1_fire.show();
+	$bishop1_fire.anim( "on" );
+	$bishop1_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float bishop1_scale = 0;
+
+		for( bishop1_scale = .05; bishop1_scale < 1.05; bishop1_scale = bishop1_scale + .05 )
+			{
+				$king_bishop1.scale(bishop1_scale);
+				wait(.05);
+			}
+	$bishop1_fire.remove();
+}
+
+void king_knight1_thread()
+{
+	$king_knight1.warpto( "$king_knight1_dest1" );
+	$king_knight1.scale( .05 );
+	$king_knight1.show();
+	$knight1_fire.show();
+	$knight1_fire.anim( "on" );
+	$knight1_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float knight1_scale = 0;
+
+		for( knight1_scale = .05; knight1_scale < 1.05; knight1_scale = knight1_scale + .05 )
+			{
+				$king_knight1.scale(knight1_scale);
+				wait(.05);
+			}
+	$knight1_fire.remove();
+}
+
+void king_knight2_thread()
+{
+	$king_knight2.warpto( "$king_knight2_dest1" );
+	$king_knight2.scale( .05 );
+	$king_knight2.show();
+	$knight2_fire.show();
+	$knight2_fire.anim( "on" );
+	$knight2_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float knight2_scale = 0;
+
+		for( knight2_scale = .05; knight2_scale < 1.05; knight2_scale = knight2_scale + .05 )
+			{
+				$king_knight2.scale(knight2_scale);
+				wait(.05);
+			}
+	$knight2_fire.remove();
+}
+
+void king_rook1_thread()
+{
+	$king_rook1.warpto( "$king_rook1_dest1" );
+	$king_rook1.scale( .05 );
+	$king_rook1.show();
+	$rook1_fire.show();
+	$rook1_fire.anim( "on" );
+	$rook1_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float rook1_scale = 0;
+
+		for( rook1_scale = .05; rook1_scale < 1.05; rook1_scale = rook1_scale + .05 )
+			{
+				$king_rook1.scale(rook1_scale);
+				wait(.05);
+			}
+	$rook1_fire.remove();
+}
+
+void king_rook2_thread()
+{
+	$king_rook2.warpto( "$king_rook2_dest1" );
+	$king_rook2.scale( .05 );
+	$king_rook2.show();
+	$rook2_fire.show();
+	$rook2_fire.anim( "on" );
+	$rook2_fire.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+		float rook2_scale = 0;
+
+		for( rook2_scale = .05; rook2_scale < 1.05; rook2_scale = rook2_scale + .05 )
+			{
+				$king_rook2.scale(rook2_scale);
+				wait(.05);
+			}
+	$rook2_fire.remove();
+}

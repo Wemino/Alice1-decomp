@@ -306,6 +306,7 @@ void cwit_End()
 	// Player Position
 
 	// Events
+	thread run_clock_thread();
 	$quad_gate_top.time( 1.0 );
 	$quad_gate_bottom.time( 1.0 );
 	$quad_gate_top.movetoent( $quad_gate_top_way1 );
@@ -426,6 +427,7 @@ void cbst_End()
 	player_bishop_thread();
 	wait( .1 );
 	$bishop_grow.hide();
+	$bishop_effect.hide();
 	
 	// Actors
 	$bishop_instructor1.warpto( "$bishop_instructor1_dest1" );
@@ -1266,6 +1268,7 @@ void ckst_End()
 	// Actors
 	$knight_instructor1.warpto( "$knight_instructor1_dest2" );
 	$knight_grow.hide();
+	$knight_effect.hide();
 	
 	// Clear letterbox and return player control
 	End_Cinematic_Fast();
