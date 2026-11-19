@@ -249,6 +249,7 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 		mark->fadein = fadein;
 		mark->lightstyle = lightstyle;
 		mark->entityNum = mf->entityNum;
+		mark->modelindex = cg_entities[mf->entityNum].currentState.modelindex;
 		memcpy( mark->verts, verts, mf->numPoints * sizeof( verts[0] ) );
 	}
 }
@@ -262,6 +263,7 @@ CG_AddMarkPoly
 static void CG_AddMarkPoly( markPoly_t *mp ) {
 	polyVert_t verts[MAX_VERTS_ON_POLY];
 	vec3_t     origin, angles, axis[3];
+	centity_t *cent;
 	int        i;
 
 	if ( mp->entityNum == ENTITYNUM_WORLD ) {
@@ -269,7 +271,8 @@ static void CG_AddMarkPoly( markPoly_t *mp ) {
 		return;
 	}
 
-	if ( !cg_entities[mp->entityNum].currentValid ) {
+	cent = &cg_entities[mp->entityNum];
+	if ( !cent->currentValid || ( cent->currentState.modelindex != mp->modelindex ) || ( cent->currentState.renderfx & RF_DONTDRAW ) ) {
 		return;
 	}
 

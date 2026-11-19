@@ -122,6 +122,7 @@ typedef struct markPoly_s {
 	qboolean           fadein;
 	float              color[4];
 	int                entityNum;
+	int                modelindex;
 	poly_t             poly;
 	polyVert_t         verts[MAX_VERTS_ON_POLY];
 } markPoly_t;
