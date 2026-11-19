@@ -1,0 +1,581 @@
+// newentity = spawn( entityname, keyname1, value1, keyname2, value2, keyname3, value3, keyname4, value4 );
+
+void Fortress1_Do_NewBooj()
+	{
+		trigger( "$get_s1booj1" );
+		wait( .1 );
+		$s1_booj1.anim( "fly" );
+	    $s1_booj1.followspline( "$s1_boojpath1", "loop", "normalangles" );
+		trigger( "$get_s1booj2" );
+		wait( .1 );
+		$s1_booj2.anim( "fly" );
+		$s1_booj2.followspline( "$s1_boojpath2", "loop", "normalangles" );
+	}
+
+void Fortress1_Boojum_Attack()
+	{
+		thread Fortress1_Do_NewBooj();
+		fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		$shutter1.rotateYdownto( -75 );
+		$shutter2.rotateYupto( 75 );
+		$shutter1.time( .1 );
+		$shutter2.time( .1 );
+		cam_fadeout( .3, 1, 1, 1, 1, 0 );
+		wait( .3 );
+		$s1_boojcam.follow( $fortress1_s1path1 );
+		$s1_boojcam.cut();
+		cuecamera( $s1_boojcam, 0 );
+		wait( .7 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 4 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Fortress1_Booj_Spawn1()
+	{
+		trigger( "$get_booj1" );
+		wait( .1 );
+	    $booj1.followspline( "$booj1_path", "loop", "normalangles" );
+		trigger( "$get_booj2" );
+		wait( .1 );
+		$booj2.followspline( "$booj2_path", "loop", "normalangles" );
+	}
+
+void Fortress1_Start_Split()
+	{
+		// SPLIT ROOM GO BOOM
+
+		//$split_byebye.rotateXupto( 3.8 );
+   		//$split_byebye.rotateZupto( 1.8 );
+		$split_byebye.playsound( "sound/ambience/special/roomsplit.wav", 8, 1, "levelwide" );
+   		$split_byebye.moveNorth( 400 );
+		$split_fulc.moveNorth( 216 );
+		$split_fulc.rotateYdownto( -6 );
+		$split_fulc.rotateZdownto( -3 );
+		$split_fulc.rotateXdownto( -1 );
+		//$split_fulc.moveUp( 56 );
+		$split_fulc.time( 10 );
+   		//$split_byebye.moveUp( 64 );
+  		$split_byebye.time( 10 );
+  		$split_middle.moveNorth( 220 );
+  		//$split_middle.rotateYdownto( -4 );
+  		//$split_middle.rotateZdownto( -2 );
+  		$split_middle.time( 10 );
+		//$split_herehere.rotateXdownto( -5 );
+		//$split_herehere.rotateZdownto( -1.5 );
+		$split_herehere.time( 10 );
+		wait( 5 );
+		//Fortress1_Booj_Spawn1();
+	}
+
+void Fortress1_Cinematic_Fade_Fog()
+	{
+		fadefog( '0 0 0', 768, 10 );
+	}
+
+void Fortress1_Cinematic_Bridge_Guard1_Attack()
+{
+	$bridge_guard1.watchenemy( 1 );
+	while ( 1 )
+	{
+		$bridge_guard1.lookat( $airship1 );
+		wait( 0.1 );
+		$bridge_guard1.anim( "stand_attack" );
+		waitfor( $bridge_guard1 );
+		wait( .9 );
+	}
+}
+
+void Fortress1_Cinematic_Bridge_Guard2_Attack()
+{
+	$bridge_guard2.watchenemy( 1 );
+	while ( 1 )
+	{
+		$bridge_guard2.lookat( $airship1 );
+		wait( 0.1 );
+		$bridge_guard2.anim( "stand_attack" );
+		waitfor( $bridge_guard2 );
+		$bridge_guard2.anim( "idle" );
+		waitfor( $bridge_guard2 );
+	}
+}
+
+void Fortress1_Cinematic_Tower_Shooter1_Attack()
+{
+	while ( 1 )
+	{
+		$tower_shooter1.lookat( $airship1 );
+		wait( 0.1 );
+		$tower_shooter1.anim( "stand_attack" );
+		waitfor( $tower_shooter1 );
+		wait( 1.2 );
+	}
+}
+
+void Fortress1_Cinematic_Tower_Shooter1_Move1()
+	{
+		killthread( "Fortress1_Cinematic_Tower_Shooter1_Attack" );
+		$tower_shooter1.runto_pathnode( "$tower_shooter1_pos1" );
+		waitfor( $tower_shooter1 );
+		thread Fortress1_Cinematic_Tower_Shooter1_Attack();
+	}
+
+void Fortress1_Cinematic_Tower_Shooter1_Move2()
+	{
+		killthread( "Fortress1_Cinematic_Tower_Shooter1_Attack" );
+		$tower_shooter1.runto_pathnode( "$tower_shooter1_pos2" );
+		waitfor( $tower_shooter1 );
+		thread Fortress1_Cinematic_Tower_Shooter1_Attack();
+	}
+
+void Fortress1_Cinematic_Tower_Shooter2_Attack()
+{
+
+	while ( 1 )
+	{
+		$tower_shooter2.lookat( $airship1 );
+		wait( 0.1 );
+		$tower_shooter2.anim( "stand_attack" );
+		waitfor( $tower_shooter2 );
+		wait( .9 );
+	}
+
+}
+
+void Fortress1_Cinematic_Tower_Shooter2_Move1()
+	{
+		killthread ( "Fortress1_Cinematic_Tower_Shooter2_Attack" );
+		$tower_shooter2.runto_pathnode( "$tower_shooter2_pos1" );
+		waitfor( $tower_shooter2 );
+		thread Fortress1_Cinematic_Tower_Shooter2_Attack();
+	}
+
+void Fortress1_Cinematic_Tower_Shooter2_Move2()
+	{
+		killthread ( "Fortress1_Cinematic_Tower_Shooter2_Attack" );
+		$tower_shooter2.runto_pathnode( "$tower_shooter2_pos2" );
+		waitfor( $tower_shooter2 );
+		$tower_shooter2.runto_pathnode( "$tower_shooter2_pos3" );
+		waitfor( $tower_shooter2 );
+		thread Fortress1_Cinematic_Tower_Shooter2_Attack();
+	}
+
+void Fortress1_Cinematic_Tower_Attack1()
+	{
+		$tower_shooter1.watchenemy( 1 );
+		$tower_shooter2.watchenemy( 1 );
+		wait( .5 );
+		thread Fortress1_Cinematic_Tower_Shooter2_Move1();
+		wait( .5 );
+		thread Fortress1_Cinematic_Tower_Shooter1_Move1();
+		wait( 1 );
+		thread Fortress1_Cinematic_Bridge_Guard1_Attack();
+		thread Fortress1_Cinematic_Bridge_Guard2_Attack();
+	}
+
+void Fortress1_Cinematic_Tower_Attack2()
+	{
+		$tower_shooter1.watchenemy( 1 );
+		$tower_shooter2.watchenemy( 1 );
+		wait( .5 );
+		thread Fortress1_Cinematic_Tower_Shooter1_Move2();
+		wait( .3 );
+		thread Fortress1_Cinematic_Tower_Shooter2_Move2();
+	}
+
+void stal1_hide()
+	{
+		$stal1.hide();
+	}
+void stal2_hide()
+	{
+		$stal2.hide();
+	}
+void stal3_hide()
+	{
+		$stal3.hide();
+	}
+void stal4_hide()
+	{
+		$stal4.hide();
+	}
+void stal5_hide()
+	{
+		$stal5.hide();
+	}
+void stal1_show()
+	{
+		$stal1.show();
+	}
+void stal2_show()
+	{
+
+		$stal2.show();
+	}
+void stal3_show()
+	{
+
+		$stal3.show();
+	}
+void stal4_show()
+	{
+
+		$stal4.show();
+	}
+void stal5_show()
+	{
+
+		$stal5.show();
+	}
+
+void Fortress1_Cinematic_Move_Targets()
+	{
+		$fakeship1.followpath( $ship_finalpath, "loop", "normalangles" );
+		wait( 1.5 );
+		$fakeship2.followpath( $ship_finalpath, "loop", "normalangles" );
+		wait( 1.2 );
+		$airship1.followpath( $ship_finalpath, "loop", "normalangles" );
+	}
+
+void Fortress1_Cinematic_Bong_The_Bridge()
+	{
+		trigger( "$bridge_cuckoo" );
+		trigger( "$bridge_gong" );
+		wait( 1.5 );
+		trigger( "$bridge_gong" );
+		wait( 1.5 );
+		trigger( "$bridge_gong" );
+		wait( 1.5 );
+		trigger( "$bridge_gong" );
+	}
+
+void Last_FadeFog()
+	{
+		fadefog( '0 0 0', 0, 3 );
+	}
+
+void Fortress1_End1()
+	{
+			cam_fadeout( 1, 1, 1, 1, 1, 0 );
+			thread Last_FadeFog();
+			wait( 1 );
+			$insane_pillar1.remove();
+			$tower_shooter1.remove();
+			$tower_shooter2.remove();
+			$bridge_guard1.remove();
+			$bridge_guard2.remove();
+			skipthread( "Null" );
+			trigger( "$end_spawn1" );
+			trigger( "$end_spawn2" );
+			trigger( "$end_spawn3" );
+			trigger( "$end_spawn4" );
+			$lastpass_trigger.nottriggerable();
+			$fakeplayer.detach();
+			$watch_final.follow( $alice_drop1 );
+			$watch_final.cut();
+			cuecamera( $watch_final, 0 );
+			$fakeplayer.warpto( "camerarest" );
+			cam_fadein( 1, 1, 1, 1, 1, 0 );
+			$fakeplayer.anim( "ready" );
+			wait( 1 );
+			$portal_back1.hide();
+			$s1_changelevel.nottriggerable();
+			$boojum_trigger.nottriggerable();
+			$second_portal1.show();
+			End_Cinematic();
+			$riding_gnome.hide();
+			$cardguard_spotter1.remove();
+			$fakeship1.remove();
+			$fakeship2.remove();
+			$airship1.remove();
+	}
+
+void Fortress1_End2()
+	{
+			cam_fadeout( 1, 1, 1, 1, 1, 0 );
+			setfarplane( '0 0 0', 0 );
+			wait( 1 );
+			$insane_pillar1.remove();
+			$tower_shooter1.remove();
+			$tower_shooter2.remove();
+			$bridge_guard1.remove();
+			$bridge_guard2.remove();
+			trigger( "$end_spawn1" );
+			trigger( "$end_spawn2" );
+			trigger( "$end_spawn3" );
+			trigger( "$end_spawn4" );
+			$lastpass_trigger.nottriggerable();
+			$fakeplayer.detach();
+			$watch_final.follow( $alice_drop1 );
+			$watch_final.cut();
+			cuecamera( $watch_final, 0 );
+			$fakeplayer.warpto( "camerarest" );
+			cam_fadein( 1, 1, 1, 1, 1, 0 );
+			$fakeplayer.anim( "ready" );
+			wait( 1 );
+			$portal_back1.hide();
+			$s1_changelevel.nottriggerable();
+			$boojum_trigger.nottriggerable();
+			$second_portal1.show();
+			End_Cinematic();
+			$riding_gnome.hide();
+			$cardguard_spotter1.remove();
+			$fakeship1.remove();
+			$fakeship2.remove();
+			wait( 6 );
+			$airship1.remove();
+	}
+
+void Fortress1_Cinema5()
+	{
+			$tower_shooter1.show();
+			$tower_shooter2.show();
+			$ship_close_cam1.fadetime( 0 );
+			$ship_close_cam1.cut();
+			$ship_close_cam1.follow( $airship1, $fakeplayer );
+			cuecamera( $ship_close_cam1, 0 );
+			$bridge_guard1.setenemy( $airship1 );
+			$bridge_guard2.setenemy( $fakeship1 );
+			wait( 8 );
+			$bridge_guard1.setenemy( $fakeship1 );
+			$bridge_guard2.setenemy( $fakeship2 );
+			wait( 2.2 );
+			thread Fortress1_Cinematic_Tower_Attack1();
+			$bridge_guard1.warpto( "bridge_guard_pos3" );
+			$bridge_guard2.warpto( "bridge_guard_pos4" );
+			wait( 3 );
+			$watch_final.fadetime( 0 );
+			$watch_final.follow( $watch_airship4 );
+			$watch_final.cut();
+			cuecamera( $watch_final, 0 );
+			$airship1.followpath( $ship_splitup , "normalangles" );
+			wait( 8 );
+			$watch_final.follow( $watch_airship5 );
+			$watch_final.cut();
+			wait( 3 );
+			thread Fortress1_Cinematic_Tower_Attack2();
+			wait( 6 );
+			Fortress1_End1();
+	}
+
+void Fortress1_Cinematic_Drawbridge_Lower()
+	{
+		$bridge_guard1.show();
+		$bridge_guard2.show();
+
+		$airship1.health( 100 );
+		$fakeship1.health( 100 );
+		$fakeship2.health( 100 );
+
+		$bridge_guard1.setenemy( $fakeship1 );
+		$bridge_guard2.setenemy( $fakeship2 );
+		$tower_shooter1.setenemy( $fakeship1 );
+		$tower_shooter2.setenemy( $airship1 );
+
+		$bridge_guard1.headwatch( $airship1, 2 );
+		$bridge_guard2.headwatch( $airship1, 2 );
+
+		$drawbridge.loopsound( "sound/ambience/special/drawbridge.wav", .5, "levelwide" );
+		$drawbridge.rotateXupto( 90 );
+		$drawbridge.time( 5 );
+		thread Fortress1_Cinematic_Bong_The_Bridge();
+		wait( 3.2 );
+		thread Fortress1_Cinematic_Move_Targets();
+		wait( 1.1 );
+		$bridge_guard1.runto_pathnode( "$bridge_guard_pos1" );
+		wait( .2 );
+		$bridge_guard2.runto_pathnode( "$bridge_guard_pos2" );
+		wait( .4 );
+		$cardguard_spotter1.lookat( $airship1 );
+		trigger( "$bridge_quake1" );
+		$drawbridge.stoploopsound();
+		$drawbridge.playsound( "sound/ambience/special/door_slam2.wav", 8, .4, "levelwide" );
+		wait( 1.6 );
+		thread Fortress1_Cinematic_Bridge_Guard1_Attack();
+		thread Fortress1_Cinematic_Bridge_Guard2_Attack();
+		thread Fortress1_Cinema5();
+	}
+
+void Fortress1_Cinematic_Airship_Talk()
+	{
+		wait( 5 );
+		dialogtext.dt_fadetime(3);
+		$riding_gnome.playdialog("sound/character/gnome/elder/vo/go1008.wav");
+		waitForDialog( $riding_gnome, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(2.5);
+		$fakeplayer.playdialog("sound/character/alice/vo/alcz1018.wav");
+		waitForDialog( $fakeplayer, 2 );
+//		wait( 6 );							// SMF
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(10.5);			// SMF
+		$riding_gnome.playdialog("sound/character/gnome/elder/vo/go1009.wav");
+//		wait(10);
+
+		waitForDialog( $riding_gnome, 2 );
+		dialogtext.dt_clear();
+	}
+
+void Fortress1_Cinema4()
+	{
+//		dialogtext.dt_clear();
+		wait( 41 );					// SMF - 41
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3.5);
+		$riding_gnome.playdialog("sound/character/gnome/elder/vo/go1010.wav");
+		waitForDialog( $riding_gnome, 0 );
+	}
+
+void Fortress1_Cinema3()
+	{
+		fadefog( '0 0 0', 0, 3 );
+		$airship1.followpath( $ship_path3, "normalangles" );
+		$fortress_cam1.follow( $watch_ship2 );
+		$fortress_cam1.cut();
+		cuecamera( $fortress_cam1, 0 );
+		cam_fadein( 1, 0, 0, 0, 1, 0 );
+		thread Fortress1_Cinema4();
+		wait( 7 );
+		$riding_gnome.headwatch( $world, 2 );
+		$guard_ship1.follow( $spotter_watch1 );
+		$guard_ship1.cut();
+		cuecamera( $guard_ship1 );
+		wait( 2.5 );
+		$cardguard_spotter1.runto_pathnode( "$guard_spotter_pos1" );
+		wait( .5 );
+		$watch_drawbridge.follow( $drawbridge_path );
+		$watch_drawbridge.cut();
+		cuecamera( $watch_drawbridge );
+		wait( .3 );
+		thread Fortress1_Cinematic_Drawbridge_Lower();
+	}
+
+void Fortress1_Cinematic_MoveStal()
+	{
+		$stal1.show();
+		$stal2.show();
+		$stal3.show();
+		$stal4.show();
+		$stal5.show();
+		wait( .3 );
+		$stal2.followpath( $stal_path2, "loop", "ignoreangles" );
+		wait( 1 );
+		$stal1.followpath( $stal_path1, "loop", "ignoreangles" );
+		wait( 5 );
+		$stal3.followpath( $stal_path3, "loop", "ignoreangles" );
+		wait( 1.5 );
+		$stal4.followpath( $stal_path4, "loop", "ignoreangles" );
+		wait( 2.5 );
+		$stal5.followpath( $stal_path5, "loop", "ignoreangles" );
+	}
+
+void Fortress1_Cinema2()
+	{
+		$static_airship1.follow( $watch_ship1 );
+		$static_airship1.cut();
+		cuecamera( $static_airship1, 0 );
+		wait( .5 );
+		cam_fadein( 1, 0, 0, 0, 1, 0 );
+		$airship1.movetoent( $ship_pos2 );
+		$airship1.time( 0.1 );
+		$airship1.followpath( $ship_skip1 , "ignoreangles" );
+		thread Fortress1_Cinematic_MoveStal();
+		thread Fortress1_Cinematic_Fade_Fog();
+		wait( 5 );
+		thread Fortress1_Cinematic_Airship_Talk();
+//		wait( 18 );
+		wait( 18 );			// SMF
+		cam_fadeout( 1, 0, 0, 0, 1, 0 );
+		wait( .5 );
+		thread Fortress1_Cinema3();
+	}
+
+void Fortress1_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "alice_drop1" );
+		cam.load( "watch_airship4" );
+		cam.load( "watch_airship5" );
+		cam.load( "ship_path3" );
+		cam.load( "drawbridge_path" );
+		cam.load( "fortress1_begin" );
+		cam.load( "fortress1_begin" );
+		cam.load( "watch_ship1" );
+		cam.load( "watch_ship2" );
+		cam.load( "spotter_watch1" );
+		cam.load( "fortress1_s1path1" );
+
+		// SETUP ACTORS
+		$riding_gnome.maxmouthangle( 45 );
+	}
+
+void Fortress_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.attach( $airship1, "tag_alice" );
+		$fakeplayer.anim( "sit_airship" );
+		$fakeplayer.angle( 0 );
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+
+void Fortress1_Skipthread()
+	{
+		skipthread( "Null" );
+		killthread( "Fortress1_Cinema*" );
+		$drawbridge.stoploopsound();
+		Fortress1_End2();
+	}
+
+
+void Fortress1_Start()
+	{
+		waitForPlayer();
+		Fortress_Cinematic_Fakeplayer();
+		Start_Cinematic_AI_ON();
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		// SETUP FARPLANE
+		setfarplane( '0 0 0', 1200 );
+		threadname( "Fortress1_Cinema1" );
+		skipthread( "Fortress1_Skipthread" );
+		$skool_cat_trigger.nottriggerable();
+		$skool_cat.remove();
+		// START CINEMATIC
+		$alice_headtarget.followpath( $alice_target_path, "loop", "normalangles" );
+		$gnome_headtarget.followpath( $gnome_target_path, "loop", "normalangles" );
+		$airship1.followpath( $ship_path1, "ignoreangles" );
+		$static_airship.follow( $fortress1_begin );
+		$static_airship.cut();
+		cuecamera( $static_airship, 0 );
+		wait( 9.5 );
+		$insane_pillar1.jumpto( "$insane_jump1" );
+		wait( .5 );
+		cam_fadeout( 1, 0, 0, 0, 1, 0 );
+		wait( .5 );
+		thread Fortress1_Cinema2();
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
