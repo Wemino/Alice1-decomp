@@ -644,7 +644,7 @@ void CL_AdjustTimeDelta( void ) {
 		if ( cl.extrapolatedSnapshot ) {
 			cl.extrapolatedSnapshot = qfalse;
 			cl.serverTimeDelta -= 2;
-		} else {
+		} else if ( !com_sv_running->integer || newDelta - cl.serverTimeDelta > 5 ) {
 			// otherwise, move our sense of time forward to minimize total latency
 			cl.serverTimeDelta++;
 		}

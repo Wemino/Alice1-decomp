@@ -358,7 +358,7 @@ void CG_Decal( centity_t *cent ) {
 		cent->color[1],
 		cent->color[2],
 		cent->color[3],
-		qtrue,
+		shader != cgs.media.shadowMarkShader,
 		s1->scale,
 		qfalse,
 		-1,
