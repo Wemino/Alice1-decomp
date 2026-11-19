@@ -2497,7 +2497,7 @@ void Actor::Archive( Archiver &arc ) {
 
 	if ( flags & FL_THINK )
 		Wakeup();
-	else
+	else if ( GetActorFlag( ACTOR_FLAG_STARTED ) )
 		Sleep();
 
 	if ( arc.Loading() ) {
@@ -3376,7 +3376,7 @@ qboolean Actor::TestAttack( str tag_name ) {
 
 	// See if entity in the way was a door and has opened
 
-	if ( last_attack_entity_hit && last_attack_entity_hit->isSubclassOf( Entity ) ) {
+	if ( last_attack_entity_hit && last_attack_entity_hit->isSubclassOf( Door ) ) {
 		Door *door;
 
 		door = (Door *)(Entity *)last_attack_entity_hit;

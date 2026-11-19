@@ -1090,5 +1090,7 @@ qboolean Jump::Evaluate( Actor &self ) {
 
 void Jump::End( Actor &self ) {
 	self.SetAnim( "idle" );
+	jump_time = 0;
+	jump_started = qfalse;
 }
 

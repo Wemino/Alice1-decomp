@@ -2316,7 +2316,7 @@ qboolean FlyToPoint::Evaluate( Actor &self ) {
 			trace = G_Trace( self.origin, self.mins, self.maxs, goal, &self, self.edict->clipmask, qfalse, "FlyToPoint" );
 
 			if ( trace.fraction < 0.5f || stuck > 2 ) {
-				temp_goal = ChooseRandomDirection( self, goal, &time, MASK_WATER, qtrue );
+				temp_goal = ChooseRandomDirection( self, goal, &time, ( self.flags & FL_SWIM ) ? 0 : MASK_WATER, qtrue );
 				use_temp_goal = qtrue;
 				avoidtime = level.time + time;
 
