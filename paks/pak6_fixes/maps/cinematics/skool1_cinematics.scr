@@ -425,7 +425,8 @@ void Skipthread_B1()
 void book_cinematic()
 {
 
-		$insane_actor1.remove();
+		$insane_actor1.hide();
+		$insane_actor1.notsolid();
 		$insane_actor2.remove();
 		$insane_actor3.remove();
 		$talk_gnome1.remove();
