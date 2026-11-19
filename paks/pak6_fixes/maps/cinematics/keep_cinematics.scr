@@ -186,6 +186,9 @@ void Keep_Rotate_Mirror()
 
 void Hatter_Diamond_Lose()
 	{
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -194,9 +197,6 @@ void Hatter_Diamond_Lose()
 		wait( .5 );
 		level_ai( 0 );
 		$diamond_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$diamond_spawn1" );
 		trigger( "$diamond_spawn2" );
 		trigger( "$diamond_spawn3" );
@@ -217,6 +217,9 @@ void Hatter_Diamond_Lose()
 
 void Hatter_Club_Lose()
 	{
+		$hatter_club_hurt.nottriggerable();
+		$jabber_club_hurt.nottriggerable();
+		$tweedle_club_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -224,9 +227,6 @@ void Hatter_Club_Lose()
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$club_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$club_spawn1" );
 		trigger( "$club_spawn2" );
 		trigger( "$club_spawn3" );
@@ -247,6 +247,9 @@ void Hatter_Club_Lose()
 
 void Tweedle_Diamond_Lose()
 	{
+		$hatter_diamond_hurt.nottriggerable();
+		$jabber_diamond_hurt.nottriggerable();
+		$tweedle_diamond_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -254,9 +257,6 @@ void Tweedle_Diamond_Lose()
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$diamond_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$diamond_spawn1" );
 		trigger( "$diamond_spawn2" );
 		trigger( "$diamond_spawn3" );
@@ -277,6 +277,9 @@ void Tweedle_Diamond_Lose()
 
 void Tweedle_Spade_Lose()
 	{
+		$hatter_spade_hurt.nottriggerable();
+		$jabber_spade_hurt.nottriggerable();
+		$tweedle_spade_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -284,9 +287,6 @@ void Tweedle_Spade_Lose()
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$spade_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$spade_spawn1" );
 		trigger( "$spade_spawn2" );
 		trigger( "$spade_spawn3" );
@@ -307,6 +307,9 @@ void Tweedle_Spade_Lose()
 
 void Jabber_Club_Lose()
 	{
+		$hatter_club_hurt.nottriggerable();
+		$jabber_club_hurt.nottriggerable();
+		$tweedle_club_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -314,9 +317,6 @@ void Jabber_Club_Lose()
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$club_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$club_spawn1" );
 		trigger( "$club_spawn2" );
 		trigger( "$club_spawn3" );
@@ -337,6 +337,9 @@ void Jabber_Club_Lose()
 
 void Jabber_Spade_Lose()
 	{
+		$hatter_spade_hurt.nottriggerable();
+		$jabber_spade_hurt.nottriggerable();
+		$tweedle_spade_hurt.nottriggerable();
 		$spade_guards.remove();
 		$club_guards.remove();
 		$diamond_guards.remove();
@@ -344,9 +347,6 @@ void Jabber_Spade_Lose()
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$spade_teleport.triggerable();
-		$hatter_diamond_hurt.nottriggerable();
-		$jabber_diamond_hurt.nottriggerable();
-		$tweedle_diamond_hurt.nottriggerable();
 		trigger( "$spade_spawn1" );
 		trigger( "$spade_spawn2" );
 		trigger( "$spade_spawn3" );
