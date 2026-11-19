@@ -1941,7 +1941,9 @@ void Entity::setOrigin( Vector org ) {
 			continue;
 		}
 		ent = (Entity *)G_GetEntity( children[i] );
-		ent->setOrigin();
+		if ( ent ) {
+			ent->setOrigin();
+		}
 		num--;
 	}
 }
@@ -2075,7 +2077,9 @@ void Entity::setAngles( Vector ang ) {
 		if ( children[i] == ENTITYNUM_NONE )
 			continue;
 		ent = (Entity *)G_GetEntity( children[i] );
-		ent->setAngles();
+		if ( ent ) {
+			ent->setAngles();
+		}
 		num--;
 	}
 }
@@ -3713,7 +3717,7 @@ void Entity::RemoveAttachedModelEvent( Event *ev ) {
 
 			ent = (Entity *)G_GetEntity( children[i] );
 
-			if ( ent->edict->s.tag_num == tag_num ) {
+			if ( ent && ( ent->edict->s.tag_num == tag_num ) ) {
 				if ( !model_name.length() || model_name == ent->model ) {
 					if ( fade_rate ) {
 						fade_event = new Event( EV_Fade );

@@ -733,6 +733,10 @@ void Animate::ClearTorsoAnim( void ) {
 	int             last_anim;
 	static qboolean clearing = qfalse;
 
+	if ( LoadingSavegame ) {
+		return;
+	}
+
 	last_anim = edict->s.torso_anim & ANIM_MASK;
 
 	if ( ( edict->s.torso_anim & ANIM_BLEND ) && !( edict->s.torso_anim & ANIM_SERVER_EXITCOMMANDS_PROCESSED ) && !clearing ) {
@@ -764,6 +768,10 @@ void Animate::ClearTorsoAnim( void ) {
 void Animate::ClearLegsAnim( void ) {
 	tiki_cmd_t cmds;
 	int        last_anim;
+
+	if ( LoadingSavegame ) {
+		return;
+	}
 
 	if ( edict->s.anim & ANIM_SERVER_EXITCOMMANDS_PROCESSED ) {
 		last_anim = edict->s.anim & ANIM_MASK;
