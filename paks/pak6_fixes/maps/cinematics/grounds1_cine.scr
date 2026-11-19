@@ -1,0 +1,798 @@
+//no includes
+
+
+void Cine_Init()
+	{
+	// INITIALIZE DIALOG WINDOWS
+	Init_Dialog();
+
+	// SETUP CAMERA PATHS
+	cam.load( "grounds1_a1" );
+
+	cam.load( "grounds1_jintro3" );
+	cam.load( "grounds1_jreact1" );
+	cam.load( "grounds1_jreact2" );
+	cam.load( "grounds1_j1" );
+	cam.load( "grounds1_jroar" );
+	cam.load( "grounds1_jdive" );
+	cam.load( "grounds1_jend" );
+	cam.load( "grounds1_bridge2" );
+
+	cam.load( "grounds1_takeoff" );
+	cam.load( "grounds1_strike1" );
+	cam.load( "grounds1_cross" );
+	cam.load( "grounds1_strike2" );
+	cam.load( "grounds1_closer" );
+	cam.load( "grounds1_flyby" );
+	cam.load( "grounds1_fire" );
+	cam.load( "grounds1_spiral" );
+	cam.load( "grounds1_fall1" );
+	cam.load( "grounds1_fall2" );
+
+	cam.load( "grounds1_gintro3" );
+	cam.load( "grounds1_g1" );
+	cam.load( "grounds1_g2" );
+	cam.load( "grounds1_g3" );
+	cam.load( "grounds1_ga1" );
+	cam.load( "grounds1_gag" );
+	cam.load( "grounds1_gdeath" );
+	cam.load( "grounds1_deathrise" );
+
+	cam.load( "grounds1_end1" );
+	cam.load( "grounds1_end2" );
+
+	// SETUP ACTORS
+	$jabberwock.ai_off();
+	$jabberwock.surface( "material12", "-nodraw" );
+	$jabberwock.surface( "material11", "+nodraw" );
+	$jabberwock.notsolid();
+	$jabberwock.hide();
+	$jabberwock.killthread( "grounds1_EndCine" );
+	$cine_wock.ai_off();
+	$cine_wock.surface( "material12", "-nodraw" );
+	$cine_wock.surface( "material11", "+nodraw" );
+	$cine_wock.notsolid();
+	$cine_wock.gravity( 0 );
+
+	$cine_gryphon_fall.anim( "fly_dive02" );
+//	$cine_wock.hide();
+	$dive_wock.ai_off();
+	$dive_wock.surface( "material12", "-nodraw" );
+	$dive_wock.surface( "material11", "+nodraw" );
+	$dive_wock.anim( "fly_attack_dive" );
+	$dive_wock.gravity( 0 );
+	$j.hide();
+	$j.surface( "material12", "-nodraw" );
+	$j.surface( "material11", "+nodraw" );
+	$g.hide();
+	$j2.hide();
+	$j2.surface( "material12", "-nodraw" );
+	$j2.surface( "material11", "+nodraw" );
+	$g2.hide();
+
+	$gryphon.ai_off();
+	$gryphon.hide();
+	$gryphon_dying.hide();
+	$gryphon_dying.ai_off();
+	$gryphon_dying.anim( "death_speech" );
+	$dive_gryphon.ai_off();
+	$dive_gryphon.anim( "fly_dive01" );
+	$fall_gryphon.ai_off();
+
+	// MISC
+//	$drawbridge.rotateXupto( 90 );
+	$gear01_steam.hide();
+	$gear02_steam.hide();
+	$jabberjump_clips.notsolid();
+	$wock_clips.notsolid();
+	}
+
+
+void Test()
+	{
+	$gryphon_dying.show();
+	$gryphon_dying.anim( "death_crash" );
+	}
+
+
+// WockFire
+void WockFire()
+	{
+//	Start_Cinematic();
+	$j.show();
+	$g.show();
+	$sky_lava.rendereffects( "-skyorigin" );
+	$sky_manga.rendereffects( "+skyorigin" );
+
+
+	$cam1.follow( $grounds1_fire );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$cam1.stop();
+
+	$j.anim( "fly_1" );
+	$j.followpath( $wock_fire, "normalangles" );
+	$g.anim( "fly_dive02" );
+	$g.followpath( $gryphon_fire, "normalangles" );
+	wait( 2 );
+	$j.anim( "fly_attack_breath" );
+	wait( .8 );
+	$g.anim( "fly_pain02" );
+	wait( .75 );
+	$g.anim( "fly_idle" );
+	wait( .5 );
+	$cam1.continue();
+	}
+
+// Flyby
+void Flyby()
+	{
+	$g.show();
+	$g.anim( "fly_dive02" );
+	$g.followpath( $flyby_north, "normalangles" );
+
+	$j.show();
+	$j.anim( "fly_1" );
+	$j.followpath( $flyby_south, "normalangles" );
+	}
+
+
+// UpwardSpiral
+void UpwardSpiral()
+	{
+	$j.show();
+
+	$j.anim( "fly_1" );
+	$j.followpath( $upward_spiral, "normalangles" );
+	}
+
+
+// GryphonStrike2
+void GryphonStrike2()
+	{
+	$j.show();
+	$g.show();
+
+	$cam1.follow( $grounds1_closer );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+
+	$j.anim( "fly_2" );
+	$j.followpath( $jreact_path, "normalangles" );
+	wait( .8 );
+	$g.anim( "fly_dive02" );
+	$g.followpath( $side_strike_path, "normalangles" );
+	wait( .5 );
+	$g.anim( "fly_dive02_strike" );
+	wait( .6 );
+	$j.anim( "fly_pain2" );
+	wait( .5 );
+	$g.anim( "fly_dive02" );
+	wait( .5 );
+	$j.anim( "fly_1" );
+	wait( 3 );
+	}
+
+// Testing
+void WockRoar()
+	{
+	Start_Cinematic();
+
+//	thread GryphonStrike2();
+	wait( 10 );
+	$j.anim( "alert1" );
+	wait( .5 );
+
+	$cam1.follow( $grounds1_jroar );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 1.5 );
+
+	$cam2.follow( $grounds1_end1 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	}
+
+// Testing
+void WockReact()
+	{
+	$cam2.follow( $grounds1_jreact1 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	wait( 2 );
+
+	$cam1.follow( $grounds1_jreact2 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+
+	$j.anim( "fly_2" );
+	$j.followpath( $jreact_path, "normalangles" );
+	}
+
+// Testing
+void GryphonFall()
+	{
+
+	$cine_gryphon_fall.anim( "death_start" );
+	wait( .45 );
+	$cine_gryphon_fall.anim( "death_plunge" );
+	wait( .5 );
+	$fall_plat.moveDown( 1600 );
+	$fall_plat.time( 2 );
+	wait( 2 );
+	}
+
+// Testing
+void GryphonDeath()
+	{
+	$cam1.follow( $grounds1_fall1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+
+	$j.anim( "fly_attack_dive" );
+	$j.followpath( $wock_dive_path, "normalangles" );
+	wait( .9 );
+	$j.anim( "fly_attack_dive_hit");
+	thread GryphonFall();
+	wait( .5 );
+
+	$cam2.follow( $grounds1_fall2 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+
+	wait( .2 );
+	$j.anim( "fly_2" );
+	wait( 1 );
+	cam_fadeout( 1, 0, 0, 0, 1, 0 );
+	}
+
+// USED IN CINEMATIC
+void WockTakeoff()
+	{
+	$cine_wock.gravity( 0 );
+	$cine_wock.anim( "takeoff" );
+	wait( .4 );
+	$jlaunchpad.moveUp( 250 );
+	$jlaunchpad.time( 1 );
+	wait( .6 );
+	$cine_wock.anim( "fly_1" );
+	}
+
+// USED IN CINEMATIC
+void GryphonTakeoff()
+	{
+	$cine_gryphon.gravity( 0 );
+	$cine_gryphon.anim( "fly_takeoff" );
+	wait( 0.65 );
+	$cine_gryphon.anim( "fly" );
+	$cine_gryphon.followspline( "$glaunchpad", "ignoreangles" );
+	}
+
+void Strike1()
+	{
+	$g.anim( "fly_idle" );
+	$j.anim( "fly_1" );
+	$g.followpath( $gryphon_path, "normalangles" );
+	$j.followpath( $jabberwock_path, "normalangles" );
+	wait( 1.5 );
+	$j.anim( "fly_attack_breath" );
+	wait( .5 );
+	$j.anim( "fly_attack_breath" );
+	$g.anim( "fly_dive02_strike" );
+	wait( .5 );
+	$j.anim( "fly_pain1" );
+	wait( .5 );
+	$g.anim( "fly_idle" );
+	$j.anim( "fly_1" );
+	}
+
+void BreakPlanks()
+	{
+	float tbreak = 5;
+	
+	$plank_east1.rotateZ (55);
+	$plank_east1.rotateX (-55);
+	$plank_east1.moveDown (2400);
+	$plank_east1.moveNorth ( 64 );
+	$plank_east1.time( tbreak );
+
+	$plank_east2.rotateX (-55);
+	$plank_east2.moveDown (2400);
+	$plank_east2.moveSouth ( 64 );
+	$plank_east2.time( tbreak );
+
+	$plank_west1.rotateZ (55);
+	$plank_west1.moveDown (2400);
+	$plank_west1.moveNorth ( 64 );
+	$plank_west1.time( tbreak );
+
+	$plank_west2.rotateZ (45);
+	$plank_west2.rotateX (-45);
+	$plank_west2.moveDown (2400);
+	$plank_west2.moveSouth ( 64 );
+	$plank_west2.time( tbreak );
+	}
+
+// USED IN CINEMATIC
+void BreakBridge()
+	{
+	float tbridge = 1;
+
+	thread BreakPlanks();
+	$bridge_west.rotateXupto( 90 );
+	$bridge_west.playsound( "sound/ambience/special/wood_break.wav" );
+	$bridge_west.time( tbridge );
+	$bridge_east.rotateXdownto( 270 );
+	$bridge_east.time( tbridge );
+	}
+
+void WockBridgeBreak()
+	{
+	$cam1.follow( $grounds1_bridge );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	
+	$j.show();
+	$j.anim( "fly_1" );
+	$j.followpath( $bridge_path, "normalangles" );
+	wait( 2.5 );
+	$j.anim( "fly_attack_breath" );
+	wait( .5 );
+	thread BreakBridge();
+	$j.anim( "fly_1" );
+	wait( 3 );
+	}
+
+
+
+void Drawbridge()
+	{
+	$drawbridge.dmg( 1000 );
+	$drawbridge.rotateXdownto( 270 );
+	$drawbridge.loopsound( "sound/ambience/special/portcullis_loop.wav" );
+	$drawbridge.time( 10 );
+	$drawbridge_gear01.rotateZupto( -1440 );
+	$drawbridge_gear01.time( 10 );
+	$drawbridge_gear01.loopsound( "sound/ambience/special/steam_pipe_loop.wav" );
+	$gear01_steam.show();
+	$drawbridge_gear02.rotateZupto( 1440 );
+	$drawbridge_gear02.time( 10 );
+	$drawbridge_gear02.loopsound( "sound/ambience/special/steam_pipe_loop.wav" );
+	$gear02_steam.show();
+
+	waitfor( $drawbridge );
+	$drawbridge.stoploopsound();
+	$drawbridge_gear01.stoploopsound();
+	$drawbridge_gear02.stoploopsound();
+	$drawbridge.playsound( "sound/ambience/special/door_slam2.wav" );
+	trigger( "$bridge_quake1" );
+	$gear01_steam.hide();
+	$gear02_steam.hide();
+	}
+
+void Show()
+	{
+	$gryphon_dying.show();
+	}
+
+void EC_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	
+	// Player Position
+	$fakeplayer.warpto( "$alice_end1" );
+
+	// Events
+	
+	// Actors
+	$jabberwock.remove();
+	$gryphon_dying.show();
+	$gryphon_dying.anim( "dead" );
+	
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	$player.bosslevel( 0 );
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+
+	wait( 3 );
+	$cat_thread_trigger.triggerable();
+	thread Drawbridge();
+	$jabberjump_clips.remove();
+	}
+
+void Skipthread_EC()
+	{
+		skipthread( "Null" );
+		killthread( "grounds1_EndCine" );
+		thread EC_End();
+	}
+
+
+void grounds1_EndCine()
+	{
+	float alicehealth;
+
+	alicehealth = $player.gethealth();
+	if ( alicehealth <= 0 )
+		return;
+
+	wait( 9 );
+	cam_fadeout( 1, 0, 0, 0, 1, 0 );
+	wait( 1 );
+
+	$jabberwock.remove();
+	$gryphon_dying.show();
+	cam_fadein( 3, 0, 0, 0, 1, 0 );
+	Cine_Fakeplayer();
+	
+	Start_Cinematic();
+
+	skipthread( "Skipthread_EC" );
+
+	$fakeplayer.warpto( "$alice_end1" );
+	$fakeplayer.anim( "kneel_idle" );
+
+	$cam1.follow( $grounds1_end1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$cam1.stop();
+	
+	wait( 2 );
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$gryphon_dying.playdialog( "sound/character/gryphon/vo/gry009.wav" );
+	waitForDialog( $gryphon_dying, 1 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz5001.wav" );
+	waitForDialog( $fakeplayer, 1 );
+	$cam1.continue();
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$gryphon_dying.playdialog( "sound/character/gryphon/vo/gry010.wav" );
+	wait( 2 );
+	$gryphon_dying.anim( "death_speech_wing_twitch" );
+	wait( 1.95 );
+	$gryphon_dying.anim( "death_speech" );
+	waitForDialog( $gryphon_dying, 1 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$fakeplayer.playdialog( "sound/character/alice/vo/alcz5002.wav" );
+	waitForDialog( $fakeplayer, 1 );
+
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$gryphon_dying.playdialog( "sound/character/gryphon/vo/gry011.wav" );
+	waitForDialog( $gryphon_dying, 1 );
+
+	$gryphon_dying.anim( "death_lastbreath" );
+	wait( 3.95 );
+	$gryphon_dying.anim( "dead" );
+	wait( .5 );
+	$fakeplayer.anim( "kneel_2_weep" );
+	wait( .4 );
+	$fakeplayer.anim( "weep_sobbing" );
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1 );	
+	$cam2.follow( $grounds1_deathrise );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+	wait( 5 );
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 2 );
+	
+	End_Cinematic_Fast();
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+
+	wait( 3 );
+	$cat_thread_trigger.triggerable();
+	thread Drawbridge();
+	$player.bosslevel( 0 );
+	$jabberjump_clips.remove();
+	}
+
+
+void SC_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+	
+	// Player Position
+	$fakeplayer.warpto( "$gdeath" );
+
+	// Events
+	thread BreakBridge();
+	$sky_manga_side.rendereffects( "-skyorigin" );
+	$sky_manga.rendereffects( "-skyorigin" );
+	$sky_lava.rendereffects( "+skyorigin" );
+	
+	// Actors
+	$j.remove();
+	$g.remove();
+	$cine_wock.remove();
+	$cine_gryphon.remove();
+	$gryphon_dying.show();
+	$gryphon_dying.anim( "death_speech" );
+	$gryphon_dying.warpto( "$gryphon_dying_pos1" );
+	$jabberwock.show();
+	$jabberwock.solid();
+	
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+	$player.bosslevel( 1 );
+
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	$jabberwock.ai_on();
+	$jabberwock.attackplayer();
+	$jabberjump_clips.solid();
+	$wock_clips.solid();
+	}
+
+void Skipthread_SC()
+	{
+	skipthread( "Null" );
+	killthread( "grounds1_StartCine" );
+	thread SC_End();
+	}
+
+
+// guf was here
+void grounds1_StartCine()
+	{
+	Cine_Fakeplayer();
+	
+	Start_Cinematic();
+
+	skipthread( "Skipthread_SC" );
+
+	cam_fadein( 3, 0, 0, 0, 1, 0 );
+	$cam1.follow( $grounds1_a1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 5 );
+
+	$cam2.follow( $grounds1_gintro3 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	wait( 3 );
+
+	$cam1.follow( $grounds1_jintro3 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 3 );
+	
+	$cam2.follow( $grounds1_takeoff );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+
+	thread GryphonTakeoff();
+	wait( 1 );
+	thread WockTakeoff();
+	wait( 2.5 );
+
+	// Strike1
+
+	$cam1.follow( $grounds1_strike1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$cine_gryphon.remove();
+	$cine_wock.remove();
+
+	$g.anim( "fly_idle" );
+	$j.anim( "fly_1" );
+	$g.followpath( $gryphon_path, "normalangles" );
+	$j.followpath( $jabberwock_path, "normalangles" );
+	$g.show();
+	$j.show();
+	wait( 1.5 );
+	$j.anim( "fly_attack_breath" );
+	wait( .5 );
+	$j.anim( "fly_attack_breath" );
+	$g.anim( "fly_dive02_strike" );
+	wait( .5 );
+	$j.anim( "fly_pain1" );
+	wait( .5 );
+	$g.anim( "fly_idle" );
+	$j.anim( "fly_1" );
+
+	wait( .4 );
+	
+	// Flyby
+
+	$cam2.follow( $grounds1_flyby );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	$g.anim( "fly_dive02" );
+	$g.followpath( $flyby_north, "normalangles" );
+//	wait( .5 );
+
+	// Strike2
+
+	$j.anim( "fly_2" );
+	$j.followpath( $jreact_path, "normalangles" );
+	wait( .8 );
+	$g.anim( "fly_dive02" );
+	$g.followpath( $side_strike_path, "normalangles" );
+	wait( .5 );
+
+	$cam1.follow( $grounds1_closer );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+
+	$g.anim( "fly_dive02_strike" );
+	wait( .6 );
+	$j.anim( "fly_pain2" );
+	wait( .5 );
+	$g.anim( "fly_dive02" );
+	wait( .5 );
+	$j.anim( "fly_1" );
+	wait( .1 );
+
+	// WockRoar
+
+	$j.anim( "alert1" );
+	wait( .5 );
+
+	$cam2.follow( $grounds1_jroar );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	cam_fadeout( 1, 1, 1, 1, 1, 0 );
+	wait( 1.5 );
+
+	// WockFire
+	
+	$j.anim( "fly_1" );
+	$j.followpath( $wock_fire, "normalangles" );
+	$g.anim( "fly_dive02" );
+	$g.followpath( $gryphon_fire, "normalangles" );
+	wait( .5 );
+	$sky_lava.rendereffects( "-skyorigin" );
+	$sky_manga.rendereffects( "+skyorigin" );
+
+	$cam1.follow( $grounds1_fire );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$cam1.stop();
+
+	cam_fadein( 1, 1, 1, 1, 1, 0 );
+
+	wait( 1.5 );
+	$j.anim( "fly_attack_breath" );
+	wait( .8 );
+	$g.anim( "fly_pain02" );
+	wait( .75 );
+	$g.anim( "fly_idle" );
+	wait( .5 );
+	$cam1.continue();
+	wait( .5 );
+	
+	// Cross
+
+	$cam2.follow( $grounds1_cross );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+
+	$sky_manga.rendereffects( "-skyorigin" );
+	$sky_lava.rendereffects( "+skyorigin" );
+
+	$g.show();
+	$g.anim( "fly_dive02" );
+	$g.followpath( $flyby_north, "normalangles" );
+
+	$j.show();
+	$j.anim( "fly_1" );
+	$j.followpath( $flyby_south, "normalangles" );
+	
+	wait( 2 );
+	
+	// Wock Dive Attack
+
+	$cam1.follow( $grounds1_jdive );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 2 );
+
+	// GryphonDeath
+
+	$sky_lava.rendereffects( "-skyorigin" );
+	$sky_manga_side.rendereffects( "+skyorigin" );
+
+	$cam2.follow( $grounds1_fall1 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+
+	$j.anim( "fly_attack_dive" );
+	$j.followpath( $wock_dive_path, "normalangles" );
+	wait( .9 );
+
+	$fakeplayer.runto_pathnode( "$gdeath" );
+
+	$j.anim( "fly_attack_dive_hit");
+	thread GryphonFall();
+	wait( .7 );
+	$j.anim( "fly_2" );
+	wait( .3 );
+
+	$cam1.follow( $grounds1_fall2 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$sky_manga_side.rendereffects( "-skyorigin" );
+	$sky_lava.rendereffects( "+skyorigin" );
+
+	wait( 1.2 );
+	cam_fadeout( 1, 0, 0, 0, 1, 0 );
+	wait( .3 );
+
+	$cam2.follow( $grounds1_ga1 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	cam_fadein( 3, 0, 0, 0, 1, 0 );
+	wait( 2.5 );
+	$gryphon_dying.show();
+	$gryphon_dying.anim( "death_crash" );
+	trigger( "$bridge_quake1" );
+	waitfor( $gryphon_dying );
+	$gryphon_dying.anim( "death_speech" );
+	wait( 2.5 );
+	
+	// WockBridgeBreak
+	$j.show();
+	$j.anim( "fly_1" );
+	$j.followpath( $bridge_path, "normalangles" );
+
+	$cam1.follow( $grounds1_bridge2 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$cam1.stop();
+	wait( 1 );
+	$cam1.continue();
+	wait( 1.5 );
+	$j.anim( "fly_attack_breath" );
+	wait( .5 );
+	thread BreakBridge();
+	$j.anim( "fly_1" );
+	wait( 3 );
+
+	$gryphon_dying.warpto( "$gryphon_dying_pos1" );
+	$cam2.follow( $grounds1_jend );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	$cine_wock.hide();
+	$jabberwock.show();
+	$jabberwock.solid();
+	$jabberwock.anim( "fly_landing" );
+	waitfor( $jabberwock );
+	$jabberwock.anim( "ready_idle1" );
+	$jabberwock.headwatch( $fakeplayer );
+	wait( 2 );
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime(4);
+	$jabberwock.playdialog( "sound/character/jabberwock/vo/jbwk005.wav" );
+	waitForDialog( $jabberwock, 1 );
+	$jabberwock.ai_on();
+
+	//and... CUT!  that's a wrap.
+	$cine_wock.ai_off();
+	$gryphon.ai_off();
+	$gryphon.hide();
+	$j.remove();
+	
+	$fakeplayer.anim( "ready" );
+	End_Cinematic_Fast();
+	$player.bosslevel( 1 );
+	$jabberwock.ai_on();
+	$jabberwock.attackplayer();
+	$jabberjump_clips.solid();
+	$wock_clips.solid();
+	}
