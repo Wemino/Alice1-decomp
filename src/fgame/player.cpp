@@ -8245,6 +8245,7 @@ Player::Player() {
 	cat_message = "";
 	allow_cat_help = 1;
 	camera = NULL;
+	camera_cut_frame = -1;
 	jump_reticule = NULL;
 	atobject = NULL;
 	atobject_dist = 0;

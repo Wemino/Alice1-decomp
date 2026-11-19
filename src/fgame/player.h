@@ -68,6 +68,7 @@ public:
 	str           last_leg_anim_name;
 	movecontrol_t movecontrol;
 	int           last_camera_type;
+	int           camera_cut_frame;
 
 	EntityPtr         crosshair;
 	ActiveWeapon      newActiveWeapon;
@@ -656,6 +657,11 @@ inline Camera *Player::CurrentCamera( void ) {
 }
 
 inline void Player::CameraCut( void ) {
+	if ( camera_cut_frame == level.framenum ) {
+		return;
+	}
+	camera_cut_frame = level.framenum;
+
 	//
 	// toggle the camera cut bit
 	//
