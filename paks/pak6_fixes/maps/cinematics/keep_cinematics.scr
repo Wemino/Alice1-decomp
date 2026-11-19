@@ -380,7 +380,7 @@ void Tweedle_Club_Win()
 		$hatter_club_hurt.remove();
 		$jabber_club_hurt.remove();
 		$tweedle_club_hurt.remove();
-		trigger( "$tweedle_club" );
+		$tweedle_club.smash( -1, 1 );
 		trigger( "$spawn_heart1" );
 		trigger( "$spawn_heart2" );
 		$painting_club.remove();
@@ -406,7 +406,7 @@ void Hatter_Spade_Win()
 		$hatter_spade_hurt.remove();
 		$jabber_spade_hurt.remove();
 		$tweedle_spade_hurt.remove();
-		trigger( "$hatter_spade" );
+		$hatter_spade.smash( -1, 1 );
 		trigger( "$spawn_heart1" );
 		trigger( "$spawn_heart2" );
 		$painting_spade.remove();
@@ -432,7 +432,7 @@ void Jabber_Diamond_Win()
 		$hatter_diamond_hurt.remove();
 		$jabber_diamond_hurt.remove();
 		$tweedle_diamond_hurt.remove();
-		trigger( "$jabber_diamond" );
+		$jabber_diamond.smash( -1, 1 );
 		trigger( "$spawn_heart1" );
 		trigger( "$spawn_heart2" );
 		$painting_diamond.remove();
