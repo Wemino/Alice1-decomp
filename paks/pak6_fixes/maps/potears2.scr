@@ -1,0 +1,607 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+float antguards_killed = 0;
+float FishState = 0;
+float fishtime = 0;
+float fishactive = 0;
+float fishfeed=0;
+
+// fishy stuff here.. big nasty fishy stuff.
+void GoFish()
+{
+	entity fishcam;
+	entity fish;
+	entity splash;
+	vector aliceorigin;
+	vector temp;
+
+	// If the thread hasn't been killed, do crazy stuff...
+
+	freezeplayer();
+	$player.health( 0 );
+	aliceorigin = $player.getorigin();
+
+	// Spawn a camera to watch the event...
+
+	fishcam = spawn( "Camera", "targetname", "fishycam" );
+
+	temp = aliceorigin + '80 80 200';
+	fishcam.origin( temp );
+	fishcam.watch( "$player" );
+	fishcam.cut();
+	cuecamera( fishcam );
+
+	// Wait a short time, dramatic pause...
+
+	wait( 0.5 );
+
+	// Spawn the fishy and splash...
+
+	fish = spawn( "ScriptModel", "model", "fish_head.tik", "targetname", "thefish" );
+	splash = spawn( "ScriptModel", "model", "fx_watersplash2.tik", "targetname", "thesplash" );
+
+	temp = aliceorigin + '0 0 64';
+	splash.origin( temp );
+	splash.scale( 1.5 );
+
+	temp = aliceorigin + '-64 0 0';
+	fish.origin( temp );
+	fish.animonce( "attack" );
+
+	//cprint( "The fish got you!" );
+
+	// Kill the player...
+
+	wait( 0.5 );
+	$player.hide();
+	wait( 1 );
+
+	$player.health( 0 );
+	$player.dead();
+}
+
+void fishtrigger() // called by a trigger brush
+{
+	// set timer length upon entering the brush
+	if ( FishState == 0)
+	{
+		FishState = 1;
+		fishfeed = fishtime + 6;	// give player 6 seconds
+	}
+
+	// has been in the brush for 6 seconds -> fishfood!
+	// placed here so that you have to be in the trigger field to be eaten! (Also reduces multitasking)
+	if ( FishState == 1)
+	{
+		if ( fishtime > fishfeed )
+		{
+			FishState = 2; // FIXME: should this be reversible?
+			GoFish();
+		}
+	}
+
+	fishactive=fishtime+0.5;   // active as long as in the trigger brush + 0.5 sec..
+}
+
+void fishtimer() // this is the timer function that keeps track of leaving the trigger brush
+{
+	while ( 1 )
+	{
+		wait(0.2);
+		fishtime = fishtime + 0.2;
+
+		// if hasn't been in the trigger brush in 0.5 sec, deactivate.
+		if (fishtime > fishactive)
+		{
+			FishState = 0;
+		}
+	}
+}
+
+void Alice_Bill_Anims()
+	{
+		$fakeplayer.anim( "idle_base_02" );
+		wait( 6 );
+		$fakeplayer.anim( "idle_base_02_2_stand" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 8 );
+		$fakeplayer.anim( "idle_stand_nodyes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 10 );
+		$fakeplayer.anim( "idle_stand_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 12 );
+		$fakeplayer.anim( "idle_stand_tiptoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand_nodyes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+
+	}
+
+void Bill_Anims()
+	{
+		wait( 8 );
+		$billthelizard.anim( "idle_01" );
+		wait( 4 );
+		$billthelizard.anim( "idle_liftbelt" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_01" );
+		wait( 4 );
+		$billthelizard.anim( "talk_shrug" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_01" );
+		wait( 2 );
+		$billthelizard.anim( "idle_eyes" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_01" );
+		wait( 14 );
+		$billthelizard.anim( "talk_fist" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_sneeze" );
+		$billthelizard.anim( "idle_01" );
+		wait( 4 );
+		$billthelizard.anim( "talk_shrug" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "talk_liftbelt" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_01" );
+		wait( 3 );
+		$billthelizard.anim( "talk_no" );
+		waitfor( $billthelizard );
+		$billthelizard.anim( "idle_01" );
+	}
+
+void tears2_dialog()
+	{
+		$billthelizard.maxmouthangle( 45 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2009.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		thread Alice_Bill_Anims();
+		thread Bill_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz002.wav" );
+		waitForDialog( $billthelizard,.2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2010.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		//$convo_cam.follow( $convo_campath2, $convo_middle );
+		//$convo_cam.cut();
+		//cuecamera ( $convo_cam, 3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz003.wav" );
+		waitForDialog( $billthelizard, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2011.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		$alice_cam.follow( $potears2_kmpx2 );
+		$alice_cam.cut();
+		cuecamera ( $alice_cam, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz004.wav" );
+		waitForDialog( $billthelizard, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2012.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz005.wav" );
+		waitForDialog( $billthelizard, .2 );
+		$bill_cam.follow( $potears2_kmpx4 );
+		$bill_cam.cut();
+		cuecamera( $bill_cam, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2013.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz006.wav" );
+		wait( 1.5 );
+		$convo_cam.follow( $potears2_kmpx5 );
+		$convo_cam.cut();
+		cuecamera ( $convo_cam, 0);
+		waitForDialog( $billthelizard, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2014.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		$alice_cam.follow( $potears2_kmpx3 );
+		$alice_cam.cut();
+		cuecamera ( $alice_cam, 0);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz007.wav" );
+		waitForDialog( $billthelizard, .2 );
+	}
+
+void flap_duchess_doors_start()
+	{
+		float t;
+		$duchessdoor1org.loopsound( "sound/ambience/special/card_doors.wav" );
+		t=0;
+		while (1)
+		{
+			$duchessdoor1org.angles ( t * '0 -2 0' );
+			$duchessdoor2org.angles ( t * '0 2 0' );
+			wait(0.1);
+			$duchessdoor1org.angles ( t * '0 2 0' );
+			$duchessdoor2org.angles ( t * '0 -2 0' );
+			wait(0.1);
+			t=t+1;
+			if (t > 4)
+			{ t=4; }
+		}
+	}
+
+void flap_duchess_doors()
+	{
+		float t;
+
+		killthread( "flap_duchess_doors_start" );
+		$billthelizard.earthquake ( 1, 1.4 );
+
+		t=4;
+		while (t<13)
+		{
+			$duchessdoor1org.angles( t * '0 -2 0' );
+			$duchessdoor2org.angles( t * '0 2 0' );
+			wait(0.1);
+			$duchessdoor1org.angles( t * '0 2 0' );
+			$duchessdoor2org.angles( t * '0 -2 0' );
+			wait(0.1);
+			t=t+1;
+		}
+		$duchessdoor1org.angles ( '0 90 0' );
+		$duchessdoor2org.angles ( '0 270 0' );
+	}
+
+void PO2a_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+
+		trigger( "$end_of_level" );
+		wait ( 1 );
+		End_Cinematic_Fast();
+	}
+
+
+void Skipthread_PO2a()
+	{
+		skipthread( "Null" );
+		killthread( "tears2_end_cinematic" );
+		thread PO2a_End();
+	}
+
+void tears2_cinema_init()
+	{
+		cam.load( "potears2_kmxp1" );
+		cam.load( "potears2_kmpx2" );
+		cam.load( "potears2_kmpx3" );
+		cam.load( "potears2_kmpx4" );
+		cam.load( "potears2_kmpx5" );
+	}
+
+void tears2_end_cinematic()
+	{
+		$player.hideweapon( 1 );
+		level_ai( 0 );
+		fakeplayer();
+		//$fakeplayer.anim( "idle_base_02" );
+		Start_Cinematic();
+		skipthread( "Skipthread_PO2a" );
+
+		$fakeplayer.rendereffects( "+betterlighting" );
+
+		// Bring in Bill the Lizard from behind the corner
+		$billthelizard.warpto( "$bill_endcinematic_start" );
+		wait ( 0.1 );
+		$billthelizard.show();
+
+		$bill_cam.cut();
+		cuecamera( $bill_cam, 0 );
+
+		// Plop our fake alice in front of the stairs
+		wait ( 0.1 );
+		$fakeplayer.warpto( "$alice_stand" );
+		wait( .1 );
+		$fakeplayer.lookat( $billthelizard );
+		// have a chat
+		$billthelizard.walkto_entity ( $bill_1 );
+		$billthelizard.setenemy ( $fakeplayer );
+		$fakeplayer.setenemy ( $billthelizard );
+		$fakeplayer.watchenemy( 1 );
+		waitfor( $billthelizard );
+		$billthelizard.lookat( $fakeplayer );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz001.wav");
+		waitForDialog( $billthelizard, 1 );
+//		wait ( 2 );
+
+		$convo_cam.follow( $potears2_kmxp1 );
+		$convo_cam.cut();
+		cuecamera ( $convo_cam, 0 );
+		$billthelizard.runto_entity ( $bill_stand );
+		tears2_dialog();
+
+		// bill walks up the stairs..
+		$billthelizard.walkto_pathnode ( "$alice_gets_sucked_in" );
+		$fakeplayer.watchenemy ();
+		wait( 4 );
+
+		thread flap_duchess_doors_start();
+
+		// ..and alice follows
+		$suck_cam.watch( "$billthelizard" );
+		$suck_cam.cut();
+		cuecamera ( $suck_cam, 0);
+		$fakeplayer.walkto_pathnode ( "$alice_gets_sucked_in" );
+		waitfor( $billthelizard );
+
+		// weird stuff happens
+		thread flap_duchess_doors();
+
+//		$suck_cam.watch( "$billthelizard" );
+//		$suck_cam.cut();
+
+		// bill looks at the flapping door...
+		$billthelizard.idle ();
+		$billthelizard.lookat ( $duchessdoor2org );
+		wait ( 0.4 );
+
+		// ... and runs away
+		$billthelizard.lookat ( $bill_leads_the_way );
+		$billthelizard.runto_pathnode ( "$bill_leads_the_way" );
+		wait ( 0.4 );
+		$billthelizard.anim( "paniked_run" );
+
+//		$fakeplayer.runto_pathnode ( "$alice_gets_sucked_in" );
+		wait ( 0.8 );
+
+		$fakeplayer.warpto ( "$alice_gets_sucked_in" );
+		$fakeplayer.watchenemy ( 0 );
+		$fakeplayer.angle ( 270 );
+		// suck alice in
+		$suck_cam.watch( "$fakeplayer" );
+		$suck_cam.cut();
+
+		// face away from the door, like trying to escape...
+		wait ( 0.1 );
+		$fakeplayer.playsound ( "sound/character/alice/death_fall.wav" );
+		wait ( 0.1 );
+		$fakeplayer.anim ( "held" );
+		$suck_push.triggerable();
+
+		wait ( 2 );
+
+		$duchessdoor1org.angles ( '0 0 0' );
+		$duchessdoor2org.angles ( '0 0 0' );
+		trigger( "$end_of_level" );
+
+		wait ( 1 );
+
+		level_ai( 1 );
+		End_Cinematic();
+	}
+
+void antguard_killed()
+	{
+		antguards_killed+=1;
+		if (antguards_killed == 2)
+		{
+			wait(2);
+			$end_cinematic_trigger.triggerable();
+		}
+	}
+
+void lady2start()
+	{
+		$lady2.followspline( "$lady2path", "loop", "normalangles" );
+	}
+
+void lady1start()
+	{
+		$lady1.followspline( "$lady1path", "loop", "normalangles" );
+//		print ( "lady1 moving?" );
+	}
+
+void lady3start()
+	{
+		$lady3.followspline( "$lady3path", "loop", "normalangles" );
+	}
+
+void lady4start()
+	{
+		$lady4.followspline( "$lady4path", "loop", "normalangles" );
+	}
+
+void lady5start()
+	{
+		$lady5.followspline( "$lady5path", "loop", "normalangles" );
+	}
+
+void lady6start()
+	{
+		$lady6.followspline( "$lady6path", "loop", "normalangles" );
+	}
+
+void ladies1and2()
+	{
+		thread lady1start();
+		thread lady2start();
+	}
+
+void ladies3and4()
+	{
+		thread lady3start();
+		thread lady4start();
+	}
+
+void ladies5and6()
+	{
+		thread lady5start();
+		thread lady6start();
+	}
+
+void leaf1startmoving()
+	{
+		$leaf1org.followpath( $leaf1path, "normalangles" );
+	}
+
+void remove_end_leaf()
+	{
+		wait(2);
+		$leaf2mdl.remove();
+		$leaf2obj.remove();
+	}
+
+void leaf2startmoving()
+	{
+		$leaf2org.followpath( $leaf2path, "normalangles" );
+	}
+
+void fallingleaves()
+	{
+		while(1)
+		{
+			$fallingleaf1org2.warpto ( "$fallingleaf1up" );
+			wait(0.1);
+			$fallingleaf1mdl.show();
+			$fallingleaf1org.pendulum ( '25 40 55', 0, 0, 2 );
+			$fallingleaf1org2.time ( 8 );
+			$fallingleaf1org2.moveDown ( 2048 );
+			wait(8.5);
+			$fallingleaf1mdl.hide();
+
+			$fallingleaf2org2.warpto ( "$fallingleaf2up" );
+			wait(0.1);
+			$fallingleaf2mdl.show();
+			$fallingleaf2org.pendulum ( '10 90 20', 0, 0, 2 );
+			$fallingleaf2org2.time ( 8 );
+			$fallingleaf2org2.moveDown ( 2048 );
+			wait(8.5);
+			$fallingleaf2mdl.hide();
+
+			$fallingleaf3org2.warpto ( "$fallingleaf3up" );
+			wait(0.1);
+			$fallingleaf3mdl.show();
+			$fallingleaf3org.pendulum ( '-35 20 45', 0, 0, 2 );
+			$fallingleaf3org2.time ( 8 );
+			$fallingleaf3org2.moveDown ( 2048 );
+			wait(8.5);
+			$fallingleaf3mdl.hide();
+
+			$fallingleaf4org2.warpto ( "$fallingleaf4up" );
+			wait(0.1);
+			$fallingleaf4mdl.show();
+			$fallingleaf4org.pendulum ( '25 40 55', 0, 0, 2 );
+			$fallingleaf4org2.time ( 8 );
+			$fallingleaf4org2.moveDown ( 2048 );
+			wait(8.5);
+			$fallingleaf4mdl.hide();
+		}
+	}
+
+void Setup()
+	{
+		// SETUP FARPLANE
+
+		setfarplane( '.5 .5 .5', 2000 );
+
+		// SETUP OTHER
+
+		$lily1mdl.bind  ( $lily1org2 );
+		$lily1org2.bind ( $lily1org );
+		$lily1obj.bind  ( $lily1org );
+		$lily2mdl.bind  ( $lily2org2 );
+		$lily2org2.bind ( $lily2org );
+		$lily2obj.bind  ( $lily2org );
+		$lily3mdl.bind  ( $lily3org2 );
+		$lily3org2.bind ( $lily3org );
+		$lily3obj.bind  ( $lily3org );
+		$lily4mdl.bind  ( $lily4org2 );
+		$lily4org2.bind ( $lily4org );
+		$lily4obj.bind  ( $lily4org );
+		$lily5mdl.bind  ( $lily5org2 );
+		$lily5org2.bind ( $lily5org );
+		$lily5obj.bind  ( $lily5org );
+
+		$lily6mdl.bind ( $lily6org );
+
+		$leaf1mdl.bind  ( $leaf1org2 );
+		$leaf1org2.bind ( $leaf1org );
+		$leaf1obj.bind  ( $leaf1org );
+		$leaf2mdl.bind  ( $leaf2org2 );
+		$leaf2org2.bind ( $leaf2org );
+		$leaf2obj.bind  ( $leaf2org );
+
+		$leaf2org.rotateYdownto( -225 );
+		$leaf2org.time ( 0.1 );
+
+		$fallingleaf1mdl.bind ( $fallingleaf1org );
+		$fallingleaf1org.bind ( $fallingleaf1org2 );
+		$fallingleaf2mdl.bind ( $fallingleaf2org );
+		$fallingleaf2org.bind ( $fallingleaf2org2 );
+		$fallingleaf3mdl.bind ( $fallingleaf3org );
+		$fallingleaf3org.bind ( $fallingleaf3org2 );
+		$fallingleaf4mdl.bind ( $fallingleaf4org );
+		$fallingleaf4org.bind ( $fallingleaf4org2 );
+
+		$antguards.killthread ( "antguard_killed" );
+
+		$billthelizard.hide();
+		$billthelizard.immortal(1);
+		$end_cinematic_trigger.nottriggerable();
+
+		waitForPlayer();
+
+		$lily1org.followpath( $lily1path, "ignoreangles", "loop" );
+		$lily1org2.pendulum ( '2 10 2', 0.3, 0, 4 );
+		$lily2org.followpath( $lily2path, "ignoreangles", "loop" );
+		$lily2org2.pendulum ( '2 10 2', 0, 0, 2 );
+		$lily3org.followpath( $lily3path, "ignoreangles", "loop" );
+		$lily3org2.pendulum ( '2 10 2', 0, 0, 3 );
+		$lily4org.followpath( $lily4path, "ignoreangles", "loop" );
+		$lily4org2.pendulum ( '2 10 2', 0.2, 0, 4 );
+		$lily5org.followpath( $lily5path, "normalangles", "loop" );
+//		$lily5org2.pendulum ( '2 10 2', 0.7, 0, 2 );
+		$lily6org.pendulum ( '2 10 2', 0, 0, 3 );
+
+		thread fallingleaves();
+
+// commented these out because it caused the rideleaves to not align to the path!
+//		$leaf1org2.pendulum ( '2 10 2', 0, 0, 4 );
+//		$leaf2org2.pendulum ( '2 10 2', 0.4, 0, 3 );
+
+
+		$duchessdoor1obj.bind ( $duchessdoor1org );
+		$duchessdoor2obj.bind ( $duchessdoor2org );
+		$suck_push.nottriggerable();
+
+		thread fishtimer();
+	}
+
+void main()
+	{
+		thread Func_Sound_Init();
+		thread Setup();
+		thread tears2_cinema_init();
+		soundtrack( "sound/music/potears2.mus" );
+		waitForPlayer();
+		music( "normal", "normal" );
+	}
+
