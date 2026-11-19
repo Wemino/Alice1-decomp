@@ -121,6 +121,9 @@ int CM_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projecti
 
 	returnedPoints = 0;
 	numFragments = re.MarkFragments( numPoints, points, projection, maxPoints, pointBuffer, maxFragments, fragmentBuffer );
+	for ( i = 0 ; i < numFragments ; i++ ) {
+		fragmentBuffer[i].entityNum = ENTITYNUM_WORLD;
+	}
 	if ( numFragments == maxFragments ) {
 		return numFragments;
 	}
@@ -216,6 +219,7 @@ int CM_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projecti
 						mf->firstPoint = returnedPoints;
 						mf->numPoints = numClipPoints;
 						mf->dist = planes[l].dist;
+						mf->entityNum = ent->s.number;
 						VectorCopy( planes[l].normal, mf->normal );
 						memcpy( pointBuffer + returnedPoints * 3, clipPoints[pingPong], numClipPoints * sizeof(vec3_t) );
 						returnedPoints += numClipPoints;

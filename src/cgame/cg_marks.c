@@ -124,6 +124,9 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 	markFragment_t markFragments[MAX_MARK_FRAGMENTS], *mf;
 	vec3_t         markPoints[MAX_MARK_POINTS];
 	vec3_t         projection;
+	vec3_t         entityOrigin;
+	vec3_t         entityAngles;
+	vec3_t         entityAxis[3];
 
 	if ( !cg_addMarks->integer ) {
 		return;
@@ -213,6 +216,19 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 			continue;
 		}
 
+		if ( mf->entityNum != ENTITYNUM_WORLD ) {
+			CG_GetInterpState( mf->entityNum, entityOrigin, entityAngles );
+			AnglesToAxis( entityAngles, entityAxis );
+			for ( j = 0, v = verts; j < mf->numPoints; j++, v++ ) {
+				vec3_t delta;
+
+				VectorSubtract( v->xyz, entityOrigin, delta );
+				v->xyz[0] = DotProduct( delta, entityAxis[0] );
+				v->xyz[1] = DotProduct( delta, entityAxis[1] );
+				v->xyz[2] = DotProduct( delta, entityAxis[2] );
+			}
+		}
+
 		// otherwise save it persistantly
 		if ( permanent ) {
 			if ( cg_numPermanentMarks >= MAX_MARK_POLYS ) {
@@ -232,8 +248,39 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 		mark->color[3] = alpha;
 		mark->fadein = fadein;
 		mark->lightstyle = lightstyle;
+		mark->entityNum = mf->entityNum;
 		memcpy( mark->verts, verts, mf->numPoints * sizeof( verts[0] ) );
 	}
+}
+
+
+/*
+===============
+CG_AddMarkPoly
+===============
+*/
+static void CG_AddMarkPoly( markPoly_t *mp ) {
+	polyVert_t verts[MAX_VERTS_ON_POLY];
+	vec3_t     origin, angles, axis[3];
+	int        i;
+
+	if ( mp->entityNum == ENTITYNUM_WORLD ) {
+		cgi.R_AddPolyToScene( mp->markShader, mp->poly.numVerts, mp->verts, RF_DUALENTITY );
+		return;
+	}
+
+	if ( !cg_entities[mp->entityNum].currentValid ) {
+		return;
+	}
+
+	CG_GetInterpState( mp->entityNum, origin, angles );
+	AnglesToAxis( angles, axis );
+	for ( i = 0; i < mp->poly.numVerts; i++ ) {
+		verts[i] = mp->verts[i];
+		MatrixTransformVector( mp->verts[i].xyz, axis, verts[i].xyz );
+		VectorAdd( verts[i].xyz, origin, verts[i].xyz );
+	}
+	cgi.R_AddPolyToScene( mp->markShader, mp->poly.numVerts, verts, RF_DUALENTITY );
 }
 
 
@@ -322,10 +369,10 @@ void CG_AddMarks( void ) {
 			}
 		}
 
-		cgi.R_AddPolyToScene( mp->markShader, mp->poly.numVerts, mp->verts, RF_DUALENTITY );
+		CG_AddMarkPoly( mp );
 	}
 
 	for ( j = 0; j < cg_numPermanentMarks; j++ ) {
-		cgi.R_AddPolyToScene( cg_permanentMarks[j].markShader, cg_permanentMarks[j].poly.numVerts, cg_permanentMarks[j].verts, RF_DUALENTITY );
+		CG_AddMarkPoly( &cg_permanentMarks[j] );
 	}
 }

@@ -121,6 +121,7 @@ typedef struct markPoly_s {
 	qboolean           alphaFade; // fade alpha instead of rgb
 	qboolean           fadein;
 	float              color[4];
+	int                entityNum;
 	poly_t             poly;
 	polyVert_t         verts[MAX_VERTS_ON_POLY];
 } markPoly_t;

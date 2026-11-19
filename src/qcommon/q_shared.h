@@ -546,6 +546,7 @@ typedef struct {
 	int    numPoints;
 	vec3_t normal;
 	float  dist;
+	int    entityNum;
 } markFragment_t;
 
 
