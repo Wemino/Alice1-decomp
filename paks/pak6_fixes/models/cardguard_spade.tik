@@ -1,0 +1,213 @@
+TIKI
+$define spadeworkdir sound/character/cardguard/spade
+
+setup
+{
+	scale .85
+	radius 32
+	path models/characters/cardguard_spade
+	surface top_body shader skin03.tga
+	surface top_head shader skin03.tga
+	surface bot_body shader skin03.tga
+	surface cap_body shader models/fx/fx_caps/cap01	
+	skelmodel cardguard_spade_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-32 -32 0" "32 32 88"
+		eyeoffset "0 0 80"
+		statemap ai/cardguard_spade.st
+		name "Cardguard"
+		manatype medium
+		visiondistance 1000
+		proj_accuracy 0.85
+		proj_leading_accuracy 0.5
+		enemy
+		health 160
+		mass 200
+		turnspeed 15
+		deathsink
+		fov 280
+		cache w_spadestaff.tik
+		cache prj_spade.tik
+		attachmodel w_spadestaff.tik tag_weapon 1 "" 0
+		bloodmodel blood_spray.tik
+		surface cap_body +nodraw	
+		aliascache snd_idle1 $spadeworkdir$/idle1.wav
+		aliascache snd_idle2 $spadeworkdir$/idle2.wav
+	}
+	
+	client
+	{
+		cache $spadeworkdir$/alert01.wav
+		cache $spadeworkdir$/alert02.wav
+		cache $spadeworkdir$/attack_basic.wav
+		cache $spadeworkdir$/attack_ranged.wav
+		cache $spadeworkdir$/attack_spin.wav
+		cache $spadeworkdir$/death1.wav
+		cache $spadeworkdir$/death2.wav
+		cache $spadeworkdir$/death_top.wav
+		cache $spadeworkdir$/idle_shift.wav
+		cache $spadeworkdir$/pain1.wav
+		cache $spadeworkdir$/pain2.wav
+		cache $spadeworkdir$/step1.wav
+		cache $spadeworkdir$/step2.wav
+		
+	
+	}
+
+}
+
+animations
+{
+	idle				idle01.ska
+	idle_shift			idle02.ska
+	{
+		client
+		{
+			10 sound $spadeworkdir$/idle_shift.wav 0 .6 128
+		}
+	}
+	
+	alert01			alert01.ska
+	{
+		client
+		{
+			3 sound $spadeworkdir$/alert01.wav 0 .6 128
+		}
+	}
+	alert02			alert02.ska
+	{
+		client
+		{
+			2 sound $spadeworkdir$/alert02.wav 0 .6 128
+		}
+	}
+	walk				walk.ska
+	{
+		client
+		{
+			0  sound $spadeworkdir$/step1.wav 0 .6 128
+			10 sound $spadeworkdir$/step2.wav 0 .6 128
+		}
+	}
+	run				run.ska
+	{
+		client
+		{
+			2 sound $spadeworkdir$/step1.wav 0 .6 128
+			9 sound $spadeworkdir$/step2.wav 0 .6 128
+		}
+	}
+	pain01			pain01.ska
+	{
+		client
+		{
+			0 sound $spadeworkdir$/pain1.wav 0 .6 128
+		}
+	}
+	pain02			pain02.ska
+	{
+		client
+		{
+			0 sound $spadeworkdir$/pain2.wav 0 .6 128
+		}
+	}
+	attack_ranged		attack03_ranged.ska
+	{
+		server
+		{
+			16 proj tag_weapon prj_spade.tik
+			30 proj tag_weapon prj_spade.tik
+		}
+		client
+		{
+			14 sound $spadeworkdir$/attack_ranged.wav 0 .6 128
+			28 sound $spadeworkdir$/attack_ranged.wav 0 .6 128
+		}
+	}
+	attack_basic		attack02.ska
+	{
+		server
+		{
+			11 melee 15 "" "impale" "8 85 64" 2 1
+		}
+		client
+		{
+			0 sound $spadeworkdir$/attack_basic.wav 0 .6 128
+		}
+	}
+	attack_spin			attack01.ska
+	{
+		server
+		{
+			9  melee 5 "" "impale" "8 85 64" 2 1
+			13 melee 15 "" "impale" "8 85 64" 2 1
+		}
+		client
+		{
+			0 sound $spadeworkdir$/attack_spin.wav 0 .6 128
+		}
+	}
+
+	death01			death01.ska
+	{
+		client
+		{
+			2 sound $spadeworkdir$/death1.wav 0 .6 128
+		}
+	}
+	death02			death02.ska
+	{
+		client
+		{
+			3 sound $spadeworkdir$/death2.wav 0 .6 128
+		}
+	}
+	death_top		death_top.ska
+	{
+		client
+		{
+			3 sound $spadeworkdir$/death_top.wav 0 .6 128
+		}
+	}
+	death_frozen		death02.ska
+	{
+		server
+		{
+			0 freeze 1
+			6 setframe 6
+		}
+	}
+	death_gib			death01.ska	
+	{
+		server
+		{	
+			1 spawngib "0 0 32" 0 32 "cap_body" death_top top*
+			1 removeattachedmodel tag_weapon
+			1 spawnnamedgib w_spadestaff.tik tag_weapon 90 0
+			1 attachmodel fx_bspurt2.tik tag_gib 1 "" 0 5
+		}
+	}
+	death_gib2			death01.ska
+	{
+		server
+		{
+			1 removeattachedmodel tag_weapon 
+			1 spawngib "0 0 32" 0 32 "" death_top top_head
+			1 spawnnamedgib w_spadestaff.tik tag_weapon 90 0
+			1 attachmodel fx_bspurt2.tik tag_gibhead 1 "" 0 5
+		}
+	}
+}
+
+/*QUAKED Enemies_CardGuard-Spade (1 0.5 0) (-32 -32 0) (32 32 88) x x x x x x TRIGGER_SPAWNED
+
+CardGuard of the Spade Variety
+
+He's no tool.
+*/
