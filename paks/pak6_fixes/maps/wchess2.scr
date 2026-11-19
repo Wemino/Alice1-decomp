@@ -196,6 +196,7 @@ void cqat_End()
 
 	trigger( "$r_rook_attack1_spawn" );
 	trigger( "$r_rook_attack2_spawn" );
+	wait( 0.1 );
 	$r_rook_attack1.attackplayer();
 	$r_rook_attack2.attackplayer();
 
@@ -327,6 +328,7 @@ void cinema_queen_abduction_thread()
 
 	trigger( "$r_rook_attack1_spawn" );
 	trigger( "$r_rook_attack2_spawn" );
+	wait( 0.1 );
 	$r_rook_attack1.attackplayer();
 	$r_rook_attack2.attackplayer();
 
@@ -373,7 +375,7 @@ void start_battle_group1_thread()
 	$battle1_w_bishop1.health( 10000 );
 
 	$battle1_r_bishop1.killthread( "battle1_r_piece_killed_thread" );
-	$battle1_r_knight1.killthread( "battle1_r_piece_killed_thread" );
+	$battle1_r_rook1.killthread( "battle1_r_piece_killed_thread" );
 
 	$battle1_w_knight1.attack( $battle1_r_bishop1 );
 	$battle1_w_bishop1.attack( $battle1_r_rook1 );
@@ -474,6 +476,7 @@ void start_battle_group2_thread()
 	$start_battle_group2_trigger.nottriggerable();
 
 	trigger( "$spawn_battle_group2" );
+	wait( 0.1 );
 	$battle2_w_pawn1.takedamage();
 	$battle2_w_bishop1.takedamage();
 	$battle2_w_pawn2.takedamage();
@@ -483,11 +486,10 @@ void start_battle_group2_thread()
 	$battle2_w_bishop1.health( 10000 );
 	$battle2_w_pawn2.health( 10000 );
 	$battle2_w_knight1.health( 10000 );
-	wait( 0.1 );
 
-	$battle2_r_bishop1.killthread( "battle2_r_piece_killed_thread" );
+	$battle2_r_knight1.killthread( "battle2_r_piece_killed_thread" );
 	$battle2_r_rook1.killthread( "battle2_r_piece_killed_thread" );
-	$battle2_r_pawn11.killthread( "battle2_r_piece_killed_thread" );
+	$battle2_r_pawn1.killthread( "battle2_r_piece_killed_thread" );
 	$battle2_r_pawn2.killthread( "battle2_r_piece_killed_thread" );
 
 	$battle2_w_knight1.attack( $battle2_r_rook1 );
