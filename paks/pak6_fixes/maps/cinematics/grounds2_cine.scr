@@ -1,0 +1,210 @@
+//void
+
+void Cine_Init()
+	{
+	// INITIALIZE DIALOG WINDOWS
+	Init_Dialog();
+	$start_clip.notsolid();
+
+	// SETUP CAMERA PATHS
+	cam.load( "grounds2a1" );
+	cam.load( "grounds2a2" );
+	cam.load( "grounds2br1" );
+	cam.load( "grounds2br2" );
+	cam.load( "grounds2bra" );
+	cam.load( "grounds2end" );
+	}
+
+void CollapseEnter()
+	{
+	$fall6.rotateZ (55);
+	$fall6.rotateX (-55);
+	$fall6.moveDown (2400);
+	$fall6.time (6);
+	$cam1.playsound( "sound/ambience/special/thronebreak3.wav" );
+	wait( 0.2 );
+
+	$fall5.rotateZ (55);
+	$fall5.rotateX (-55);
+	$fall5.moveDown (2400);
+	$fall5.time (6);
+	wait( 0.2 );
+
+	$fall4.rotateZ (55);
+	$fall4.rotateX (-55);
+	$fall4.moveDown (2400);
+	$fall4.time (6);
+	wait( 0.2 );
+	$cam1.playsound( "sound/ambience/special/thronebreak3.wav" );
+
+	$fall3.rotateZ (55);
+	$fall3.rotateX (-55);
+	$fall3.moveDown (2400);
+	$fall3.time (6);
+	wait( 0.2 );
+
+	$fall2.rotateZ (55);
+	$fall2.rotateX (-55);
+	$fall2.moveDown (2400);
+	$fall2.time (6);
+	wait( 0.2 );
+
+	$fall1.rotateZ (55);
+	$fall1.rotateX (-55);
+	$fall1.moveDown (2400);
+	$fall1.time (6);
+	wait( 0.2 );
+	}
+
+void Launcher()
+	{
+	trigger( "$launcher01" );
+	wait( 8 );
+	$spawnfall01.remove();
+	}
+
+void BattleRoyal()
+	{
+	$good1.takedamage();
+	$good2.takedamage();
+	$good3.takedamage();
+	$good4.takedamage();
+
+	$good1.health( 10000 );
+	$good2.health( 10000 );
+	$good3.health( 10000 );
+	$good4.health( 10000 );
+
+	$bad1.health( 10000 );
+	$bad2.health( 10000 );
+	$bad3.health( 10000 );
+	$bad4.health( 10000 );
+
+	$good1.attack( $bad1 );
+	$good2.attack( $bad2 );
+	$good3.attack( $bad3 );
+	$good4.attack( $bad4 );
+
+	$bad1.attack( $good1 );
+	$bad2.attack( $good2 );
+	$bad3.attack( $good3 );
+	$bad4.attack( $good4 );
+
+	$good1.ai_dumb();
+	$good2.ai_dumb();
+	$good3.ai_dumb();
+	$good4.ai_dumb();
+
+	$bad1.ai_dumb();
+	$bad2.ai_dumb();
+	$bad3.ai_dumb();
+	$bad4.ai_dumb();
+	}
+
+void C_End()
+	{
+	// Smoke and mirrors to hide the transition
+	cam_fadeout( .5, 1, 1, 1, 1, 0 );
+	wait( .5 );
+
+	// Player Position
+	$fakeplayer.warpto( "$alicestop" );
+
+	// Events
+	thread CollapseEnter();
+
+	// Actors
+	$bad1.remove();
+	$bad2.remove();
+	$bad3.remove();
+	$bad4.remove();
+	$good1.remove();
+	$good2.remove();
+	$good3.remove();
+	$good4.remove();
+
+	// Clear letterbox and return player control
+	End_Cinematic_Fast();
+
+	$start_clip.solid();
+	level_ai( 1 );
+	cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_C()
+	{
+	skipthread( "Null" );
+	killthread( "grounds2Cine" );
+	thread C_End();
+	}
+
+void grounds2Cine()
+	{
+
+	// Actor setup
+	fakeplayer();
+	$fakeplayer.rendereffects( "+betterlighting" );
+	$fakeplayer.hideweapon( 1 );
+	$good1.ai_dumb();
+	$good2.ai_dumb();
+	$good3.ai_dumb();
+	$good4.ai_dumb();
+
+	$bad1.ai_dumb();
+	$bad2.ai_dumb();
+	$bad3.ai_dumb();
+	$bad4.ai_dumb();
+
+	//and... action!
+	Start_Cinematic_AI_ON();
+	skipthread( "Skipthread_C" );
+
+	cam_fadein( 3, 0, 0, 0, 1, 0 );
+	$cam1.follow( $grounds2a1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	$fakeplayer.runto_pathnode( "$alicestop" );
+	wait( 4 );
+	thread CollapseEnter();
+	wait( 2 );
+
+	$cam2.follow( $grounds2a2 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	wait( 4 );
+	trigger( "$launcher01" );
+	wait( 0.1 );
+	$fakeplayer.headwatch( $spawnfall01 );
+	wait( 1 );
+	$cam1.playsound( "sound/character/chess_piece/pawn/alert2.wav" );
+	wait( 3 );
+
+	$cam1.follow( $grounds2br1 );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	thread BattleRoyal();
+	wait( 1 );
+
+	$cam2.follow( $grounds2br2 );
+	$cam2.cut();
+	cuecamera( $cam2, 0 );
+	wait( 1 );
+
+	$cam1.follow( $grounds2bra );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 6 );
+
+	End_Cinematic_Fast();
+
+	$start_clip.solid();
+
+	$bad1.remove();
+	$bad2.remove();
+	$bad3.remove();
+	$bad4.remove();
+	$good1.remove();
+	$good2.remove();
+	$good3.remove();
+	$good4.remove();
+	}
