@@ -107,7 +107,6 @@ void QLair_Body_Dialog()
 		dialogtext.dt_fadetime(6);		// SMF - 6 from 4
 		$body.playdialog( "sound/character/queen/vo/qnr002.wav" );
 		waitForDialog( $body, .3 );
-		wait( 3.0 );					// SMF
 		dialogtext.dt_clear();
 		dialogtext.dt_fadetime(4);
 		$body.playdialog( "sound/character/queen/vo/qnr003.wav" );
