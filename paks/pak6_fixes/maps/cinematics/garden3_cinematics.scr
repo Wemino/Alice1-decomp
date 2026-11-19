@@ -1,0 +1,400 @@
+void Garden3_Loop_Farplane()
+	{
+		// LOOP FARPLANE
+		 while(1)
+		   {
+			   fadefog( '0.27 0.23 0.15', 3700, 10 );
+			   fadefog( '.33 .23 .1', 4000, 10 );
+			   fadefog( '0.2 0.2 0.1', 3700, 10 );
+		   }
+
+	}
+
+void Garden3_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "garden3_path1" );
+		cam.load( "garden3_path2" );
+		cam.load( "garden3_path3" );
+		cam.load( "garden3_path4" );
+		cam.load( "garden3_path5" );
+
+		// SETUP CINEMATIC ACTORS
+		$chase_marble1.hide();
+		$big_bug1.removeattachedmodel( "tag_weapon" );
+		$bug_marble1.attach( $big_bug1, "tag_weapon", 1, '0 0 -116' );
+		$lady_model1.warpto( "$bug_pos1" );
+		$lady_model2.warpto( "$bug_pos2" );
+		$lady_model3.warpto( "$bug_pos3" );
+
+		// SETUP ACTOR INIT ANIMS
+		$bug_marble1.notsolid();
+		$lady_model1.anim( "special_cheering_middle" );
+		$lady_model1.removeattachedmodel( "tag_weapon" );
+		wait( .5 );
+		$lady_model2.anim( "special_cheering_middle" );
+		$lady_model2.removeattachedmodel( "tag_weapon" );
+		wait( .2 );
+		$lady_model3.anim( "special_cheering_middle" );
+		$lady_model3.removeattachedmodel( "tag_weapon" );
+		$lady_model4.anim( "fly_normal" );
+		$lady_model4.removeattachedmodel( "tag_weapon" );
+		$lady_model5.anim( "fly_fast" );
+		$lady_model5.removeattachedmodel( "tag_weapon" );
+	}
+
+void Garden3_FirstQuake()
+	{
+		trigger( "$first_quake1" );
+	}
+
+void Garden3_Quake1()
+	{
+		trigger( "$pillar_quake2" );
+	}
+
+void Garden3_Pillar_Break1()
+	{
+		trigger( "$pillar_quake1" );
+		wait( .2 );
+		$falling_pillar1.aaccelZ( -20 );
+		wait( 4 );
+		$falling_pillar_shroom1.remove();
+		$falling_pillar1.remove();
+	}
+
+void Garden3_Lady_FlyAway()
+	{
+		$lady_model1.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model2.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model3.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model4.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model5.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model6.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model7.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model8.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$lady_model9.followpath( $lady_flyaway, "normalangles" );
+		wait( .5 );
+		$big_bug1.followpath( $lady_flyaway, "normalangles" );
+	}
+
+void Garden3_Start_End()
+	{
+		skipthread( "Null" );
+		thread Garden3_Lady_FlyAway();
+		$bug_marble1.hide();
+		thread Garden3_Loop_Farplane();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Garden3_Cinematic_Fakeplayer()
+	{
+		fakeplayer();
+		$fakeplayer.notsolid();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Garden3_Start_Cinema2Movers()
+	{
+		$lady_model7.anim( "fly_normal" );
+		$lady_model8.anim( "fly_normal" );
+		$lady_model9.anim( "fly_normal" );
+		$big_bug1.anim( "fly_normal" );
+		$lady_model7.followpath( $bug_path4, "normalangles" );
+		wait( .4 );
+		$lady_model8.followpath( $bug_path5, "normalangles" );
+		wait( .5 );
+		$lady_model9.followpath( $bug_path6, "normalangles" );
+		wait( 1 );
+		$big_bug1.followpath( $big_bugpath1, "normalangles" );
+	}
+
+void Garden3_Start_Cinema3()
+	{
+		// LAST TWO SCENES
+		skipthread( "Null" );
+		$chase_marble1.notsolid();
+		$chase_marble1.speed( 175 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $garden3_path4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$lady_model7.hide();
+		$lady_model8.hide();
+		$lady_model9.hide();
+		wait( 2 );
+		$chase_marble1.show();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_walk_pos1" );
+		$bug_watch1.follow( $garden3_path5 );
+		$bug_watch1.cut();
+		cuecamera( $bug_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.anim( "ready" );
+		trigger( "$chase_marble1" );
+		wait( 4 );
+		$fakeplayer.runto_pathnode( "$alice_run_pos1" );
+		wait( 1 );
+		$chase_marble1.gravity( .2 );
+		Garden3_Start_End();
+		$chase_marble1.solid();
+	}
+
+void G3_DropMarble()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$chase_marble1.show();
+		$fakeplayer.warpto( "$alice_walk_pos1" );
+		$bug_watch1.follow( $garden3_path5 );
+		$bug_watch1.cut();
+		cuecamera( $bug_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.anim( "ready" );
+		trigger( "$chase_marble1" );
+		wait( 4 );
+		$fakeplayer.runto_pathnode( "$alice_run_pos1" );
+		wait( 1 );
+		$chase_marble1.gravity( .2 );
+		Garden3_Start_End();
+		$chase_marble1.solid();
+	}
+
+void Skipthread_G3()
+	{
+		skipthread( "Null" );
+		killthread( "Garden3_Start" );
+		killthread( "Garden3_Start_Cinema1Movers" );
+		killthread( "Garden3_Start_Cinema2Movers" );
+		killthread( "Garden3_Start_Cinema*" );
+		thread G3_DropMarble();
+	}
+
+void Garden3_Start_Cinema2()
+	{
+		skipthread( "Null" );
+		thread Garden3_Start_Cinema2Movers();
+		wait( 2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		wait( 4 );
+		$lady_model4.hide();
+		$lady_model5.hide();
+		$lady_model4.warpto( "$lady_reset1" );
+		$lady_model5.warpto( "$lady_reset2" );
+		$lady_model4.time( .1 );
+		$lady_model5.time( .1 );
+		$bug_watch1.follow( $garden3_path3 );
+		$bug_watch1.cut();
+		cuecamera( $bug_watch1, 0 );
+		wait( 8 );
+		Garden3_Start_Cinema3();
+	}
+
+void Garden3_Start_Cinema1Movers()
+	{
+		wait( 2 );
+		$lady_model4.followpath( $bug_path1, "normalangles" );
+		wait( 2 );
+		$lady_model5.followpath( $bug_path2, "normalangles" );
+	}
+
+void Garden3_Start()
+	{
+		Garden3_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Null" );
+		//skipthread( "Skipthread_G3" );
+		// START CINEMATIC
+		thread Garden3_Start_Cinema1Movers();
+		$alice_watch1.follow( $garden3_path2 );
+		$bug_watch1.follow( $garden3_path1 );
+		$bug_watch1.cut();
+		cuecamera( $bug_watch1, 0 );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		wait( 2 );
+		thread Garden3_Start_Cinema2();
+	}
+
+void Garden3_Fall_End()
+	{
+		wait( .1 );
+		$end_piece1.playsound( "sound/ambience/special/thronebreak2.wav" );
+		$end_piece1.rotateZ( 55 );
+		$end_piece1.rotateX( -55 );
+		$end_piece1.moveDown( 2400 );
+		$end_piece1.time( 6 );
+		$end_piece2.rotateZ( 55 );
+		$end_piece2.rotateX( -55 );
+		$end_piece2.moveDown( 2400 );
+		$end_piece2.time( 6.4 );
+		$end_piece3.rotateZ( 55 );
+		$end_piece3.rotateX( -55 );
+		$end_piece3.moveDown( 2400 );
+		$end_piece3.time( 5.8 );
+		wait( .2 );
+		$end_piece4.rotateZ( 55 );
+		$end_piece4.rotateX( -55 );
+		$end_piece4.moveDown( 2400 );
+		$end_piece4.time( 6 );
+		$end_piece1.playsound( "sound/ambience/special/thronebreak3.wav", 8, 1, "levelwide" );
+		$end_piece5.rotateZ( 55 );
+		$end_piece5.rotateX( -55 );
+		$end_piece5.moveDown( 2400 );
+		$end_piece5.time( 6.4 );
+		wait( .1 );
+		$end_piece6.rotateZ( 55 );
+		$end_piece6.rotateX( -55 );
+		$end_piece6.moveDown( 2400 );
+		$end_piece6.time( 7 );
+		$end_piece7.rotateZ( 55 );
+		$end_piece7.rotateX( -55 );
+		$end_piece7.moveDown( 2400 );
+		$end_piece7.time( 6 );
+		$end_piece8.rotateZ( 55 );
+		$end_piece8.rotateX( -55 );
+		$end_piece8.moveDown( 2400 );
+		$end_piece8.time( 5.8 );
+		wait( .2 );
+		$end_fall1.remove();
+	}
+
+void Garden3_IceFloor_Break2()
+	{
+		$icefloor2nd01.rotateZ (55);
+		$icefloor2nd01.rotateX (-55);
+		$icefloor2nd01.moveDown (2400);
+		$icefloor2nd01.time (6);
+		$icefloor2nd01.playsound( "sound/ambience/background/ice_crack1.wav", 8, 1, "levelwide" );
+		wait( .2 );
+		$icefloor2nd02.rotateX (-55);
+		$icefloor2nd02.moveDown (2400);
+		$icefloor2nd02.time (6.4);
+		$icefloor2nd02.playsound( "sound/ambience/background/ice_crack2.wav", 8, 1, "levelwide"  );
+		wait (.1);
+		$icefloor2nd03.rotateZ (55);
+		$icefloor2nd03.moveDown (2400);
+		$icefloor2nd03.time (6.4);
+		$icefloor2nd03.playsound( "sound/ambience/background/ice_crack3.wav", 8, 1, "levelwide"  );
+		wait( .3 );
+		$icefloor2nd04.rotateZ (45);
+		$icefloor2nd04.rotateX (-45);
+		$icefloor2nd04.moveDown (2400);
+		$icefloor2nd04.time (6);
+		wait( .2 );
+		$icefloor2nd05.rotateZ (60);
+		$icefloor2nd05.moveDown (2400);
+		$icefloor2nd05.time (7.5);
+		$icefloor2nd06.rotateZ (-55);
+		$icefloor2nd06.moveDown (2400);
+		$icefloor2nd06.time (6.4);
+		$icefloor2nd06.playsound( "sound/ambience/special/thronebreak3.wav", 8, .6, "levelwide" );
+		wait( .1 );
+		$icefloor2nd07.rotateZ (55);
+		$icefloor2nd07.rotateX (-55);
+		$icefloor2nd07.moveDown (2400);
+		$icefloor2nd07.time (6);
+		wait( .2 );
+		$icefloor2nd08.rotateX (-55);
+		$icefloor2nd08.moveDown (2400);
+		$icefloor2nd08.time (6.4);
+		$icefloor2nd09.rotateZ (35);
+		$icefloor2nd09.moveDown (2400);
+		$icefloor2nd09.time (6);
+		wait( .3 );
+		$icefloor2nd10.rotateZ (55);
+		$icefloor2nd10.moveDown (2400);
+		$icefloor2nd10.time (6.4);
+		$icefloor2nd11.rotateZ (45);
+		$icefloor2nd11.rotateX (-45);
+		$icefloor2nd11.moveDown (2400);
+		$icefloor2nd11.time (6);
+		wait( .1 );
+		$icefloor2nd12.rotateZ (-35);
+		$icefloor2nd12.moveDown (2400);
+		$icefloor2nd12.time (6.4);
+		wait( .2 );
+		$icefloor2nd13.rotateZ (45);
+		$icefloor2nd13.rotateX (-45);
+		$icefloor2nd13.moveDown (2400);
+		$icefloor2nd13.time (6);
+		$icefloor2nd13.playsound( "sound/ambience/special/thronebreak1.wav", 8, .8, "levelwide" );
+		$icefloor2nd14.rotateX (-55);
+		$icefloor2nd14.moveDown (2400);
+		$icefloor2nd14.time (6.4);
+		wait( .2 );
+		$icefloor2nd15.rotateZ (55);
+		$icefloor2nd15.rotateX (-45);
+		$icefloor2nd15.moveDown (2400);
+		$icefloor2nd15.time (6);
+		wait( .3 );
+		$icefloor2nd16.rotateZ (55);
+		$icefloor2nd16.moveDown (2400);
+		$icefloor2nd16.time (6.4);
+		$icefloor2nd17.rotateZ (45);
+		$icefloor2nd17.rotateX (-45);
+		$icefloor2nd17.moveDown (2400);
+		$icefloor2nd17.time (6);
+		wait (.1);
+		$icefloor2nd18.rotateZ (55);
+		$icefloor2nd18.moveDown (2400);
+		$icefloor2nd18.time (6.4);
+		wait( .3 );
+		$icefloor2nd19.rotateZ (45);
+		$icefloor2nd19.rotateX (-45);
+		$icefloor2nd19.moveDown (2400);
+		$icefloor2nd19.time (6);
+
+	}
+
+void Garden3_IceFloor_Break1()
+	{
+		$t71.open( $player );
+		trigger( "$ice_quake1" );
+
+		wait (.2);
+
+		$marble_ice1.rotateZ (55);
+		$marble_ice1.rotateX (-55);
+		$marble_ice1.moveDown (2400);
+		$marble_ice1.time (6);
+
+		wait (.3);
+
+		$marble_ice2.rotateZ (55);
+		$marble_ice2.moveDown (2400);
+		$marble_ice2.time (6.4);
+
+		wait( .1 );
+
+		$marble_ice3.rotateX (-55);
+		$marble_ice3.moveDown (2400);
+		$marble_ice3.time (6.4);
+
+		wait (.3);
+
+		$marble_ice4.rotateZ (55);
+		$marble_ice4.moveDown (2400);
+		$marble_ice4.time (7.5);
+		thread Garden3_IceFloor_Break2();
+    }
+
