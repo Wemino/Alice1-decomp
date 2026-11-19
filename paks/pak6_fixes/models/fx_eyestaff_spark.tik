@@ -1,0 +1,75 @@
+TIKI
+$define staffworkdir sound/weapon/staff
+
+setup
+   {
+   scale 1.0
+   path models/fx/dummy
+
+   }
+
+init
+   {
+   server
+      {
+      classname Animate
+      hide
+      ghost
+      surface all +nodraw
+      anim idle
+	ignore_deadtime
+      }
+
+   client
+      {
+//     	cache $staffworkdir$/test1.wav
+      }
+   }
+
+animations
+   {
+   idle dummy.tan
+     {
+       client
+         {
+
+//	  0 sound $staffworkdir$/test1.wav 1 300
+	  first originspawn sparkcenter
+        (
+       count 1 min 1 1
+	 model sparkcenter1.spr
+	 angles crandom 360 crandom 360 crandom 360
+       velocity 5
+//	 randvel crandom 90 crandom 90 crandom 120
+	 accel 0 0 -50
+       life 0.2
+       scale 0.3
+	 scalerate 7.0
+	 fade
+			no_deadtime
+        )
+
+
+	  first originspawn sparks
+        (
+       count 50
+       model spark1.spr
+//       align
+//       velocity 350
+	 randvel crandom 510 crandom 510 crandom 510
+	bouncefactor 0.8
+	collision
+	 accel 0 0 -500
+       life 2
+//       scalemin 0.1
+//	 scalemax 0.3
+//	 scalerate -0.4
+	 fade
+			no_deadtime
+        )
+       }
+     }
+   }
+/*QUAKED emitter_HugeSparkEmitter (0 0.1 0.7) (-40 -40 -40) (40 40 40)
+hey, really, huge spark emitter.  no kidding.  HUGE.
+*/
