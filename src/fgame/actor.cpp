@@ -10870,6 +10870,9 @@ void BoundingBox::UpdatePosition( void ) {
 		max_health = owner->max_health;
 		deadflag = owner->deadflag;
 		edict->clipmask = owner->edict->clipmask & ~( CONTENTS_SOLID | CONTENTS_PLAYERCLIP | CONTENTS_MONSTERCLIP | CONTENTS_BODY );
+		if ( edict->solid != owner->edict->solid ) {
+			setSolidType( owner->edict->solid );
+		}
 		edict->svflags = owner->edict->svflags;
 		owner->GetTag( tagnum, &origin );
 		setOrigin( origin );
