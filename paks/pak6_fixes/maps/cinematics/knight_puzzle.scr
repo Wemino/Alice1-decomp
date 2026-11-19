@@ -1,0 +1,1740 @@
+void init_knight_controls();
+void hide_knight_arrows();
+void remove_knight_controls();
+void player_move_to_knight_position( string dir, float pos );
+void controls_move_to_knight_position( float pos );
+void player_knight_thread();
+void player_unknight_thread();
+void knspike_thread( float fSpike );
+void knight_start_thread();
+
+void knight_2_4_thread();
+void knight_2_5_thread();
+void knight_2_11_thread();
+void knight_2_13_thread();
+void knight_3_2_thread();
+void knight_3_6_thread();
+void knight_4_3_thread();
+void knight_4_5_thread();
+void knight_4_11_thread();
+void knight_6_2_thread();
+void knight_6_3_thread();
+void knight_6_4_thread();
+void knight_6_8_thread();
+void knight_6_13_thread();
+void knight_6_13b_thread();
+void knight_7_5_thread();
+void knight_7_9_thread();
+void knight_8_6_thread();
+void knight_9_14_thread();
+void knight_11_5_thread();
+void knight_11_12_thread();
+void knight_11_13_thread();
+void knight_11_16_thread();
+void knight_13_3_thread();
+void knight_13_6_thread();
+void knight_13_12_thread();
+void knight_13_14_thread();
+void knight_13_18_thread();
+void knight_14_7_thread();
+void knight_14_13_thread();
+void knight_15_10_thread();
+void knight_15_16_thread();
+void knight_15_19_thread();
+void knight_16_4_thread();
+void knight_16_11_thread();
+void knight_16_15_thread();
+void knight_16_17_thread();
+void knight_16_20_thread();
+void knight_16_24_thread();
+void knight_20_16_thread();
+void knight_20_22_thread();
+void knight_20_25_thread();
+void knight_22_13_thread();
+void knight_22_18_thread();
+void knight_22_21_thread();
+void knight_22_24_thread();
+void knight_22_28_thread();
+void knight_23_22_thread();
+void knight_23_27_thread();
+void knight_24_20_thread();
+void knight_24_25_thread();
+void knight_25_16_thread();
+void knight_25_21_thread();
+void knight_25_22_thread();
+void knight_25_26_thread();
+void knight_25_27_thread();
+void knight_26_18_thread();
+void knight_26_27_thread();
+void knight_27_23_thread();
+void knight_27_25_thread();
+void knight_27_28_thread();
+void knight_27_29_thread();
+void knight_28_27_thread();
+void knight_28_31_thread();
+void knight_29_23_thread();
+
+void init_knight_controls()
+{
+	hide_knight_arrows();
+
+	$knclip_n.solid();
+	$knclip_s.solid();
+	$knclip_e.solid();
+	$knclip_w.solid();
+
+	$kntrig_n.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+	$kntrig_w.nottriggerable();
+}
+
+void hide_knight_arrows()
+{
+	$knarrowlt_n.hide();
+	$knarrowlt_s.hide();
+	$knarrowlt_e.hide();
+	$knarrowlt_w.hide();
+
+	$knarrowdk_n.hide();
+	$knarrowdk_s.hide();
+	$knarrowdk_e.hide();
+	$knarrowdk_w.hide();
+}
+
+void remove_knight_controls()
+{
+	$kntrig_n.remove();
+	$kntrig_s.remove();
+	$kntrig_e.remove();
+	$kntrig_w.remove();
+
+	$kntrig_n_parent.remove();
+	$kntrig_s_parent.remove();
+	$kntrig_e_parent.remove();
+	$kntrig_w_parent.remove();
+
+	$knclip_n.remove();
+	$knclip_s.remove();
+	$knclip_e.remove();
+	$knclip_w.remove();
+
+	$knarrowlt_n.remove();
+	$knarrowlt_s.remove();
+	$knarrowlt_e.remove();
+	$knarrowlt_w.remove();
+
+	$knarrowdk_n.remove();
+	$knarrowdk_s.remove();
+	$knarrowdk_e.remove();
+	$knarrowdk_w.remove();
+}
+
+void player_move_to_knight_position( string dir, float pos )
+{
+	Cine_Fakeplayer();
+
+	if( dir == "n" )
+	{
+		$fakeplayer.turntoangle( 90 );
+		waitfor( $fakeplayer );
+	}
+
+	if( dir == "w" )
+	{
+		$fakeplayer.turntoangle( 180 );
+		waitfor( $fakeplayer );
+	}
+
+	if( dir == "s" )
+	{
+		$fakeplayer.turntoangle( 270 );
+		waitfor( $fakeplayer );
+	}
+
+	if( dir == "e" )
+	{
+		$fakeplayer.turntoangle( 0 );
+		waitfor( $fakeplayer );
+	}
+
+	string position;
+	entity positionent;
+//	entity cameraent;
+	position = "knight" + pos;
+//	cameraent = getentity( position );
+
+	position = position + "_path";
+	positionent = getentity( position );
+
+	$fakeplayer.runto_pathnode( position );
+	waitfor( $fakeplayer );
+
+	removefakeplayer();
+	cueplayer( 2 );
+	releaseplayer();
+}
+
+void controls_move_to_knight_position( float pos )
+{
+	string dest;
+	entity destent;
+
+	dest = "knight" + pos;
+	destent = getentity( dest );
+
+	$knarrowlt_n.solid();
+	$knarrowlt_n.jumptoent( destent );
+	$knarrowlt_s.solid();
+	$knarrowlt_s.jumptoent( destent );
+	$knarrowlt_e.solid();
+	$knarrowlt_e.jumptoent( destent );
+	$knarrowlt_w.solid();
+	$knarrowlt_w.jumptoent( destent );
+
+	$knarrowdk_n.solid();
+	$knarrowdk_n.jumptoent( destent );
+	$knarrowdk_s.solid();
+	$knarrowdk_s.jumptoent( destent );
+	$knarrowdk_e.solid();
+	$knarrowdk_e.jumptoent( destent );
+	$knarrowdk_w.solid();
+	$knarrowdk_w.jumptoent( destent );
+
+	$knclip_n.jumptoent( destent );
+	$knclip_s.jumptoent( destent );
+	$knclip_e.jumptoent( destent );
+	$knclip_w.jumptoent( destent );
+
+	$kntrig_n_parent.jumptoent( destent );
+	$kntrig_s_parent.jumptoent( destent );
+	$kntrig_e_parent.jumptoent( destent );
+	$kntrig_w_parent.jumptoent( destent );
+	wait( 0.1 );
+
+	$knarrowlt_n.notsolid();
+	$knarrowlt_s.notsolid();
+	$knarrowlt_e.notsolid();
+	$knarrowlt_w.notsolid();
+
+	$knarrowdk_n.notsolid();
+	$knarrowdk_s.notsolid();
+	$knarrowdk_e.notsolid();
+	$knarrowdk_w.notsolid();
+}
+
+void player_knight_thread()
+{
+	$player.surface( "material1", "+nodraw" );
+	$player.surface( "material2", "+nodraw" );
+	$player.surface( "material3", "+nodraw" );
+	$player.surface( "material4", "+nodraw" );
+	$player.surface( "material5", "+nodraw" );
+	$player.surface( "material6", "+nodraw" );
+	$player.surface( "material7", "+nodraw" );
+	$player.surface( "all", "+nodraw" );
+	$player.hideweapon( 1 );
+	$player.bosslevel( 1 );
+	$player.chesspuzzle( 1 );
+	$knight_mclip.solid();
+
+	$player.attachmodel( "knight.tik", "origin" );
+}
+
+void player_unknight_thread()
+{
+	$player.playsound( "sound/character/shared/appear.wav", 8, 1, "768" );
+	$player.surface( "material1", "-nodraw" );
+	$player.surface( "material2", "-nodraw" );
+	$player.surface( "material3", "-nodraw" );
+	$player.surface( "material4", "-nodraw" );
+	$player.surface( "material5", "-nodraw" );
+	$player.surface( "material6", "-nodraw" );
+	$player.surface( "material7", "-nodraw" );
+	$player.surface( "all", "-nodraw" );
+	$player.hideweapon( 0 );
+	$player.bosslevel( 0 );
+	$player.chesspuzzle( 0 );
+	$knight_mclip.notsolid();
+
+	$player.removeattachedmodel( "origin" );
+	
+	$cinema_knight_start_trigger.triggerable();
+
+}
+
+void knspike_thread( float fSpike )
+{
+	string szSpike;
+	entity Spike;
+
+	szSpike = "knspike" + fSpike;
+	Spike = getentity( szSpike );
+
+	float fWait;
+	fWait = randomfloat( 0.5 );
+	wait( fWait );
+
+	while( 1 )
+	{
+		Spike.time( 0.25 );
+		Spike.moveDown( 96 );
+		Spike.playsound( "sound/world/mover/spike.wav" );
+		waitfor( Spike );
+
+		Spike.time( 0.25 );
+		Spike.moveUp( 96 );
+		waitfor( Spike );
+
+		wait( 0.5 );
+	}
+}
+
+void knight_start_thread()
+{
+	$square5_clip.solid();
+	$square18_clip.solid();
+
+	player_move_to_knight_position( "w", 9 );
+	controls_move_to_knight_position( 9 );
+
+	$knarrowlt_w.show();
+	$knclip_w.notsolid();
+
+	$kntrig_w.thread( "knight_9_14_thread" );
+	$kntrig_w.triggerable();
+}
+
+void knight_2_4_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 1 );
+	player_move_to_knight_position( "m", 4 );
+	controls_move_to_knight_position( 4 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_4_11_thread" );
+	$kntrig_s.thread( "knight_4_3_thread" );
+	$kntrig_e.thread( "knight_4_5_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_2_5_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 5 );
+	controls_move_to_knight_position( 5 );
+	init_knight_controls();
+
+	$square5_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_2_11_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 1 );
+	player_move_to_knight_position( "n", 11 );
+	controls_move_to_knight_position( 11 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_11_16_thread" );
+	$kntrig_w.thread( "knight_11_5_thread" );
+	$kntrig_s.thread( "knight_11_13_thread" );
+	$kntrig_e.thread( "knight_11_12_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_2_13_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 3 );
+	player_move_to_knight_position( "n", 13 );
+	controls_move_to_knight_position( 13 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_13_18_thread" );
+	$kntrig_w.thread( "knight_13_12_thread" );
+	$kntrig_s.thread( "knight_13_6_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_3_2_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 2 );
+	controls_move_to_knight_position( 2 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_2_5_thread" );
+	$kntrig_w.thread( "knight_2_4_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_3_6_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 6 );
+	controls_move_to_knight_position( 6 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_w.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_6_13b_thread" );
+	$kntrig_w.thread( "knight_6_4_thread" );
+	$kntrig_e.thread( "knight_6_8_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_4_3_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 1 );
+	player_move_to_knight_position( "e", 3 );
+	controls_move_to_knight_position( 3 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_3_6_thread" );
+	$kntrig_w.thread( "knight_3_2_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_4_5_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 5 );
+	controls_move_to_knight_position( 5 );
+	init_knight_controls();
+
+	$square5_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_4_11_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 11 );
+	controls_move_to_knight_position( 11 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_11_16_thread" );
+	$kntrig_e.thread( "knight_11_12_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_6_2_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 2 );
+	controls_move_to_knight_position( 2 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_w.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_2_5_thread" );
+	$kntrig_w.thread( "knight_2_11_thread" );
+	$kntrig_e.thread( "knight_2_13_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_6_3_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 3 );
+	controls_move_to_knight_position( 3 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_3_6_thread" );
+	$kntrig_w.thread( "knight_3_2_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_6_4_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 5 );
+	controls_move_to_knight_position( 5 );
+	init_knight_controls();
+
+	$square5_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_6_8_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 8 );
+	controls_move_to_knight_position( 8 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knclip_w.notsolid();
+
+	$kntrig_w.thread( "knight_8_6_thread" );
+	$kntrig_w.triggerable();
+}
+
+void knight_6_13_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 13 );
+	controls_move_to_knight_position( 13 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_13_18_thread" );
+	$kntrig_w.thread( "knight_13_12_thread" );
+	$kntrig_s.thread( "knight_13_6_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_6_13b_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 13 );
+	controls_move_to_knight_position( 13 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_e.show();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_13_12_thread" );
+	$kntrig_e.thread( "knight_13_14_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_7_5_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 5 );
+	controls_move_to_knight_position( 5 );
+	init_knight_controls();
+
+	$square5_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_7_9_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 9 );
+	controls_move_to_knight_position( 9 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knclip_w.notsolid();
+
+	$kntrig_w.thread( "knight_9_14_thread" );
+	$kntrig_w.triggerable();
+}
+
+void knight_8_6_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 6 );
+	controls_move_to_knight_position( 6 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_s.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_6_13_thread" );
+	$kntrig_s.thread( "knight_6_3_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_9_14_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 14 );
+	controls_move_to_knight_position( 14 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_s.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_w.thread( "knight_14_13_thread" );
+	$kntrig_s.thread( "knight_14_7_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_11_5_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 4 );
+	player_move_to_knight_position( "e", 5 );
+	controls_move_to_knight_position( 5 );
+	init_knight_controls();
+
+	$square5_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_11_12_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 12 );
+	controls_move_to_knight_position( 12 );
+	init_knight_controls();
+}
+
+void knight_11_13_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 12 );
+	controls_move_to_knight_position( 10 );
+	init_knight_controls();
+}
+
+void knight_11_16_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 16 );
+	controls_move_to_knight_position( 16 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_e.show();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_16_15_thread" );
+	$kntrig_e.thread( "knight_16_17_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_13_3_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 3 );
+	controls_move_to_knight_position( 3 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_3_6_thread" );
+	$kntrig_w.thread( "knight_3_2_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_13_6_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 6 );
+	controls_move_to_knight_position( 6 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_6_4_thread" );
+	$kntrig_s.thread( "knight_6_2_thread" );
+	$kntrig_e.thread( "knight_6_8_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_13_12_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 12 );
+	controls_move_to_knight_position( 12 );
+	init_knight_controls();
+}
+
+void knight_13_14_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 14 );
+	controls_move_to_knight_position( 14 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_s.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_w.thread( "knight_14_13_thread" );
+	$kntrig_s.thread( "knight_14_7_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_13_18_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 18 );
+	controls_move_to_knight_position( 18 );
+	init_knight_controls();
+
+	$square18_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_14_7_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 7 );
+	controls_move_to_knight_position( 7 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_e.show();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_7_5_thread" );
+	$kntrig_e.thread( "knight_7_9_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_14_13_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 13 );
+	controls_move_to_knight_position( 13 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_13_18_thread" );
+	$kntrig_w.thread( "knight_13_12_thread" );
+	$kntrig_s.thread( "knight_13_3_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_15_10_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 10 );
+	controls_move_to_knight_position( 10 );
+	init_knight_controls();
+}
+
+void knight_15_16_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 16 );
+	controls_move_to_knight_position( 16 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_16_24_thread" );
+	$kntrig_s.thread( "knight_16_4_thread" );
+	$kntrig_e.thread( "knight_16_17_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_15_19_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 19 );
+	controls_move_to_knight_position( 19 );
+	init_knight_controls();
+}
+
+void knight_16_4_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 4 );
+	controls_move_to_knight_position( 4 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_4_11_thread" );
+	$kntrig_s.thread( "knight_4_3_thread" );
+	$kntrig_e.thread( "knight_4_5_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_16_11_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 11 );
+	controls_move_to_knight_position( 11 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_w.thread( "knight_11_5_thread" );
+	$kntrig_s.thread( "knight_11_13_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_16_15_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 15 );
+	controls_move_to_knight_position( 15 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_15_19_thread" );
+	$kntrig_s.thread( "knight_15_10_thread" );
+	$kntrig_e.thread( "knight_15_16_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_16_17_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 17 );
+	controls_move_to_knight_position( 17 );
+	init_knight_controls();
+}
+
+void knight_16_20_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 20 );
+	controls_move_to_knight_position( 20 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_20_25_thread" );
+	$kntrig_e.thread( "knight_20_22_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_e.triggerable();
+}
+void knight_16_24_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 24 );
+	controls_move_to_knight_position( 24 );
+	init_knight_controls();
+
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_24_20_thread" );
+	$kntrig_e.thread( "knight_24_25_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_20_16_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 16 );
+	controls_move_to_knight_position( 16 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_e.show();
+	$knclip_w.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_16_15_thread" );
+	$kntrig_e.thread( "knight_16_17_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_20_22_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 21 );
+	controls_move_to_knight_position( 21 );
+	init_knight_controls();
+}
+
+void knight_20_25_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 24 );
+	player_move_to_knight_position( "e", 25 );
+	controls_move_to_knight_position( 25 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_25_16_thread" );
+	$kntrig_s.thread( "knight_25_21_thread" );
+	$kntrig_e.thread( "knight_25_26_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_22_13_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 18 );
+	controls_move_to_knight_position( 18 );
+	init_knight_controls();
+
+	$square18_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_22_18_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 18 );
+	controls_move_to_knight_position( 18 );
+	init_knight_controls();
+
+	$square18_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_22_21_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 21 );
+	controls_move_to_knight_position( 21 );
+	init_knight_controls();
+}
+
+void knight_22_24_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 26 );
+	player_move_to_knight_position( "w", 24 );
+	controls_move_to_knight_position( 24 );
+	init_knight_controls();
+
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_24_20_thread" );
+	$kntrig_e.thread( "knight_24_25_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_22_28_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 23 );
+	player_move_to_knight_position( "n", 28 );
+	controls_move_to_knight_position( 28 );
+	init_knight_controls();
+
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_28_27_thread" );
+	$kntrig_e.thread( "knight_28_31_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_23_22_thread()
+{
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 22 );
+	controls_move_to_knight_position( 22 );
+	init_knight_controls();
+
+	$knarrowdk_w.show();
+	$knarrowdk_s.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_w.thread( "knight_22_21_thread" );
+	$kntrig_s.thread( "knight_22_13_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_23_27_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 27 );
+	controls_move_to_knight_position( 27 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_27_29_thread" );
+	$kntrig_w.thread( "knight_27_25_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_24_20_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 20 );
+	controls_move_to_knight_position( 20 );
+	init_knight_controls();
+
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_20_16_thread" );
+	$kntrig_e.thread( "knight_20_22_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_24_25_thread()
+{
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 25 );
+	controls_move_to_knight_position( 25 );
+	init_knight_controls();
+
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_25_21_thread" );
+	$kntrig_e.thread( "knight_25_22_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_25_16_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 24 );
+	player_move_to_knight_position( "s", 16 );
+	controls_move_to_knight_position( 16 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_16_20_thread" );
+	$kntrig_s.thread( "knight_16_11_thread" );
+	$kntrig_e.thread( "knight_16_17_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_25_21_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 21 );
+	controls_move_to_knight_position( 21 );
+	init_knight_controls();
+}
+
+void knight_25_22_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 26 );
+	player_move_to_knight_position( "s", 22 );
+	controls_move_to_knight_position( 22 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_22_24_thread" );
+	$kntrig_w.thread( "knight_22_21_thread" );
+	$kntrig_s.thread( "knight_22_18_thread" );
+	$kntrig_e.thread( "knight_22_28_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_25_26_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 26 );
+	controls_move_to_knight_position( 26 );
+	init_knight_controls();
+
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_26_18_thread" );
+	$kntrig_e.thread( "knight_26_27_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_25_27_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 27 );
+	controls_move_to_knight_position( 27 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_s.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_27_28_thread" );
+	$kntrig_s.thread( "knight_27_23_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_26_18_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 18 );
+	controls_move_to_knight_position( 18 );
+	init_knight_controls();
+
+	$square18_clip.notsolid();
+	player_unknight_thread();
+}
+
+void knight_26_27_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 27 );
+	controls_move_to_knight_position( 27 );
+	init_knight_controls();
+
+	$knarrowlt_n.show();
+	$knarrowlt_s.show();
+	$knclip_n.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_n.thread( "knight_27_28_thread" );
+	$kntrig_s.thread( "knight_27_23_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_27_23_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 23 );
+	controls_move_to_knight_position( 23 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_23_27_thread" );
+	$kntrig_w.thread( "knight_23_22_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
+
+void knight_27_22_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 23 );
+	player_move_to_knight_position( "w", 22 );
+	controls_move_to_knight_position( 22 );
+	init_knight_controls();
+	
+	$knarrowlt_n.show();
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_n.thread( "knight_22_24_thread" );
+	$kntrig_w.thread( "knight_22_21_thread" );
+	$kntrig_s.thread( "knight_22_18_thread" );
+	$kntrig_e.thread( "knight_22_28_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_27_25_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 25 );
+	controls_move_to_knight_position( 25 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knarrowlt_e.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_w.thread( "knight_25_16_thread" );
+	$kntrig_s.thread( "knight_25_21_thread" );
+	$kntrig_e.thread( "knight_25_26_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_27_28_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 28 );
+	controls_move_to_knight_position( 28 );
+	init_knight_controls();
+
+	$knarrowdk_s.show();
+	$knarrowdk_e.show();
+	$knclip_s.notsolid();
+	$knclip_e.notsolid();
+
+	$kntrig_s.thread( "knight_28_27_thread" );
+	$kntrig_e.thread( "knight_28_31_thread" );
+	$kntrig_s.triggerable();
+	$kntrig_e.triggerable();
+}
+
+void knight_27_29_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "n", 28 );
+	player_move_to_knight_position( "e", 29 );
+	controls_move_to_knight_position( 29 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knclip_w.notsolid();
+
+	$kntrig_w.thread( "knight_29_23_thread" );
+	$kntrig_w.triggerable();
+}
+
+void knight_28_27_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "s", 27 );
+	controls_move_to_knight_position( 27 );
+	init_knight_controls();
+
+	$knarrowlt_w.show();
+	$knarrowlt_s.show();
+	$knclip_w.notsolid();
+	$knclip_s.notsolid();
+
+	$kntrig_w.thread( "knight_27_25_thread" );
+	$kntrig_s.thread( "knight_27_22_thread" );
+	$kntrig_w.triggerable();
+	$kntrig_s.triggerable();
+}
+
+void knight_28_31_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "e", 30 );
+	player_move_to_knight_position( "n", 31 );
+	controls_move_to_knight_position( 31 );
+	init_knight_controls();
+
+	player_unknight_thread();
+	remove_knight_controls();
+
+	$square18_clip.notsolid();
+	$square5_clip.notsolid();
+	$cinema_knight_start_trigger.remove();
+}
+
+void knight_29_23_thread()
+{
+	$kntrig_n.nottriggerable();
+	$kntrig_w.nottriggerable();
+	$kntrig_s.nottriggerable();
+	$kntrig_e.nottriggerable();
+
+	hide_knight_arrows();
+	player_move_to_knight_position( "w", 28 );
+	player_move_to_knight_position( "s", 23 );
+	controls_move_to_knight_position( 23 );
+	init_knight_controls();
+
+	$knarrowdk_n.show();
+	$knarrowdk_w.show();
+	$knclip_n.notsolid();
+	$knclip_w.notsolid();
+
+	$kntrig_n.thread( "knight_23_27_thread" );
+	$kntrig_w.thread( "knight_23_22_thread" );
+	$kntrig_n.triggerable();
+	$kntrig_w.triggerable();
+}
