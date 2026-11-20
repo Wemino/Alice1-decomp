@@ -631,7 +631,7 @@ void ClosePlayerLogFile( void ) {
 }
 
 void Player::SkipCinematic( Event *ev ) {
-	if ( level.cinematic && ( world->skipthread.length() > 1 ) ) {
+	if ( level.cinematic && !level.intermissiontime && ( world->skipthread.length() > 1 ) ) {
 		str        skipthread;
 		gentity_t *ed;
 		G_ClearFade();
