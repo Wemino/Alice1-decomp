@@ -252,6 +252,7 @@ static void CG_SetNextSnap( snapshot_t *snap ) {
 		if (
 			!cent->currentValid ||
 			( ( cent->currentState.eFlags ^ es->eFlags ) & EF_TELEPORT_BIT ) ||
+			( ( cg.snap->ps.camera_flags ^ snap->ps.camera_flags ) & CF_CAMERA_CUT_BIT ) ||
 			( cent->currentState.parent != es->parent ) ||
 			( cent->currentState.modelindex != es->modelindex ) ) {
 			cent->interpolate = qfalse;
