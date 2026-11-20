@@ -1466,6 +1466,10 @@ void UI_Update( void ) {
 	if ( !UI_BindActive() && menuManager.SetController( ui_controllerMenus != qfalse ) ) {
 		currentMenu = menuManager.CurrentMenu();
 		if ( currentMenu && ( currentMenu->m_name == "controls" ) && ( active_group != "group_main" ) ) {
+			if ( active_group == "group_control_pc" ) {
+				active_group = "group_control";
+			}
+
 			Cbuf_AddText( va( "widgetcommand TitleBar activategroup %s\n", active_group.c_str() ) );
 		}
 	}
