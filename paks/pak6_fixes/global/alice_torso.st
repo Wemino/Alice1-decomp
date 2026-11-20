@@ -583,7 +583,7 @@ state KILLED_FALLING
 
 	legs
 	{
-		death_falling : default
+		death_falling2_silent : default
 	}
 }
 

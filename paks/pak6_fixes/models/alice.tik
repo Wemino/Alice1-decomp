@@ -1080,7 +1080,7 @@ animations
 		}
 	}
 
-	death_falling2_silent			death_falling_02.ska			default_angles
+	death_falling2_silent			death_falling_02.ska			default_angles weight 0
 	{
 //		client
 //		{
