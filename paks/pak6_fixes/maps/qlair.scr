@@ -831,6 +831,7 @@ void Queen2_Death()
 
 		if ( QueenState == QS_MOVING_DOWN || QueenState == QS_DOWN )
 		{
+			killthread( "DownBitch" );
 			thread UpBitch( G_last_position );
 		}
 	}
