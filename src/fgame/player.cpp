@@ -1370,6 +1370,9 @@ void Player::SetLastFiredTime( Event *ev ) {
 }
 
 void Player::StealthToggle( Event *ev ) {
+	Animate *effect;
+	Event   *event;
+
 	if ( stealth_toggle_time > 0 ) {
 		if ( edict->s.renderfx2 & RF2_STEALTH ) {
 			edict->s.renderfx2 &= ~RF2_STEALTH;
@@ -1390,6 +1393,17 @@ void Player::StealthToggle( Event *ev ) {
 		level.m_fade_alpha = 1;
 		level.m_fade_type = fadein;
 		level.m_fade_style = alphablend;
+
+		effect = new Animate;
+		effect->setModel( "fx_lookingglass.tik" );
+		effect->attach( entnum, gi.Tag_NumForName( edict->s.modelindex, "origin" ), qtrue, vec_zero );
+		effect->allow_deadtime = false;
+
+		event = new Event( EV_Anim );
+		event->AddString( "endsplash" );
+		effect->PostEvent( event, FRAMETIME );
+		effect->PostEvent( EV_Detach, FRAMETIME * 8 );
+		effect->PostEvent( EV_Remove, FRAMETIME * 9 );
 	}
 }
 
