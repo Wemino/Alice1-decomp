@@ -70,16 +70,10 @@ void DemonDice::RollDieEvent( Event *ev ) {
 	float     speed;
 	float     dist;
 	Sentient *sent;
-	Player   *player;
 	Item     *item;
 	Entity   *target;
 	trace_t   trace;
 	int       i;
-
-	player = (Player *)g_entities[0].entity;
-	if ( player->GetMana() <= 0 ) {
-		return;
-	}
 
 	Sound( "dice_throw", CHAN_AUTO );
 
