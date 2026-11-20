@@ -1077,6 +1077,7 @@ void ScriptSlave::JumpTo( Event *ev ) {
 			part->setOrigin();
 			part->origin.copyTo( part->edict->s.origin2 );
 			part->edict->s.renderfx |= RF_FRAMELERP;
+			part->NoLerpThisFrame();
 		}
 	} else {
 		waypoint = (Waypoint *)ev->GetEntity( 1 );
@@ -1092,6 +1093,7 @@ void ScriptSlave::JumpTo( Event *ev ) {
 				part->setOrigin();
 				part->origin.copyTo( part->edict->s.origin2 );
 				part->edict->s.renderfx |= RF_FRAMELERP;
+				part->NoLerpThisFrame();
 			}
 		}
 	}
@@ -1113,7 +1115,6 @@ void ScriptSlave::WarpTo( Event *ev ) {
 			if ( node ) {
 				pos = node->origin;
 				setAngles( node->angles );
-				NoLerpThisFrame();
 			} else {
 				ev->Error( "Couldn't find any object or pathnode named '%s'.", ev->GetString( 1 ) );
 				return;
@@ -1131,6 +1132,7 @@ void ScriptSlave::WarpTo( Event *ev ) {
 		ent->setOrigin();
 		ent->origin.copyTo( ent->edict->s.origin2 );
 		ent->edict->s.renderfx |= RF_FRAMELERP;
+		ent->NoLerpThisFrame();
 	}
 }
 
