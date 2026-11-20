@@ -1,0 +1,794 @@
+// PROTOTYPES
+
+void Garden2_Start();
+void Garden2_Squish();
+void G2_SQEnd();
+void Garden2_Squish_Kneel();
+
+void Garden2_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Last_Cat_Anims()
+	{
+		$last_cat.headwatch( $fakeplayer, 3 );
+		$last_cat.setenemy( $fakeplayer );
+		$last_cat.watchenemy( 1 );
+		$last_cat.anim( "sit_idle1" );
+		waitfor( $last_cat );
+		$last_cat.anim( "sit_smile_open" );
+		waitfor( $last_cat);
+		$last_cat.anim( "sit_smile_close" );
+		waitfor( $last_cat);
+		$last_cat.anim( "sit_idle1" );
+		waitfor( $last_cat );
+	}
+
+void LC1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$last_cat.remove();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_LC1()
+	{
+		skipthread( "Null" );
+		killthread( "Garden2_Cat_End" );
+		killthread( "Last_Cat_Anims" );
+		thread LC1_End();
+	}
+
+void Garden2_Cat_End()
+	{
+		Garden2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$last_cat.anim( "idle" );
+		skipthread( "Skipthread_LC1" );
+		$fakeplayer.watchoffset( '0 0 192' );
+		$lastcat_trigger1.nottriggerable();
+		$lastcat_trigger2.nottriggerable();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$rabbit_watch.follow( $garden2_catend );
+		$rabbit_watch.cut();
+		cuecamera( $rabbit_watch, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$last_cat.show();
+		$last_cat.fadein( 2.0, 1.0 );
+		$last_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		wait( 2 );
+		thread Last_Cat_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$last_cat.playdialog( "sound/character/cheshire_cat/vo/catz207.wav" );
+		waitForDialog( $last_cat, 1 );
+		$last_cat.fade( 2.0, 0.0 );
+		$last_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 2 );
+		$last_cat.remove();
+		wait( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+
+void H_SB2_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$fakeplayer_bridge_pos2" );
+		trigger( "$collapse_quake2" );
+		$secbridge_fall1.remove();
+		$secbridge_fall2.remove();
+		$secbridge_fall3.remove();
+		$secbridge_fall4.remove();
+		$secbridge_fall5.remove();
+		$secbridge_fall6.remove();
+		$secbridge_fall7.remove();
+		$secbridge_fall8.remove();
+		$secbridge_fall9.remove();
+		$secbridge_fall10.remove();
+		$secbridge_fall11.remove();
+		$secbridge_fall12.remove();
+		trigger( "$bridge_ant_spawn1" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_SB2()
+	{
+		skipthread( "Null" );
+		killthread( "Hatter_StompBridge2" );
+		thread H_SB2_End();
+	}
+
+void Hatter_StompBridge2()
+	{
+		Start_Cinematic();
+		level_ai( 0 );
+		skipthread( "Null" );
+		fakeplayer();
+		freezeplayer();
+		$hatter_actor_tiny.anim( "ready" );
+		$hatter_actor_tiny.warpto( "$hatter_jump_pos2" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		setfarplane( '.33 .23 .1', 2000 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$rabbit_watch.follow( $garden2_jump3 );
+		$rabbit_watch.cut();
+		cuecamera( $rabbit_watch, 0 );
+		wait( 1 );
+		$hatter_actor_tiny.anim( "jump" );
+		waitfor( $hatter_actor_tiny );
+		$hatter_actor_tiny.playsound( "sound/ambience/special/marble1.wav", 8, 1.2, "levelwide" );
+		trigger( "$hatter_jquake1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$fakeplayer_bridge_pos2" );
+		setfarplane( '0.25 0.25 0.15', 2400);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$alice_watch.follow( $garden2_jump4 );
+		$alice_watch.cut();
+		cuecamera( $alice_watch, 0 );
+		wait( .5 );
+		trigger( "$under_quake1" );
+		trigger( "$collapse_quake2" );
+		trigger( "$collapse_bridge2_rock1" );
+		wait( .8 );
+		level_ai( 1 );
+	}
+
+void H_SB1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$bridge_trigger_hole1.remove();
+		$bridge_trigger_hole2.remove();
+		trigger( "$collapse_quake1" );
+		$bridge_fall1.remove();
+		$bridge_fall2.remove();
+		$bridge_fall3.remove();
+		$bridge_fall4.remove();
+		$bridge_fall5.remove();
+		$bridge_fall6.remove();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_SB1()
+	{
+		skipthread( "Null" );
+		killthread( "Hatter_StompBridge1" );
+		thread H_SB1_End();
+	}
+
+void Hatter_StompBridge1()
+	{
+		Start_Cinematic();
+		skipthread( "Null" );
+		level_ai( 0 );
+		fakeplayer();
+		freezeplayer();
+		$hatter_actor_tiny.anim( "ready" );
+		$hatter_actor_tiny.warpto( "$hatter_jump_pos1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		setfarplane( '.33 .23 .1', 2000 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$rabbit_watch.follow( $garden2_jump1 );
+		$rabbit_watch.cut();
+		cuecamera( $rabbit_watch, 0 );
+		wait( 1 );
+		$hatter_actor_tiny.anim( "jump" );
+		waitfor( $hatter_actor_tiny );
+		$hatter_actor_tiny.playsound( "sound/ambience/special/marble1.wav", 8, 1.2, "levelwide" );
+		trigger( "$hatter_jquake1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		setfarplane( '0.25 0.25 0.15', 2400);
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$alice_watch.follow( $garden2_jump2 );
+		$alice_watch.cut();
+		cuecamera( $alice_watch, 0 );
+		wait( .5 );
+		trigger( "$under_quake1" );
+		trigger( "$collapse_quake1" );
+		trigger( "$collapse_bridge1_rock1" );
+		wait( .8 );
+		level_ai( 1 );
+	}
+
+void Collapse_Second_Bridge1()
+	{
+		Hatter_StompBridge2();
+		trigger( "$collapse_bridge2_rock2" );
+		$secbridge_fall1.rotateZ (55);
+		$secbridge_fall1.rotateX (-55);
+		$secbridge_fall1.moveDown (2400);
+		$secbridge_fall1.time (5);
+
+		wait (.2);
+
+		$secbridge_fall5.rotateZ (55);
+		$secbridge_fall5.moveDown (2400);
+		$secbridge_fall5.playsound( "sound/ambience/special/thronebreak2.wav", 8, 1, "levelwide" );
+		$secbridge_fall5.time (5.2);
+
+		wait( .1 );
+
+		$secbridge_fall6.rotateX (55);
+		$secbridge_fall6.moveDown (2400);
+		$secbridge_fall6.time (5.4);
+
+		wait (.3);
+
+		$secbridge_fall2.rotateZ (55);
+		$secbridge_fall2.moveDown (2400);
+		$secbridge_fall2.time (5);
+
+		wait( .2 );
+
+		$secbridge_fall3.rotateZ (55);
+		$secbridge_fall3.moveDown (2400);
+		$secbridge_fall3.time (5);
+
+		$secbridge_fall10.rotateZ (55);
+		$secbridge_fall10.playsound( "sound/ambience/special/thronebreak3.wav", 8, 1, "levelwide" );
+		$secbridge_fall10.moveDown (2400);
+		$secbridge_fall10.time (5);
+
+		wait( .3 );
+
+		$secbridge_fall7.rotateZ (55);
+		$secbridge_fall7.moveDown (2400);
+		$secbridge_fall7.time (5);
+
+		wait( .1 );
+
+		$secbridge_fall11.rotateZ (55);
+		$secbridge_fall11.moveDown (2400);
+		$secbridge_fall11.time (5);
+
+		wait( .2 );
+
+		$secbridge_fall8.rotateX (-55);
+		$secbridge_fall8.moveDown (2400);
+		$secbridge_fall8.time (5);
+
+		$secbridge_fall4.rotateZ (55);
+		$secbridge_fall4.moveDown (2400);
+		$secbridge_fall4.time (5.2);
+
+		wait( .1 );
+
+		$secbridge_fall9.rotateX (-55);
+		$secbridge_fall9.moveDown (2400);
+		$secbridge_fall9.time (5);
+
+		$secbridge_fall12.rotateZ (55);
+		$secbridge_fall12.moveDown (2400);
+		$secbridge_fall12.time (5.2);
+
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		trigger( "$bridge_ant_spawn1" );
+		cueplayer( 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$player.hideweapon( 0 );
+		clearletterbox( 1 );
+		noncinematic();
+		removefakeplayer();
+		releaseplayer();
+		$player.allow_cheshire(1);
+		restoremusicvolume( 2 );
+		$player.hideweapon( 0 );
+
+   		entity ent;
+   		float i;
+
+   	 	for( i = 1; i < 13; i = i + 1 )
+       		{
+				ent = getentity ("secbridge_fall" + i);
+				ent.hide();
+				ent.notsolid();
+	    	}
+	}
+
+void Collapse_Bridge1()
+	{
+		Hatter_StompBridge1();
+		trigger( "$collapse_bridge1_rock2" );
+		$bridge_trigger_hole2.remove();
+
+		$bridge_fall1.rotateZ (55);
+		$bridge_fall1.rotateX (-55);
+		$bridge_fall1.moveDown (2400);
+		$bridge_fall1.time (5);
+
+		wait (.2);
+
+		$bridge_fall2.rotateZ (55);
+		$bridge_fall2.playsound( "sound/ambience/special/thronebreak2.wav", 8, 1, "levelwide" );
+		$bridge_fall2.moveDown (2400);
+		$bridge_fall2.time (5.2);
+
+		wait( .1 );
+
+		$bridge_fall4.rotateX (-55);
+		$bridge_fall4.moveDown (2400);
+		$bridge_fall4.time (5);
+
+		wait (.3);
+
+		$bridge_fall3.rotateZ (55);
+		$bridge_fall3.moveDown (2400);
+		$bridge_fall3.time (5);
+
+		$bridge_fall5.rotateX (55);
+		$bridge_fall5.playsound( "sound/ambience/special/thronebreak1.wav", 8, 1, "levelwide" );
+		$bridge_fall5.moveDown (2400);
+		$bridge_fall5.time (5.4);
+
+		wait (.4);
+
+		$bridge_fall6.rotateZ (-55);
+		$bridge_fall6.moveDown (2400);
+		$bridge_fall6.time (5);
+
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cueplayer( 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$player.hideweapon( 0 );
+		clearletterbox( 1 );
+		noncinematic();
+		removefakeplayer();
+		releaseplayer();
+		$player.allow_cheshire(1);
+		restoremusicvolume( 2 );
+		$player.hideweapon( 0 );
+
+   		entity ent;
+   		float i;
+
+   	 	for( i = 1; i < 7; i = i + 1 )
+       		{
+				ent = getentity ("bridge_fall" + i);
+				ent.hide();
+				ent.notsolid();
+	    	}
+    }
+
+void Collapse_Bridge2()
+	{
+		Hatter_StompBridge1();
+
+		$bridge_trigger_hole1.remove();
+
+		$bridge_fall6.rotateZ (55);
+		$bridge_fall6.rotateX (-55);
+		$bridge_fall6.moveDown (2400);
+		$bridge_fall6.time (5);
+
+		wait (.2);
+
+		$bridge_fall5.rotateZ (55);
+		$bridge_fall5.playsound( "sound/ambience/special/thronebreak2.wav", 8, 1, "levelwide" );
+		$bridge_fall5.moveDown (2400);
+		$bridge_fall5.time (5.2);
+
+		wait( .1 );
+
+		$bridge_fall3.rotateX (-55);
+		$bridge_fall3.moveDown (2400);
+		$bridge_fall3.time (5);
+
+		wait (.3);
+
+		$bridge_fall4.rotateZ (55);
+		$bridge_fall4.moveDown (2400);
+		$bridge_fall4.time (5);
+
+		$bridge_fall2.rotateX (55);
+		$bridge_fall2.playsound( "sound/ambience/special/thronebreak1.wav", 8, 1, "levelwide" );
+		$bridge_fall2.moveDown (2400);
+		$bridge_fall2.time (5.4);
+
+		wait (.4);
+
+		$bridge_fall1.rotateZ (-55);
+		$bridge_fall1.moveDown (2400);
+		$bridge_fall1.time (5);
+
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cueplayer( 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		clearletterbox( 1 );
+		noncinematic();
+		removefakeplayer();
+		releaseplayer();
+		$player.allow_cheshire(1);
+		restoremusicvolume( 2 );
+		$player.hideweapon( 0 );
+   		entity ent;
+   		float i;
+
+   	 	for( i = 1; i < 7; i = i + 1 )
+       		{
+				ent = getentity ("bridge_fall" + i);
+				ent.hide();
+				ent.notsolid();
+	    	}
+    }
+
+void Ant_Ambush2()
+	{
+		wait( 1 );
+		$ant_corp_under1.runto_pathnode( "$ant_under_pos1" );
+		waitfor( $ant_corp_under1 );
+		$ant_corp_under1.visiondistance( 1500 );
+	}
+
+void Spawn_Lady1()
+	{
+		trigger( "$get_lady1" );
+		wait( .1 );
+		$lady1.followspline( "$t94", "loop", "normalangles" );
+		wait( 2 );
+		trigger( "$get_lady2" );
+		wait( .1 );
+		$lady2.followspline( "$t94", "loop", "normalangles" );
+	}
+
+void Spawn_Lady2()
+	{
+		trigger( "$get_lady3" );
+		wait( .1 );
+		$lady3.followspline( "$t149", "loop", "normalangles" );
+		wait( 2 );
+		trigger( "$get_lady4" );
+		wait( .1 );
+		$lady4.followspline( "$t149", "loop", "normalangles" );
+	}
+
+void Spawn_Lady3()
+	{
+		trigger( "$get_lady5" );
+		wait( .1 );
+		$lady5.followspline( "$t149", "loop", "normalangles" );
+	}
+
+void Spawn_Lady4()
+	{
+		trigger( "$get_lady5" );
+		wait( .1 );
+		$lady5.followspline( "$t157", "loop", "normalangles" );
+		wait( 2 );
+		trigger( "$get_lady6" );
+		wait( .1 );
+		$lady6.followspline( "$t157", "loop", "normalangles" );
+	}
+
+void Garden2_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "garden2_path1" );
+		cam.load( "garden2_path2" );
+		cam.load( "garden2_path3" );
+		cam.load( "garden2_path4" );
+		cam.load( "garden2_path5" );
+		cam.load( "garden2_path6" );
+		cam.load( "garden2_path7" );
+		cam.load( "garden2_path8" );
+		cam.load( "garden2_jump1" );
+		cam.load( "garden2_jump2" );
+		cam.load( "garden2_jump3" );
+		cam.load( "garden2_jump4" );
+		cam.load( "garden2_catend" );
+
+		// SETUP CINEMATIC ACTORS
+		$cat_actor1.maxmouthangle( 45 );
+		$cat_actor1.hide();
+		$cat_actor1.notsolid();
+		$cat_actor1.alpha( 0.0 );
+		$cat_actor1.ai_off();
+		$cat_actor1.warpto( "$cat_squish_pos1" );
+
+		$last_cat.maxmouthangle( 45 );
+		$last_cat.hide();
+		$last_cat.notsolid();
+		$last_cat.alpha( 0.0 );
+		$last_cat.ai_off();
+		$last_cat.warpto( "$cat_end_pos" );
+
+		$rabbit_actor_dead.hide();
+		$hatter_actor.ai_off();
+		$hatter_actor_tiny.ai_off();
+		$rabbit_actor_tiny.warpto( "$rabbit_tiny_pos2" );
+		$hatter_actor.hide();
+		$hatter_actor_tiny.warpto( "$hatter_newpos1" );
+		$hatter_actor_tiny.notsolid();
+		$rabbit_actor.warpto( "$rabbit_pos1" );
+		$rabbit_actor.notsolid();
+		$rabbit_actor.ai_off();
+		$rabbit_actor.nodamage();
+	}
+
+void Garden2_Start_Cinema2()
+	{
+		wait( 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$rabbit_actor.playdialog( "sound/character/white_rabbit/vo/rbt004.wav" );
+		wait( 1.5 );
+		$alice_watch.stop();
+		waitForDialog( $rabbit_actor, .5 );
+		$alice_watch.continue();
+		$rabbit_actor.runto_pathnode( "$rabbit_pos3" );
+		wait( 2 );
+		trigger( "$hatter_step5" );
+		wait( 2 );
+		Garden2_Squish();
+	}
+
+void Garden2_Squish_End()
+	{
+		skipthread( "Null" );
+		thread Spawn_Lady1();
+		cam_fadeout( 1.5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$rabbit_actor.remove();
+		$fakeplayer.warpto( "$alice_squish_pos2" );
+		End_Cinematic_Fast();
+		cam_fadein( 1.5, 1, 1, 1, 1, 0 );
+
+	}
+
+void G2_SQEnd()
+	{
+		skipthread( "Null" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		setcvar( "timescale", "1" );
+		$rabbit_actor.remove();
+		$rabbit_actor_dead.show();
+		$squish_watch.follow( $garden2_path7 );
+		$squish_watch.cut();
+		cuecamera( $squish_watch, 0 );
+		$fakeplayer.setenemy( $rabbit_actor_dead );
+		$fakeplayer.watchenemy( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$fakeplayer.runto_pathnode( "$alice_pos_squish2" );
+		waitfor( $fakeplayer );
+		Garden2_Squish_Kneel();
+		wait( 2 );
+		Garden2_Squish_End();
+	}
+
+void Skipthread_Squishy()
+	{
+		skipthread( "Null" );
+		killthread( "Garden2_Start" );
+		killthread( "Garden2_Start_Cinema2" );
+		killthread( "Garden2_Squish_Cinema2" );
+		killthread( "Garden2_Squish_Cinema1" );
+		killthread( "Garden2_Squish" );
+		killthread( "Garden2_Squish_Cinema3" );
+		killthread( "Garden2_Squish_CinemaRabbit" );
+		killthread( "Garden2_Squish_CinemaStomp" );
+		thread G2_SQEnd();
+	}
+
+void Garden2_Start()
+	{
+		waitForPlayer();
+		skipthread( "Null" );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		Garden2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		//skipthread( "Skipthread_Squishy" );
+		$rabbit_actor.setenemy( $fakeplayer );
+		$fakeplayer.setenemy( $rabbit_actor );
+		$rabbit_actor.watchenemy( 1 );
+		$fakeplayer.watchenemy( 1 );
+		$fakeplayer.warpto( "$alice_pos1" );
+		$rabbit_actor.runto_pathnode( "$rabbit_pos2" );
+		$alice_watch.follow( $garden2_path1 );
+		$alice_watch.cut();
+		cuecamera( $alice_watch, 0 );
+		waitfor( $rabbit_actor );
+		$rabbit_actor.ai_off();
+		$rabbit_actor.anim( "i_calm_l" );
+		Garden2_Start_Cinema2();
+	}
+
+void Garden2_Squish_CinemaStomp()
+	{
+		$hatter_actor_tiny.warpto( "$rabbit_tiny_pos1" );
+		setcvar( "timescale", "0.8" );
+		wait( 1 );
+		$hatter_actor_tiny.anim( "stomp_yo_ass" );
+		$rabbit_actor_tiny.runto_entity( $rabbit_pos_dead );
+		wait( .6 );
+		trigger( "$hatter_step4" );
+		trigger( "$hatter_squishsound1" );
+		wait( 1 );
+		$rabbit_actor_tiny.remove();
+		wait( 3.4 );
+		waitfor( $hatter_actor_tiny );
+		setcvar( "timescale", "1" );
+		$hatter_actor_tiny.anim( "ready" );
+	}
+
+void Garden2_Squish_Cinema3()
+	{
+		wait( 7 );
+		setcvar( "timescale", "0.5" );
+		$hatter_actor_tiny.walkto_pathnode( "$hatter_newpos3" );
+		trigger( "$hatter_step1" );
+		trigger( "$hatter_quakesound1" );
+		wait( .75 );
+		trigger( "$hatter_step2" );
+		trigger( "$hatter_quakesound2" );
+		wait( .75 );
+		trigger( "$hatter_step3" );
+		trigger( "$hatter_quakesound3" );
+		wait( .75 );
+		trigger( "$hatter_step3" );
+		trigger( "$hatter_quakesound4" );
+		wait( .75 );
+		$hatter_actor_tiny.anim( "ready" );
+	}
+
+void Garden2_Squish_CinemaRabbit()
+	{
+		$rabbit_actor.anim( "i_calm_front_2_right" );
+		waitfor( $rabbit_actor );
+		$rabbit_actor.anim( "i_calm_eartwitch_l" );
+		waitfor( $rabbit_actor );
+	}
+
+void Alice_Squish_Anims()
+	{
+		$fakeplayer.anim( "idle_base_02" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02_kneel" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "kneel_idle" );
+		waitfor( $fakeplayer );
+		wait( 5 );
+		$fakeplayer.anim( "kneel_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "kneel_2_weep" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "weep_sobbing" );
+		waitfor( $fakeplayer );
+		wait( 8 );
+		$fakeplayer.anim( "weep_2_kneel" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "kneel_2_base_02" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02" );
+	}
+
+void Cat_Squish_Anims()
+	{
+		$cat_actor1.show();
+		$cat_actor1.fadein( 2.0, 1.0 );
+		$cat_actor1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$cat_actor1.anim( "sit_idle1" );
+		$cat_actor1.headwatch( $fakeplayer, 4 );
+		wait( 6 );
+		$cat_actor1.anim( "sit_talk2" );
+		waitfor( $cat_actor1 );
+		$cat_actor1.anim( "sit_talk1" );
+		waitfor( $cat_actor1 );
+		$cat_actor1.anim( "sit_idle1" );
+		$cat_actor1.fade( 2.0, 0.0 );
+		$cat_actor1.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 2 );
+		$cat_actor1.remove();
+	}
+
+void Garden2_Squish_Cinema2()
+	{
+		$fakeplayer.setenemy( $alice_looker );
+		$fakeplayer.watchenemy( 1 );
+		$rabbit_actor.setenemy( $rabbit_looker );
+		$rabbit_actor.watchenemy( 1 );
+		thread Garden2_Squish_Cinema3();
+		wait( 1.5 );
+		thread Garden2_Squish_CinemaRabbit();
+		trigger( "$hatter_step5" );
+		trigger( "$hatter_beginsound1" );
+		wait( 1.5 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$alice_watch.follow( $garden2_path3 );
+		$alice_watch.cut();
+		cuecamera( $alice_watch, 0 );
+		$fakeplayer.runto_pathnode( "$alice_pos_squish3" );
+		wait( 1.5 );
+		trigger( "$hatter_step6" );
+		trigger( "$hatter_beginsound2" );
+		wait( 1.5 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$rabbit_watch.follow( $garden2_path4 );
+		$rabbit_watch.cut();
+		cuecamera( $rabbit_watch, 0 );
+		wait( 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread Garden2_Squish_CinemaStomp();
+		$rabbit_watch.follow( $garden2_path5 );
+		$rabbit_watch.cut();
+		cuecamera( $rabbit_watch, 0 );
+		wait( 3 );
+		cam_fadeout( 1.5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$rabbit_actor.hide();
+		$rabbit_actor_dead.show();
+		cam_fadein( 1.5, 1, 1, 1, 1, 0 );
+		$squish_watch.follow( $garden2_path7 );
+		$squish_watch.cut();
+		cuecamera( $squish_watch, 0 );
+		$fakeplayer.setenemy( $rabbit_actor_dead );
+		$fakeplayer.watchenemy( 1 );
+		$fakeplayer.runto_pathnode( "$alice_pos_squish2" );
+		waitfor( $fakeplayer );
+		Garden2_Squish_Kneel();
+		wait( 2 );
+		Garden2_Squish_End();
+	}
+
+void Garden2_Squish_Kneel()
+	{
+		thread Alice_Squish_Anims();
+		wait( 3 );
+		$cat_actor1.headwatch( $fakeplayer, 3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2024.wav" );
+		wait( 2 );
+		thread Cat_Squish_Anims();
+		waitForDialog( $fakeplayer, .1 );
+		//$fakeplayer.headwatch( $cat_actor1, 3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_actor1.playdialog( "sound/character/cheshire_cat/vo/catz213.wav" );
+		waitForDialog( $cat_actor1, 1.5 );
+	}
+
+void Garden2_Squish()
+	{
+		threadname( "Garden2_Squish_Cinema1" );
+		// START SQUISH CINEMATIC
+		$alice_watch.follow( $garden2_path2 );
+		$alice_watch.cut();
+		cuecamera( $alice_watch, 0 );
+		cam_fadeout( 1.5, 1, 1, 1, 1, 0 );
+		thread Garden2_Squish_Cinema2();
+		cam_fadein( 1.5, 1, 1, 1, 1, 0 );
+		wait( 1.5 );
+		$fakeplayer.runto_pathnode( "$alice_pos_squish1" );
+	}
