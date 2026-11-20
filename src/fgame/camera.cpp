@@ -878,6 +878,7 @@ Vector Camera::CalculateOrientation( void ) {
 			currentstate.watch = newstate.watch;
 			newstate.watch.Initialize( this );
 			watchTime = 0;
+			currentstate.watch.Evaluate( this, &currentstate.move );
 			ang = currentstate.watch.watchAngles;
 		} else {
 			t = ( watchFadeTime - t ) / watchFadeTime;
@@ -1381,6 +1382,8 @@ void Camera::Cut( Event *ev ) {
 	}
 	CancelEventsOfType( EV_Camera_CameraThink );
 	ProcessEvent( EV_Camera_CameraThink );
+	currentstate.watch.Evaluate( this, &currentstate.move );
+	setAngles( CalculateOrientation() );
 
 	//
 	// let any clients know that this camera has just cut
