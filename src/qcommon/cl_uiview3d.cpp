@@ -55,10 +55,22 @@ void View3D::ClearPrint( void ) {
 }
 
 void View3D::DrawFades( void ) {
+	clSnapshot_t *snap;
+	clSnapshot_t *old;
+
+	snap = &cl.snap;
+	while ( snap->serverTime > cl.serverTime ) {
+		old = &cl.snapshots[( snap->messageNum - 1 ) & PACKET_MASK];
+		if ( !old->valid || old->messageNum != snap->messageNum - 1 || old->serverTime >= snap->serverTime ) {
+			break;
+		}
+		snap = old;
+	}
+
 	re.SetFull2DWindow( qtrue );
-	if ( cls.state == CA_ACTIVE && cl.snap.ps.blend[3] > 0 ) {
-		re.SetColor( cl.snap.ps.blend );
-		switch ( cl.snap.ps.stats[STAT_ADDFADE] ) {
+	if ( cls.state == CA_ACTIVE && snap->ps.blend[3] > 0 ) {
+		re.SetColor( snap->ps.blend );
+		switch ( snap->ps.stats[STAT_ADDFADE] ) {
 		case 0:
 			re.DrawBox( 0, 0, m_screenFrame.size.width, m_screenFrame.size.height );
 			break;
