@@ -975,7 +975,7 @@ animations
 	{
 		client
 		{
-			0 sound sound/character/alice/pain_water1.wav 1 .7 384
+			0 sound sound/character/alice/pain_water2.wav 1 .7 384
 		}
 	}
 	pain_strong_left			pain_strong_left.ska
