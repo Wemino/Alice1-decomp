@@ -795,7 +795,14 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 		else
 		{
 			exstyle = 0;
-			stylebits = WINDOW_STYLE|WS_SYSMENU;
+			if ( r_noborder->integer )
+			{
+				stylebits = WS_POPUP|WS_VISIBLE|WS_SYSMENU;
+			}
+			else
+			{
+				stylebits = WINDOW_STYLE|WS_SYSMENU;
+			}
 			AdjustWindowRect (&r, stylebits, FALSE);
 		}
 
@@ -822,14 +829,16 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 			r.bottom = y + h;
 			mi.cbSize = sizeof( mi );
 			GetMonitorInfo( MonitorFromRect( &r, MONITOR_DEFAULTTOPRIMARY ), &mi );
+			if ( r_noborder->integer )
+				mi.rcWork = mi.rcMonitor;
 
 			if ( x < mi.rcWork.left )
 				x = mi.rcWork.left;
 			if ( y < mi.rcWork.top )
 				y = mi.rcWork.top;
 
-			if ( w < mi.rcWork.right - mi.rcWork.left &&
-				 h < mi.rcWork.bottom - mi.rcWork.top )
+			if ( w <= mi.rcWork.right - mi.rcWork.left &&
+				 h <= mi.rcWork.bottom - mi.rcWork.top )
 			{
 				if ( x + w > mi.rcWork.right )
 					x = ( mi.rcWork.right - w );
