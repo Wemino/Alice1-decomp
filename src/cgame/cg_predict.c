@@ -35,7 +35,7 @@ void CG_BuildSolidList( void ) {
 
 	cg_numSolidEntities = 0;
 
-	if ( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport ) {
+	if ( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport && !cg.nextFrameCameraCut ) {
 		snap = cg.nextSnap;
 	} else {
 		snap = cg.snap;
@@ -423,7 +423,7 @@ void CG_PredictPlayerState( void ) {
 	// the server time is beyond our current cg.time,
 	// because predicted player positions are going to
 	// be ahead of everything else anyway
-	if ( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport ) {
+	if ( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport && !cg.nextFrameCameraCut ) {
 		cg.predicted_player_state = cg.nextSnap->ps;
 		cg.physicsTime = cg.nextSnap->serverTime;
 	} else {
