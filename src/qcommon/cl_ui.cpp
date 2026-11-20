@@ -771,6 +771,7 @@ void UI_DrawPicTiled( float x, float y, float w, float h, qhandle_t hShader, boo
 
 static qboolean ui_controllerMenus;
 static int      ui_mouseMove;
+static int      ui_mouseMoveTime;
 
 void UI_SetControllerMenus( qboolean controller ) {
 	ui_controllerMenus = controller;
@@ -778,6 +779,11 @@ void UI_SetControllerMenus( qboolean controller ) {
 }
 
 void UI_MouseEvent( int dx, int dy ) {
+	if ( cls.realtime - ui_mouseMoveTime > 500 ) {
+		ui_mouseMove = 0;
+	}
+
+	ui_mouseMoveTime = cls.realtime;
 	ui_mouseMove += abs( dx ) + abs( dy );
 	if ( ui_mouseMove > 16 ) {
 		UI_SetControllerMenus( qfalse );
