@@ -5384,6 +5384,9 @@ void Player::SetPlayerView( Camera *camera, Vector position, float cameraoffset,
 			int      camera_type;
 
 			camera_type = currentState_Torso->getCameraType();
+			if ( ( camera_type == CAMERA_BEHIND ) && ( waterlevel > 2 ) ) {
+				camera_type = CAMERA_SWIM_BEHIND;
+			}
 			if ( ( last_camera_type != camera_type ) || ( currentState_Torso != camera_torso_state ) ) {
 				camera_torso_state = currentState_Torso;
 				//
