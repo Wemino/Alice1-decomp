@@ -64,11 +64,17 @@ bool Menu::RestoreCVars( const char *name ) {
 	int       i;
 	int       num;
 	UIWidget *widget;
+	cvar_t   *cvar;
 
 	num = m_widgets.NumObjects();
 	for ( i = 1; i <= num; i++ ) {
 		widget = m_widgets.ObjectAt( i );
 		if ( widget->m_cvarName.length() ) {
+			cvar = uii.Cvar_Find( widget->m_cvarName.c_str() );
+			if ( cvar && ( cvar->flags & ( CVAR_LATCH | CVAR_SOUND_LATCH ) ) && !cvar->latchedString ) {
+				continue;
+			}
+
 			if ( name ) {
 				if ( widget->m_groupId == name ) {
 					uii.Cvar_Set( widget->m_cvarName.c_str(), widget->m_cvarValue.c_str() );
