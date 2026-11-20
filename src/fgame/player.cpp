@@ -3592,8 +3592,7 @@ void Player::UpdateJumpingReticle( void ) {
 	}
 
 	weapon = GetActiveWeapon( WEAPON_RIGHT );
-	if ( ( !g_jumpreticle->integer || ( edict->s.renderfx & RF_DONTDRAW ) ) &&
-		( !weapon || ( weapon->classinfo() != &DemonDice::ClassInfo ) || ( edict->s.renderfx & RF_DONTDRAW ) ) ) {
+	if ( edict->s.renderfx & RF_DONTDRAW ) {
 		jump_reticule->edict->s.renderfx2 &= ~( RF2_TARGETED | RF2_PENTAGRAM );
 		return;
 	}
@@ -3633,7 +3632,7 @@ void Player::UpdateJumpingReticle( void ) {
 				jump_reticule->edict->s.renderfx2 |= ( RF2_PENTAGRAM | RF2_HIDDEN );
 			}
 		}
-	} else if ( ( DistanceTo( jump_reticule ) < maxdist ) && ( trace.plane.normal[2] > 0.7f ) ) {
+	} else if ( g_jumpreticle->integer && ( DistanceTo( jump_reticule ) < maxdist ) && ( trace.plane.normal[2] > 0.7f ) ) {
 		jump_reticule->edict->s.alpha = 1.0 - ( jump_reticule_fade_time - level.time );
 		if ( jump_reticule->edict->s.alpha > 1 ) {
 			jump_reticule->edict->s.alpha = 1;
