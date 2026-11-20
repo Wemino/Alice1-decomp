@@ -9726,7 +9726,7 @@ void Actor::TossPlayer( Event *ev ) {
 	int     j;
 	int     count = 0;
 
-	if ( !currentEnemy )
+	if ( !currentEnemy || ( currentEnemy->edict->s.parent != entnum ) )
 		return;
 
 	Vector toss = ev->GetVector( 1 );
@@ -9763,7 +9763,7 @@ void Actor::TossPlayer( Event *ev ) {
 }
 
 void Actor::LetGo( Event *ev ) {
-	if ( currentEnemy && currentEnemy->client ) {
+	if ( currentEnemy && currentEnemy->client && ( ( currentEnemy->edict->s.parent == entnum ) || ( currentEnemy->edict->s.parent == ENTITYNUM_NONE ) ) ) {
 		( (Player *)(Entity *)currentEnemy )->SetGrabbed( qfalse );
 	}
 }
