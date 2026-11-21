@@ -1,0 +1,195 @@
+TIKI
+$define cheshireworkdir sound/character/cheshire_cat
+setup
+	{
+	scale .8
+	radius 32
+	path models/characters/cheshire
+	surface body shader skin01.tga
+	surface head_eyes shader skin02.tga
+	surface head_ring shader skin03.tga
+	surface head_face shader skin01.tga
+ 	skelmodel cheshire_cat_baseframe.skb
+
+	}
+
+init
+{
+	server
+	{
+		classname actor
+		name "Cheshire Cat"
+		statemap ai/c_cheshire.st
+		setsize "-32 -32 0" "32 32 48"
+		//friend
+		ignore_deadtime
+		enemy
+		nodamage
+		turnspeed 15
+		maxmouthangle 30
+
+		alias gibseed1 531794099
+		alias gibseed2 658627341
+		alias gibseed3 780694382
+		alias gibseed4 291400610
+		alias gibseed5 764892252
+		alias gibseed6 1007529492
+		alias gibseed7 809861109
+		alias gibseed8 703602491
+		alias gibseed9 864744669
+		alias gibseed10 744824873
+		alias gibseed11 693167873
+		alias gibseed12 983185777
+		alias gibseed13 910135871
+		alias gibseed14 782407595
+		alias gibseed15 537775746
+		alias gibseed16 739923930
+		alias gibseed17 866644617
+		alias gibseed18 758841665
+		alias gibseed19 331040284
+		alias gibseed20 331319042
+		alias gibseed21 994713735
+		alias gibseed22 624723331
+		alias gibseed23 754914327
+		alias gibseed24 131966089
+		alias gibseed25 829204072
+		alias gibseed26 1061042615
+		alias gibseed27 1023759411
+		alias gibseed28 68276158
+		alias gibseed29 381979717
+		alias gibseed30 60752513
+		alias gibseed31 724967474
+		alias gibseed32 1040455588
+		alias gibseed33 325359754
+		alias gibseed34 630649621
+		alias gibseed35 333778583
+		alias gibseed36 837002210
+		alias gibseed37 1036769070
+		alias gibseed38 605577464
+		alias gibseed39 643827315
+		alias gibseed40 1058534886
+		alias gibseed41 814943988
+		alias gibseed42 951030282
+		alias gibseed43 196889807
+		alias gibseed44 653660191
+		alias gibseed45 857678795
+		alias gibseed46 154063065
+		alias gibseed47 151842486
+		alias gibseed48 888428876
+		alias gibseed49 50928237
+		alias gibseed50 797897428
+
+		//alias greet1 "sound/dialog/eden/eden1/careful.wav"
+		//alias greet2 "sound/dialog/eden/eden1/goodsee.wav"
+		//alias greet3 "sound/dialog/eden/eden1/work.wav"
+		//alias test1  "sound/cheshire/test.wav"
+		//dialog greet randompick spoken
+		//dialog test
+		
+	}		
+	client
+	{
+		cache $cheshireworkdir$/jump_start1.wav
+		cache $cheshireworkdir$/jump_land1.wav
+		cache $cheshireworkdir$/walkstep1.wav	
+		cache $cheshireworkdir$/walkstep2.wav	
+		cache $cheshireworkdir$/runstep1.wav	
+		cache $cheshireworkdir$/runstep2.wav
+		cache $cheshireworkdir$/decap.wav	
+	}
+}
+
+animations
+{
+	notmoving		notmoving.ska
+	sit_idle1		sit_idle_1.ska
+	{
+		server
+		{
+			//0 playdialog "sound/dialog/cheshire/talk.wav"
+		}
+	}
+	sit_idle2		sit_idle_2.ska
+	sit_talk1		sit_talk_1.ska
+	sit_talk2		sit_talk_2.ska
+	sit_talk3		sit_talk_3.ska
+
+	sit_2_stand		sit_2_stand.ska
+	stand_2_sit		stand_2_sit.ska
+	
+	sit_smile_open		sit_smile_open.ska
+	sit_smile_shut		sit_smile_shut.ska
+
+	stand_idle1		stand_idle_1.ska
+	stand_idle2		stand_idle_2.ska
+
+	jump_stand1		jump_stand_1.ska
+	{
+		client
+		{
+			3  sound $cheshireworkdir$/jump_start1.wav 0 .6 128
+			12 sound $cheshireworkdir$/jump_land1.wav 0 .6 128
+		}
+	}
+	jump_stand2		jump_stand_2.ska
+	{
+		client
+		{
+			3  sound $cheshireworkdir$/jump_start1.wav 0 .6 128
+			12 sound $cheshireworkdir$/jump_land1.wav 0 .6 128
+		}
+	}
+	walk			walk.ska
+	{
+		client
+		{
+			0 sound $cheshireworkdir$/walkstep1.wav 0 .6 128
+			10 sound $cheshireworkdir$/walkstep2.wav 0 .6 128
+		}
+	}
+	walk_2sit		walk_2sit.ska
+	sit_2walk		sit_2walk.ska
+	run			run.ska
+	{
+		client
+		{
+			3 sound $cheshireworkdir$/runstep2.wav 0 .6 128		
+			7 sound $cheshireworkdir$/runstep1.wav 0 .6 128
+		}
+	}
+	stalk			stalk.ska
+	{
+		client
+		{
+			0  sound $cheshireworkdir$/walkstep1.wav 0 .6 128
+			15 sound $cheshireworkdir$/walkstep2.wav 0 .6 128
+		}
+	}
+	idle			sit_idle_1.ska
+	death			death.ska
+	{
+		server
+		{
+			1 spawngib "0 0 32" 0 32 "" death_head head*
+			1 attachmodel fx_bspurt2.tik tag_neck 1 "" 0 5
+			last removeattachedmodel tag_neck
+			last anim death_idle
+		}
+		client
+		{
+			1 sound $cheshireworkdir$/decap.wav 0 .6 128
+		}
+	}
+	death_idle		death_idle.ska
+	{
+		server
+		{
+//			enter removeattachedmodel tag_neck
+		}
+	}
+	death_head		death_head.ska
+}
+
+/*QUAKED Characters_CheshireCat (1 0.5 0) (-32 -32 0) (32 32 64)
+The Cheshire Cat.
+*/

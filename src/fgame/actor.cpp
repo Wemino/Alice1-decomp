@@ -5812,6 +5812,7 @@ void Actor::RealSpawnGib( qboolean use_tag, Event *ev ) {
 	Vector        real_tag_pos;
 	Vector        real_tag_dir;
 	Vector        real_tag_angles;
+	str           seed;
 
 	SetActorFlag( ACTOR_FLAG_SPAWN_FAILED, qtrue );
 
@@ -5919,6 +5920,11 @@ void Actor::RealSpawnGib( qboolean use_tag, Event *ev ) {
 
 	if ( !at_least_one_visible_surface )
 		return;
+
+	seed = GetRandomAlias( "gibseed" );
+
+	if ( seed.length() )
+		srand( atoi( seed.c_str() ) );
 
 	// Determine time till it hits the ground
 
