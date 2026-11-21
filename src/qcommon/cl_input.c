@@ -2,6 +2,7 @@
 
 #include "q_shared.h"
 #include "client.h"
+#include "bg_public.h"
 #include "keys.h"
 #include "keycodes.h"
 #include "cdapfn.h"
@@ -570,6 +571,10 @@ usercmd_t CL_CreateCmd( void ) {
 		cl.viewangles[PITCH] = oldAngles[PITCH] + 90;
 	} else if ( oldAngles[PITCH] - cl.viewangles[PITCH] > 90 ) {
 		cl.viewangles[PITCH] = oldAngles[PITCH] - 90;
+	}
+
+	if ( cl.snap.ps.pm_flags & PMF_FROZEN ) {
+		VectorCopy( oldAngles, cl.viewangles );
 	}
 
 	// store out the final values

@@ -751,6 +751,11 @@ void IN_MouseEvent( int mstate ) {
 	if ( !s_wmv.mouseInitialized )
 		return;
 
+	if ( !s_wmv.mouseActive ) {
+		s_wmv.oldButtonState = mstate;
+		return;
+	}
+
 	// perform button actions
 	for ( i = 0; i < 5; i++ ) {
 		if ( ( mstate & ( 1 << i ) ) &&

@@ -470,7 +470,7 @@ Label
 resource
 Label
 {
-	title			"Arme suivante"
+	title			"Arme précédente"
 	name			"Default"
 	rect			0 175 167 24
 	fgcolor			1.00 1.00 1.00 1.00
@@ -587,7 +587,7 @@ Label
 resource
 Label
 {
-	title			"Arme précédente"
+	title			"Arme suivante"
 	name			"Default"
 	rect			467 175 167 24
 	fgcolor			1.00 1.00 1.00 1.00

@@ -490,6 +490,9 @@ LONG WINAPI MainWndProc(
 			wParam = MapVirtualKey( ( lParam >> 16 ) & 0xff, MAPVK_VSC_TO_VK );
 		}
 		key = MapKey( wParam );
+		if ( key == K_ESCAPE && ( lParam & ( 1 << 30 ) ) ) {
+			break;
+		}
 		if ( key ) {
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, key, qtrue, 0, NULL );
 		}

@@ -899,6 +899,9 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 		return;
 	} else {
 		// down-only command
+		if ( com_sv_running->integer && paused->integer && !menubound[key] && Q_stricmp( kb, "pause" ) ) {
+			return;
+		}
 		Cbuf_AddText (kb);
 		Cbuf_AddText ("\n");
 		return;

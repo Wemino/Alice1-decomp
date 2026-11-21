@@ -446,7 +446,7 @@ Label
 resource
 Label
 {
-	title			"Next Weapon"
+	title			"Prev Weapon"
 	name			"Default"
 	rect			0 175 167 24
 	fgcolor			1.00 1.00 1.00 1.00
@@ -550,7 +550,7 @@ Label
 resource
 Label
 {
-	title			"Prev Weapon"
+	title			"Next Weapon"
 	name			"Default"
 	rect			467 175 167 24
 	fgcolor			1.00 1.00 1.00 1.00
