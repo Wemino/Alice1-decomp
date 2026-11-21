@@ -1,0 +1,988 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+void FishDart()
+{
+$fish_school6.followpath( $tp57, "loop", "normalangles" );
+}
+
+void Fish2Dart()
+{
+$fish_school4d.followpath( $t213, "loop", "normalangles" );
+}
+
+void FishCalm()
+{
+$fish_school6.followpath( $t175, "loop", "normalangles" );
+}
+
+
+void Fish2Calm()
+{
+$fish_school4d.followpath( $t212, "loop", "normalangles" );
+}
+
+void PanelFall(string panel, string bubbles, float rot_angle )
+{
+	entity panelent;
+	entity panelbubbles;
+
+	panelent = getentity( panel );
+	panelbubbles = getentity( bubbles );
+	wait(1);
+	panelbubbles.show();
+	panelbubbles.bind( panelent );
+
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(10);
+	panelent.rotateX(50);
+	waitfor( panelent );
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(20);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(40);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(80);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(120);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(120);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(140);
+	waitfor(panelent);
+
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(140);
+	waitfor(panelent);
+
+
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(160);
+	waitfor(panelent);
+
+
+
+
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+
+	wait(1);
+	panelbubbles.hide();
+
+}
+
+void PanelFall4(string panel, string bubbles, float rot_angle )
+{
+	entity panelent;
+	entity panelbubbles;
+
+	panelent = getentity( panel );
+	panelbubbles = getentity( bubbles );
+	wait(1);
+	panelbubbles.show();
+	panelbubbles.bind( panelent );
+
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(10);
+	panelent.rotateX(50);
+	waitfor( panelent );
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(20);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(40);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(80);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(120);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(140);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(150);
+	waitfor(panelent);
+
+
+
+
+
+
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+
+	wait(1);
+	panelbubbles.hide();
+
+}
+
+
+
+void PanelFall2(string panel, string bubbles, float rot_angle )
+{
+	entity panelent;
+	entity panelbubbles;
+
+	panelent = getentity( panel );
+	panelbubbles = getentity( bubbles );
+	wait(1);
+	panelbubbles.show();
+	panelbubbles.bind( panelent );
+
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(10);
+	panelent.rotateX(50);
+	waitfor( panelent );
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(30);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(60);
+	waitfor(panelent);
+
+
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(80);
+	waitfor(panelent);
+
+
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(90);
+	waitfor(panelent);
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+
+	wait(1);
+	panelbubbles.hide();
+
+}
+
+void PanelFall3(string panel, string bubbles, float rot_angle )
+{
+	entity panelent;
+	entity panelbubbles;
+
+	panelent = getentity( panel );
+	panelbubbles = getentity( bubbles );
+	wait(1);
+	panelbubbles.show();
+	panelbubbles.bind( panelent );
+
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(10);
+	panelent.rotateX(50);
+	waitfor( panelent );
+
+	panelent.time(0.5);
+	panelent.rotateY( rot_angle );
+	panelent.moveDown(20);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(40);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(80);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(120);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(120);
+	waitfor(panelent);
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(140);
+	waitfor(panelent);
+
+
+	panelent.time(0.5);
+	panelent.rotateY(rot_angle);
+	panelent.moveDown(150);
+	waitfor(panelent);
+
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+
+	wait(1);
+	panelbubbles.hide();
+
+}
+
+
+void Panels()
+{
+	wait(1);
+	thread PanelFall( "panel1", "panel1_bubbles", 10);
+	wait(.5);
+	thread PanelFall( "panel2", "panel2_bubbles", 14);
+	wait(1);
+	thread PanelFall( "panel3", "panel3_bubbles", 17);
+	wait(.7);
+	thread PanelFall( "panel4", "panel4_bubbles", 23);
+
+
+
+
+
+
+
+
+}
+
+
+void Panels2()
+{
+
+
+	thread PanelFall2( "panel5", "panel5_bubbles", 10);
+	wait(.5);
+	thread PanelFall2( "panel6", "panel6_bubbles", 14);
+	wait(1);
+	thread PanelFall2( "panel7", "panel7_bubbles", 17);
+	wait(.7);
+	thread PanelFall2( "panel8", "panel8_bubbles", 23);
+
+}
+
+
+
+
+
+void Panels3()
+{
+
+	thread PanelFall3( "panel9", "panel9_bubbles", 10);
+	wait(1);
+	thread PanelFall3( "panel10", "panel10_bubbles", 10);
+	wait(0.6);
+	$beam1.show();
+
+}
+
+
+float panels4_fallen = 0.0;
+
+void Panels4()
+{
+	if ( panels4_fallen == 0.0 )
+	{
+		panels4_fallen = 1.0;
+		trigger( "$column1_quake");
+		thread PanelFall3( "bigpanel", "bigpanel_bubbles", -40);
+		wait(.5);
+		thread PanelFall3( "bigpanel2", "bigpanel2_bubbles", 34);
+	}
+
+}
+
+void Spike4Fall()
+{
+	wait(1);
+	$spike4_bubbles.bind( $spike4 );
+	$spike4_bubbles.show();
+
+	$spike4.time(0.5);
+	$spike4.rotateY(-40);
+	$spike4.moveDown(20);
+	waitfor($spike4);
+
+	$spike4.time(0.5);
+	$spike4.rotateY(-40);
+	$spike4.moveDown(40);
+	waitfor($spike4);
+
+	$spike4.time(0.5);
+	$spike4.rotateY(-40);
+	$spike4.moveDown(80);
+	waitfor($spike4);
+
+	$spike4.time(0.5);
+	$spike4.rotateY(-40);
+	$spike4.moveDown(120);
+	waitfor($spike4);
+
+	$spike4.time(0.5);
+	$spike4.rotateY(-40);
+	$spike4.moveDown(160);
+	waitfor($spike4);
+
+
+//	trigger( "$column1_quake");
+//	$spike4_bubbles.show();
+//	wait(1);
+//	$spike4_bubbles.hide();
+
+}
+
+void Spike3Fall()
+{
+	wait(3);
+	thread Spike4Fall();
+	$spike3_bubbles.bind( $spike3 );
+	$spike3_bubbles.show();
+
+	$spike3.time(0.5);
+	$spike3.rotateY(-40);
+	$spike3.moveDown(20);
+	waitfor($spike3);
+
+	$spike3.time(0.5);
+	$spike3.rotateY(-40);
+	$spike3.moveDown(40);
+	waitfor($spike3);
+
+	$spike3.time(0.5);
+	$spike3.rotateY(-40);
+	$spike3.moveDown(80);
+	waitfor($spike3);
+
+	$spike3.time(0.5);
+	$spike3.rotateY(-40);
+	$spike3.moveDown(120);
+	waitfor($spike3);
+
+	$spike3.time(0.5);
+	$spike3.rotateY(-40);
+	$spike3.moveDown(160);
+	waitfor($spike3);
+
+
+//	trigger( "$column1_quake");
+//	$spike3_bubbles.show();
+//	wait(1);
+//	$spike3_bubbles.hide();
+
+
+
+}
+
+void Spike2Fall()
+{
+
+	$spike2_bubbles.bind( $spike2 );
+	$spike2_bubbles.show();
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(20);
+	waitfor($spike2);
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(40);
+	waitfor($spike2);
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(80);
+	waitfor($spike2);
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(120);
+	waitfor($spike2);
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(120);
+	waitfor($spike2);
+
+	$spike2.time(0.5);
+	$spike2.rotateY(-50);
+	$spike2.moveDown(120);
+	waitfor($spike2);
+
+	trigger( "$column1_quake");
+	wait(1);
+	$spike2_bubbles.hide();
+
+
+
+}
+
+void Spike1Fall()
+{
+
+	wait(4);
+	$spike1_bubbles.bind( $spike1 );
+	$spike1_bubbles.show();
+
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(10);
+	waitfor($spike1);
+
+
+
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(30);
+	waitfor($spike1);
+
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(60);
+	waitfor($spike1);
+
+	thread Spike2Fall();
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(80);
+	waitfor($spike1);
+
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(100);
+	waitfor($spike1);
+
+	$spike1.time(0.5);
+	$spike1.rotateY(30);
+	$spike1.moveDown(120);
+	waitfor($spike1);
+
+	trigger( "$column1_quake");
+//$player.playsound("soundwork/world/underwater_rumble.wav");
+
+	wait(1);
+	$spike1_bubbles.hide();
+
+
+
+}
+
+
+void Pillar1Fall()
+{
+	$pillar1_bubbles.hide();
+
+
+	$pillar1_bubbles.bind( $pillar1 );
+	$pillar1.time(1);
+
+	$pillar1.moveDown(18);
+	$pillar1.rotateXdownto(-15);
+	waitfor($pillar1);
+
+	trigger( "$column1_quake");
+	$pillar1.time(3);
+	$pillar1.rotateZupto(30);
+	waitfor($pillar1);
+	$pillar1_bubbles.show();
+	$pillar1.time(3);
+	$pillar1.rotateZupto(90);
+	$pillar1.moveDown(105);
+	$pillar1.moveSouth(80);
+waitfor($pillar1);
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	wait(1);
+	$pillar1_bubbles.hide();
+
+}
+
+
+
+void Pillar2Fall()
+{
+
+
+	$pillar2_bubbles.hide();
+
+
+	$pillar2_bubbles.bind( $pillar2 );
+	$pillar2.time(1);
+
+	$pillar2.moveDown(18);
+//	$pillar2.rotateXdownto(-15);
+	waitfor($pillar2);
+
+	trigger( "$column1_quake");
+	$pillar2.time(3);
+	$pillar2.rotateZupto(30);
+	waitfor($pillar2);
+	$pillar2_bubbles.show();
+	$pillar2.time(3);
+	$pillar2.rotateZupto(90);
+	$pillar2.moveDown(95);
+	$pillar2.moveSouth(50);
+waitfor($pillar2);
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	wait(1);
+	$pillar2_bubbles.hide();
+
+}
+
+
+void Column3Fall()
+{
+	wait(2);
+	thread FishDart();
+	$column3_bubbles.show();
+	$column3c_bubbles.bind( $column3c );
+	$column3c.time(4);
+	$column3c_bubbles.show();
+	$column3c.rotateXupto(70);
+	$column3c.rotateYupto(30);
+	$column3c.moveDown(120);
+	$column3c.moveEast(120);
+	$column3b.time(3);
+	$column3b.rotateXdownto(-90);
+	$column3b.moveDown(70);
+	$column3b.moveWest(70);
+
+
+	wait(2);
+	$column3_bubbles.hide();
+	waitfor($column3c);
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	wait(1);
+	$column3c_bubbles.hide();
+
+
+
+}
+
+
+void Column2Fall()
+{
+	$column2_bubbles.bind( $column2 );
+	$column2_bubbles2.bind( $column2 );
+//	wait(2.5);
+	$column2.time(7);
+	$column2_bubbles.show();
+	$column2.rotateXdownto(-90);
+	$column2.rotateYdownto(-30);
+	$column2.moveDown(240);
+	$column2.moveNorth(80);
+	$column2.moveWest(120);
+	waitfor($column2);
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	wait(1);
+	$column2_bubbles.hide();
+	$column2_bubbles2.hide();
+
+
+}
+
+void Column1Fall()
+{
+
+
+	$column1b.bind($column1a);
+	$column1_bubbles2.bind($column1b);
+	$column1a.time(2);
+	//column begins to slide down
+	$column1a.moveDown(90);
+	$column1a.moveEast(30);
+//	$column1a.rotateXupto(15);
+	waitfor( $column1a );
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	thread Column2Fall();
+	$column1a.time(3);
+	$column1a.moveDown(75);
+	$column1a.moveEast(15);
+
+
+	// column begins to topple //
+
+
+	$column1_bubbles2.show();
+
+	$column1a.aaccelX(15,1.6);
+	$column1_bubbles3.show();
+	$column1b.time(4);
+	$column1b.moveEast(0);
+	$column1b.moveUp(10);
+
+	$column1b.rotateXdownto(-25);
+	wait(2);
+	$column1_bubbles3.hide();
+	waitfor( $column1b);
+
+
+	//waitfor( $column1a);
+
+	wait(1);
+	$column1a.stop_motion();
+
+
+	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	$column1b.time(1);
+	$column1b.rotateXupto(10);
+	$column1b.moveUp(20);
+	$column1_bubbles.show();
+	wait(1);
+
+	wait(1);
+	$column1_bubbles.hide();
+
+	waitfor( $column1b);
+//	trigger( "$column1_quake");
+	$player.playsound("soundwork/world/underwater_rumble.wav");
+	wait(1);
+	$column1_bubbles2.hide();
+
+}
+
+void Column6Fall()
+{
+	$column6_bubbles.bind( $column6 );
+	$column6_bubbles.show();
+	$column6.time(2);
+	//column begins to slide down
+	$column6.moveDown(40);
+	$column6.moveWest(60);
+//	$column6.rotateXupto(15);
+	waitfor( $column6 );
+	trigger( "$column1_quake");
+
+	$column6.time(3);
+
+
+	// column begins to topple //
+
+
+	$column6_bubbles2.show();
+
+	waitfor( $column6 );
+	$column6.aaccelX(-15,1.6);
+
+	wait(4);
+	$column6.stop_motion();
+	trigger( "$column1_quake");
+
+}
+
+
+
+
+void Panel12Fall()
+{
+	thread PanelFall4( "panel12", "panel12_bubbles", 90);
+	wait(1.3);
+	$panel12_bubbles.show();
+	$beam3.show();
+
+
+}
+
+
+void AnimFish()
+{
+
+		$fish1.anim("swim");
+		$fish_school2.anim("swim");
+		$fish_school3.anim("swim");
+		$fish_school4d.anim("swim");
+		$fish_school5.anim("swim");
+		$fish_school6.anim("swim");
+		$fish_school7.anim("swim");
+		$fish_school8.anim("swim");
+		$fish_school9.anim("swim");
+		$fish_school10.anim("swim");
+	//	waitfor( $fish1 );
+
+}
+
+
+
+void ClamAttack(string clam, string hurty, string block)
+{
+	entity clament;
+	entity hurtent;
+	entity blockent;
+	clament = getentity( clam );
+	hurtent = getentity( hurty );
+	blockent = getentity( block );
+		wait(1);
+		clament.anim("closing");
+		hurtent.triggerable();
+		wait(0.01);
+		hurtent.nottriggerable();
+		blockent.time(0.2);
+		blockent.moveUp(100);
+		wait(0.20);
+		clament.anim("idle");
+
+		wait(2);
+		clament.anim("openning");
+		blockent.time(0.5);
+		blockent.moveDown(100);
+
+
+		wait(0.7);
+		clament.anim("ready");
+		wait(1);
+
+}
+
+void ClamAttack1()
+{
+	wait(3);
+	while(1)
+	{
+		ClamAttack("oyster1", "oyster_hurt1", "oyster_block1");
+	}
+}
+
+void ClamAttack2()
+{
+	wait(3);
+	while(1)
+	{
+		ClamAttack("oyster2","oyster_hurt2", "oyster_block2");
+	}
+}
+
+void ClamAttack3()
+{
+	while(1)
+	{
+		ClamAttack("oyster3","oyster_hurt3", "oyster_block3");
+	}
+}
+
+void ClamAttack4()
+{
+	while(1)
+	{
+		ClamAttack("oyster4","oyster_hurt4", "oyster_block4");
+	}
+}
+
+void FishHeadAttack()
+{
+		//wait(2);
+		$fishhead.anim("attack");
+		wait(0.5);
+		$fishhead_hurt.triggerable();
+		wait(0.5);
+		$fishhead_hurt.nottriggerable();
+		wait(0.5);
+		$fishhead.anim("idle");
+}
+
+void startturtle()
+{
+
+$turtle.anim("swim");
+//$turtle.followpath( $tp2, "loop", "normalangles" );
+$turtle.followpath( $tp2, "loop", "normalangles" );
+$player.god(0);
+
+}
+
+void breakwall()
+{
+	trigger( "$column1_quake");
+	$exit_trigger.triggerable();
+	$fakewall.hide();
+	$endbubbles.show();
+	$endbubbles1.show();
+	$endbubbles2.show();
+	$piece1.rotateX(120);
+	$piece2.rotateZ(120);
+	$piece3.rotateY(120);
+	$piece4.rotateX(-130);
+
+	$piece1.moveWest(100);
+	$piece2.moveWest(250);
+	$piece3.moveWest(150);
+	$piece4.moveWest(200);
+
+	wait(0.5);
+	$piece1.moveDown(100);
+	$piece2.moveDown(250);
+	$piece3.moveDown(150);
+	$piece4.moveDown(200);
+
+	wait(0.5);
+	$endbubbles.hide();
+	$endbubbles1.hide();
+	$endbubbles2.hide();
+
+
+
+}
+void Utemple_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "utemple_path1" );
+
+	}
+
+void Utemple_Exit_Cinematic()
+{
+		Start_Cinematic();
+		$utemplecam.follow( $utemple_path1 );
+		$utemplecam.cut();
+		cuecamera( $utemplecam, 0 );
+		$fake_alice.show();
+		$player.hide();
+		$player.god(1);
+		$fake_alice.anim("swim_forward_frog");
+		$fake_alice.followpath( $alice_path ,"loop", "normalangles" );
+		wait(7);
+		map( "garden1$garden1_start1");
+}
+
+
+
+void main()
+{
+	thread Func_Sound_Init();
+	soundtrack( "sound/music/utemple.mus" );
+	waitForPlayer();
+	$player.full_stats();
+	//thread breakwall();
+	$exit_trigger.nottriggerable();
+	$fake_alice.hide();
+	$fake_alice.notsolid();
+	music( "normal", "normal" );
+	Utemple_Cinematics_Init();
+	$oyster_block1.time(0.1);
+	$oyster_block1.moveDown(100);
+	$oyster_block2.moveDown(100);
+	$oyster_block3.moveDown(100);
+	$oyster_hurt1.nottriggerable();
+	$oyster_hurt2.nottriggerable();
+	$fishhead_hurt.nottriggerable();
+	$column1_bubbles.hide();
+	$column2_bubbles.hide();
+	$column1_bubbles2.hide();
+	$column1_bubbles3.hide();
+	$column3c_bubbles.hide();
+	$column3_bubbles.hide();
+	$column6_bubbles.hide();
+	$panel11_bubbles.hide();
+	$panel12_bubbles.hide();
+	$beam1.hide();
+	$beam2.hide();
+	$beam3.hide();
+	$endbubbles.hide();
+	$endbubbles1.hide();
+	$endbubbles2.hide();
+
+	$spike2_bubbles.hide();
+	$player.swimsinwater(1);
+	$player.hasmockturtleshell(1);
+	$player.god(1);
+	//$player.swimsinwater(0);
+	//$player.anim("swim_forwardkick");
+
+	$oyster1.anim("ready");
+
+	//startturtle();
+	$turtle.anim("swim");
+	$fish1.followpath( $t113, "loop", "normalangles" );
+	$fish_school2.followpath( $t124, "loop", "normalangles" );
+	$fish_school3.followpath( $t134, "loop", "normalangles" );
+	$fish_school4d.followpath( $t144, "loop", "normalangles" );
+	$fish_school5.followpath( $t148, "loop", "normalangles" );
+	$fish_school6.followpath( $t164, "loop", "normalangles" );
+	$fish_school7.followpath( $t166, "loop", "normalangles" );
+	$fish_school8.followpath( $t178, "loop", "normalangles" );
+	$fish_school9.followpath( $t183, "loop", "normalangles" );
+	$fish_school10.followpath( $t191, "loop", "normalangles" );
+
+	$lanternfish.followpath( $t215, "loop", "normalangles" );
+
+	thread AnimFish();
+	thread ClamAttack3();
+//	thread Column1Fall();
+//	thread FishHeadAttack();
+//	thread Column2Fall();
+//	thread Column3Fall();
+//	thread Spike1Fall();
+//	thread Spike4Fall();
+
+
+//	thread Pillar2Fall();
+//	wait(4);
+
+//	thread Column6Fall();
+
+//	wait(14);
+//	thread Panels3();
+//	thread PanelFall2("panel11", "panel11_bubbles", -50 );
+//	wait(1.3);
+//	$beam2.show();
+
+
+
+}
+

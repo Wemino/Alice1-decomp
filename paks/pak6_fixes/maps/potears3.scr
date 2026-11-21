@@ -1,0 +1,524 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+void tears3_cinema_init()
+	{
+		cam.load( "tears3path1" );
+		cam.load( "tears3path2" );
+		cam.load( "potears3_kmpx1" );
+		cam.load( "potears3_kmpx2" );
+		cam.load( "potears3_kmpx3" );
+		cam.load( "potears3_kmpx4" );
+	}
+
+void move_ent2ent( entity org, entity destination, float movetime )
+	{
+		org.time ( movetime );
+		org.movetoent ( destination );
+	}
+
+void pickupme1()
+	{
+		wait( 10 );
+		trigger( "$mespawner1" );
+	}
+
+void pickupme2()
+	{
+		wait( 10 );
+		trigger( "$mespawner2" );
+	}
+
+void pickupme3()
+	{
+		wait( 10 );
+		trigger( "$mespawner3" );
+	}
+
+void pickupme5()
+	{
+		wait( 10 );
+		trigger( "$mespawner5" );
+	}
+
+void openwelldoors()
+	{
+		$welldoor1.playsound( "sound/world/door/door wood open 01.wav", 8, 1, "768" );
+		$welldoor1.time (1);
+		$welldoor1.rotateZupto(90);
+		$welldoor2.time (1);
+		$welldoor2.rotateZdownto(-90);
+	}
+
+void enterbillandturtle()
+	{
+		$billthelizard.ai_off();
+		$mockturtle.ai_off();
+		$billthelizard.walkto_entity( $billout );
+		wait(2);
+		$mockturtle.walkto_entity( $turtleout );
+
+	}
+
+void closesecretdoor()
+	{
+		$secretdoororigin.time ( 1 );
+		$secretdoororigin.rotateYdownto( 0 );
+	}
+
+void potears3_end_dialog()
+	{
+		$end_cam_guys.watch ( "$billthelizard" );
+		$end_cam_guys.cut();
+		cuecamera( $end_cam_guys, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$billthelizard.playdialog( "sound/character/bill/vo/bliz008.wav" );
+		waitForDialog( $billthelizard, 1 );
+		$end_cam_guys.watch ( "$mockturtle" );
+		$end_cam_guys.cut();
+		cuecamera( $end_cam_guys, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mockturtle.playdialog( "sound/character/mock_turtle/vo/mkt008.wav" );
+		waitForDialog( $mockturtle, 1 );
+		$end_cam.watch ( "$fakeplayer" );
+		$end_cam.cut();
+		cuecamera( $end_cam, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2019.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		$end_cam_guys.watch ( "$mockturtle" );
+		$end_cam_guys.cut();
+		cuecamera( $end_cam_guys, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$mockturtle.playdialog( "sound/character/mock_turtle/vo/mkt009.wav" );
+		waitForDialog( $mockturtle, 1 );
+	}
+
+void OS1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		trigger ( "$end_of_level" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_OS1()
+	{
+		skipthread( "Null" );
+		killthread( "opensecretdoor" );
+		killthread( "enterbillandturtle" );
+		killthread( "closesecretdoor" );
+		killthread( "potears3_end_dialog" );
+		killthread( "openwelldoors" );
+		killthread( "duchess_dead" );
+		thread OS1_End();
+	}
+
+void opensecretdoor()
+	{
+
+		$end_cam.follow( $tears3path1 );
+		$end_cam.cut();
+		cuecamera( $end_cam, 0 );
+
+		$walkyrocks.remove();
+		$secretdoordeco.bind ( $secretdoororigin );
+
+		wait (2);
+
+		$fakeplayer.warpto( "$alice_end_pos" );
+		$fakeplayer.lookat( $billthelizard );
+
+		$secretdoororigin.playsound( "sound/world/door/door wood open 01.wav", 8, 1, "768" );
+		$secretdoororigin.time ( 1 );
+		$secretdoororigin.rotateYupto( 90 );
+
+		wait(1.5);
+
+		thread enterbillandturtle();
+		wait(10);
+
+		$billthelizard.warpto ( "$billstand" );
+		$mockturtle.warpto ( "$turtlestand" );
+		$mockturtle.attachmodel( "mock_shell.tik", "tag_shell" );
+		$turtleshellitem.remove();
+
+		$billthelizard.idle();
+		$mockturtle.idle();
+
+		$billthelizard.lookat ( $fakeplayer );
+		$mockturtle.lookat ( $fakeplayer );
+
+		thread closesecretdoor();
+		potears3_end_dialog();
+		wait(0.5);
+		$billthelizard.warpto ( "$billstand" );
+		$end_cam_guys.watch ( "$jumpinthewell" );
+		$end_cam_guys.cut();
+		cuecamera( $end_cam_guys, 0 );
+
+		wait(1);
+
+		// bill waves his hand at the well to make it open..
+		$billthelizard.lookat ( $jumpinthewell );
+		wait(0.5);
+		$billthelizard.anim ( "talk_no" );
+		wait(0.5);
+		$wellleverorg.time ( 0.3 );
+		$wellleverorg.playsound( "sound/ambience/special/switch.wav" );
+		$wellleverorg.rotateXupto ( 30 );
+
+		waitfor( $billthelizard );
+		$billthelizard.anim ( "idle" );
+
+		// move turtle to position for jumping in
+		$mockturtle.warpto( "$turtle_jump_pos" );
+		$mockturtle.lookat( $jumpinthewell );
+
+		// open doors
+		thread openwelldoors();
+		wait(2);
+
+		// turtle hops in
+		$end_cam_guys.watch ( "$mockturtle" );
+		$end_cam_guys.cut();
+		$mockturtle.jumpto( "$jumpinthewell" );
+		wait( 1 );
+
+		$fakeplayer.warpto ( "$turtle_jump_pos" );
+
+		wait(0.5);
+
+		// alice hops in
+		$end_cam_guys.watch ( "$fakeplayer" );
+		$end_cam_guys.cut();
+		$fakeplayer.jumpto( "$jumpinthewell" );
+		$mockturtle.playsound( "sound/ambience/special/splash_1.wav", 8, .4, "levelwide" );
+		wait(1.5);
+		trigger ( "$end_of_level" );
+	}
+
+void duchess_dead()
+{
+	float alicehealth;
+
+	alicehealth = $player.gethealth();
+
+	if ( alicehealth <= 0 )
+		return;
+
+	fakeplayer();
+	Start_Cinematic();
+	$player.bosslevel(0);
+	skipthread( "Skipthread_OS1" );
+	$fakeplayer.rendereffects( "+betterlighting" );
+
+	$player.minhealth( 1 );
+	$duchess.watchoffset ( '0 0 -16' );
+	wait(0.1);
+
+	$duchess_cam.follow_distance ( 300 );
+	$duchess_cam.orbit_height ( 70 );
+	$duchess_cam.orbit ( $duchess );
+	$duchess_cam.speed( .05 );
+	$duchess_cam.cut();
+	cuecamera( $duchess_cam, 0 );
+
+	$fakeplayer.lookat ( $duchess );
+
+	wait(12);
+
+	opensecretdoor();
+}
+
+void Alice_Duchess_Anims1()
+	{
+		$fakeplayer.anim( "idle_base_02_2_shrug" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+	}
+
+void potears3_dialog()
+	{
+		//$duchess_cam.stop();
+		//$duchess_cam.follow ( $duchess_campath0, $duchessoutup );
+		//$duchess_cam.cut();
+		//cuecamera( $duchess_cam, 0);
+		$duchess.lookat( $fakeplayer );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$duchess.playdialog( "sound/character/duchess/vo/dch001.wav");
+		wait(1);
+		//$duchess_cam.continue();
+		$fakeplayer.warpto( "$fuck_pos" );
+		$fakeplayer.lookat( $duchess );
+		$fakeplayer.anim( "idle_base_02" );
+		waitForDialog( $duchess, .2 );
+		$table_cam.follow( $potears3_kmpx2 );
+		$table_cam.cut();
+		cuecamera( $table_cam, 0);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2015.wav");
+		waitForDialog( $fakeplayer, .2 );
+		//$duchess_cam.follow ( $duchess_campath1, $duchess );
+		//$duchess_cam.cut();
+		//cuecamera( $duchess_cam, 0);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$duchess.playdialog( "sound/character/duchess/vo/dch002.wav");
+		waitForDialog( $duchess, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2017.wav");
+		thread Alice_Duchess_Anims1();
+		waitForDialog( $fakeplayer, .2 );
+		$duchess_cam.follow( $potears3_kmpx3 );
+		$duchess_cam.cut();
+		cuecamera( $duchess_cam, 0);
+		//$duchess_cam.follow ( $duchess_campath2, $duchess );
+		//$duchess_cam.cut();
+		//cuecamera( $duchess_cam, 0);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$duchess.playdialog( "sound/character/duchess/vo/dch004.wav");
+		waitForDialog( $duchess, .2 );
+		//$table_cam.follow( $alice_talkpath3, $fakeplayer );
+		//$table_cam.cut();
+		//cuecamera( $table_cam, 0);
+		$table_cam.follow( $potears3_kmpx4 );
+		$table_cam.cut();
+		cuecamera( $table_cam, 0);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2018.wav");
+		waitForDialog( $fakeplayer, .2 );
+	}
+
+void D1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$fuck_pos" );
+		$fakeplayer.angles( '0 90 0' );
+		wait ( 0.1 );
+		$duchess.killthread( "duchess_dead" );
+		$duchess.ai_on();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_D1()
+	{
+		skipthread( "Null" );
+		killthread( "spawn_duchess" );
+		killthread( "potears3_dialog" );
+		$fireplacebars.time (0.5);
+		$fireplacebars.rotateZupto (0);
+		thread D1_End();
+	}
+
+void Duchess_Grow()
+	{
+		float duchess_growcount = 0;
+
+		$phonyduchess.angle ( 270 );
+		$phonyduchess.scale ( 0.05 );
+		$phonyduchess.warpto ( "$duchessin" );
+		$phonyduchesstarget.warpto ( "$duchessin" );
+		$phonyduchess.anim ( "run" );
+		//$duchess_cam.stop();
+		//$duchess_cam.watch ( "$phonyduchesstarget" );
+		//$duchess_cam.cut ();
+		//cuecamera( $duchess_cam, 0 );
+		wait ( 0.1 );
+		$phonyduchess.time ( 1 );
+		$phonyduchess.movetoent ( $duchessout );
+		$phonyduchesstarget.time ( 1 );
+		$phonyduchesstarget.movetoent ( $duchessoutup );
+		for( duchess_growcount = 0; duchess_growcount < 1.05; duchess_growcount = duchess_growcount + 0.05)
+		{
+			$phonyduchess.scale(duchess_growcount);
+			wait( .05 );
+		}
+		$phonyduchess.scale( 1 );
+	}
+
+void spawn_duchess()
+	{
+		Duchess_Grow();
+		trigger ( "$spawnduchess" );
+		$phonyduchess.hide();
+		wait ( 0.01 );
+		$duchess.ai_off();
+		$fireplacebars.time (0.5);
+		$fireplacebars.rotateZupto (0);
+		skipthread( "Skipthread_D1" );
+		$fakeplayer.lookat( $duchess );
+		$duchess.killthread ( "duchess_dead" );
+		potears3_dialog();
+		$duchess.ai_on();
+		End_Cinematic_Fast();
+	}
+
+void start_emitters()
+	{
+		$firesparklies.show();
+		$chimneysmoke.show();
+	}
+
+void stop_emitters()
+	{
+		$firesparklies.hide();
+	}
+
+void expand_room()
+	{
+		$player.hideweapon( 1 );
+
+		fakeplayer();
+		Start_Cinematic();
+		$fakeplayer.rendereffects( "+betterlighting" );
+
+		$fakeplayer.lookat ( $spawnduchess );
+
+		trigger( "$quake" );
+
+		wait ( 0.3 );
+		$end_cam.watch ( "$fakeplayer" );
+		$end_cam.cut();
+		cuecamera( $end_cam, 0 );
+		$fakeplayer.jumpto( "$fuck_pos" );
+		waitfor ( $fakeplayer );
+		$wallorigin1.playsound( "sound/ambience/special/roomsplit.wav", 8, 1, "levelwide" );
+		$fakeplayer.lookat ( $spawnduchess );
+
+		wait ( 0.2 );
+		$wallorigin2.playsound( "sound/ambience/special/thronebreak3.wav", 8, 1, "levelwide" );
+		//$duchess_cam.follow ( $camtofireplace, $duchessin );
+		//$duchess_cam.cut();
+		//cuecamera( $duchess_cam, 3 );
+		$duchess_cam.follow( $potears3_kmpx1 );
+		$duchess_cam.cut();
+		cuecamera( $duchess_cam, 0 );
+		$entrydoor.time (0.5);
+		$entrydoor.moveDown ( 128 );
+		$fireplacebars.time (0.3);
+		$fireplacebars.rotateZdownto (-120);
+
+		thread start_emitters();
+
+		thread move_ent2ent( $wallorigin1, $wallbig1, 3 );
+		thread move_ent2ent( $wallorigin2, $wallbig2, 3 );
+		thread move_ent2ent( $wallorigin3, $wallbig3, 3 );
+		thread move_ent2ent( $wallorigin4, $wallbig4, 3 );
+		thread move_ent2ent( $wallorigin5, $wallbig5, 3 );
+		$wallorigin3.playsound( "sound/ambience/special/thronebreak2.wav", 8, 1, "levelwide" );
+		thread move_ent2ent( $ceilorigin, $ceilbig, 3 );
+		thread move_ent2ent( $beamorigin1, $beambig1, 3 );
+		thread move_ent2ent( $beamorigin2, $beambig2, 3 );
+		thread move_ent2ent( $beamorigin3, $beambig3, 3 );
+		thread move_ent2ent( $beamorigin4, $beambig4, 3 );
+
+		wait ( 2 );
+		$wallorigin4.playsound( "sound/ambience/special/thronebreak1.wav", 8, 1, "levelwide" );
+		wait( 1 );
+		thread stop_emitters();
+		$catstuff.nottriggerable();
+		trigger ( "$mespawner1" );
+		trigger ( "$mespawner2" );
+		trigger ( "$mespawner3" );
+		trigger ( "$mespawner5" );
+
+		thread spawn_duchess();
+	}
+
+void Setup()
+	{
+
+		// SETUP BOSSLEVEL
+
+
+		$movingwall1.bind ( $wallorigin1 );
+		$mespawner1.bind ( $wallorigin1 );
+		$wall1deco.bind ( $wallorigin1 );
+		$fireplacebars.bind ( $wallorigin1 );
+		$firesparklies.bind ( $wallorigin1 );
+		$chimneysmoke.bind ( $wallorigin1 );
+		$movingwall2.bind ( $wallorigin2 );
+		$mespawner2.bind ( $wallorigin2 );
+		$wall2deco.bind ( $wallorigin2 );
+		$movingwall3.bind ( $wallorigin3 );
+		$wall3deco.bind ( $wallorigin3 );
+		$movingwall4.bind ( $wallorigin4 );
+		$wall4deco.bind ( $wallorigin4 );
+		$entrydoor.bind ( $wallorigin4 );
+		$movingwall5.bind ( $wallorigin5 );
+		$mespawner5.bind ( $wallorigin5 );
+		$wall5deco.bind ( $wallorigin5 );
+		$movingceiling.bind ( $ceilorigin );
+		$movingbeam1.bind ( $beamorigin1 );
+		$movingbeam2.bind ( $beamorigin2 );
+		$movingbeam3.bind ( $beamorigin3 );
+		$movingbeam4.bind ( $beamorigin4 );
+
+		$turtleshellitem.bind ( $wallorigin3 );
+
+		$secretdoorobj.bind ( $secretdoororigin );
+		$secretdoordeco.bind ( $secretdoororigin );
+		$mespawner3.bind ( $secretdoororigin );
+		$secretdoororigin.bind ( $wallorigin3 );
+
+		$wellleverobj.bind ( $wellleverorg );
+		$wellleverorg.time ( 0.1 );
+		$wellleverorg.rotateXdownto ( -30 );
+
+
+		$mockturtle.maxmouthangle( 45 );
+		$duchess.maxmouthangle( 45 );
+
+		$firesparklies.hide();
+		$chimneysmoke.hide();
+
+		thread move_ent2ent( $wallorigin1, $wallsmall1, 0.2 );
+		thread move_ent2ent( $wallorigin2, $wallsmall2, 0.2 );
+		thread move_ent2ent( $wallorigin3, $wallsmall3, 0.2 );
+		thread move_ent2ent( $wallorigin4, $wallsmall4, 0.2 );
+		thread move_ent2ent( $wallorigin5, $wallsmall5, 0.2 );
+		thread move_ent2ent( $ceilorigin, $ceilsmall, 0.2 );
+		thread move_ent2ent( $beamorigin1, $beamsmall1, 0.2 );
+		thread move_ent2ent( $beamorigin2, $beamsmall2, 0.2 );
+		thread move_ent2ent( $beamorigin3, $beamsmall3, 0.2 );
+		thread move_ent2ent( $beamorigin4, $beamsmall4, 0.2 );
+
+		wait(0.2);
+
+		$entrydoor.time (0.1);
+		$entrydoor.moveUp ( 128 );
+		$placeholder1.nottriggerable();
+		$placeholder2.nottriggerable();
+
+		$catstuff.triggerable();
+
+		$mockturtle.removeattachedmodel( "tag_shell" );
+		$billthelizard.immortal ( 1 );
+	}
+
+void main()
+	{
+		thread Setup();
+		thread tears3_cinema_init();
+		thread Func_Sound_Init();
+		soundtrack( "sound/music/potears3.mus" );
+		waitForPlayer();
+		$player.bosslevel(1);
+		$player.killdemons();
+		$player.full_stats();
+		music( "normal", "normal" );
+	}
+

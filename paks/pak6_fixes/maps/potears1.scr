@@ -1,0 +1,328 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+#include "maps/cinematics/potears1_cinematics.scr"
+
+void Arm_Ladies()
+{
+	string bugname;
+	entity bug;
+	float  i;
+
+	while (1)
+	{
+		for ( i=1; i<9; i++ )
+		{
+			bugname = "x_lady" + i;
+			bug = getentity( bugname );
+
+			bug.checkreload();
+		}
+
+		wait(2);
+	}
+}
+
+
+void rideleaf1start()
+	{
+		$rideleaf1obj.followpath( $rideleaf1path, "normalangles" );
+	}
+
+void leaftrain1()
+	{
+		while ( 1 )
+		{
+			$leaftrain1a_obj.followpath( $rideleaf1path, "normalangles" );
+			wait ( 15 );
+			$leaftrain1b_obj.followpath( $rideleaf1path, "normalangles" );
+			wait ( 15 );
+			$leaftrain1c_obj.followpath( $rideleaf1path, "normalangles" );
+			wait ( 15 );
+			$leaftrain1d_obj.followpath( $rideleaf1path, "normalangles" );
+			wait ( 15 );
+		}
+	}
+
+void leaftrain1end()
+	{
+		$rideleaf1obj.notsolid();
+		$leaftrain1a_obj.notsolid();
+		$leaftrain1b_obj.notsolid();
+		$leaftrain1c_obj.notsolid();
+		$leaftrain1d_obj.notsolid();
+	}
+
+void rideleaf2fall()  // drop leaf2 from the tree..
+	{
+		$rideleaf2fall.bind( $rideleaf2fall1 );
+		$rideleaf2obj.bind( $rideleaf2fall );
+
+		$rideleaf2fall.pendulum ( '25 45 45', 0, 0, 2 );
+		$rideleaf2fall1.time ( 8 );
+		$rideleaf2fall1.moveDown ( 2100 );
+
+		wait( 8 );
+
+		$rideleaf2obj.unbind();
+		$rideleaf2obj.angles( '0 240 0' );
+		$rideleaf2obj.time ( 1 );
+		$rideleaf2obj.movetoent ( $rideleaf2path );
+		$rideleaf2trig.triggerable();
+	}
+
+void leaftrain2()
+	{
+		while ( 1 )
+		{
+			$leaftrain2a_obj.followpath( $rideleaf2path, "normalangles" );
+			wait ( 15 );
+			$leaftrain2b_obj.followpath( $rideleaf2path, "normalangles" );
+			wait ( 15 );
+			$leaftrain2c_obj.followpath( $rideleaf2path, "normalangles" );
+			wait ( 15 );
+			$leaftrain2d_obj.followpath( $rideleaf2path, "normalangles" );
+			wait ( 15 );
+		}
+	}
+
+void leaftrain2end()
+	{
+		$rideleaf2obj.notsolid();
+		$leaftrain2a_obj.notsolid();
+		$leaftrain2b_obj.notsolid();
+		$leaftrain2c_obj.notsolid();
+		$leaftrain2d_obj.notsolid();
+	}
+
+void rideleaf2start()
+	{
+		$rideleaf2obj.followpath( $rideleaf2path, "normalangles" );
+	}
+
+void leaftrain3()
+	{
+		killthread ( "leaftrain1" );
+		$leaftrain1a_obj.solid();
+		$leaftrain1b_obj.solid();
+		$leaftrain1c_obj.solid();
+		$leaftrain1d_obj.solid();
+		while ( 1 )
+		{
+			$leaftrain1a_obj.followpath( $rideleaf3path, "normalangles" );
+			wait ( 13 );
+			$leaftrain1b_obj.followpath( $rideleaf3path, "normalangles" );
+			wait ( 13 );
+			$leaftrain1c_obj.followpath( $rideleaf3path, "normalangles" );
+			wait ( 13 );
+			$leaftrain1d_obj.followpath( $rideleaf3path, "normalangles" );
+			wait ( 13 );
+		}
+	}
+
+void rideleaf3start()
+	{
+		$rideleaf3obj.followpath( $rideleaf3path, "normalangles" );
+	}
+
+void rideleaf4falldown()  // drop leaf4 from the tree..
+	{
+
+		$rideleaf4fall.bind( $rideleaf4fall1 );
+		$rideleaf4obj.bind( $rideleaf4fall );
+
+		$rideleaf4fall.pendulum ( '25 45 45', 0, 0, 2 );
+		$rideleaf4fall1.time ( 8 );
+		$rideleaf4fall1.moveDown ( 2048 );
+
+		wait( 8 );
+
+		$rideleaf4obj.unbind();
+		$rideleaf4obj.angles( '0 210 0' );
+
+		$rideleaf4obj.time ( 1 );
+		$rideleaf4obj.movetoent ( $rideleaf4path );
+		$rideleaf4trig.triggerable();
+	}
+
+void leaftrain4()
+	{
+		killthread ( "leaftrain2" );
+		$leaftrain2a_obj.solid();
+		$leaftrain2b_obj.solid();
+		$leaftrain2c_obj.solid();
+		$leaftrain2d_obj.solid();
+		while ( 1 )
+		{
+			$leaftrain2a_obj.followpath( $rideleaf4path, "normalangles" );
+			wait ( 8 );
+			$leaftrain2b_obj.followpath( $rideleaf4path, "normalangles" );
+			wait ( 8 );
+			$leaftrain2c_obj.followpath( $rideleaf4path, "normalangles" );
+			wait ( 8 );
+			$leaftrain2d_obj.followpath( $rideleaf4path, "normalangles" );
+			wait ( 8 );
+		}
+	}
+
+void rideleaf4start()
+	{
+		$rideleaf4obj.followpath( $rideleaf4path, "normalangles" );
+	}
+
+
+void lady2start()
+	{
+		$lady2.followspline( "$lady2path", "loop", "normalangles" );
+	}
+
+void lady1start()
+	{
+		$lady1.followspline( "$lady1path", "loop", "normalangles" );
+	}
+
+void lady3start()
+	{
+		$lady3.followspline( "$lady3path", "loop", "normalangles" );
+	}
+
+void lady4start()
+	{
+		$lady4.followspline( "$lady4path", "loop", "normalangles" );
+	}
+
+void ladies1and2()
+	{
+		thread lady1start();
+		thread lady2start();
+	}
+
+void ladies3and4()
+	{
+		thread lady3start();
+		thread lady4start();
+	}
+
+void Turtle_Encounter1()
+	{
+		$turtle1.attach( $leaf_turtle1, "tag_turtle" );
+		wait( .5 );
+		$leaf_turtle1.followpath( $turtle1path, "normalangles" );
+	}
+
+void killturtle1()
+{
+		$turtle1.remove();
+		$leaf_turtle1.remove();
+
+		thread rideleaf2fall();
+}
+
+void Turtle_Encounter2()
+	{
+		wait ( 2 );
+//		$turtle2.runto_pathnode( "$turtle2_endpos" );
+		$turtle2.runto_entity( $turtle2run );
+		waitfor( $turtle2 );
+		$turtle2.warpto( "$turtle2_startjump" );
+	}
+
+void Turtle_Encounter3()
+	{
+		$turtle2.walkto_pathnode( "$turtle_lastpos1" );
+		waitfor( $turtle2 );
+		$turtle2.jumpto( "$last_turtlejump_pos" );
+		wait( 1 );
+		$turtle2.angle(0);
+		$turtle2.attach( $last_turtleleafmdl, "tag_turtle" );
+		$turtle2.anim( "idle" );
+		$last_turtleleafmdl.notsolid();
+		wait( .5 );
+		$last_turtleleafobj.followpath( $last_turtleleafpath, "normalangles" );
+	}
+
+void Tears1_World_Init()
+	{
+		// SETUP LEAFS
+
+		$rideleaf1mdl.bind ( $rideleaf1obj );
+		$rideleaf1obj.moveUp( 2048 );
+		$rideleaf1obj.time ( 0.1 );
+		$rideleaf1trig.nottriggerable();
+
+		$turtleleafmdl.bind ( $turtleleafobj );
+		$turtleleafobj.rotateYdownto( -85 );
+		$turtleleafobj.moveUp( 2048 );
+		$turtleleafobj.time ( 0.1 );
+
+		$leaftrain1a_mdl.bind ( $leaftrain1a_obj );
+		$leaftrain1b_mdl.bind ( $leaftrain1b_obj );
+		$leaftrain1c_mdl.bind ( $leaftrain1c_obj );
+		$leaftrain1d_mdl.bind ( $leaftrain1d_obj );
+
+		$rideleaf2mdl.bind ( $rideleaf2obj );
+		$rideleaf2obj.rotateYupto( 240 );
+		$rideleaf2obj.moveUp( 2100 );
+		$rideleaf2obj.time ( 0.1 );
+		$rideleaf2trig.nottriggerable();
+
+		$leaftrain2a_mdl.bind ( $leaftrain2a_obj );
+		$leaftrain2b_mdl.bind ( $leaftrain2b_obj );
+		$leaftrain2c_mdl.bind ( $leaftrain2c_obj );
+		$leaftrain2d_mdl.bind ( $leaftrain2d_obj );
+
+		$rideleaf3mdl.bind ( $rideleaf3obj );
+		$rideleaf3obj.rotateYdownto( -135 );
+		$rideleaf3obj.time ( 0.1 );
+
+		$rideleaf4mdl.bind ( $rideleaf4obj );
+		$rideleaf4obj.rotateYupto( 210 );
+		$rideleaf4obj.moveUp( 2048 );
+		$rideleaf4obj.time ( 0.1 );
+		$rideleaf4trig.nottriggerable();
+
+		$last_turtleleafmdl.bind ( $last_turtleleafobj );
+		$last_turtleleafobj.rotateYupto( 270 );
+
+		$swingingbranchobj.bind ( $swingingbranchorigin );
+		$swingingbranchorigin.pendulum( '10 0 0', 0, 0, 5 );
+
+		$woblily1mdl.bind ( $woblily1org );
+		$woblily1obj.bind ( $woblily1org );
+		$woblily1org.pendulum ( '2 10 2', 0, 0, 5 );
+
+		$woblily2mdl.bind ( $woblily2org );
+		$woblily2obj.bind ( $woblily2org );
+		$woblily2org.pendulum ( '2 10 2', 0.3, 0, 4 );
+
+		$cat_after_talk.nottriggerable();
+		$cat_before_talk.triggerable();
+		$cat_before_talk.target( "sound/character/cheshire_cat/vo/catz205.wav" );
+
+		$riversnarks.max_inactive_time( 20 );
+
+		// SETUP FARPLANE
+
+		setfarplane( '.5 .5 .5', 2000 );
+
+	}
+
+void Tears1_Pre_Init()
+	{
+		// RELOAD LADYBUGS
+
+		thread Arm_Ladies();
+	}
+
+void main()
+	{
+		thread Func_Sound_Init();
+		//thread Tears1_Actors_Init();
+		//thread Tears1_Movers_Init();
+		thread Tears1_Cinematics_Init();
+		thread Tears1_Pre_Init();
+		thread Tears1_World_Init();
+		soundtrack( "sound/music/potears1.mus" );
+		waitForPlayer();
+		music( "normal", "normal" );
+		//Tears1_Start_Cinematic();
+	}

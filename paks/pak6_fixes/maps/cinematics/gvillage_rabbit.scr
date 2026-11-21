@@ -1,0 +1,959 @@
+// VOID
+
+// Prototypes
+
+void NPC_Init_Thread();
+void Essence_Cat_Thread();
+void Bridge_Tenticle_Thread();
+void Bridge_Cat_Thread();
+void Bridge_Tenticle_Init_Thread();
+void Essence_Cat_Dialog_Thread();
+void Climb_Cat_Thread();
+void Exit_Cat_Thread();
+void Village_Tenticles_Thread();
+void Bridge_Tenticle_Rock_Thread( string rock, float rock_speed, float waittime );
+void Mushroom_Roof_Thread( string mushroom_roof, string mushroom_steam, float move_value, float wait_time );
+void SawMill_Building1_Thread();
+void SawMill_Building2_Thread();
+void Spinrod_Thread( string spinrod_base, string spinrod_arm, string spinrod_smoke, float wait_time );
+void SawMill_Slats_Thread();
+void Teeter_Flap_Open_Thread();
+void Teeter_Flap_Close_Thread();
+void Teeter_Thread();
+void Cam_Thread();
+void SawMill_Cam_Thread();
+void Quiver_Puff_Ball_Thread( string puff_ball, string puff_ball_origin, float wait_time );
+void Puff_Ball_Thread( string puff_ball, string puff_ball_smoke, float dist, float wait_time );
+void Basement_Stuff_Thread();
+
+
+void Card_Guard_Attack()
+{
+
+		$guard_rabbit.anim( "idle" );
+		$alice_watch1.follow( $gvillage_jdm4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		waitfor( $guard_rabbit );
+		$guard_rabbit.anim( "idle_spin" );
+		wait( 0.7 );
+		$guard_rabbit.runto_pathnode("$guard_end_node");
+		wait(1.4);
+		$guard_rabbit.runto_pathnode("$guard_runto");
+		wait(0.8);
+		$guard_rabbit.runto_pathnode("$rabbit_start_shrink");
+		wait(1);
+		$guard_rabbit.attack( $torchgnome3 );
+
+
+}
+
+
+
+
+
+
+
+
+void Gvillage_Cinematic_Fakeplayer2()
+	{
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+
+void Gvillage_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Gvillage_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "gvillage_start_p1" );
+		cam.load( "gvillage_start_p2" );
+		cam.load( "gvillage_start_p3" );
+		cam.load( "gvillage_start_p4" );
+		cam.load( "gvillage_tg1_path1" );
+		cam.load( "gvillage_tg2_path1" );
+		cam.load( "gvillage_tg3_p1" );
+		cam.load( "gvillage_shrink_p1" );
+		cam.load( "gvillage_cat2_p1" );
+		cam.load( "gvillage_tg4_p1" );
+		cam.load( "gvillage_jdm1" );
+		cam.load( "gvillage_jdm2" );
+		cam.load( "gvillage_jdm3" );
+		cam.load( "gvillage_jdm4" );
+		cam.load( "gvillage_metap2" );
+		cam.load( "gvillage_tg2p1" );
+		cam.load( "gvillage_tg2p2" );
+		// SETUP ACTORS
+
+		$torchgnome1.minhealth( 30 );
+		$torchgnome2.minhealth( 30 );
+		$torchgnome3.minhealth( 30 );
+		$torchgnome4.minhealth( 30 );
+
+		$essence_cat.warpto( "$essence_cat_node3" );
+
+		$cat_last1.anim( "idle" );
+		$cat_last1.notsolid();
+		$cat_last1.alpha( 0.0 );
+		$cat_last1.ai_off();
+		$cat_last1.hide();
+
+		$cat_shrink1.anim( "idle" );
+		$cat_shrink1.notsolid();
+		$cat_shrink1.alpha( 0.0 );
+		$cat_shrink1.ai_off();
+		$cat_shrink1.hide();
+
+		$cat_hole1.anim( "idle" );
+		$cat_hole1.notsolid();
+		$cat_hole1.alpha( 0.0 );
+		$cat_hole1.ai_off();
+		$cat_hole1.hide();
+		$rabbit_actor1.ai_off();
+		$rabbit_actor1.warpto( "$rabbit_pos1" );
+		// SETUP OBJECTS
+
+	}
+
+
+
+
+void TG4_Anims()
+	{
+		$torchgnome4.anim( "talkbegin" );
+		waitfor( $torchgnome4 );
+		$torchgnome4.anim( "talk2" );
+		waitfor( $torchgnome4 );
+		$torchgnome4.anim( "talk1" );
+		waitfor( $torchgnome4 );
+		$torchgnome4.anim( "idle" );
+		wait( 8 );
+		$torchgnome4.anim( "talk2" );
+		waitfor( $torchgnome4 );
+		$torchgnome4.anim( "idle" );
+	}
+
+void Alice_TG4_Anims()
+	{
+		$fakeplayer.anim( "idle_shrug_headtilt" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		waitfor( $fakeplayer );
+		wait( 6 );
+		$fakeplayer.anim( "idle_shrug_tap" );
+		waitfor( $fakeplayer );
+	}
+
+void TG4_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_tg4_talk" );
+		$torchgnome4.warpto( "$torchgnome4_talk" );
+		$torchgnome4.ai_on();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_TG4()
+	{
+		skipthread( "Null" );
+		killthread( "Torchgnome4_Dialog" );
+		killthread( "Alice_TG4_Anims" );
+		killthread( "TG4_Anims" );
+		thread TG4_End();
+	}
+
+void Torchgnome4_Dialog()
+	{
+		Gvillage_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_TG4" );
+		$fakeplayer.setenemy( $torchgnome4 );
+		$fakeplayer.watchenemy( 1 );
+		$torchgnome4.ai_off();
+		$torchgnome4.anim( "idle" );
+		$fakeplayer.anim( "idle_shrug" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $gvillage_tg4_p1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.warpto( "$alice_tg4_talk" );
+		$torchgnome4.warpto( "$torchgnome4_talk" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread TG4_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome4.playdialog( "sound/character/gnome/torch/vo/gt4001.wav" );
+		waitForDialog( $torchgnome4, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1011.wav" );
+		wait( 1 );
+		thread Alice_TG4_Anims();
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome4.playdialog( "sound/character/gnome/torch/vo/gt4002.wav" );
+		waitForDialog( $torchgnome4, .2 );
+		wait( 2.5 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		//$torchgnome4.ai_on();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void TG3_Anims()
+	{
+		$torchgnome3.anim( "idle" );
+		wait( 12 );
+		$torchgnome3.anim( "talk1" );
+		waitfor( $torchgnome3 );
+		$torchgnome3.anim( "idle" );
+		wait( 8 );
+		$torchgnome3.anim( "talk2" );
+		waitfor( $torchgnome3 );
+		$torchgnome3.anim( "idle" );
+	}
+
+void TG3_Alice_Anims()
+	{
+		$fakeplayer.anim( "idle_base_02" );
+		wait( 2 );
+		$fakeplayer.setenemy( $torchgnome3 );
+		$fakeplayer.watchenemy( 1 );
+		wait( 2 );
+		$fakeplayer.anim( "idle_base_02_2_stand" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+		wait( 9 );
+		$fakeplayer.anim( "idle_stand_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+		wait( 2.4 );
+		$fakeplayer.anim( "talk_gnomes_01" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+		wait( 9 );
+		$fakeplayer.anim( "talk_gnomes_03" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+	}
+
+void Cat_Shrink_Anims()
+	{
+		$cat_shrink1.anim( "sit_idle1" );
+		waitfor( $cat_shrink1 );
+		wait( 3 );
+		$cat_shrink1.anim( "sit_talk1" );
+		waitfor( $cat_shrink1 );
+		$cat_shrink1.anim( "sit_idle2" );
+		waitfor( $cat_shrink1 );
+		wait( 5 );
+		$cat_shrink1.anim( "sit_talk1" );
+		waitfor( $cat_shrink1 );
+		$cat_shrink1.anim( "sit_smile_open" );
+		waitfor( $cat_shrink1 );
+		$cat_shrink1.anim( "sit_smile_shut" );
+		waitfor( $cat_shrink1 );
+
+	}
+
+void Shrink_Rabbit()
+{
+		float scalecount = 1;
+
+		for(scalecount = 1; scalecount > .1; scalecount = scalecount - .02)
+			{
+				$rabbit_actor1.scale(scalecount);
+				wait(.1);
+			}
+}
+
+
+void Gvillage_Rabbit_Shrink()
+	{
+		// NEW
+
+		// END NEW
+		$fakeplayer.setenemy( $rabbit_actor1 );
+		$fakeplayer.watchenemy( 1 );
+		$rabbit_actor1.setsize( '0 0 0', '0 0 1' );
+		$dialog_watch1.follow( $gvillage_shrink_p1 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		$dialog_watch1.stop();
+	//	$fakeplayer.warpto( "$alice_tg3_talk" );
+		$torchgnome3.warpto( "$torchgnome3_talk" );
+		//cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread Shrink_Rabbit();
+		$shrink_door1.rotateYdownto( -75 );
+		$shrink_door1.time( 4 );
+		wait( .5 );
+		$rabbit_actor1.runto_pathnode( "$rabbit_shrink_pos1" );
+		wait( 1 );
+		$dialog_watch1.continue();
+		wait( 3.5 );
+
+	//	Card_Guard_Attack();
+
+		//$torchgnome3.ai_off();
+		//$torchgnome3.anim( "alert1");
+		level_ai( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$shrink_door1.rotateYupto( 0 );
+		$shrink_door1.time( .1 );
+	//	$guard_rabbit.warpto("$rabbit_start_shrink");
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	//	$guard_rabbit.ai_on();
+	//	$guard_rabbit.attack( $player );
+
+
+
+	}
+
+void TG3_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		//$fakeplayer.warpto( "$alice_tg4_cat2" );
+		$guard_rabbit.warpto( "$rabbit_start_shrink" );
+		$guard_rabbit.attack( $player );
+		$torchgnome3.warpto( "$torchgnome3_talk" );
+		$torchgnome3.ai_off();
+	//	$torchgnome3.anim( "alert1");
+		$cat_shrink1.warpto( "$cat_tg3_talk" );
+		$rabbit_actor1.remove();
+		$knife_cat.remove();
+		level_ai( 1 );
+
+		$player.give( "w_knife.tik" );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_TG3()
+	{
+		skipthread( "Null" );
+		killthread( "Torchgnome3_Dialog" );
+		killthread( "Gvillage_Rabbit_Shrink" );
+		killthread( "TG3_Alice_Anims" );
+		killthread( "TG3_Anims" );
+		killthread( "Cat_Shrink_Anims" );
+		killthread( "knife_cat" );
+		thread TG3_End();
+	}
+
+void Torchgnome3_Dialog()
+	{
+		//Gvillage_Cinematic_Fakeplayer();
+		//Start_Cinematic();
+		level_ai( 0 );
+		$torchgnome3.ai_off();
+		//cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		//wait( .5 );
+		$cat_shrink1.warpto( "$cat_tg3_talk" );
+		thread TG3_Anims();
+		Gvillage_Rabbit_Shrink();
+		//$guard_rabbit.attack( $torchgnome3 );
+		}
+
+void Knife_Anims()
+	{
+		wait( 4 );
+		$fakeplayer.anim( "knife_idle2" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_03" );
+	}
+
+void knife_cat()
+	{
+		Gvillage_Cinematic_Fakeplayer2();
+		Start_Cinematic();
+		skipthread( "Null" );
+		//skipthread( "Skipthread_TG3" );
+		$knife_cat.anim( "sit_idle1" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.attachmodel( "w_knife.tik", "tag_weapon" );
+		$alice_watch1.follow( $gvillage_jdm2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$fakeplayer.warpto( "$alice_knife_start" );
+		wait( .1 );
+
+		$fakeplayer.walkto_pathnode( "$alice_knife_node" );
+		$knife_cat.fadein(2.0, 1.0 );
+		$knife_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$knife_cat.headwatch( $player );
+		wait(2);
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime( 4.0 );
+		$knife_cat.playdialog( "sound/character/cheshire_cat/vo/cat010.wav" );
+		thread Knife_Anims();
+		waitForDialog( $knife_cat, 1 );
+		$knife_cat.fade(2.0, 0.0 );
+		$knife_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait(1);
+		$torchgnome3.warpto( "$torchgnome3_talk" );
+		$alice_watch1.follow( $gvillage_jdm3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.headwatch( $rabbit_actor1, 4 );
+		wait(2);
+		$knife_cat.remove();
+		$rabbit_actor1.walkto_pathnode( "$rabbit_start_shrink2" );
+		wait( 2 );
+		//End_Cinematic_Fast();
+		thread Torchgnome3_Dialog();
+}
+
+void TG3_D2_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_tg4_cat2" );
+		$cat_shrink1.remove();
+		$rabbit_actor1.remove();
+		$torchgnome3.ai_on();
+		$guard_rabbit.attack( $player );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_TG3_D2()
+	{
+		skipthread( "Null" );
+		killthread( "Torchgnome3_Dialog_part2" );
+		killthread( "Gvillage_Rabbit_Shrink" );
+		killthread( "TG3_Alice_Anims" );
+		killthread( "TG3_Anims" );
+		killthread( "Cat_Shrink_Anims" );
+		thread TG3_D2_End();
+	}
+
+void Torchgnome3_Dialog_part2()
+{
+		wait(1.5);
+	    Gvillage_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_TG3_D2" );
+		level_ai( 0 );
+		$torchgnome3.ai_off();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_tg3_talk" );
+		$torchgnome3.warpto( "$torchgnome3_talk" );
+		$torchgnome3.anim( "idle" );
+		thread TG3_Alice_Anims();
+		$alice_watch1.follow( $gvillage_tg3_p1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$alice_watch1.stop();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1007.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome3.playdialog( "sound/character/gnome/torch/vo/gt3001.wav" );
+		waitForDialog( $torchgnome3, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1008.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		$alice_watch1.continue();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome3.playdialog( "sound/character/gnome/torch/vo/gt3002.wav" );
+		waitForDialog( $torchgnome3, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1009.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome3.playdialog( "sound/character/gnome/torch/vo/gt3003.wav" );
+		waitForDialog( $torchgnome3, .2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_tg4_cat2" );
+		$dialog_watch1.follow( $gvillage_cat2_p1 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		thread Cat_Shrink_Anims();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$cat_shrink1.show();
+		$cat_shrink1.fadein( 2.0, 1.0 );
+		$cat_shrink1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$cat_shrink1.setenemy( $fakeplayer );
+		$cat_shrink1.watchenemy( 1 );
+		$fakeplayer.setenemy( $cat_shrink1 );
+		$fakeplayer.watchenemy( 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cat_shrink1.playdialog( "sound/character/cheshire_cat/vo/catz106.wav" );
+		waitForDialog( $cat_shrink1, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1010.wav" );
+		wait( 1 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitForDialog( $fakeplayer, .5 );
+		$fakeplayer.anim( "idle_stand" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$cat_shrink1.playdialog( "sound/character/cheshire_cat/vo/catz107.wav" );
+		waitForDialog( $cat_shrink1, 0 );
+		$cat_shrink1.fade( 2.0, 0.0 );
+		$cat_shrink1.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$cat_shrink1.remove();
+		$rabbit_actor1.remove();
+		$torchgnome3.ai_on();
+		$guard_rabbit.attack( $player );
+		//$torchgnome3.anim("alert1");
+	}
+
+void TG1_Anims()
+	{
+		$torchgnome1.anim( "talkbegin" );
+		waitfor( $torchgnome1 );
+		$torchgnome1.anim( "talk1" );
+		waitfor( $torchgnome1 );
+		$torchgnome1.anim( "talk2" );
+		waitfor( $torchgnome1 );
+		$torchgnome1.anim( "idle" );
+		wait( 8 );
+		$torchgnome1.anim( "talk2" );
+		waitfor( $torchgnome1 );
+		$torchgnome1.anim( "idle" );
+	}
+
+void TG1_Alice_Anims()
+	{
+		$fakeplayer.anim( "idle_base_01" );
+		waitfor( $fakeplayer );
+		wait( 3 );
+		$fakeplayer.anim( "idle_base_01_play2" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_01" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_01_2_base_02" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02_2_shrug" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug_headtilt" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		waitfor( $fakeplayer );
+	}
+
+void TG2_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$essence_cat.remove();
+		$fakeplayer.warpto( "$alice_talk_posx2" );
+		$torchgnome1.warpto( "$torchgnome1_talk" );
+		level_ai( 1 );
+		$torchgnome1.ai_on();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_TG2()
+	{
+		skipthread( "Null" );
+		killthread( "Torchgnome2_Dialog" );
+		killthread( "TG1_Alice_Anims" );
+		killthread( "TG1_Anims" );
+		thread TG2_End();
+	}
+
+void Torchgnome2_Dialog()
+	{
+		Gvillage_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$tg2_trigger1.nottriggerable();
+		$tg2_trigger2.nottriggerable();
+		skipthread( "Skipthread_TG2" );
+		$torchgnome1.ai_off();
+		//$fakeplayer.headwatch( $torchgnome1, 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		thread TG1_Alice_Anims();
+		//$dialog_watch1.follow( $gvillage_metap2 );
+		//$dialog_watch1.follow( $gvillage_tg2_path1 );
+		$dialog_watch1.follow( $gvillage_tg2p1 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		$fakeplayer.warpto( "$alice_talk_posx2" );
+		$torchgnome1.warpto( "$torchgnome1_talk" );
+		thread TG1_Anims();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome1.playdialog( "sound/character/gnome/torch/vo/gt2001.wav" );
+		waitForDialog( $torchgnome1, .3 );
+		$alice_watch1.follow( $gvillage_tg2p2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1005.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome1.playdialog( "sound/character/gnome/torch/vo/gt2002.wav" );
+		waitForDialog( $torchgnome1, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1006.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		thread Essence_Cat_Thread();
+		$alice_watch1.follow( $gvillage_metap2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 11 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$torchgnome1.ai_on();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void TG2_Anims()
+	{
+		$torchgnome2.anim( "idle" );
+		wait( 5 );
+		$torchgnome2.anim( "talkbegin" );
+		waitfor( $torchgnome2 );
+		$torchgnome2.anim( "talk1" );
+		waitfor( $torchgnome2 );
+		$torchgnome2.anim( "talk2" );
+		waitfor( $torchgnome2 );
+		$torchgnome2.anim( "idle" );
+	}
+
+void TG1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_torch2_talk1" );
+		$torchgnome2.warpto( "$torchgnome2_pos1" );
+		$bridge_cat.remove();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		$torchgnome2.ai_on();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1.0 );
+	}
+
+void Skipthread_TG1()
+	{
+		skipthread( "Null" );
+		killthread( "Torchgnome1_Dialog" );
+		killthread( "Bridge_Cat_Thread" );
+		killthread( "Bridge_Cat_Anims" );
+		killthread( "TG2_Anims" );
+		thread TG1_End();
+	}
+
+void Torchgnome1_Dialog()
+	{
+		Gvillage_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_TG1" );
+		$fakeplayer.setenemy( $torchgnome2 );
+		$fakeplayer.watchenemy( 1 );
+		$fakeplayer.anim( "idle_stand" );
+		$torchgnome2.ai_off();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$alice_watch1.follow( $gvillage_tg1_path1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.warpto( "$alice_torch2_talk1" );
+		$torchgnome2.warpto( "$torchgnome2_talk_pos1" );
+		thread TG2_Anims();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome2.playdialog( "sound/character/gnome/torch/vo/gt1001.wav" );
+		waitForDialog( $torchgnome2, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1004.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$torchgnome2.playdialog( "sound/character/gnome/torch/vo/gt1002.wav" );
+		waitForDialog( $torchgnome2, 0 );
+		wait( .5 );
+		$torchgnome2.runto_pathnode( "$torchgnome2_pos1" );
+		wait( 1.5 );
+		Bridge_Cat_Thread();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$torchgnome2.ai_on();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 1.0 );
+	}
+
+void Do_Everything()
+	{
+		thread NPC_Init_Thread();
+		thread Mushroom_Roof_Thread( "mushroom_roof1", "mushroom_steam1", 4, 2 );
+		thread Mushroom_Roof_Thread( "mushroom_roof2", "mushroom_steam2", 6, 3 );
+		thread Mushroom_Roof_Thread( "mushroom_roof3", "mushroom_steam3", 2, 1 );
+		thread Bridge_Tenticle_Init_Thread();
+	//	thread SawMill_Building1_Thread();
+	//	thread SawMill_Building2_Thread();
+		thread Spinrod_Thread( "spinrod1_base", "spinrod1_arm", "spinrod1_smoke", 0 );
+		thread Spinrod_Thread( "spinrod2_base", "spinrod2_arm", "spinrod2_smoke", 2 );
+		thread Spinrod_Thread( "spinrod3_base", "spinrod3_arm", "spinrod3_smoke", 4 );
+		thread Basement_Stuff_Thread();
+		thread SawMill_Slats_Thread();
+		thread Quiver_Puff_Ball_Thread( "puff_ball1", "puff_ball1_origin", 1 );
+		thread Quiver_Puff_Ball_Thread( "puff_ball2", "puff_ball2_origin", 2 );
+		thread Quiver_Puff_Ball_Thread( "puff_ball3", "puff_ball3_origin", 3 );
+		thread Puff_Ball_Thread( "puff_ball1", "puff_ball1_smoke", 128, 0.5 );
+		thread Puff_Ball_Thread( "puff_ball2", "puff_ball2_smoke", 96, 2.0 );
+		thread Puff_Ball_Thread( "puff_ball3", "puff_ball3_smoke", 128, 1.0 );
+		thread Teeter_Thread();
+		thread Cam_Thread();
+		thread SawMill_Cam_Thread();
+	}
+
+void Gvillage_Start_Dialog()
+	{
+		$fakeplayer.setenemy( $cat_hole1 );
+		$fakeplayer.watchenemy( 1 );
+		wait( 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog("sound/character/alice/vo/alcz1001.wav");
+		waitForDialog( $fakeplayer, .5 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_hole1.playdialog("sound/character/cheshire_cat/vo/catz101.wav");
+		waitForDialog( $cat_hole1, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$fakeplayer.playdialog("sound/character/alice/vo/alcz1002.wav");
+		waitForDialog( $fakeplayer, .5 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_hole1.playdialog("sound/character/cheshire_cat/vo/catz102.wav");
+		waitForDialog( $cat_hole1, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$cat_hole1.playdialog("sound/character/cheshire_cat/vo/catz103.wav");
+		waitForDialog( $cat_hole1, 1 );
+	}
+
+void Gvillage_Cat_Start_Anims()
+	{
+		wait( 6 );
+		$cat_hole1.anim( "sit_idle2" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_talk3" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_talk1" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_idle2" );
+		wait( 8 );
+		$cat_hole1.anim( "sit_talk3" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_smile_open" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_smile_shut" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "idle" );
+	}
+
+void Alice_Start_Anims()
+	{
+		$fakeplayer.walkto_pathnode( "$alice_cat_talk2" );
+		waitfor( $fakeplayer );
+		//$fakeplayer.anim( "idle_base_02" );
+		//waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02_2_stand" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+		wait( 8 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		waitfor( $fakeplayer );
+
+	}
+
+void Shrink_Fakeplayer()
+{
+		float scalecount = 1;
+
+		for(scalecount = 1; scalecount > .25; scalecount = scalecount - .02)
+			{
+				$fakeplayer.scale(scalecount);
+				wait(.1);
+			}
+}
+
+void RH1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.watchoffset( '0 0 0' );
+		$rabbit_actor1.warpto( "$rabbit_start_shrink" );
+		$fakeplayer.warpto( "$alice_cat_talk1" );
+		$cat_hole1.remove();
+		Do_Everything();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait(1);
+		stuffcmd("savegame");
+
+	}
+
+void Skipthread_RH1()
+	{
+		skipthread( "Null" );
+		killthread( "Gvillage_RabbitHole_Start" );
+		killthread( "Shrink_Fakeplayer" );
+		killthread( "Gvillage_Cat_Start_Anims" );
+		killthread( "Alice_Start_Anims" );
+		killthread( "Gvillage_Start_Dialog" );
+		thread RH1_End();
+	}
+
+void Gvillage_RabbitHole_Start()
+	{
+		waitForPlayer();
+		$player.health(80);
+		Gvillage_Cinematic_Fakeplayer();
+		$fakeplayer.anim( "death_falling2_silent" );
+		$fakeplayer.watchoffset( '0 0 36' );
+		Start_Cinematic();
+		$rabbit_actor1.anim( "idle" );
+		skipthread( "Skipthread_RH1" );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		$alice_watch1.follow( $gvillage_start_p1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		thread Shrink_Fakeplayer();
+		wait( 1.5 );
+		$alice_watch1.playsound( "sound/character/alice/death_fall.wav", 8, 1, "levelwide" );
+		wait( 2.5 );
+		$hole_clip.notsolid();
+		$dialog_watch1.follow( $gvillage_start_p2 );
+		$dialog_watch1.cut();
+		$fakeplayer.scale( 1 );
+		$fakeplayer.anim( "jump_falling2" );
+		cuecamera( $dialog_watch1, 0 );
+		wait( 2 );
+		$fakeplayer.anim( "pain_knockdown" );
+		wait( 2.5 );
+		$alice_watch1.follow( $gvillage_start_p3 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.anim( "ready" );
+		$alice_watch1.stop();
+		wait( .5 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(3);
+		$rabbit_actor1.playdialog("sound/character/white_rabbit/vo/rbt000.wav");
+		waitForDialog( $rabbit_actor1, 1 );
+		$rabbit_actor1.runto_pathnode( "$rabbit_pos2" );
+		wait( .5 );
+		$alice_watch1.continue();
+		waitfor( $rabbit_actor1 );
+		$rabbit_actor1.runto_pathnode( "$rabbit_pos3" );
+		waitfor( $rabbit_actor1 );
+		$rabbit_actor1.warpto( "$rabbit_start_shrink" );
+		$cat_hole1.show();
+		$cat_hole1.playsound( "sound/character/cheshire_cat/appear.wav" );
+		$cat_hole1.fadein( 2.0, 1.0 );
+		$cat_hole1.headwatch( $fakeplayer, 2 );
+		$fakeplayer.warpto( "$alice_cat_talk1" );
+		wait( 2 );
+		$cat_hole1.setenemy( $fakeplayer );
+		$cat_hole1.watchenemy( 1 );
+		$cat_hole1.anim( "sit_smile_open" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_smile_shut" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_2walk" );
+		waitfor( $cat_hole1 );
+		$cat_hole1.walkto_pathnode( "$cat_start_pos1" );
+		wait( 1.6 );
+		thread Alice_Start_Anims();
+		$dialog_watch1.follow( $gvillage_start_p4 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		$dialog_watch1.stop();
+		thread Gvillage_Start_Dialog();
+		waitfor( $cat_hole1 );
+		$cat_hole1.anim( "sit_idle1" );
+		wait( 5 );
+		thread Gvillage_Cat_Start_Anims();
+		$dialog_watch1.continue();
+		wait( 25 );
+		$cat_hole1.fade( 2.0, 0.0 );
+		$cat_hole1.playsound( "sound/character/cheshire_cat/disappear.wav" );
+		wait( 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$cat_hole1.remove();
+		Do_Everything();
+		End_Cinematic_Fast();
+
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait(1);
+		stuffcmd("savegame");
+	}

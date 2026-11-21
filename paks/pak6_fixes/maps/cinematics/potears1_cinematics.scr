@@ -1,0 +1,509 @@
+void Tears1_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Spawn_LadyX4()
+	{
+		trigger( "$spawnladyx41" );
+		wait( .1 );
+		$x_lady7.followspline( "$xladypath4", "loop", "normalangles" );
+		$x_lady7.max_inactive_time( 30 );
+		wait( 2 );
+		trigger( "$spawnladyx42" );
+		wait( .1 );
+		$x_lady8.followspline( "$xladypath4", "loop", "normalangles" );
+		$x_lady8.max_inactive_time( 30 );
+	}
+
+void Spawn_LadyX3()
+	{
+		trigger( "$spawnladyx31" );
+		wait( .1 );
+		$x_lady5.followspline( "$xladypath3", "loop", "normalangles" );
+		$x_lady5.max_inactive_time( 30 );
+		wait( 2 );
+		trigger( "$spawnladyx32" );
+		wait( .1 );
+		$x_lady6.followspline( "$xladypath3", "loop", "normalangles" );
+		$x_lady6.max_inactive_time( 30 );
+	}
+
+
+void Spawn_LadyX2()
+	{
+		trigger( "$spawnladyx21" );
+		wait( .1 );
+		$x_lady3.followspline( "$xladypath2", "loop", "normalangles" );
+		$x_lady3.max_inactive_time( 30 );
+		wait( 2 );
+		trigger( "$spawnladyx22" );
+		wait( .1 );
+		$x_lady4.followspline( "$xladypath2", "loop", "normalangles" );
+		$x_lady4.max_inactive_time( 30 );
+	}
+
+void Spawn_LadyX1()
+	{
+		trigger( "$spawnladyx1" );
+		wait( .1 );
+		$x_lady1.followspline( "$xladypath1", "loop", "normalangles" );
+		$x_lady1.max_inactive_time( 30 );
+		wait( 2 );
+		trigger( "$spawnladyx2" );
+		wait( .1 );
+		$x_lady2.followspline( "$xladypath1", "loop", "normalangles" );
+		$x_lady2.max_inactive_time( 30 );
+	}
+
+void Tears1_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+
+		cam.load( "tears1_path1" );
+		cam.load( "tears1_path2" );
+		cam.load( "tears1_path3" );
+		cam.load( "tears1_path4" );
+		cam.load( "tears1_path5" );
+		cam.load( "tears1_path6" );
+		cam.load( "tears1_path7" );
+		cam.load( "potears1_kmpx1" );
+		cam.load( "potears1_kmpx2" );
+		cam.load( "potears1_kmpx3" );
+
+		// SETUP ACTORS
+		$dk_boulder2.hide();
+		$rabbit_actor1.anim( "idle" );
+		$rabbit_actor1.warpto( "$rabbit_start_pos1" );
+		$rabbit_actor1.ai_off();
+		$turtle_talk.ai_off();
+		$turtle_talk.maxmouthangle( 45 );
+		$turtle_talk.anim( "crying02" );
+		$turtle_talk.setsize( '0 0 0', '0 0 1' );
+		$turtle1.setsize( '0 0 0', '0 0 1' );
+		$turtle2.setsize( '0 0 0', '0 0 0' );
+		$turtle_talk.removeattachedmodel( "tag_shell" );
+		$turtle1.removeattachedmodel( "tag_shell" );
+		$turtle2.removeattachedmodel( "tag_shell" );
+		$ant_pusher1.ai_off();
+		$ant_pusher1.warpto( "$ant_pos1" );
+		$dk_boulder3.hide();
+		$dk_boulder3.notsolid();
+		$ant_pusher2.ai_off();
+		$ant_pusher2.notsolid();
+		$turtle2.ai_off();
+		$turtle1.angle( 0 );
+		$turtle2.warpto( "$turtle2_doit" );
+	}
+
+void Tears1_Boulder3()
+	{
+		$dk_boulder3.solid();
+		$dk_boulder3.show();
+		wait( 2 );
+		$ant_pusher1.solid();
+		$ant_pusher2.solid();
+		$ant_pusher1.ai_on();
+		$ant_pusher2.ai_on();
+	}
+
+void Tears1_Boulder2()
+	{
+		Tears1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$dk_boulder2.show();
+		$ant_pusher2.notsolid();
+		$dk_boulder2.notsolid();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$dialog_watchx.follow( $tears1_path7 );
+		$dialog_watchx.cut();
+		cuecamera ( $dialog_watchx, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$ant_pusher2.anim( "push" );
+		$fakeplayer.warpto ( "$alice_boulder_2" );
+		wait( 0.5 );
+		$fakeplayer.lookat ( $t317 );
+		trigger( "$dk_boulder2" );
+		waitfor( $ant_pusher2 );
+		$ant_pusher2.anim( "idle" );
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$dk_boulder2.solid();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Tears1_Boulder1()
+	{
+		Tears1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$ant_pusher1.notsolid();
+		$dk_boulder1.notsolid();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$dialog_watchx.follow( $tears1_path5 );
+		$dialog_watchx.cut();
+		cuecamera ( $dialog_watchx, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$ant_pusher1.anim( "push" );
+		wait( 0.5 );
+		trigger( "$dk_boulder1" );
+		waitfor( $ant_pusher1 );
+		$ant_pusher1.anim( "idle" );
+		wait( 3 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$dk_boulder1.solid();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Tears1_Alice_Anims()
+	{
+		$fakeplayer.anim( "idle_shrug_headtilt" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		wait( 12 );
+		$fakeplayer.anim( "idle_shrug_shakeno" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		wait( 4 );
+		$fakeplayer.anim( "idle_shrug_nodyes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		wait( 6 );
+		$fakeplayer.anim( "idle_shrug_tap" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_shrug" );
+		wait( 12 );
+		$fakeplayer.anim( "idle_shrug_2_idle_base_02" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_base_02" );
+		wait( 6 );
+		$fakeplayer.anim( "idle_base_02_2_stand" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 5 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand_nodyes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+		wait( 5 );
+	}
+
+void Turtle1_Dialog_Anims()
+	{
+		$turtle_talk.anim( "crying01" );
+		wait( 8 );
+		$turtle_talk.anim( "idle" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle_nosewipe" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle" );
+		wait( 2 );
+		$turtle_talk.anim( "crying02" );
+		wait( 3 );
+		$turtle_talk.anim( "idle" );
+		wait( 3 );
+		$turtle_talk.anim( "talk_shrug" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle" );
+		wait( 7 );
+		$turtle_talk.anim( "idle_nosewipe" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle" );
+		wait( 6 );
+		$turtle_talk.anim( "idle_nosewipe" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "talk_shrug" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle" );
+		wait( 24 );
+		$turtle_talk.anim( "talk_shrug" );
+		waitfor( $turtle_talk );
+		$turtle_talk.anim( "idle" );
+	}
+
+void Tears1_TurtleDialog1()
+	{
+		thread Tears1_Alice_Anims();
+		thread Turtle1_Dialog_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2001.wav" );
+		wait( 3 );
+		waitForDialog( $fakeplayer, .7 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt001.wav" );
+		waitForDialog( $turtle_talk, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2002.wav" );
+		waitForDialog( $fakeplayer, .3 );
+		$dialog_watchx.follow( $tears1_path2 );
+		$dialog_watchx.cut();
+		cuecamera( $dialog_watchx, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt002.wav" );
+		waitForDialog( $turtle_talk, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2003.wav" );
+		waitForDialog( $fakeplayer, .4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt003.wav" );
+		wait( 1 );
+		$turtle_talk.headwatch( $rideleaf1obj, 3 );
+		waitForDialog( $turtle_talk, .3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2004.wav" );
+		waitForDialog( $fakeplayer, .5 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt004.wav" );
+		waitForDialog( $turtle_talk, .3 );
+		$turtle_talk1_cam.follow( $potears1_kmpx2 );
+		$turtle_talk1_cam.cut();
+		cuecamera( $turtle_talk1_cam, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2005.wav" );
+		waitForDialog( $fakeplayer, .4 );
+		$dialog_watchx.follow( $potears1_kmpx1 );
+		$dialog_watchx.cut();
+		cuecamera( $dialog_watchx, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt005.wav" );
+		wait( 6 );
+		$turtle_talk.headwatch( $rideleaf1obj, 3 );
+		wait( 2 );
+		$turtle_talk.headwatch( $fakeplayer, 2 );
+		waitForDialog( $turtle_talk, .6 );
+		$turtle_talk1_cam.follow( $potears1_kmpx3 );
+		$turtle_talk1_cam.cut();
+		cuecamera( $turtle_talk1_cam, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2006.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt006.wav" );
+		waitForDialog( $turtle_talk, .4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz2007.wav" );
+		waitForDialog( $fakeplayer, .3 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$turtle_talk.playdialog( "sound/character/mock_turtle/vo/mkt007.wav" );
+		waitForDialog( $turtle_talk, .3 );
+	}
+
+float rideleaf1_falling = 0.0;
+
+void RideLeaf1_Fall()  // drop leaf1 from the tree..
+	{
+		rideleaf1_falling = 1.0;
+		$rideleaf1fall.bind( $rideleaf1fall1 );
+		$rideleaf1obj.bind( $rideleaf1fall );
+
+		$rideleaf1fall.pendulum ( '25 45 45', 0, 0, 2 );
+		$rideleaf1fall1.time ( 8 );
+		$rideleaf1fall1.moveDown ( 2048 );
+
+		wait( 8 );
+		$rideleaf1obj.playsound( "sound/ambience/special/leaf_hit.wav" );
+		$rideleaf1obj.unbind();
+		$rideleaf1obj.angles( '0 0 0' );
+		$rideleaf1obj.time ( 1 );
+		$rideleaf1obj.movetoent ( $rideleaf1path );
+		$rideleaf1trig.triggerable();
+	}
+
+void TurtleLeaf_Fall()  // drop turtle's leaf from the tree..
+	{
+		$turtleleaffall.bind( $turtleleaffall1 );
+		$turtleleafobj.bind( $turtleleaffall );
+
+		$turtleleaffall.pendulum ( '25 45 45', 0, 0, 2 );
+		$turtleleaffall1.time ( 8 );
+		$turtleleaffall1.moveDown ( 2048 );
+
+		wait( 8 );
+		$turtleleafobj.playsound( "sound/ambience/special/leaf_hit.wav" );
+		$turtleleafobj.unbind();
+		$turtleleafobj.angles( '0 -85 0' );
+		$turtleleafobj.time ( 1 );
+		$turtleleafobj.movetoent ( $turtleleafpath );
+	}
+
+void PO1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		if ( rideleaf1_falling == 0.0 )
+			thread RideLeaf1_Fall();
+		$turtle_talk.remove();
+		$turtleleafobj.remove();
+		$turtleleafmdl.remove();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_PO1()
+	{
+		skipthread( "Null" );
+		killthread( "Tears1_Turtle_Cinema1" );
+		killthread( "Tears1_TurtleDialog1" );
+		killthread( "Turtle1_Dialog_Anims" );
+		killthread( "TurtleLeaf_Fall" );
+		thread PO1_End();
+	}
+
+void Tears1_Turtle_Cinema1()
+	{
+		$cat_after_talk.triggerable();
+		$cat_before_talk.nottriggerable();
+		$player.hideweapon( 1 );
+		level_ai( 0 );
+		Tears1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_PO1" );
+		$turtle_talk.watchoffset( '0 0 96' );
+		$fakeplayer.watchoffset( '0 0 64' );
+		$turtle_talk.setenemy( $fakeplayer );
+		$turtle_talk.watchenemy( 1 );
+		$fakeplayer.setenemy( $turtle_talk );
+		$fakeplayer.watchenemy( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$turtle_talk1_cam.follow( $tears1_path1 );
+		$turtle_talk1_cam.cut();
+		cuecamera ( $turtle_talk1_cam, 0 );
+		$turtle_talk.idle();
+		$turtle_talk.warpto( "$turtle_talk_stand" );
+
+		//set up for conversation
+		//look at turtle so that alice can warp to a better position...
+
+		$fakeplayer.warpto( "$alice_talk1_spot" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$fakeplayer.lookat( $turtle_talk );
+		Tears1_TurtleDialog1();
+		//drop turtle's leaf
+		thread TurtleLeaf_Fall();
+		wait(1);
+		$fakeplayer.setenemy( $turtleleafobj );
+		$fakeplayer.watchenemy();
+		$turtle_talk.setenemy( $turtleleafobj );
+		$turtle_talk.watchenemy();
+		wait(1);
+		$dialog_watchx.watch ( "$turtleleafobj" );
+		$dialog_watchx.cut();
+		cuecamera( $dialog_watchx, 0 );
+		wait(4);
+		// turtle jumps on his leaf...
+		$leaf_watchx.follow ( $tears1_path6 );
+		$leaf_watchx.cut();
+		cuecamera( $leaf_watchx, 0 );
+		$turtle_talk.walkto_pathnode( "$turtle_talk_run" );
+		wait(1);
+		$fakeplayer.setenemy( $turtle_talk );
+//		$fakeplayer.watchenemy();
+		wait(1);
+		waitfor( $turtle_talk );
+		$turtle_talk.jumpto( "$turtleleafjump" );
+		//waitfor( $turtle_talk );
+		// ...and rides away
+		wait( 1 );
+		$turtle_talk.setenemy( $fakeplayer );
+//		$turtle_talk.watchenemy();
+		$turtle_talk.attach( $turtleleafmdl, "tag_turtle" );
+		$turtle_talk.anim( "idle" );
+		wait( .5 );
+		$turtleleafobj.followpath( $turtleleafpath, "normalangles" );
+		thread RideLeaf1_Fall();
+
+		wait(1.5);
+
+		// cut to alice's leaf
+		$fakeplayer.setenemy( $rideleaf1obj );
+//		$fakeplayer.watchenemy();
+
+		wait(6);
+
+		// clean up
+		$turtle_talk.remove();
+		$turtleleafmdl.remove();
+		$turtleleafobj.remove();
+
+		End_Cinematic_Fast();
+		level_ai( 1 );
+	}
+
+void Tears1_End_Cinematic()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		Tears1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$fakeplayer.warpto( "$alice_jumptoend" );
+		$alice_end_cam.follow( $tears1_path3 );
+		$alice_end_cam.cut();
+		cuecamera ( $alice_end_cam, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$fakeplayer.anim( "float" );
+		wait( .5 );
+		$fakeplayer.jumpto( "$alice_end_jump" );
+		wait ( 1 );
+		$fakeplayer.playsound ( "sound/character/alice/death_fall.wav" );
+		wait ( 3 );
+		trigger( "$end_of_level" );
+	}
+
+void Tears1_Rabbit_Run()
+	{
+		$rabbit_actor1.runto_pathnode( "$rabbit_run_pos1" );
+		waitfor( $rabbit_actor1 );
+		$rabbit_actor1.setsize( '0 0 0', '0 0 1' );
+		$rabbit_actor1.runto_pathnode( "$rabbit_run_pos2" );
+		waitfor( $rabbit_actor1 );
+		$rabbit_actor1.runto_pathnode( "$rabbit_run_pos3" );
+	}
+
+void Tears1_Start_Cinematic()
+	{
+		waitForPlayer();
+		Tears1_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		cam_fadein( 2, 0, 0, 0, 1, 0 );
+		$alice_watchx.follow( $tears1_path4 );
+		$alice_watchx.cut();
+		cuecamera ( $alice_watchx, 0 );
+		wait( 4 );
+		trigger( "$dk_boulder4" );
+		wait( 1 );
+		thread Tears1_Rabbit_Run();
+		wait( 3 );
+		$fakeplayer.walkto_pathnode( "$alice_posx1" );
+		waitfor( $fakeplayer );
+		End_Cinematic();
+		$rabbit_actor1.remove();
+		$dk_boulder4.notsolid();
+	}
