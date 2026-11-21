@@ -270,6 +270,7 @@ animations
 			18	removeattachedmodel tag_pigbaby fx_duchess_babyspawn.tik
 			21	removeattachedmodel tag_pigbaby
 			21	proj tag_pigbaby prj_pig_baby.tik
+			exit	removeattachedmodel tag_pigbaby
 		}
 		client
 		{

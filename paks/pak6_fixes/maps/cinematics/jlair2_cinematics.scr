@@ -1,0 +1,383 @@
+// VOID
+
+
+void Get_ME1()
+	{
+		wait( 8 );
+		trigger( "$help_me2" );
+	}
+
+void Get_ME2()
+	{
+		wait( 8 );
+		trigger( "$help_me1" );
+	}
+
+void Jlair_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void Jabber_End()
+	{
+		wait( 8 );
+		$jabber_actor1.surface( "material11", "nodraw" );
+		$jabber_actor1.surface( "material10", "-nodraw" );
+	}
+
+void JLair_Jabber_EyeAnims()
+	{
+		$jabber_actor1.anim( "pain3" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.anim( "twitch" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.anim( "alert1" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.anim( "takeoff" );
+		waitfor( $jabber_actor1 );
+	}
+void pickup_eye()
+	{
+		$player.give( "w_eyestaff.tik" );
+		wait( 2 );
+
+		map( "wforest$wforest_start2" );
+	}
+
+void JL1b_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$fakeplayer.warpto( "$alice_dead_pos1" );
+		$pickup_eye_trigger.triggerable();
+		$j.remove();
+		$jabber_actor1.remove();
+		$g.remove();
+		$gryphon_actor1.remove();
+		$eye_altar.altarhide(0);
+		$eye_altar.solid();
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_JL1b()
+	{
+		skipthread( "Null" );
+		killthread( "JLair2_Dead_Jabber" );
+		thread JL1b_End();
+	}
+
+void JLair2_Dead_Jabber()
+	{
+
+			$player.stoponfire();
+			level_ai( 0 );
+			$player.bosslevel(0);
+			$jabber1.remove();
+			$jabber_actor1.ai_off();
+			$jabber_actor1.hide();
+			//$jabber_actor1.anim( "idle1" );
+
+		//	wait(3);
+			Start_Cinematic();
+			skipthread( "Skipthread_JL1b" );
+			level_ai( 0 );
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait(0.5);
+			Jlair_Cinematic_Fakeplayer();
+			$j.show();
+			$jabber_cam1.follow( $jlair_eye3 );
+			$jabber_cam1.cut();
+			cuecamera( $jabber_cam1, 0 );
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			$j.anim("attack1d");
+			wait(0.3);
+			$fakeplayer.warpto( "$alice_eye");
+			$fakeplayer.anim("pain_knockdown");
+
+			//$fakeplayer.headwatch( $eye_explode );
+			$g.anim( "fly_dive02" );
+			wait(0.1);
+			$g.followpath( $p6, "normalangles");
+			wait(0.1);
+			$g.show();
+			$jabber_cam1.follow( $jlair_eye1 );
+			$jabber_cam1.cut();
+			cuecamera( $jabber_cam1, 0 );
+			//$j.anim( "ready_idle1");
+			$j.walkto_pathnode("$eye_point1", $fakeplayer, "walk_1");
+			wait( 1.1);
+
+			$j.lookat($fakeplayer);
+			$j.anim( "ready_idle1");
+			$fakeplayer.anim("sit");
+			//wait(0.9);
+
+			$fakeplayer.headwatch( $g );
+			$g.anim( "fly_dive02" );
+			wait(1.2);
+			$j.anim("attack4a");
+			$g.anim( "fly_dive02_strike");
+			wait(0.1);
+			$j.anim("attack4b");
+			wait(0.5);
+			$j.anim( "eyeloss");
+			$jabber_cam1.follow( $jlair_eye2 );
+			$jabber_cam1.cut();
+			cuecamera( $jabber_cam1, 0 );
+			wait(0.05);
+			$j.anim( "pain3");
+			wait(0.5);
+			$g.anim( "fly_dive02");
+			wait(0.1);
+			$eye_altar.altarhide(0);
+			$eye_altar.solid();
+			$j.anim( "alert2");
+			wait(2.5);
+
+	//		$j.anim( "alert1");
+	//		wait(3);
+			$j.anim( "ready_idle1");
+
+			//wait(182.5);
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait(0.5);
+			$j.anim("fly_idle");
+			$j.followspline( "$t6", "normalangles" );
+			wait( .5 );
+			$jabber_cam1.follow( $jlair_eye1 );
+			$jabber_cam1.cut();
+			$jabber_cam1.watch( "$j" );
+			cuecamera( $jabber_cam1, 0 );
+			$fakeplayer.headwatch( $j );
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			wait(2);
+
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait(0.5);
+			$j.remove();
+			$dialog_watch1.follow( $jlair_path8 );
+			$dialog_watch1.cut();
+			cuecamera( $dialog_watch1, 0 );
+			$fakeplayer.warpto( "$alice_gryphon1" );
+			$gryphon_actor1.warpto( "$gryphon_pos1" );
+			$g.remove();
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			$fakeplayer.anim( "idle" );
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			dialogtext.dt_clear();
+			dialogtext.dt_fadetime(4);
+			$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry008.wav" );
+			$fakeplayer.headwatch( $gryphon_actor1 );
+			waitForDialog( $gryphon_actor1, 1 );
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait(0.5);
+			$gryphon_actor1.ai_off();
+			$gryphon_actor1.anim( "fly" );
+			$jabber_actor1.remove();
+			wait(0.1);
+			$gryphon_actor1.followspline( "$jabber_leave1", "normalangles" );
+			wait(0.5);
+			$fakeplayer.warpto( "$alice_dead_pos1" );
+
+			$alice_watch1.follow( $jlair_eye1 );
+			$alice_watch1.watch( "$gryphon_actor1" );
+			$alice_watch1.cut();
+			cuecamera( $alice_watch1, 0 );
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			wait( 3 );
+			cam_fadeout( .5, 1, 1, 1, 1, 0 );
+			wait( .5 );
+			$gryphon_actor1.remove();
+			cam_fadein( .5, 1, 1, 1, 1, 0 );
+			//trigger( "$spawn_eye" );
+
+			$pickup_eye_trigger.triggerable();
+
+			End_Cinematic_Fast();
+			//thread JLair2_End();
+		}
+
+void JLair2_Jabber_Fight()
+	{
+	float alicehealth;
+
+		wait( 30 );
+		trigger( "$t2" );
+		wait( 30 );
+		trigger( "$t2" );
+		wait( 30 );
+
+		// DHM - check Alice's health and make sure she's Alive before
+		//       starting the big cinematic.
+
+		alicehealth = $player.gethealth();
+
+		if ( alicehealth > 0 )
+		{
+			$end_trigger.triggerable();
+
+		}
+	}
+
+
+
+void JLair2_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "jlair_path1" );
+		cam.load( "jlair_path2" );
+		cam.load( "jlair_path3" );
+		cam.load( "jlair_path4" );
+		cam.load( "jlair_path5" );
+		cam.load( "jlair_path6" );
+		cam.load( "jlair_path7" );
+		cam.load( "jlair_path8" );
+		cam.load( "jlair_eye1" );
+		cam.load( "jlair_eye2" );
+		cam.load( "jlair_eye3" );
+
+		// SETUP ACTORS
+		//$jabber_actor1.health( 5 );
+		$jabber_actor1.health( 99999 );
+		$jabber_actor1.maxmouthangle( 45 );
+		$gryphon_actor1.maxmouthangle( 45 );
+		$jabber_actor1.ai_off();
+		$jabber_actor1.rendereffects( "+betterlighting" );
+		//$jabber_actor1.killthread( "Jabber_End" );
+
+		$j.ai_off();
+		$j.notsolid();
+		$j.hide();
+		$g.hide();
+		$g.notsolid();
+
+
+		$eye_altar.notsolid();
+		$pickup_eye_trigger.nottriggerable();
+
+
+		// CACHE THIS?!?!
+		$j.anim( "eyeloss" );
+		wait(0.5);
+		$j.anim( "idle");
+$eye_altar.altarhide(1);
+
+	}
+
+void Jlair_Cinema1_JabberWalk()
+	{
+		$jabber_actor1.walkto_pathnode( "$jabber_pos1", $fakeplayer, "walk_1" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos2", $fakeplayer, "walk_2"  );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos1", $fakeplayer, "walk_1" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos2", $fakeplayer, "walk_2"  );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos1", $fakeplayer, "walk_1" );
+		waitfor( $jabber_actor1 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos2", $fakeplayer, "walk_2"  );
+		waitfor( $jabber_actor1 );
+		wait( 5 );
+		$jabber_actor1.walkto_pathnode( "$jabber_pos3", $fakeplayer, "walk_1"  );
+		waitfor( $jabber_actor1 );
+	}
+
+void JL1a_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		trigger( "$help_me1" );
+		level_ai( 0 );
+		$jabber_actor1.warpto( "$jabber_pos3" );
+		$jabber_actor1.ai_on();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		thread JLair2_Jabber_Fight();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_JL1a()
+	{
+		skipthread( "Null" );
+		killthread( "JLair2_Cinema1" );
+		killthread( "Jlair_Cinema1_JabberWalk" );
+		thread JL1a_End();
+	}
+
+void JLair2_Cinema1()
+	{
+		Jlair_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		skipthread( "Skipthread_JL1a" );
+		$alice_watch1.follow( $jlair_path1 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		cam_fadein( 3, 0, 0, 0, 1, 0 );
+		$jabber_actor1.headwatch( $fakeplayer, 6 );
+		wait( 3 );
+		//$fakeplayer.walkto_pathnode( "$alice_pos1" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$jabber_actor1.playdialog( "sound/character/jabberwock/vo/jbwk001.wav" );
+		waitForDialog( $jabber_actor1, .2 );
+		$dialog_watch1.follow( $jlair_path2 );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz4008.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		thread Jlair_Cinema1_JabberWalk();
+		$alice_watch1.follow( $jlair_path3 );
+		$alice_watch1.watch( "$jabber_actor1" );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$jabber_actor1.playdialog( "sound/character/jabberwock/vo/jbwk002.wav" );
+		waitForDialog( $jabber_actor1, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz4009.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$jabber_actor1.playdialog( "sound/character/jabberwock/vo/jbwk003.wav" );
+		waitForDialog( $jabber_actor1, .2 );
+		$dialog_watch1.follow( $jlair_path4 );
+		$dialog_watch1.watch( "$jabber_actor1" );
+		$dialog_watch1.cut();
+		cuecamera( $dialog_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz4010.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$jabber_actor1.playdialog( "sound/character/jabberwock/vo/jbwk004.wav" );
+		waitForDialog( $jabber_actor1, .2 );
+		$alice_watch1.follow( $jlair_path5 );
+		$alice_watch1.watch( "$jabber_actor1" );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz4011.wav" );
+		waitForDialog( $fakeplayer, .2 );
+		$jabber_actor1.ai_on();
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		trigger( "$help_me1" );
+		thread JLair2_Jabber_Fight();
+
+	}
