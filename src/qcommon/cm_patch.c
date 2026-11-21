@@ -1,7 +1,6 @@
 #include "cm_local.h"
 #include "cm_patch.h"
 #include "cm_polylib.h"
-#include "cdapfn.h"
 
 #define	NORMAL_EPSILON	0.0001
 #define	DIST_EPSILON	0.02
@@ -19,8 +18,6 @@ static const facet_t		*debugFacet;
 static qboolean		debugBlock;
 static vec3_t		debugBlockPoints[4];
 
-__declspec( dllexport ) cdapfn_t CDAPFN0506_CM_ClearLevelPatches = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), CM_ClearLevelPatches, 3, { 0 }, 1 };
-
 /*
 =================
 CM_ClearLevelPatches
@@ -29,9 +26,6 @@ CM_ClearLevelPatches
 void CM_ClearLevelPatches( void ) {
 	debugPatchCollide = NULL;
 	debugFacet = NULL;
-	if ( !CDAPFN0506_CM_ClearLevelPatches.type ) {
-		CDAPFN0506_CM_ClearLevelPatches.func();
-	}
 }
 
 /*

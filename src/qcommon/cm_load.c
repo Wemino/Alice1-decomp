@@ -1,7 +1,6 @@
 // cmodel.c -- model loading
 
 #include "cm_local.h"
-#include "cdapfn.h"
 
 // to allow boxes to be treated as brush models, we allocate
 // some extra indexes along with those needed by the map
@@ -21,10 +20,6 @@ cvar_t		*cm_playerCurveClip;
 cmodel_t	box_model;
 cplane_t	*box_planes;
 cbrush_t	*box_brush;
-
-void CMod_LoadLeafSurfaces( gamelump_t *l );
-
-__declspec( dllexport ) cdapfn_t CDAPFN0506_CMod_LoadLeafSurfaces = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), ( void ( * )( void ) )CMod_LoadLeafSurfaces, 3, { 0 }, 1 };
 
 void	CM_InitBoxHull( void );
 void	CM_FloodAreaConnections( void );
@@ -403,10 +398,6 @@ void CMod_LoadLeafSurfaces( gamelump_t *l )
 		if( cm.leafsurfaces[ i ] < 0 || cm.leafsurfaces[ i ] >= cm.numSurfaces ) {
 			Com_Error( ERR_DROP, "CMod_LoadLeafSurfaces: bad leaf surface: %i", cm.leafsurfaces[ i ] );
 		}
-	}
-
-	if ( !CDAPFN0506_CMod_LoadLeafSurfaces.type ) {
-		CDAPFN0506_CMod_LoadLeafSurfaces.func();
 	}
 }
 

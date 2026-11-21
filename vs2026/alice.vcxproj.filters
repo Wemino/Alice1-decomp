@@ -569,9 +569,6 @@
     <ClInclude Include="..\src\qcommon\alias.h">
       <Filter>qcommon</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\qcommon\cdapfn.h">
-      <Filter>qcommon</Filter>
-    </ClInclude>
     <ClInclude Include="..\src\qcommon\cl_ui.h">
       <Filter>qcommon</Filter>
     </ClInclude>

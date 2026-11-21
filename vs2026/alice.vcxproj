@@ -486,7 +486,6 @@
     <ClInclude Include="..\src\common\ulist.h" />
     <ClInclude Include="..\src\common\vector.h" />
     <ClInclude Include="..\src\qcommon\alias.h" />
-    <ClInclude Include="..\src\qcommon\cdapfn.h" />
     <ClInclude Include="..\src\qcommon\cl_ui.h" />
     <ClInclude Include="..\src\qcommon\cl_uibind.h" />
     <ClInclude Include="..\src\qcommon\cl_uiview3d.h" />

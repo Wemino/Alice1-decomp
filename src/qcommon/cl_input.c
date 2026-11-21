@@ -5,7 +5,6 @@
 #include "bg_public.h"
 #include "keys.h"
 #include "keycodes.h"
-#include "cdapfn.h"
 
 unsigned	frame_msec;
 int			old_com_frameTime;
@@ -70,8 +69,6 @@ void IN_MouseOn( void ) {
 void IN_MouseOff( void ) {
 	in_guimouse = qfalse;
 }
-
-__declspec( dllexport ) cdapfn_t CDAPFN0506_CL_InitInput = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), CL_InitInput, 3, { 0 }, 1 };
 
 void IN_MLookDown( void ) {
 	in_mlooking = qtrue;
@@ -902,8 +899,4 @@ void CL_InitInput( void ) {
 
 	cl_nodelta = Cvar_Get ("cl_nodelta", "0", 0);
 	cl_debugMove = Cvar_Get ("cl_debugMove", "0", 0);
-
-	if ( !CDAPFN0506_CL_InitInput.type ) {
-		CDAPFN0506_CL_InitInput.func();
-	}
 }

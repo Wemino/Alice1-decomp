@@ -1,6 +1,5 @@
 #include "snd_local.h"
 #include "client.h"
-#include "cdapfn.h"
 
 void MUSIC_FreeSongs( void ) {
 	int    i;
@@ -336,8 +335,6 @@ void Music_Update( void ) {
 	}
 }
 
-__declspec( dllexport ) cdapfn_t CDAPFN0506_MUSIC_NewSoundtrack = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), ( void ( * )( void ) )MUSIC_NewSoundtrack, 2, { 0 }, 1 };
-
 void MUSIC_NewSoundtrack( const char *name ) {
 	if ( s_soundStarted ) {
 		if ( Q_stricmp( name, current_soundtrack ) ) {
@@ -356,9 +353,6 @@ void MUSIC_NewSoundtrack( const char *name ) {
 					MUSIC_StopAllSongs();
 				}
 			}
-		}
-		if ( !CDAPFN0506_MUSIC_NewSoundtrack.type ) {
-			CDAPFN0506_MUSIC_NewSoundtrack.func();
 		}
 	}
 }

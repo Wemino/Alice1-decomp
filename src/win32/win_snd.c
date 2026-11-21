@@ -3,7 +3,6 @@
 #include "q_shared.h"
 #include "client.h"
 #include "win_local.h"
-#include "cdapfn.h"
 #include "snd_local.h"
 #include "bg_public.h"
 
@@ -956,10 +955,6 @@ void S_MILES_StopSound( int entnum, int entchannel ) {
 	}
 }
 
-void S_MILES_StopAllSounds( qboolean stopMusic );
-
-__declspec( dllexport ) cdapfn_t CDAPFN0506_S_MILES_StopAllSounds = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), ( void ( * )( void ) )S_MILES_StopAllSounds, 2, { 0 }, 1 };
-
 void S_MILES_StopAllSounds( qboolean stopMusic ) {
 	int					i;
 	milesChannel_t		*ch;
@@ -985,10 +980,6 @@ void S_MILES_StopAllSounds( qboolean stopMusic ) {
 		st = &s_dialogChannels[ i ];
 		AIL_stop_sample( st->handle );
 		st->state = 0;
-	}
-
-	if ( !CDAPFN0506_S_MILES_StopAllSounds.type ) {
-		CDAPFN0506_S_MILES_StopAllSounds.func();
 	}
 }
 

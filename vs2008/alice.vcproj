@@ -687,10 +687,6 @@
 				>
 			</File>
 			<File
-				RelativePath="..\src\qcommon\cdapfn.h"
-				>
-			</File>
-			<File
 				RelativePath="..\src\qcommon\cl_ui.h"
 				>
 			</File>

@@ -11,7 +11,6 @@
 
 #include "q_shared.h"
 #include "client.h"
-#include "cdapfn.h"
 
 #define MAXSIZE				8
 #define MINSIZE				4
@@ -458,10 +457,6 @@ static void blitVQQuad32fs( byte **status, unsigned char *data ) {
 	} while ( status[index] != NULL );
 }
 
-static void ROQ_GenYUVTables( void );
-
-__declspec( dllexport ) cdapfn_t CDAPFN0506_ROQ_GenYUVTables = { CDAPFN_MAGIC, 3, sizeof( cdapfn_t ), ROQ_GenYUVTables, 3, { 0 }, 1 };
-
 /******************************************************************************
 *
 * Function:		
@@ -486,9 +481,6 @@ static void ROQ_GenYUVTables( void ) {
 		cin->ROQ_UG_tab[i] = (long)( ( -t_ug * x ) );
 		cin->ROQ_VG_tab[i] = (long)( ( -t_vg * x ) + ( 1 << 5 ) );
 		cin->ROQ_YY_tab[i] = (long)( ( i << 6 ) | ( i >> 2 ) );
-	}
-	if ( !CDAPFN0506_ROQ_GenYUVTables.type ) {
-		CDAPFN0506_ROQ_GenYUVTables.func();
 	}
 }
 
