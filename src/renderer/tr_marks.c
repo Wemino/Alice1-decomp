@@ -406,7 +406,7 @@ int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projectio
 			for ( k = 0 ; k < surf->numIndices ; k += 3 ) {
 				for ( j = 0 ; j < 3 ; j++ ) {
 					v = surf->points[0] + VERTEXSIZE * indexes[k+j];;
-					VectorMA( v, MARKER_OFFSET, surf->plane.normal, clipPoints[0][j] );
+					VectorMA( v, -MARKER_OFFSET, projectionDir, clipPoints[0][j] );
 				}
 				// add the fragments of this face
 				R_AddMarkFragments( 3 , clipPoints,
