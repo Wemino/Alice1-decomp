@@ -5410,6 +5410,7 @@ void Player::SetPlayerView( Camera *camera, Vector position, float cameraoffset,
 				switch ( camera_type ) {
 				case CAMERA_TOPDOWN:
 					client->ps.camera_flags |= CF_CAMERA_ANGLES_IGNORE_PITCH;
+					client->ps.camera_offset[YAW] = 0;
 					client->ps.camera_offset[PITCH] = -75;
 					client->ps.camera_flags |= CF_CAMERA_ANGLES_ALLOWOFFSET;
 					do_cut = qfalse;
@@ -7739,13 +7740,17 @@ void Player::ClientMove( usercmd_t *ucmd ) {
 		}
 		break;
 
+	case MOVECONTROL_ANIM:
+		client->ps.pm_flags |= PMF_NO_PREDICTION | PMF_PREDICT_ANGLES;
+		break;
+
 	default:
 		client->ps.pm_flags |= PMF_NO_PREDICTION;
 	}
 
 	// No prediction on a rope
 	if ( rope_grabbed ) {
-		client->ps.pm_flags |= PMF_NO_PREDICTION | PMF_NO_GRAVITY;
+		client->ps.pm_flags |= PMF_NO_PREDICTION | PMF_PREDICT_ANGLES | PMF_NO_GRAVITY;
 	}
 
 	if ( getMoveType() == MOVETYPE_NOCLIP ) {

@@ -107,13 +107,16 @@ static void CG_OffsetThirdPersonView( void ) {
 		look_offset = cgi.get_camera_offset( &lookactive, &resetview );
 
 		if (
-			( !resetview ) && ( ( cg.predicted_player_state.camera_flags & CF_CAMERA_ANGLES_ALLOWOFFSET ) || ( lookactive ) ) ) {
+			( !resetview ) && ( cg.lastCameraTime != -1 ) && ( ( cg.predicted_player_state.camera_flags & CF_CAMERA_ANGLES_ALLOWOFFSET ) || ( lookactive ) ) ) {
 			VectorSubtract( look_offset, saved_look_offset, camera_offset );
 			VectorAdd( target_angles, camera_offset, target_angles );
-			if ( target_angles[PITCH] > 90 )
+			if ( target_angles[PITCH] > 90 ) {
+				saved_look_offset[PITCH] += target_angles[PITCH] - 90;
 				target_angles[PITCH] = 90;
-			else if ( target_angles[PITCH] < -90 )
+			} else if ( target_angles[PITCH] < -90 ) {
+				saved_look_offset[PITCH] += target_angles[PITCH] + 90;
 				target_angles[PITCH] = -90;
+			}
 		} else {
 			VectorCopy( look_offset, saved_look_offset );
 		}
@@ -167,6 +170,10 @@ static void CG_OffsetThirdPersonView( void ) {
 
 		VectorCopy( cg.playerHeadPos, start );
 		start[2] += 16;
+		CG_Trace( &trace, cg.playerHeadPos, min, max, start, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonStartTrace" );
+		if ( trace.fraction < 1.0f ) {
+			VectorCopy( cg.playerHeadPos, start );
+		}
 
 		if ( ( target_position[2] < start[2] ) && !( contents & MASK_WATER ) ) {
 			height = start[2] - target_position[2];
@@ -372,13 +379,14 @@ static void CG_InterpolateView( void ) {
 			else
 				mask = MASK_CAMERASOLID;
 
-			VectorCopy( cg.playerHeadPos, start );
-			start[2] += 16;
-			if ( CG_PointContents( start, -1 ) & mask )
-				VectorCopy( cg.playerHeadPos, start );
-
 			VectorSet( min, -5, -5, -5 );
 			VectorSet( max, 5, 5, 5 );
+			VectorCopy( cg.playerHeadPos, start );
+			start[2] += 16;
+			CG_Trace( &trace, cg.playerHeadPos, min, max, start, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonLerpStartTrace" );
+			if ( trace.fraction < 1.0f )
+				VectorCopy( cg.playerHeadPos, start );
+
 			CG_Trace( &trace, start, min, max, cg.refdef.vieworg, 0, mask, qfalse, CLIP_ENTITIES | CLIP_BMODELS_ONLY, "ThirdPersonLerpTrace" );
 			if ( !trace.allsolid ) {
 				VectorCopy( trace.endpos, cg.refdef.vieworg );
