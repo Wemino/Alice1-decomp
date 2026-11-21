@@ -22,6 +22,7 @@
 extern void WG_CheckHardwareGamma( void );
 extern void WG_RestoreGamma( void );
 extern void WG_ApplyGamma( void );
+extern void WG_RestoreFrame( void );
 
 typedef enum {
 	RSERR_OK,
@@ -1552,6 +1553,8 @@ void GLimp_EndFrame (void)
 		{
 			SwapBuffers( glw_state.hDC );
 		}
+
+		WG_RestoreFrame();
 	}
 
 	// check logging

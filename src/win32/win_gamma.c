@@ -186,6 +186,45 @@ void GLimp_SetGamma( unsigned char red[256], unsigned char green[256], unsigned 
 }
 
 /*
+** WG_DrawFrameImage
+*/
+static void WG_DrawFrameImage( void )
+{
+	qglActiveTextureARB( GL_TEXTURE0_ARB );
+	qglBindTexture( GL_TEXTURE_2D, s_gammaFrameImage );
+
+	qglDisable( GL_DEPTH_TEST );
+	qglDisable( GL_STENCIL_TEST );
+	qglDisable( GL_ALPHA_TEST );
+	qglDisable( GL_BLEND );
+	qglDisable( GL_CULL_FACE );
+	qglColorMask( GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE );
+	qglViewport( 0, 0, glConfig.vidWidth, glConfig.vidHeight );
+
+	qglMatrixMode( GL_PROJECTION );
+	qglPushMatrix();
+	qglLoadIdentity();
+	qglMatrixMode( GL_MODELVIEW );
+	qglPushMatrix();
+	qglLoadIdentity();
+
+	qglBegin( GL_QUADS );
+	qglTexCoord2f( 0, 0 );
+	qglVertex2f( -1, -1 );
+	qglTexCoord2f( 1, 0 );
+	qglVertex2f( 1, -1 );
+	qglTexCoord2f( 1, 1 );
+	qglVertex2f( 1, 1 );
+	qglTexCoord2f( 0, 1 );
+	qglVertex2f( -1, 1 );
+	qglEnd();
+
+	qglPopMatrix();
+	qglMatrixMode( GL_PROJECTION );
+	qglPopMatrix();
+}
+
+/*
 ** WG_ApplyGamma
 */
 void WG_ApplyGamma( void )
@@ -209,43 +248,37 @@ void WG_ApplyGamma( void )
 		qglTexImage1D( GL_TEXTURE_1D, 0, GL_RGB8, 256, 0, GL_RGB, GL_UNSIGNED_BYTE, s_gammaRamp );
 		s_gammaRampModified = qfalse;
 	}
-	qglActiveTextureARB( GL_TEXTURE0_ARB );
-	qglBindTexture( GL_TEXTURE_2D, s_gammaFrameImage );
-
-	qglDisable( GL_DEPTH_TEST );
-	qglDisable( GL_STENCIL_TEST );
-	qglDisable( GL_ALPHA_TEST );
-	qglDisable( GL_BLEND );
-	qglDisable( GL_CULL_FACE );
-	qglColorMask( GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE );
-	qglViewport( 0, 0, glConfig.vidWidth, glConfig.vidHeight );
-
-	qglMatrixMode( GL_PROJECTION );
-	qglPushMatrix();
-	qglLoadIdentity();
-	qglMatrixMode( GL_MODELVIEW );
-	qglPushMatrix();
-	qglLoadIdentity();
 
 	qglEnable( GL_FRAGMENT_PROGRAM_ARB );
 	qglBindProgramARB( GL_FRAGMENT_PROGRAM_ARB, s_gammaProgram );
 
-	qglBegin( GL_QUADS );
-	qglTexCoord2f( 0, 0 );
-	qglVertex2f( -1, -1 );
-	qglTexCoord2f( 1, 0 );
-	qglVertex2f( 1, -1 );
-	qglTexCoord2f( 1, 1 );
-	qglVertex2f( 1, 1 );
-	qglTexCoord2f( 0, 1 );
-	qglVertex2f( -1, 1 );
-	qglEnd();
+	WG_DrawFrameImage();
 
 	qglBindProgramARB( GL_FRAGMENT_PROGRAM_ARB, 0 );
 
-	qglPopMatrix();
-	qglMatrixMode( GL_PROJECTION );
-	qglPopMatrix();
+	qglPopAttrib();
+}
+
+/*
+** WG_RestoreFrame
+*/
+void WG_RestoreFrame( void )
+{
+	if ( !s_gammaProgram )
+	{
+		return;
+	}
+
+	qglPushAttrib( GL_ALL_ATTRIB_BITS );
+
+	qglDisable( GL_SCISSOR_TEST );
+	qglActiveTextureARB( GL_TEXTURE1_ARB );
+	qglDisable( GL_TEXTURE_2D );
+	qglActiveTextureARB( GL_TEXTURE0_ARB );
+	qglEnable( GL_TEXTURE_2D );
+	qglTexEnvf( GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE );
+
+	WG_DrawFrameImage();
 
 	qglPopAttrib();
 }
