@@ -678,7 +678,7 @@ qboolean G_Push( Entity *pusher, Vector pushermove, Vector pusheramove ) {
 			// this is only relevent for riding entities, not pushed
 			// FIXME: this doesn't acount for rotation
 			check->setOrigin( save );
-			if ( !G_TestEntityPosition( check ) ) {
+			if ( !G_TestEntityPosition( check ) || !G_FixEntityPosition( check ) ) {
 				pushed_p--;
 				continue;
 			}
