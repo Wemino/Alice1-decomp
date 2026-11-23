@@ -1602,16 +1602,19 @@ qboolean Player::checkhangatwall( Conditional &condition ) {
 
 qboolean Player::checkcanhang( Conditional &condition ) {
 	trace_t trace;
+	Entity *ent;
 
 	Vector end( origin + yaw_forward * 16.0f );
 
 	trace = G_Trace( origin, mins, maxs, end, this, MASK_DEADSOLID, qtrue, "Player::checkcanhang" );
 	if ( trace.ent && trace.ent->entity ) {
-		if (
-			( trace.ent->entity->velocity.length() ) ||
-			( trace.ent->entity->avelocity.length() ) ||
-			( trace.ent->entity->getMoveType() == MOVETYPE_PENDULUM ) ) {
-			return qfalse;
+		for ( ent = trace.ent->entity; ent; ent = ent->bindmaster ) {
+			if (
+				( ent->velocity.length() ) ||
+				( ent->avelocity.length() ) ||
+				( ent->getMoveType() == MOVETYPE_PENDULUM ) ) {
+				return qfalse;
+			}
 		}
 	}
 
