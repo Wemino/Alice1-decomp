@@ -1852,7 +1852,7 @@ List
 resource
 Label
 {
-	title			"Suréchantillonnage (lourd)"
+	title			"Suréchantillonnage"
 	name			"SupersamplingTxt"
 	rect			68 288 220 24
 	fgcolor			0.199 0.043 0.043 1.00
