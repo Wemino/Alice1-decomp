@@ -410,10 +410,10 @@ void Player::useWeapon( Weapon *weapon, weaponhand_t hand ) {
 
 	activeWeapon = GetActiveWeapon( WEAPON_RIGHT );
 	if ( activeWeapon ) {
-		activeWeapon->PutAway();
 		if ( activeWeapon == weapon ) {
 			return;
 		}
+		activeWeapon->PutAway();
 	}
 
 	// Set the newActiveWeapon as the weapon specified, the state machine will play the appropriate animation and

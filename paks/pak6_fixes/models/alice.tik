@@ -1328,6 +1328,7 @@ animations
 			6 weapon_scale 0.25
 			7 weapon_scale 0.7
 			8 weapon_scale 1.0
+			exit weapon_scale 1.0
 		}
 		client
 		{

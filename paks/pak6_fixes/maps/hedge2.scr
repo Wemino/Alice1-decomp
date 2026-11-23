@@ -1,0 +1,70 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+
+void Cine_Init()
+	{
+	// SETUP CAMERA PATHS
+	cam.load( "hedge2_watergate" );
+	cam.load( "hedge2_endgatecam" );
+	cam.load( "hedge2_tunnelcam" );
+	}
+
+void OpenRobodoors()
+	{
+	Start_Cinematic();
+
+	$cam1.follow( $hedge2_tunnelcam );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 8 );
+	trigger( "$water_door" );
+	wait( 3 );
+	
+	End_Cinematic_Fast();
+	
+	wait( .1 );
+	$robodoor1.moveUp( 144 );
+	$robodoor1.time( 2 );
+	$robodoor2.moveUp( 144 );
+	$robodoor2.time( 2 );
+	$trapdoor.moveDown( 184 );
+	$trapdoor.time( 2 );
+	}
+
+void OpenEnd()
+	{
+	Start_Cinematic();
+
+	$cam1.follow( $hedge2_endgatecam );
+	$cam1.cut();
+	cuecamera( $cam1, 0 );
+	wait( 1 );
+	trigger( "$end_doors" );
+	wait( 1 );
+	
+	$fakeplayer.hideweapon( 0 );
+	setcvar( "timescale", "1" );
+	removefakeplayer();
+	$player.allow_cheshire(1);
+	restoremusicvolume( 2 );
+	noncinematic();
+	clearletterbox( 2 );
+	cueplayer( 0 );
+	releaseplayer();
+	level_ai( 1 );
+	
+	
+	}
+
+
+void main()
+	{
+	thread Func_Sound_Init();
+	thread Cine_Init();
+	soundtrack( "sound/music/hedge2.mus" );
+	waitForPlayer();
+	$player.item( "w_turtleshell.tik", 1 );
+	music( "normal", "normal" );
+	$trapdoor.moveUp( 184 );
+	}

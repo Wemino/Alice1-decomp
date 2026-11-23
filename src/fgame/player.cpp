@@ -4443,6 +4443,9 @@ void Player::EvaluateState( State *forceTorso, State *forceLegs ) {
 			}
 		} while ( laststate_Legs != currentState_Legs );
 	} else {
+		if ( currentState_Legs ) {
+			currentState_Legs->ProcessExitCommands( this );
+		}
 		currentState_Legs = NULL;
 	}
 
