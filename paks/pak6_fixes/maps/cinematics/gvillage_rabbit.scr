@@ -607,8 +607,14 @@ void Skipthread_TG2()
 		thread TG2_End();
 	}
 
+float tg2_dialog_started = 0;
+
 void Torchgnome2_Dialog()
 	{
+		if ( tg2_dialog_started == 1 )
+			return;
+
+		tg2_dialog_started = 1;
 		Gvillage_Cinematic_Fakeplayer();
 		Start_Cinematic();
 		$tg2_trigger1.nottriggerable();

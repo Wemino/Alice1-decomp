@@ -631,7 +631,6 @@ void Garden2_Squish_CinemaStomp()
 		wait( 1 );
 		$rabbit_actor_tiny.remove();
 		wait( 3.4 );
-		waitfor( $hatter_actor_tiny );
 		setcvar( "timescale", "1" );
 		$hatter_actor_tiny.anim( "ready" );
 	}
