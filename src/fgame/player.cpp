@@ -1609,7 +1609,8 @@ qboolean Player::checkcanhang( Conditional &condition ) {
 	if ( trace.ent && trace.ent->entity ) {
 		if (
 			( trace.ent->entity->velocity.length() ) ||
-			( trace.ent->entity->avelocity.length() ) ) {
+			( trace.ent->entity->avelocity.length() ) ||
+			( trace.ent->entity->getMoveType() == MOVETYPE_PENDULUM ) ) {
 			return qfalse;
 		}
 	}
