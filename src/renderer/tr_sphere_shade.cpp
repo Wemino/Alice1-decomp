@@ -19,9 +19,17 @@ typedef struct suninfo_s {
 	bool   exists;
 } suninfo_t;
 
+typedef struct spherecache_s {
+	vec3_t ambient[6];
+	vec3_t origin;
+	int    time;
+} spherecache_t;
+
 static suninfo_t s_sun;
 static vec3_t    ambientlight;
 static int       light_reference_count;
+
+static spherecache_t s_spherecache[MAX_GENTITIES];
 
 void R_Sphere_Light_Sun( void ) {
 	vec3_t  end;
@@ -539,6 +547,40 @@ void R_Sphere_AddLight( spherel_t *thislight ) {
 	}
 }
 
+void R_Sphere_SmoothStaticLights( void ) {
+	spherecache_t *cache;
+	vec3_t         delta;
+	float          frac;
+	int            entnum;
+	int            i;
+
+	entnum = backEnd.currentEntity->e.entityNumber;
+	if ( ( entnum < 0 ) || ( entnum >= MAX_GENTITIES ) ) {
+		return;
+	}
+
+	cache = &s_spherecache[entnum];
+	VectorSubtract( backEnd.sphereOrigin, cache->origin, delta );
+
+	if ( ( backEnd.refdef.time < cache->time ) || ( backEnd.refdef.time > cache->time + 250 ) || ( VectorLength( delta ) > 64 ) ) {
+		frac = 1;
+	} else {
+		frac = ( backEnd.refdef.time - cache->time ) / 200.0;
+		if ( frac > 1 ) {
+			frac = 1;
+		}
+	}
+
+	for ( i = 0; i < 6; i++ ) {
+		VectorSubtract( backEnd.sphereAmbient[i], cache->ambient[i], delta );
+		VectorMA( cache->ambient[i], frac, delta, cache->ambient[i] );
+		VectorCopy( cache->ambient[i], backEnd.sphereAmbient[i] );
+	}
+
+	VectorCopy( backEnd.sphereOrigin, cache->origin );
+	cache->time = backEnd.refdef.time;
+}
+
 void R_Sphere_SetupLightDir( void ) {
 	vec3_t sum;
 	float  mag;
@@ -595,6 +637,7 @@ static void EmphasizeSphereColors( void ) {
 
 void R_Sphere_SetupEntity( void ) {
 	spherel_t *lights[MAX_MAP_SPHERE_LIGHTS];
+	int        numStaticLights;
 	int        i;
 
 	if ( !( backEnd.currentEntity->e.renderfx & ( RF_INVISIBLE | RF_EXTRALIGHT ) ) ) {
@@ -622,11 +665,18 @@ void R_Sphere_SetupEntity( void ) {
 	}
 
 	R_Sphere_BuildStaticLights( lights );
+	numStaticLights = backEnd.numSphereLights;
 	R_Sphere_BuildDLights( lights );
 
 	backEnd.pc.c_sphereLights += backEnd.numSphereLights;
 
-	for ( i = 0; i < backEnd.numSphereLights; i++ ) {
+	for ( i = 0; i < numStaticLights; i++ ) {
+		R_Sphere_AddLight( lights[i] );
+	}
+
+	R_Sphere_SmoothStaticLights();
+
+	for ( ; i < backEnd.numSphereLights; i++ ) {
 		R_Sphere_AddLight( lights[i] );
 	}
 
@@ -783,6 +833,7 @@ void R_Sphere_InitLights( void ) {
 	const char *token;
 
 	VectorClear( ambientlight );
+	memset( s_spherecache, 0, sizeof( s_spherecache ) );
 	s_sun.exists = false;
 	backEnd.sphereExactDlights = qfalse;
 	backEnd.sphereLightFunc = RB_Light_Sphere;
