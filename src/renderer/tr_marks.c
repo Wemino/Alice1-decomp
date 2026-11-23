@@ -137,7 +137,7 @@ void R_BoxSurfaces_r(mnode_t *node, vec3_t mins, vec3_t maxs, surfaceType_t **li
 		//
 		surf = *mark;
 		// check if the surface has NOIMPACT or NOMARKS set
-		if ( ( surf->shader->surfaceFlags & ( SURF_NOIMPACT | SURF_NOMARKS ) )
+		if ( ( surf->shader->surfaceFlags & ( SURF_NOIMPACT | SURF_NOMARKS | SURF_SKY ) )
 			|| ( surf->shader->contentFlags & ~CONTENTS_SOLID ) ) {
 			surf->viewCount = tr.viewCount;
 		}
@@ -329,16 +329,16 @@ int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projectio
 					dv = cv->verts + m * cv->width + n;
 
 					VectorCopy(dv[0].xyz, clipPoints[0][0]);
-					VectorMA(clipPoints[0][0], MARKER_OFFSET, dv[0].normal, clipPoints[0][0]);
+					VectorMA(clipPoints[0][0], -MARKER_OFFSET, projectionDir, clipPoints[0][0]);
 					VectorCopy(dv[cv->width].xyz, clipPoints[0][1]);
-					VectorMA(clipPoints[0][1], MARKER_OFFSET, dv[cv->width].normal, clipPoints[0][1]);
+					VectorMA(clipPoints[0][1], -MARKER_OFFSET, projectionDir, clipPoints[0][1]);
 					VectorCopy(dv[1].xyz, clipPoints[0][2]);
-					VectorMA(clipPoints[0][2], MARKER_OFFSET, dv[1].normal, clipPoints[0][2]);
+					VectorMA(clipPoints[0][2], -MARKER_OFFSET, projectionDir, clipPoints[0][2]);
 					// check the normal of this triangle
 					VectorSubtract(clipPoints[0][0], clipPoints[0][1], v1);
 					VectorSubtract(clipPoints[0][2], clipPoints[0][1], v2);
 					CrossProduct(v1, v2, normal);
-					VectorMA(dv[cv->width+1].xyz, MARKER_OFFSET, dv[cv->width+1].normal, v1);
+					VectorMA(dv[cv->width+1].xyz, -MARKER_OFFSET, projectionDir, v1);
 					if (VectorNormalize(normal) && fabs(DotProduct(v1, normal) - DotProduct(clipPoints[0][0], normal)) < 0.1) {
 						VectorCopy(clipPoints[0][2], clipPoints[0][3]);
 						VectorCopy(v1, clipPoints[0][2]);
@@ -362,11 +362,11 @@ int R_MarkFragments( int numPoints, const vec3_t *points, const vec3_t projectio
 					}
 
 					VectorCopy(dv[1].xyz, clipPoints[0][0]);
-					VectorMA(clipPoints[0][0], MARKER_OFFSET, dv[1].normal, clipPoints[0][0]);
+					VectorMA(clipPoints[0][0], -MARKER_OFFSET, projectionDir, clipPoints[0][0]);
 					VectorCopy(dv[cv->width].xyz, clipPoints[0][1]);
-					VectorMA(clipPoints[0][1], MARKER_OFFSET, dv[cv->width].normal, clipPoints[0][1]);
+					VectorMA(clipPoints[0][1], -MARKER_OFFSET, projectionDir, clipPoints[0][1]);
 					VectorCopy(dv[cv->width+1].xyz, clipPoints[0][2]);
-					VectorMA(clipPoints[0][2], MARKER_OFFSET, dv[cv->width+1].normal, clipPoints[0][2]);
+					VectorMA(clipPoints[0][2], -MARKER_OFFSET, projectionDir, clipPoints[0][2]);
 					// check the normal of this triangle
 					VectorSubtract(clipPoints[0][0], clipPoints[0][1], v1);
 					VectorSubtract(clipPoints[0][2], clipPoints[0][1], v2);
