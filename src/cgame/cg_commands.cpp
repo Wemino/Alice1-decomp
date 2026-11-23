@@ -4867,7 +4867,7 @@ void ClientGameCommandManager::UpdateEmitter( int tikihandle, vec3_t axis[3], in
 
 			count = dtime / ( m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value ) );
 
-			if ( !count && !et->lerp_emitter ) {
+			if ( !count && !et->lerp_emitter && dtime ) {
 				count = 1;
 				dtime = m_spawnthing->spawnRate * ( 1.0f / cg_effectdetail->value );
 			}
