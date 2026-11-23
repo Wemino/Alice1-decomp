@@ -642,6 +642,12 @@ void CG_ModelAnim( centity_t *cent ) {
 			// < 0 means no crossfade
 			model.crossblend_lerp = -1.0f;
 
+			if ( cent->am.time_per_frame && ( s1->anim == cent->am.base.anim ) ) {
+				cent->am.base.frame = cent->am.base.oldframe = model.frame;
+				cent->am.base.starttime = cg.time - model.frame * cent->am.time_per_frame;
+				cent->am.next_evaluate_time = cg.time + cent->am.time_per_frame;
+			}
+
 		} else {
 			// run the animation
 			CG_RunModelAnimation(
@@ -701,6 +707,12 @@ void CG_ModelAnim( centity_t *cent ) {
 
 			// < 0 means no crossfade
 			model.torso_crossblend_lerp = -1.0f;
+
+			if ( cent->torso_am.time_per_frame && ( s1->torso_anim == cent->torso_am.base.anim ) ) {
+				cent->torso_am.base.frame = cent->torso_am.base.oldframe = model.torso_frame;
+				cent->torso_am.base.starttime = cg.time - model.torso_frame * cent->torso_am.time_per_frame;
+				cent->torso_am.next_evaluate_time = cg.time + cent->torso_am.time_per_frame;
+			}
 		} else {
 			// run the animation
 			CG_RunModelAnimation(

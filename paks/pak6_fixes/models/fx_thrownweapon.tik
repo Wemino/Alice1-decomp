@@ -1,0 +1,118 @@
+TIKI
+setup
+   {
+   scale 1.0
+   path models/fx/dummy
+   }
+
+init
+{
+   server
+      {
+      classname Animate
+      name thrownweapon
+	anim idle
+      }
+   client
+   {
+	originemitter test2
+	(
+		model meta.spr
+		spawnrate 60		
+		offset crandom 7 crandom 7 crandom 7
+		velocity 30 
+		life 0.6
+		no_deadtime
+//		inwardsphere 20
+		fadein 0.2
+		fade
+		hardlink
+		startoff
+	)
+        cache sound/weapon/shared/weapon_reappear.wav
+   }
+}
+
+animations
+   {
+	idle	timer.tan
+	{
+	}
+	splash	timer.tan
+	{
+		client
+		{
+//			enter emitteron test2
+			enter originspawn
+			(
+				model meta.spr
+				count 40
+				offset crandom 7 crandom 7 crandom 7
+				velocity 30 
+				life 0.6
+				no_deadtime
+				inwardsphere 10
+				fadein 0.2
+				fade
+				hardlink
+				startoff
+			)
+			0 sound sound/weapon/shared/weapon_reappear.wav 2 .5 384
+			5 originspawn
+			(
+				model meta.spr
+				count 40
+				offset crandom 7 crandom 7 crandom 7
+				velocity 40 
+				life 0.6
+				no_deadtime
+				inwardsphere 13
+ 				fadein 0.2
+				fade
+				hardlink
+			)
+			10 originspawn
+			(
+				model meta.spr
+				count 40
+				offset crandom 7 crandom 7 crandom 7
+				velocity 40 
+				life 0.6
+				no_deadtime
+				inwardsphere 15
+				fadein 0.2
+				fade
+				hardlink
+			)
+			15 originspawn
+			(
+				model meta.spr
+				count 40
+				offset crandom 7 crandom 7 crandom 7
+				velocity 45 
+				life 0.6
+				no_deadtime
+				inwardsphere 18
+				fadein 0.2
+				fade
+				hardlink
+			)
+			20 originspawn
+			(
+				model meta.spr
+				count 40
+				offset crandom 7 crandom 7 crandom 7
+				velocity 50 
+				life 0.6
+				no_deadtime
+				fadein 0.2
+				inwardsphere 20
+				fade
+				hardlink
+			)
+		}
+	}
+   }
+/*QUAKED emitter_MetaessenceEmitter_Big (0 0.1 0.7) (-10 -10 -10) (10 10 10)
+bigger metaessence fountain thing
+*/

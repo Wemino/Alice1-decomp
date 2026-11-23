@@ -1602,6 +1602,7 @@ void Weapon::throwWeapon( void ) {
 		int mi = owner->edict->s.modelindex;
 		int tagnum = gi.Tag_NumForName( mi, current_attachToTag.c_str() );
 		fx = new Animate;
+		fx->allow_deadtime = false;
 		fx->attach( g_entities[0].entity->entnum, tagnum, qtrue, vec_zero );
 		fx->setModel( "fx_thrownweapon.tik" );
 

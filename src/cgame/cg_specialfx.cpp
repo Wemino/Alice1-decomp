@@ -100,6 +100,7 @@ void CG_Splash( centity_t *cent ) {
 	// Add a ripple to the scene
 
 	commandManager.InitializeSpawnthing( &m_ripple );
+	m_ripple.cgd.deadtime = 0;
 
 	if ( dist >= 1 )
 		m_ripple.SetModel( "ripple_moving.spr" );
