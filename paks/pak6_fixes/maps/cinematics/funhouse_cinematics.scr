@@ -237,6 +237,10 @@ void H1_End()
 	{
 		cam_fadeout( .5, 1, 1, 1, 1, 0 );
 		wait( .5 );
+		$dee_actor1_spawned.remove();
+		$dum_actor1_spawned.remove();
+		$fakeplayer.warpto( "$alice_pos2" );
+		$hatter_actor1.show();
 		level_ai( 0 );
 		$alice_watch1.follow( $funhouse_end1 );
 		$alice_watch1.cut();

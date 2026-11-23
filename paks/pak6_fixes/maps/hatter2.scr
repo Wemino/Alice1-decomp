@@ -1,0 +1,1322 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+
+void HatterShrink();
+void HatterGrow();
+void HatterUp();
+void HatterDown();
+void ClockworkSpawn();
+
+// VARIABLES
+
+float exit_cnt = 2;
+
+
+// META SPAWNERS
+
+void Get_ME4()
+	{
+		wait( 10 );
+		trigger( "$help_me1" );
+	}
+
+void Get_ME3()
+	{
+		wait( 10 );
+		trigger( "$help_me4" );
+	}
+
+void Get_ME2()
+	{
+		wait( 10 );
+		trigger( "$help_me3" );
+	}
+
+void Get_ME1()
+	{
+		wait( 10 );
+		trigger( "$help_me2" );
+	}
+
+void Shrink_Object( string shrinker )
+	{
+		entity shrinkobject;
+		shrinkobject = getentity( shrinker );
+
+		float shrinkcount = 1.2;
+
+		for(shrinkcount = 1.2; shrinkcount > 0; shrinkcount = shrinkcount - .01)
+			{
+				shrinkobject.scale(shrinkcount);
+				wait(.1);
+			}
+
+		float growcount = 0;
+
+		for(growcount = 0; growcount < 1.2; growcount = growcount + .01)
+			{
+				shrinkobject.scale(growcount);
+				wait(.1);
+			}
+	}
+
+// START SKY PIECES
+
+void sky_nut2_show()
+	{
+		$sky_nut2.show();
+		$sky_nut2.scale( 1.2 );
+	}
+
+void sky_nut2_shrink()
+	{
+		thread Shrink_Object( "sky_nut2" );
+	}
+
+void sky_nut2_hide()
+	{
+		$sky_nut2.hide();
+	}
+
+void sky_watch3_show()
+	{
+		$sky_watch3.show();
+		$sky_watch3.scale( 1.2 );
+	}
+
+void sky_watch3_shrink()
+	{
+		thread Shrink_Object( "sky_watch3" );
+	}
+
+void sky_watch3_hide()
+	{
+		$sky_watch3.hide();
+	}
+
+
+
+
+void sky_gear2_show()
+	{
+		$sky_gear2.show();
+		$sky_gear2.scale( 1.2 );
+	}
+
+void sky_gear2_shrink()
+	{
+		thread Shrink_Object( "sky_gear2" );
+	}
+
+void sky_gear2_hide()
+	{
+		$sky_gear2.hide();
+	}
+
+void sky_gear1_show()
+	{
+		$sky_gear1.show();
+		$sky_gear1.scale( 1.2 );
+	}
+
+void sky_gear1_shrink()
+	{
+		thread Shrink_Object( "sky_gear1" );
+	}
+
+void sky_gear1_hide()
+	{
+		$sky_gear1.hide();
+	}
+
+void sky_watch2_show()
+	{
+		$sky_watch2.show();
+		$sky_watch2.scale( 1.2 );
+	}
+
+void sky_watch2_shrink()
+	{
+		thread Shrink_Object( "sky_watch2" );
+	}
+
+void sky_watch2_hide()
+	{
+		$sky_watch2.hide();
+	}
+
+void sky_watch1_show()
+	{
+		$sky_watch1.show();
+		$sky_watch1.scale( 1.2 );
+	}
+
+void sky_watch1_shrink()
+	{
+		thread Shrink_Object( "sky_watch1" );
+	}
+
+void sky_watch1_hide()
+	{
+		$sky_watch1.hide();
+	}
+
+void sky_fleck1_show()
+	{
+		$sky_fleck1.show();
+		$sky_fleck1.scale( 1.2 );
+	}
+
+void sky_fleck1_shrink()
+	{
+		thread Shrink_Object( "sky_fleck1" );
+	}
+
+void sky_fleck1_hide()
+	{
+		$sky_fleck1.hide();
+	}
+
+void sky_watch4_show()
+	{
+		$sky_watch4.show();
+		$sky_watch4.scale( 1.2 );
+	}
+
+void sky_watch4_shrink()
+	{
+		thread Shrink_Object( "sky_watch4" );
+	}
+
+void sky_watch4_hide()
+	{
+		$sky_watch4.hide();
+	}
+
+
+// END SKY PIECES
+
+void Hatter2_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+		$fakeplayer.notsolid();
+	}
+
+void barfall01()
+{
+	$bar01.playsound( "sound/ambience/special/thronebreak2.wav", 8, .5, "levelwide" );
+	$bar01.time(8);
+	$bar01.rotateX(40);
+	$bar01.moveDown(1500);
+	$bar01.moveNorth(90);
+
+}
+
+void barfall02()
+{
+	$bar02.time(3);
+	$bar02.rotateX(-140);
+	$bar02.moveNorth(1500);
+	$bar02.moveNorth(80);
+
+}
+
+void barfall03()
+{
+
+	$bar03.rotateZ(180);
+	$bar03.moveNorth(1500);
+	//$bar03.moveNorth(90);
+	$bar03.time(2);
+}
+
+void barfall04()
+{
+
+	$bar04.rotateY(-140);
+	$bar04.moveNorth(1500);
+	//$bar04.moveNorth(80);
+	$bar04.time(3);
+}
+
+void barfall05()
+{
+	$bar05.playsound( "sound/ambience/special/thronebreak2.wav", 8, .5, "levelwide" );
+	$bar05.time(3);
+	$bar05.rotateY(70);
+	$bar05.moveNorth(1500);
+	$bar05.moveNorth(80);
+}
+
+void barfall06()
+{
+	$bar06.time(7);
+	$bar06.rotateX(-40);
+	$bar06.moveDown(1500);
+	$bar06.moveNorth(90);
+}
+
+void circlefall01()
+{
+	$circle01.playsound( "sound/ambience/special/thronebreak2.wav", 8, .5, "levelwide" );
+	$circle01.time(4);
+	$circle01.rotateX(40);
+	$circle01.moveDown(1500);
+
+}
+
+void circlefall02()
+{
+	$circle02.time(8);
+	$circle02.rotateX(-40);
+	$circle02.moveDown(1500);
+
+}
+void circlefall03()
+{
+
+	$circle03.time(6);
+	$circle03.rotateX(20);
+	$circle03.moveDown(1500);
+
+}
+void circlefall04()
+{
+	$circle04.time(4);
+	$circle04.rotateX(40);
+	$circle04.moveDown(1500);
+
+}
+void circlefall05()
+{
+	$circle05.time(3);
+	$circle05.rotateX(-20);
+	$circle05.moveDown(1500);
+
+}
+void circlefall06()
+{
+	$circle06.playsound( "sound/ambience/special/thronebreak1.wav", 8, .5, "levelwide" );
+	$circle06.time(5);
+	$circle06.rotateX(80);
+	$circle06.moveDown(1500);
+
+}
+void circlefall07()
+{
+	$circle07.time(7);
+	$circle07.rotateX(-40);
+	$circle07.moveDown(1500);
+
+}
+void circlefall08()
+{
+	$circle08.time(7);
+	$circle08.rotateX(-80);
+	$circle08.moveDown(1500);
+
+}
+void circlefall09()
+{
+	$circle09.time(4);
+	$circle09.rotateX(50);
+	$circle09.moveDown(1500);
+
+}
+void circlefall10()
+{
+	$circle10.time(6);
+	$circle10.rotateX(-30);
+	$circle10.moveDown(1500);
+
+}
+void circlefall11()
+{
+	$circle11.time(5);
+	$circle11.rotateX(70);
+	$circle11.moveDown(1500);
+
+}
+void circlefall12()
+{
+	$circle12.time(8);
+	$circle12.rotateX(-90);
+	$circle12.moveDown(1500);
+
+}
+void circlefall13()
+{
+	$circle13.time(7);
+	$circle13.rotateX(20);
+	$circle13.moveDown(1500);
+
+}
+void circlefall14()
+{
+	$circle14.time(3);
+	$circle14.rotateX(-50);
+	$circle14.moveDown(1500);
+
+}
+void circlefall15()
+{
+	$circle15.time(7);
+	$circle15.rotateX(60);
+	$circle15.moveDown(1500);
+
+}
+void circlefall16()
+{
+	$circle16.time(4);
+	$circle16.rotateX(100);
+	$circle16.moveDown(1500);
+
+}
+
+
+
+void beamfall01()
+{
+	$beam01.time(8);
+	$beam01.rotateX(40);
+	$beam01.moveDown(1500);
+
+}
+
+void beamfall02()
+{
+	$beam02.playsound( "sound/ambience/special/glass_break_1.wav", 8, .5, "levelwide" );
+	$beam02.time(8);
+	$beam02.rotateX(-40);
+	$beam02.moveDown(1500);
+
+}
+
+void beamfall03()
+{
+	$beam03.time(9);
+	$beam03.rotateX(-40);
+	$beam03.moveDown(1500);
+
+}
+
+void beamfall04()
+{
+	$beam04.playsound( "sound/ambience/special/glass_break_4.wav", 8, .5, "levelwide" );
+	$beam04.time(7);
+	$beam04.rotateX(-100);
+	$beam04.moveDown(1500);
+
+}
+
+void beamfall05()
+{
+	$beam05.playsound( "sound/ambience/special/thronebreak3.wav", 8, .6, "levelwide" );
+	$beam05.time(4);
+	$beam05.rotateY(40);
+	$beam05.moveDown(1500);
+
+}
+
+void beamfall06()
+{
+	$beam06.playsound( "sound/ambience/special/glass_break_1.wav", 8, .3, "levelwide" );
+	$beam06.time(6);
+	$beam06.rotateY(-20);
+	$beam06.moveDown(1500);
+
+}
+
+void beamfall07()
+{
+	$beam07.playsound( "sound/ambience/special/glass_break_4.wav", 8, .4, "levelwide" );
+	$beam07.time(7);
+	$beam07.rotateY(-80);
+	$beam07.moveDown(1500);
+
+}
+
+void beamfall08()
+{
+	$beam08.time(3);
+	$beam08.rotateY(-10);
+	$beam08.moveDown(1500);
+
+}
+
+void fallbars()
+{
+	//thread barfall01();
+	thread barfall02();
+	thread barfall03();
+	thread barfall04();
+	thread barfall05();
+	//thread barfall06();
+
+
+}
+void fallbeams()
+{
+
+	thread beamfall01();
+	thread beamfall02();
+	thread beamfall03();
+	thread beamfall04();
+	thread beamfall05();
+	thread beamfall06();
+	thread beamfall07();
+	thread beamfall08();
+
+}
+
+void fallcircles()
+{
+	thread circlefall01();
+	thread circlefall02();
+	thread circlefall03();
+	thread circlefall04();
+	thread circlefall05();
+	thread circlefall06();
+	thread circlefall07();
+	thread circlefall08();
+	thread circlefall09();
+	thread circlefall10();
+	thread circlefall11();
+	thread circlefall12();
+	thread circlefall13();
+	thread circlefall14();
+	thread circlefall15();
+	thread circlefall16();
+
+
+}
+
+void Open_Cage()
+{
+	$chainstill01.hide();
+	$chainstill02.hide();
+	$chainstill03.hide();
+	$chainstill04.hide();
+	$chainmoving01.show();
+	$chainmoving02.show();
+	$chainmoving03.show();
+	$chainmoving04.show();
+
+	$chainmoving01.loopsound( "sound/ambience/special/chain_loop.wav", 1, "levelwide" );
+	$chainmoving02.loopsound( "sound/ambience/special/chain_loop.wav", 1, "levelwide" );
+	$knob01.rotateZ(100);
+	$knob02.rotateZ(100);
+	$knob03.rotateZ(100);
+	$knob04.rotateZ(100);
+
+
+
+	$right_cage.time(5);
+	$right_cage.moveWest(150);
+	$right_cage.rotateXdownto(-10);
+
+	$left_cage.time(5);
+	$left_cage.moveEast(150);
+	$left_cage.rotateXupto(10);
+
+	$chain01.time(5);
+	$chain01.moveDown(300);
+
+	$chain02.time(5);
+	$chain02.moveDown(300);
+
+	$chain03.time(5);
+	$chain03.moveDown(300);
+
+	$chain04.time(5);
+	$chain04.moveDown(300);
+	wait(5);
+
+	$chainstill01.show();
+	$chainstill02.show();
+	$chainstill03.show();
+	$chainstill04.show();
+	$chainmoving01.hide();
+	$chainmoving02.hide();
+	$chainmoving03.hide();
+	$chainmoving04.hide();
+
+	$chainmoving01.stoploopsound();
+	$chainmoving02.stoploopsound();
+	$chainmoving01.playsound( "sound/ambience/special/door_slam2.wav", 8, .3, "levelwide" );
+
+	$knob01.rotateZ(0);
+	$knob02.rotateZ(0);
+	$knob03.rotateZ(0);
+	$knob04.rotateZ(0);
+
+
+
+
+}
+
+void HA1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$player.allow_cheshire(1);
+		map( "jlair1$jlair1_start1" );
+	}
+
+void Skipthread_HA1()
+	{
+		skipthread( "Null" );
+		killthread( "Hatter2_Gryphon_Cinema1" );
+		killthread( "Open_Cage" );
+		thread HA1_End();
+	}
+
+void Hatter2_Gryphon_Cinema1()
+	{
+		cam_fadeout( .1, 1, 1, 1, 1, 0 );
+		Hatter2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_HA1" );
+		$gryphon_actor1.notsolid();
+		//thread C_Placeholder();
+
+
+		$fakeplayer.runto_pathnode( "$alice_pos2" );
+		wait( .5 );
+
+		$gryphon_watch1.follow( $hatter2_path7 );
+		$gryphon_watch1.cut();
+		cuecamera( $gryphon_watch1, 0 );
+		cam_fadein( 1, 1, 1, 1, 1, 0 );
+		//wait( 3 );
+		$gryphon_actor1.headwatch( $fakeplayer,20);
+		thread Open_Cage();
+		$gryphon_actor1.anim( "fly_takeoff" );
+		wait(0.60);
+		$gryphon_actor1.anim( "fly" );
+		wait(2);
+
+
+		//wait(3);
+		$gryphon_actor1.followspline( "$gyphon_hover" );
+		wait(6);
+		$gryphon_watch1.follow( $hatter2_path1 );
+		$gryphon_watch1.cut();
+		cuecamera( $gryphon_watch1, 0 );
+		wait(2);
+		$gryphon_actor1.anim( "fly_land" );
+		$gryphon_actor1.followspline( "$gryphon_land", "loop" );
+		wait(0.5);
+		$gryphon_actor1.anim( "idle" );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.setsize( '0.0 0.0 0.0' , '0.1 0.1 0.1' );
+		$gryphon_actor1.noclip();
+
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry004.wav" );
+		$gryphon_actor1.anim( "talk_paw" );
+		wait(2);
+		$gryphon_actor1.anim( "idle" );
+		waitForDialog( $gryphon_actor1, .2 );
+		$alice_watch1.follow( $hatter2_path2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3020.wav" );
+		$gryphon_actor1.anim( "idle_nose_scratch" );
+		wait(2);
+		$gryphon_actor1.anim( "idle" );
+		$fakeplayer.anim("talk_04");
+		wait(2);
+		$fakeplayer.anim("idle_shrug");
+		waitForDialog( $fakeplayer, .2 );
+		//$fakeplayer.anim( "riding" );
+		$gryphon_watch1.follow( $hatter2_path8 );
+		$gryphon_watch1.cut();
+		cuecamera( $gryphon_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry005.wav" );
+		wait(3.6);
+		$gryphon_actor1.anim( "talk_paw_circle" );
+		wait(2);
+		$gryphon_actor1.anim( "idle" );
+		waitForDialog( $gryphon_actor1, .2 );
+		$alice_watch1.follow( $hatter2_path6 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3021.wav" );
+		$fakeplayer.anim( "talk_01");
+		wait(1.5);
+		$fakeplayer.anim("idle_shrug");
+
+		waitForDialog( $fakeplayer, .2 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$gryphon_actor1.playdialog( "sound/character/gryphon/vo/gry006.wav" );
+		wait(2.2);
+		$fakeplayer.anim( "idle_shrug_headtilt");
+		wait(2);
+		$gryphon_actor1.anim( "talk_head_point" );
+		$fakeplayer.anim("idle_shrug");
+		wait(2.0);
+		$gryphon_actor1.anim( "idle" );
+		wait(3.5);
+		$fakeplayer.anim( "idle_shrug_nodyes");
+		wait(2);
+		$fakeplayer.anim("idle_shrug");
+
+
+
+
+		waitForDialog( $gryphon_actor1, .2 );
+		$gryphon_actor1.headwatch( $fakeplayer, 20 );
+		$alice_watch1.follow( $hatter2_path2 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		$fakeplayer.walkto_pathnode( "$alice_pos3" );
+		wait(2);
+		$fakeplayer.attach( $gryphon_actor1, "tag_alice");
+		$fakeplayer.anim( "riding");
+		$gryphon_watch1.follow( $hatter2_path1 );
+		$gryphon_watch1.cut();
+		cuecamera( $gryphon_watch1, 0 );
+		$gryphon_actor1.anim( "fly_dive02" );
+		$gryphon_actor1.followspline( "$t137", "normalangles" );
+		$gryphon_actor1.notsolid();
+
+		$alice_watch1.follow( $hatter2_path4 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+
+
+		wait(3.0);
+
+		$alice_watch1.follow( $hatter2_path5 );
+		$alice_watch1.cut();
+		cuecamera( $alice_watch1, 0 );
+		//$gryphon_actor1.anim("fly_dive02_strike");
+		//$gryphon_actor1.anim("attack_breath_start");
+		$gryphon_actor1.anim("attack_breath_start");
+		wait( .1 );
+		$gryphon_actor1.followspline( "$gryphon_attack", "loop",  "ignoreangles"  );
+		//$gryphon_actor1.anim("attack_breath_start");
+		wait(0.75);
+		//$gryphon_actor1.anim("fly_dive02" );
+		$gryphon_actor1.followspline( "$gryphon_attack", "loop",  "ignoreangles"  );
+		$gryphon_actor1.anim("attack_breath_loop");
+		//$gryphon_actor1.followspline( "$gryphon_attack", "loop",  "ignoreangles"  );
+		wait(0.5);
+		thread fallbeams();
+		thread fallcircles();
+		$circle.smash(-1, 1);
+		$smashme.smash(-1, 1 );
+		wait(0.5);
+		$gryphon_actor1.anim("attack_breath_end");
+		// ADDED + MBJ
+		//waitfor( $gryphon_actor1 );
+		// ADDED - MBJ
+		//$gryphon_actor1.followspline( "$gryphon_attack", "loop",  "ignoreangles"  );
+		$gryphon_actor1.anim("fly");
+		$gryphon_actor1.followspline( "$t145", "normalangles" );
+
+		wait(4);
+		$h2_changelevel.triggerable();
+		$player.allow_cheshire(1);
+		map( "jlair1$jlair1_start1" );
+		//End_Cinematic();
+	}
+
+void ExitTest()
+	{
+	exit_cnt -= 1;
+	if( exit_cnt == 0 )
+		{
+
+
+
+
+			$watch_cat.anim("idle");
+			$watch_cat.show();
+			$watch_cat.fadein(2.0, 1.0 );
+			$watch_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+			$watch_cat.headwatch( $player );
+			wait(2);
+			dialogtext.dt_clear();
+			dialogtext.dt_fadetime( 4.0 );
+			$watch_cat.playdialog( "sound/character/cheshire_cat/vo/cat022.wav" );
+			waitForDialog( $watch_cat );
+			wait(1);
+			$watch_cat.fade(2.0, 0.0 );
+			$watch_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+			wait(2);
+			$watch_cat.remove();
+			trigger( "$end_doors1" );
+
+		}
+	}
+
+void Setup()
+	{
+		// SETUP CAMERA PATHS
+		cam.load( "hatter2_path1" );
+		cam.load( "hatter2_path2" );
+		cam.load( "hatter2_path3" );
+		cam.load( "hatter2_path4" );
+		cam.load( "hatter2_path5" );
+		cam.load( "hatter2_path6" );
+		cam.load( "hatter2_path7" );
+		cam.load( "hatter2_path8" );
+
+		$skycamera01.rendereffects( "+skyorigin" );
+		$sky_watch1.anim( "handsmove" );
+		$sky_watch2.anim( "handsmove" );
+		$sky_watch3.anim( "handsmove" );
+		$sky_watch4.anim( "handsmove" );
+
+//		$clockmin.rotateY(60);
+//		$clockhr.rotateY(6);
+		$monkey1.rotateY(10);
+		$monkey2.rotateY(40);
+		$testpend1.pendulum( '15 0 0', 16, 0, 4 );
+//		$end_tele.nottriggerable();
+	}
+
+void ClockMinMove()
+{
+	float stagemin;
+
+	$clockmin.time( 2 );
+
+	stagemin = 1;
+
+	while( 1 )
+	{
+		if( stagemin == 1 )
+		{
+			$clockmin.rotateYdownto( 270 );
+		}
+
+		else
+		{
+			if( stagemin == 2 )
+			{
+				$clockmin.rotateYdownto( 180 );
+			}
+
+			else
+			{
+				if( stagemin == 3 )
+				{
+					$clockmin.rotateYdownto( 90 );
+				}
+
+				else
+				{
+					$clockmin.rotateYdownto( 0 );
+				}
+			}
+		}
+
+		waitfor( $clockmin );
+
+		if ( stagemin == 1 )
+		{
+			$clockmin.angles( '0 270 0' );
+			stagemin = 2;
+		}
+
+		else
+		{
+			if ( stagemin == 2 )
+			{
+				$clockmin.angles( '0 180 0' );
+				stagemin = 3;
+			}
+
+			else
+			{
+				if ( stagemin == 3 )
+				{
+					$clockmin.angles( '0 90 0' );
+					stagemin = 4;
+				}
+
+				else
+				{
+					$clockmin.angles( '0 0 0' );
+					stagemin = 1;
+				}
+			}
+		}
+	}
+}
+
+// old 2 stage style, not used
+/*
+void ClockMinMove()
+	{
+	float stageb;
+
+	$clockmin.time( 2 );
+
+	stageb = 1;
+
+	while( 1 )
+		{
+		if ( stageb == 1 )
+			$clockmin.rotateYdownto( 180 );
+		else
+			$clockmin.rotateYdownto( 0 );
+
+		waitfor( $clockmin );
+
+		if ( stageb == 1 )
+			{
+			$clockmin.angles( '0 180 0' );
+			stageb = 2;
+			}
+		else
+			{
+			$clockmin.angles( '0 0 0' );
+			stageb = 1;
+			}
+
+		}
+	}
+*/
+
+void ClockHrMove()
+{
+	float stageb;
+
+	$clockhr.time( 24 );
+
+	stageb = 1;
+
+	while( 1 )
+	{
+		if( stageb == 1 )
+		{
+			$clockhr.playsound( "sound/ambience/special/clock_gong_2.wav", 8, 1, "levelwide" );
+			$clockhr.rotateYdownto( 270 );
+			//cprint( "WHY WONT THIS WORK?" );
+			thread HatterDown();
+		}
+
+		else
+		{
+			if( stageb == 2 )
+			{
+				$clockhr.playsound( "sound/ambience/special/clock_gong_2.wav", 8, 1, "levelwide" );
+				$clockhr.rotateYdownto( 180 );
+				//cprint( "NINE" );
+			}
+
+			else
+			{
+				if( stageb == 3 )
+				{
+					$clockhr.playsound( "sound/ambience/special/clock_gong_2.wav", 8, 1, "levelwide" );
+					$clockhr.rotateYdownto( 90 );
+					//cprint( "TWELVE" );
+					thread HatterUp();
+					wait( 2 );
+					thread ClockworkSpawn();
+				}
+
+				else
+				{
+					$clockhr.playsound( "sound/ambience/special/clock_gong_2.wav", 8, 1, "levelwide" );
+					$clockhr.rotateYdownto( 0 );
+					//cprint( "THREE" );
+					$hatter_splash.anim( "splash" );
+					wait( 3 );
+					$hatter_splash.anim( "idle" );
+					$clockspawn1.hurt( 1000 );
+					$clockspawn2.hurt( 1000 );
+				}
+			}
+		}
+
+		waitfor( $clockhr );
+
+		if ( stageb == 1 )
+		{
+			$clockhr.angles( '0 270 0' );
+			stageb = 2;
+		}
+
+		else
+		{
+			if ( stageb == 2 )
+			{
+				$clockhr.angles( '0 180 0' );
+				stageb = 3;
+			}
+
+			else
+			{
+				if ( stageb == 3 )
+				{
+					$clockhr.angles( '0 90 0' );
+					stageb = 4;
+				}
+
+				else
+				{
+					$clockhr.angles( '0 0 0' );
+					stageb = 1;
+				}
+			}
+		}
+	}
+}
+
+// old 2 stage style, not used
+/*
+void ClockHrMove()
+	{
+	float stageb;
+
+	$clockhr.time( 24 );
+
+	stageb = 1;
+
+	while( 1 )
+		{
+		if ( stageb == 1 )
+			{
+			$clockhr.rotateYdownto( 180 );
+			thread HatterDown();
+			}
+		else
+			{
+			$clockhr.rotateYdownto( 0 );
+			thread HatterUp();
+			wait( 2 );
+			thread ClockworkSpawn();
+			}
+
+		waitfor( $clockhr );
+
+		if ( stageb == 1 )
+			{
+			$clockhr.angles( '0 180 0' );
+			stageb = 2;
+			}
+		else
+			{
+			$clockhr.angles( '0 0 0' );
+			stageb = 1;
+			}
+
+		}
+	}
+*/
+
+void EndPlats()
+	{
+	$player.bosslevel(0);
+	killthread( "ClockHrMove" );
+	killthread( "ClockMinMove" );
+
+	while( 1 )
+		{
+		$end_plat1.moveUp( 392 );
+		$end_plat1.time( 2 );
+		$end_plat2.moveDown( 392 );
+		$end_plat2.time( 2 );
+		wait( 4 );
+		$end_plat1.time( 2 );
+		$end_plat1.moveDown( 392 );
+		$end_plat2.time( 2 );
+		$end_plat2.moveUp( 392 );
+		wait( 4 );
+		}
+	}
+
+void ClockworkSpawn()
+	{
+	$clockdr_east1.time( .2 );
+	$clockdr_east1.rotateYdownto( -90 );
+	$clockdr_east2.time( .2 );
+	$clockdr_east2.rotateYupto( 90 );
+	$clockdr_west1.time( .2 );
+	$clockdr_west1.rotateYdownto( -90 );
+	$clockdr_west2.time( .2 );
+	$clockdr_west2.rotateYupto( 90 );
+	wait( .2 );
+	trigger( "$clockwork_east" );
+	trigger( "$clockwork_west" );
+	wait( .5 );
+	$clockdr_east1.time( .5 );
+	$clockdr_east1.rotateYupto( 0 );
+	$clockdr_east2.time( .5 );
+	$clockdr_east2.rotateYdownto( 0 );
+	$clockdr_west1.time( .5 );
+	$clockdr_west1.rotateYupto( 0 );
+	$clockdr_west2.time( .5 );
+	$clockdr_west2.rotateYdownto( 0 );
+	wait( .6 );
+	}
+
+
+
+void hatter_cat()
+{
+	$hatter_cat.show();
+	$hatter_cat.anim("idle");
+	$hatter_cat.fadein(2.0, 1.0 );
+	$hatter_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$hatter_cat.headwatch( $player );
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+	$hatter_cat.playdialog( "sound/character/cheshire_cat/vo/catz315.wav" );
+	waitForDialog( $hatter_cat );
+	wait(1);
+	$hatter_cat.fade(2.0, 0.0 );
+	$hatter_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	$hatter_cat.remove();
+	thread ClockMinMove();
+	thread ClockHrMove();
+}
+
+void drawbridgeMove()
+	{
+	$drawbridge.time( 1 );
+	$drawbridge.rotateZupto( 90 );
+
+
+	}
+
+void HatterShrink()
+	{
+	float scalecount = 1;
+	for(scalecount = 1; scalecount > .1; scalecount = scalecount - .1)
+		{
+		$hatter.scale(scalecount);
+		wait(.05);
+		}
+	$hatter.hide();
+	}
+
+void HatterGrow()
+	{
+
+	float scalecount = .1;
+	$hatter.show();
+	for(scalecount = .1; scalecount < 1; scalecount = scalecount + .1)
+		{
+		$hatter.scale(scalecount);
+		wait(.05);
+		}
+	$hatter.scale(1);
+	$hatter.setsize( '-36 -36 0', '36 36 248' );
+	}
+
+void HatterUp()
+	{
+	$hatter.ai_off();
+//	$hatter.runto_pathnode( "$tower_down" );
+//	waitfor( $hatter );
+	$hatter.anim( "ready_2_stand" );
+	waitfor( $hatter );
+	$hatter.anim( "stand_base" );
+
+	thread HatterShrink();
+	wait( 2 );
+	$hatter.warpto( "$tower_up" );
+
+	thread HatterGrow();
+	}
+
+void HatterDown()
+	{
+	$hatter.ai_off();
+	thread HatterShrink();
+	wait( 2 );
+	$hatter.warpto( "$tower_down" );
+	thread HatterGrow();
+	$hatter.ai_on();
+	$hatter.attackplayer();
+	trigger( "$help_me1" );
+	}
+/*
+void CrankMove()
+	{
+	trigger( $t4 );
+	}
+*/
+
+void Move_Sky_Pieces()
+	{
+		$sky_watch1.notsolid();
+		$sky_watch2.notsolid();
+		$sky_gear1.notsolid();
+		$sky_gear2.notsolid();
+		$sky_watch3.notsolid();
+		$sky_nut2.notsolid();
+		$sky_fleck1.notsolid();
+		$sky_watch4.notsolid();
+
+		$sky_watch1.scale( 1.5 );
+		$sky_watch2.scale( 1.5 );
+		$sky_gear1.scale( 1.5 );
+		$sky_gear2.scale( 1.5 );
+		$sky_watch3.scale( 1.5 );
+		$sky_nut2.scale( 1.5 );
+		$sky_fleck1.scale( 1.5 );
+		$sky_watch4.scale( 1.5 );
+
+		$sky_watch1.rotateY( 11 );
+		$sky_watch1.rotateX( 4 );
+
+		$sky_watch2.rotateY( 9 );
+		$sky_watch2.rotateZ( 3 );
+
+		$sky_gear1.rotateX( 22 );
+		$sky_gear1.rotateZ( 31 );
+		$sky_gear1.rotateY( 19 );
+
+		$sky_gear2.rotateX( 15 );
+		$sky_gear2.rotateZ( 9 );
+		$sky_gear2.rotateY( 13 );
+
+		$sky_watch3.rotateY( 7 );
+		$sky_watch3.rotateZ( 7 );
+
+		$sky_nut2.rotateX( 6 );
+		$sky_nut2.rotateZ( 13 );
+		$sky_nut2.rotateY( 9 );
+
+		$sky_fleck1.rotateX( 9 );
+		$sky_fleck1.rotateZ( 6 );
+		$sky_fleck1.rotateY( 5 );
+
+		$sky_watch4.rotateY( 15 );
+		$sky_watch4.rotateX( 11 );
+
+		$skycamera01.rotateY( 6 );
+
+		$sky_watch1.followpath( $sky_watch1_p1, "loop", "ignoreangles" );
+		wait( 1.5 );
+		$sky_watch2.followpath( $sky_watch2_p1, "loop", "ignoreangles" );
+		wait( .7 );
+		$sky_gear1.followpath( $sky_gear1_p1, "loop", "ignoreangles" );
+		wait( .4 );
+		$sky_gear2.followpath( $sky_gear2_p1, "loop", "ignoreangles" );
+		wait( 1.4 );
+		$sky_watch3.followpath( $sky_watch3_p1, "loop", "ignoreangles" );
+		wait( .9 );
+		$sky_nut2.followpath( $sky_nut2_p1, "loop", "ignoreangles" );
+		wait( .5 );
+		$sky_fleck1.followpath( $sky_fleck1_p1, "loop", "ignoreangles" );
+		wait( 1.1 );
+		$sky_watch4.followpath( $sky_watch4_p1, "loop", "ignoreangles" );
+
+		wait( .1 );
+		$sky_watch1.anim( "handsmove" );
+		$sky_watch2.anim( "handsmove" );
+		$sky_watch3.anim( "handsmove" );
+		$sky_watch4.anim( "handsmove" );
+
+	}
+
+void Hatter2_World_Init()
+	{
+		// SETUP BOSSLEVEL
+	}
+
+void main ()
+	{
+		thread Func_Sound_Init();
+		thread Hatter2_World_Init();
+		soundtrack( "sound/music/hatter2.mus" );
+   		waitForPlayer();
+		$player.full_stats();
+		$player.allow_cheshire(0);
+ 		$player.bosslevel(1);
+		$player.killdemons();
+   		thread Move_Sky_Pieces();
+   		music( "normal", "normal" );
+
+		$hatter_cat.notsolid();
+		$hatter_cat.ai_off();
+		$hatter_cat.alpha(0);
+		$hatter_cat.hide();
+
+		$watch_cat.notsolid();
+		$watch_cat.ai_off();
+		$watch_cat.show();
+		$watch_cat.alpha(0);
+		$watch_cat.hide();
+
+
+		$bar01.bind( $left_cage);
+		$bar02.bind( $left_cage);
+		$bar03.bind( $left_cage);
+		$bar04.bind( $right_cage);
+		$bar05.bind( $right_cage);
+		$bar06.bind( $right_cage);
+
+		$knob01.bind( $left_cage );
+		$knob02.bind( $right_cage  );
+		$knob03.bind( $left_cage );
+		$knob04.bind( $right_cage );
+
+
+		$chainmoving01.hide();
+		$chainstill01.bind( $left_cage );
+		$chainmoving02.hide();
+		$chainstill02.bind( $left_cage );
+		$chainmoving03.hide();
+		$chainstill03.bind( $right_cage );
+		$chainmoving04.hide();
+		$chainstill04.bind( $right_cage );
+
+		$chainmoving01.bind( $left_cage );
+		$chainmoving02.bind( $left_cage );
+		$chainmoving03.bind( $right_cage );
+		$chainmoving04.bind( $right_cage );
+
+
+		$circle01.notsolid();
+		$circle02.notsolid();
+		$circle03.notsolid();
+		$circle04.notsolid();
+		$circle05.notsolid();
+		$circle06.notsolid();
+		$circle07.notsolid();
+		$circle08.notsolid();
+		$circle09.notsolid();
+		$circle10.notsolid();
+		$circle11.notsolid();
+		$circle12.notsolid();
+		$circle13.notsolid();
+		$circle14.notsolid();
+		$circle15.notsolid();
+		$circle16.notsolid();
+
+		$beam01.notsolid();
+		$beam02.notsolid();
+		$beam03.notsolid();
+		$beam04.notsolid();
+		$beam05.notsolid();
+		$beam06.notsolid();
+		$beam07.notsolid();
+		$beam08.notsolid();
+
+		thread Setup();
+//		thread ClockMinMove();
+//		thread ClockHrMove();
+//		thread EndPlats();
+	}

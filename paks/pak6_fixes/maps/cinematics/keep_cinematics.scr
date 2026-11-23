@@ -788,14 +788,22 @@ void Lever_Cat_Dialog()
 
 void KI_End()
 	{
+		vector liftorg;
+
 		cam_fadeout( .5, 1, 1, 1, 1, 0 );
 		wait( .5 );
-		$keep_lift.stoploopsound();
 		level_ai( 0 );
 		$lift_cat.remove();
 		cam_fadein( .5, 1, 1, 1, 1, 0 );
 		End_Cinematic_Fast();
 		level_ai( 1 );
+		liftorg = $keep_lift.getorigin();
+		if( liftorg_z < 112 )
+			{
+				waitfor( $keep_lift );
+				$keep_lift.playsound( "sound/ambience/special/lift_end.wav" );
+			}
+		$keep_lift.stoploopsound();
 	}
 
 void Skipthread_KI()

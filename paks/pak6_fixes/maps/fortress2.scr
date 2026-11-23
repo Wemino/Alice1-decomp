@@ -883,6 +883,7 @@ void Start_GetSmart()
 		cueplayer();
 		noncinematic();
 		releaseplayer();
+		$player.allow_cheshire(1);
 		$player.hideweapon( 0 );
 		door_counter = 1;
 		level_ai( 1 );
