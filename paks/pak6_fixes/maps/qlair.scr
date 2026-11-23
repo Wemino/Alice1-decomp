@@ -596,6 +596,7 @@ void Die_Bitch()
 			return;
 		}
 
+		$player.stoponfire();
 		cam_fadeout( .5, .5, 0, 0, 1, 0 );
 		wait( .5 );
 		$player.hideweapon( 1 );
