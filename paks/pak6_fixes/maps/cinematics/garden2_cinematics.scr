@@ -466,16 +466,16 @@ void Spawn_Lady2()
 
 void Spawn_Lady3()
 	{
-		trigger( "$get_lady5" );
+		spawn( "c_ladybug.tik", "targetname", "lady5", "origin", "-2152 288 800" );
 		wait( .1 );
 		$lady5.followspline( "$t149", "loop", "normalangles" );
 	}
 
 void Spawn_Lady4()
 	{
-		trigger( "$get_lady5" );
+		spawn( "c_ladybug.tik", "targetname", "lady7", "origin", "-968 -2736 1768" );
 		wait( .1 );
-		$lady5.followspline( "$t157", "loop", "normalangles" );
+		$lady7.followspline( "$t157", "loop", "normalangles" );
 		wait( 2 );
 		trigger( "$get_lady6" );
 		wait( .1 );

@@ -920,6 +920,7 @@ void main()
 	$oyster_block3.moveDown(100);
 	$oyster_hurt1.nottriggerable();
 	$oyster_hurt2.nottriggerable();
+	$oyster_hurt4.nottriggerable();
 	$fishhead_hurt.nottriggerable();
 	$column1_bubbles.hide();
 	$column2_bubbles.hide();

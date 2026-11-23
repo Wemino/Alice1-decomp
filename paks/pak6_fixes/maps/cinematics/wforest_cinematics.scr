@@ -1,6 +1,7 @@
 // VOID
 
 float humpty_counter = 0;
+float wf_cinema1_started = 0;
 
 void WForest_Cinematic_Fakeplayer()
 	{
@@ -523,6 +524,10 @@ void Skipthread_WF1()
 
 void WForest_Cinema1()
 	{
+		if ( wf_cinema1_started == 1 )
+			return;
+
+		wf_cinema1_started = 1;
 		$wf_cinematrigger1.remove();
 		WForest_Cinematic_Fakeplayer();
 		Start_Cinematic();

@@ -1,0 +1,107 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+#include "maps/cinematics/garden2_cinematics.scr"
+
+void Garden2_Fog1()
+	{
+		fadefog( '0.25 0.25 0.15', 2400, 1);
+		$underfog1.nottriggerable();
+		$underfog2.nottriggerable();
+		$underfog3.nottriggerable();
+		$underfog4.nottriggerable();
+		$upperfog1.triggerable();
+		$upperfog2.triggerable();
+		$upperfog3.triggerable();
+		$upperfog4.triggerable();
+	}
+
+void Garden2_Reset_Fog1()
+	{
+		fadefog( '.33 .23 .1', 1800, 1);
+		$underfog1.triggerable();
+		$underfog2.triggerable();
+		$underfog3.triggerable();
+		$upperfog1.nottriggerable();
+		$upperfog2.nottriggerable();
+		$upperfog3.nottriggerable();
+		$upperfog4.nottriggerable();
+	}
+
+void Arm_Ladies()
+{
+	string bugname;
+	entity bug;
+	float  i;
+
+	while (1)
+	{
+		for ( i=1; i<8; i++ )
+		{
+			bugname = "lady" + i;
+			bug = getentity( bugname );
+
+			bug.checkreload();
+		}
+
+		wait(2);
+	}
+}
+
+void Garden2_Enemies_Init()
+	{
+		// SETUP AI AND VISION
+
+		// SETUP HIDE/SHOW OF ENEMIES
+
+	}
+
+void Garden2_Movers_Init()
+	{
+	}
+
+void Garden2_Pre_Init()
+	{
+	}
+
+void Garden2_World_Init()
+	{
+		// SETUP FARPLANE
+		setfarplane( '.33 .23 .1', 1800 );
+	}
+
+void Garden2_Move_Movers()
+	{
+ 	   	$jump1.followpath ($t3, "loop");
+		$jump2.followpath ($t5, "loop");
+		$jump3.followpath ($t10, "loop");
+	}
+
+void Garden2_Move_Enemies()
+	{
+		thread Arm_Ladies();
+	}
+
+void TempStuff()
+	{
+		$rabbit_actor.warpto( "$rabbit_pos3" );
+		$rabbit_actor.ai_off();
+		$rabbit_actor.show();
+	}
+
+void main()
+   {
+		thread Func_Sound_Init();
+		thread Garden2_Enemies_Init();
+		thread Garden2_Movers_Init();
+		thread Garden2_Cinematics_Init();
+		thread Garden2_Pre_Init();
+		thread Garden2_World_Init();
+		soundtrack( "sound/music/garden2.mus" );
+		waitForPlayer();
+		thread Garden2_Move_Movers();
+		thread Garden2_Move_Enemies();
+		music( "normal", "normal" );
+		//Garden2_Start();
+		//thread TempStuff();
+
+   }

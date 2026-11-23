@@ -895,6 +895,7 @@ void ClockMinMove()
 void ClockHrMove()
 {
 	float stageb;
+	float hatterhealth;
 
 	$clockhr.time( 24 );
 
@@ -926,9 +927,13 @@ void ClockHrMove()
 					$clockhr.playsound( "sound/ambience/special/clock_gong_2.wav", 8, 1, "levelwide" );
 					$clockhr.rotateYdownto( 90 );
 					//cprint( "TWELVE" );
-					thread HatterUp();
-					wait( 2 );
-					thread ClockworkSpawn();
+					hatterhealth = $hatter.gethealth();
+					if( hatterhealth >= 100 )
+					{
+						thread HatterUp();
+						wait( 2 );
+						thread ClockworkSpawn();
+					}
 				}
 
 				else
