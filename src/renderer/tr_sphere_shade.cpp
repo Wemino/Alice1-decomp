@@ -20,7 +20,8 @@ typedef struct suninfo_s {
 } suninfo_t;
 
 typedef struct spherecache_s {
-	vec3_t ambient[6];
+	byte   lights[MAX_MAP_SPHERE_LIGHTS];
+	byte   sun;
 	vec3_t origin;
 	int    time;
 } spherecache_t;
@@ -29,12 +30,51 @@ static suninfo_t s_sun;
 static vec3_t    ambientlight;
 static int       light_reference_count;
 
-static spherecache_t s_spherecache[MAX_GENTITIES];
+static spherecache_t  s_spherecache[MAX_GENTITIES];
+static spherecache_t *s_cache;
+static int            s_cachefade;
+
+void R_Sphere_SetupCache( void ) {
+	vec3_t delta;
+
+	s_cache = &s_spherecache[backEnd.currentEntity->e.entityNumber & ( MAX_GENTITIES - 1 )];
+	VectorSubtract( backEnd.sphereOrigin, s_cache->origin, delta );
+
+	if ( ( backEnd.refdef.time < s_cache->time ) || ( backEnd.refdef.time > s_cache->time + 250 ) || ( VectorLength( delta ) > 64 ) ) {
+		s_cachefade = 255;
+	} else {
+		s_cachefade = ( ( backEnd.refdef.time - s_cache->time ) * 255 + 150 ) / 300;
+	}
+
+	VectorCopy( backEnd.sphereOrigin, s_cache->origin );
+	s_cache->time = backEnd.refdef.time;
+}
+
+float R_Sphere_FadeLight( byte *visible, int lit ) {
+	int value;
+
+	value = *visible;
+	if ( lit ) {
+		value += s_cachefade;
+		if ( value > 255 ) {
+			value = 255;
+		}
+	} else {
+		value -= s_cachefade;
+		if ( value < 0 ) {
+			value = 0;
+		}
+	}
+	*visible = value;
+
+	return value / 255.0;
+}
 
 void R_Sphere_Light_Sun( void ) {
 	vec3_t  end;
 	trace_t trace;
 	int     hitsky;
+	float   visible;
 	int     i;
 
 	if ( !s_sun.exists ) {
@@ -75,7 +115,8 @@ void R_Sphere_Light_Sun( void ) {
 		qglPopMatrix();
 	}
 
-	if ( hitsky ) {
+	visible = R_Sphere_FadeLight( &s_cache->sun, hitsky );
+	if ( visible ) {
 		vec3_t sunnormal;
 		float  f;
 
@@ -87,7 +128,7 @@ void R_Sphere_Light_Sun( void ) {
 		for ( i = 0; i < 6; i++ ) {
 			f = DotProduct( sunnormal, spheredef[i] );
 			if ( f > 0 ) {
-				VectorMA( backEnd.sphereAmbient[i], f, s_sun.color, backEnd.sphereAmbient[i] );
+				VectorMA( backEnd.sphereAmbient[i], f * visible, s_sun.color, backEnd.sphereAmbient[i] );
 			}
 		}
 	}
@@ -379,7 +420,7 @@ void R_Sphere_DrawDebugLine( spherel_t *thislight, float falloff, vec3_t origin 
 	}
 }
 
-void R_Sphere_AddSpotLight( spherel_t *thislight ) {
+void R_Sphere_AddSpotLight( spherel_t *thislight, float visible ) {
 	float  oosqLightDist;
 	vec3_t lightorigin;
 	vec3_t newlight;
@@ -465,7 +506,7 @@ void R_Sphere_AddSpotLight( spherel_t *thislight ) {
 		}
 
 		f = -DotProduct( newdir, sph );
-		f = f * falloff * coneScale;
+		f = f * falloff * coneScale * visible;
 		if ( f <= 0 ) {
 			continue;
 		}
@@ -476,13 +517,14 @@ void R_Sphere_AddSpotLight( spherel_t *thislight ) {
 	R_Sphere_DrawDebugLine( thislight, falloff, lightline );
 }
 
-void R_Sphere_AddLight( spherel_t *thislight ) {
+void R_Sphere_AddLight( spherel_t *thislight, bool lit ) {
 	float  oosqLightDist;
 	vec3_t lightorigin;
 	vec3_t newlight;
 	float  intensity;
 	float  f;
 	float  falloff;
+	float  visible;
 	vec3_t lightline;
 	int    i;
 
@@ -494,17 +536,25 @@ void R_Sphere_AddLight( spherel_t *thislight ) {
 		return;
 	}
 
-	if ( thislight->needs_trace ) {
+	if ( lit && thislight->needs_trace ) {
 		trace_t trace;
 
 		ri.CM_BoxTrace( &trace, backEnd.sphereOrigin, thislight->origin, NULL, NULL, 0, CONTENTS_SOLID, qfalse );
 		if ( trace.fraction < 1 ) {
+			lit = false;
+		}
+	}
+
+	visible = 1;
+	if ( thislight < &tr.sLights[tr.numSLights] ) {
+		visible = R_Sphere_FadeLight( &s_cache->lights[thislight - tr.sLights], lit );
+		if ( !visible ) {
 			return;
 		}
 	}
 
 	if ( thislight->spot_light ) {
-		R_Sphere_AddSpotLight( thislight );
+		R_Sphere_AddSpotLight( thislight, visible );
 		return;
 	}
 
@@ -542,43 +592,9 @@ void R_Sphere_AddLight( spherel_t *thislight ) {
 			continue;
 		}
 
-		f *= falloff;
+		f *= falloff * visible;
 		VectorMA( backEnd.sphereAmbient[i], f, thislight->color, backEnd.sphereAmbient[i] );
 	}
-}
-
-void R_Sphere_SmoothStaticLights( void ) {
-	spherecache_t *cache;
-	vec3_t         delta;
-	float          frac;
-	int            entnum;
-	int            i;
-
-	entnum = backEnd.currentEntity->e.entityNumber;
-	if ( ( entnum < 0 ) || ( entnum >= MAX_GENTITIES ) ) {
-		return;
-	}
-
-	cache = &s_spherecache[entnum];
-	VectorSubtract( backEnd.sphereOrigin, cache->origin, delta );
-
-	if ( ( backEnd.refdef.time < cache->time ) || ( backEnd.refdef.time > cache->time + 250 ) || ( VectorLength( delta ) > 64 ) ) {
-		frac = 1;
-	} else {
-		frac = ( backEnd.refdef.time - cache->time ) / 200.0;
-		if ( frac > 1 ) {
-			frac = 1;
-		}
-	}
-
-	for ( i = 0; i < 6; i++ ) {
-		VectorSubtract( backEnd.sphereAmbient[i], cache->ambient[i], delta );
-		VectorMA( cache->ambient[i], frac, delta, cache->ambient[i] );
-		VectorCopy( cache->ambient[i], backEnd.sphereAmbient[i] );
-	}
-
-	VectorCopy( backEnd.sphereOrigin, cache->origin );
-	cache->time = backEnd.refdef.time;
 }
 
 void R_Sphere_SetupLightDir( void ) {
@@ -637,7 +653,6 @@ static void EmphasizeSphereColors( void ) {
 
 void R_Sphere_SetupEntity( void ) {
 	spherel_t *lights[MAX_MAP_SPHERE_LIGHTS];
-	int        numStaticLights;
 	int        i;
 
 	if ( !( backEnd.currentEntity->e.renderfx & ( RF_INVISIBLE | RF_EXTRALIGHT ) ) ) {
@@ -660,24 +675,27 @@ void R_Sphere_SetupEntity( void ) {
 		return;
 	}
 
+	R_Sphere_SetupCache();
+
 	if ( s_sun.exists ) {
 		R_Sphere_Light_Sun();
 	}
 
 	R_Sphere_BuildStaticLights( lights );
-	numStaticLights = backEnd.numSphereLights;
 	R_Sphere_BuildDLights( lights );
 
 	backEnd.pc.c_sphereLights += backEnd.numSphereLights;
 
-	for ( i = 0; i < numStaticLights; i++ ) {
-		R_Sphere_AddLight( lights[i] );
+	for ( i = 0; i < backEnd.numSphereLights; i++ ) {
+		R_Sphere_AddLight( lights[i], true );
 	}
 
-	R_Sphere_SmoothStaticLights();
-
-	for ( ; i < backEnd.numSphereLights; i++ ) {
-		R_Sphere_AddLight( lights[i] );
+	if ( tr.world->vis ) {
+		for ( i = 0; i < tr.numSLights; i++ ) {
+			if ( s_cache->lights[i] && ( tr.sLights[i].reference_count != light_reference_count ) ) {
+				R_Sphere_AddLight( &tr.sLights[i], false );
+			}
+		}
 	}
 
 	R_Sphere_SetupLightDir();
