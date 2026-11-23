@@ -218,6 +218,9 @@ qboolean PM_SlideMove( qboolean gravity ) {
 		//
 		for ( i = 0; i < numplanes; i++ ) {
 			if ( DotProduct( trace.plane.normal, planes[i] ) > 0.99 ) {
+				if ( gravity && !VectorCompare( trace.plane.normal, planes[i] ) ) {
+					PM_ClipVelocity( pm->ps->velocity, trace.plane.normal, pm->ps->velocity, OVERCLIP );
+				}
 				VectorAdd( trace.plane.normal, pm->ps->velocity, pm->ps->velocity );
 				break;
 			}
