@@ -74,6 +74,7 @@ void Skipthread_JL1b()
 void JLair2_Dead_Jabber()
 	{
 
+			$jabber_actor1.eyebeamstop();
 			$player.stoponfire();
 			level_ai( 0 );
 			$player.bosslevel(0);

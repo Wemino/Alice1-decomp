@@ -5487,7 +5487,7 @@ void Actor::Dead( Event *ev ) {
 				SetAnim( anim_name );
 				ChangeAnim();
 			}
-		} else if ( !( edict->s.renderfx2 & RF2_FROZEN ) ) {
+		} else if ( !( edict->s.renderfx2 & RF2_FROZEN ) || ( means_of_death != MOD_ICEWAND ) ) {
 			// stop animating
 			StopAnimatingAtEnd();
 		}
