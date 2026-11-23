@@ -209,7 +209,7 @@ void SV_LinkEntity( gentity_t *gEnt ) {
 		gEnt->s.solid = 0;
 	} else if ( gEnt->solid == SOLID_BBOX ) {
 		if ( !gEnt->contents || gEnt->contents == CONTENTS_SHOOTABLE_ONLY || gEnt->contents == CONTENTS_CORPSE ||
-			( gEnt->mins[0] != -gEnt->maxs[0] ) || ( gEnt->mins[1] != -gEnt->maxs[1] ) ) {
+			( gEnt->mins[0] > 0 ) || ( gEnt->maxs[0] < 0 ) || ( gEnt->mins[1] > 0 ) || ( gEnt->maxs[1] < 0 ) ) {
 			gEnt->s.solid = 0;
 		} else {
 			gEnt->s.solid = BoundingBoxToInteger( gEnt->mins, gEnt->maxs );
