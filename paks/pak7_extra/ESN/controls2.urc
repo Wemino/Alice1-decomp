@@ -1891,7 +1891,7 @@ List
 	ordernumber		33
 
 	linkcvar		"r_multisamples"
-	additem			0 "Off"
+	additem			0 "Desactivado"
 	additem			2 "2x MSAA"
 	additem			4 "4x MSAA"
 	additem			8 "8x MSAA"
@@ -1927,7 +1927,7 @@ List
 	ordernumber		34
 
 	linkcvar		"r_supersample"
-	additem			1 "Off"
+	additem			1 "Desactivado"
 	additem			2 "2x SSAA"
 	additem			4 "4x SSAA"
 }

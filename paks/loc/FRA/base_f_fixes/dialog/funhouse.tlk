@@ -1,0 +1,97 @@
+TALK
+
+// ALICE FUNHOUSE DIALOG
+
+"sound/character/alice/vo/alcz3006.wav"
+Espèce d'ignobles, grotesques balourds puants ! Je vais vous régler votre compte ! 
+"sound/character/alice/vo/alcz3008.wav"
+Je ne bois le mien qu'avec mes amis.
+"sound/character/alice/vo/alcz3009.wav"
+Qu'en savez-vous!
+"sound/character/alice/vo/alcz3010.wav"
+Je n'ai peur de rien.
+"sound/character/alice/vo/alcz3011.wav"
+Comment ? Dites-le-moi. Que voulez-vous dire ?
+
+// TWEEDLEDEE FUNHOUSE DIALOG
+
+"sound/character/tweedle/vo/tde001.wav"
+Regarde Deum, c'est Alice "Machinchouette" du pavillon des névrotiques. La cinglée préférée des infirmières. 
+"sound/character/tweedle/vo/tde002.wav"
+Il lui faut un autre traitement. Un traitement plus fort. 
+"sound/character/tweedle/vo/tde003.wav"
+Ca m'étonnerait. Elle ne termine jamais sa soupe à l'asile. Si elle avait un peu de viande sur les os, on pourrait s'en faire un repas convenable.
+
+// TWEEDLEDUM FUNHOUSE DIALOG
+
+"sound/character/tweedle/vo/tdm001.wav"
+Ah ouais ? Elle m'a l'air un peu décharnée, non ? Qui l'a laissée sortir ? C'est encore nous qu'on va accuser. 
+"sound/character/tweedle/vo/tdm002.wav"
+Elle a mangé quelque chose ?
+
+// ALICE CAT FUNHOUSE DIALOG
+
+"sound/character/alice/vo/alcz3007.wav"
+Epargnez-moi ces lieux communs ! N'avez-vous donc pas un conseil utile à me donner ?
+
+// HATTER FUNHOUSE DIALOG
+
+"sound/character/mad_hatter/vo/mhat001.wav"
+Vous êtes en retard. Dommage. Il est si difficile de trouver du personnel fiable ces temps-ci. Entrez ma chère. Vous arrivez juste à l'heure pour le thé.
+"sound/character/mad_hatter/vo/mhat002.wav"
+Alors considérez que j'en fais partie. Précisément. Je veux dire, honnêtement. C'est la vérité. Oh, j'avais oublié. Vous et la vérité ne faites pas bon ménage.
+"sound/character/mad_hatter/vo/mhat003.wav"
+La vérité est toujours cruelle pour ceux qui en ont peur.
+"sound/character/mad_hatter/vo/mhat004.wav"
+Faux. Vous craignez beaucoup de choses. Retourner à l'asile par exemple. Ou bien les souvenirs qui vous ont amenés jusqu'ici. Ou le fait de passer encore quelques années en, comment dire... hospitalisation "supervisée"... Oh oui, vous craignez beaucoup de choses... Bien sûr, il est possible d'éviter tout cela.
+
+// CSB FUNHOUSE DIALOG
+
+"sound/character/cheshire_cat/vo/catz304.wav"
+On dit Cherche et tu trouveras. Mais on ne sait jamais ce qu'on va trouver.
+"sound/character/cheshire_cat/vo/catz305.wav"
+Les chemins qui conduisent aux ennuis sont tous les mêmes. Ils ne semblent différents que lorsqu'on ne sait pas où ils mènent.
+"sound/character/cheshire_cat/vo/catz306.wav"
+Un reflet peut parfois s'avérer plus réel que l'objet dont il est l'écho.
+"sound/character/cheshire_cat/vo/catz307.wav"
+Evite de tournoyer, virevolter, louvoyer, glisser ou déraper. Pas de faux mouvement...
+"sound/character/cheshire_cat/vo/catz309.wav"
+Regarde droit devant toi. Ou alors de côté. Mais quoi que tu fasses, tu dois toujours regarder dans la bonne direction.
+"sound/character/cheshire_cat/vo/catz310.wav"
+Plus ils sont gros, plus ils se font mal en tombant.
+"sound/character/cheshire_cat/vo/catz311.wav"
+Utilise leur taille contre eux.
+"sound/character/cheshire_cat/vo/catz312.wav"
+Cherche les pièces du Bâton de l'Oeil, Alice. Je ressens sa puissance près d'ici.
+"sound/character/cheshire_cat/vo/catz313.wav"
+Chaque pièce te rapproche un peu plus de la conclusion. Mais toutes seules, elles n'ont pas plus de valeur qu'une allumette.
+
+
+
+
+// CAT IDLE DIALOG
+
+"sound/character/cheshire_cat/vo/cat037.wav"
+Toute aventure commence par un premier pas. Ca fait un peu cliché, mais c'est vrai...
+"sound/character/cheshire_cat/vo/cat038.wav"
+Lorsque le remarquable tourne au bizarre, la raison tourne au rance.
+"sound/character/cheshire_cat/vo/cat039.wav"
+On finit toujours par trouver ce qu'on cherche, si on le cherche vraiment.
+"sound/character/cheshire_cat/vo/cat040.wav"
+Rares sont ceux qui trouvent leur voie. Certains ne la reconnaissent pas, d'autres ne le veulent même pas. 
+"sound/character/cheshire_cat/vo/cat041.wav"
+Il existe un vilain nom pour qualifier ceux qui font les choses à la dure.
+"sound/character/cheshire_cat/vo/cat042.wav"
+Les personnes mal informées doivent combler leurs lacunes ou mourir.
+"sound/character/cheshire_cat/vo/cat043.wav"
+Pour la garde royale de ce royaume, nous sommes tous des victimes en sursis.
+"sound/character/cheshire_cat/vo/cat044.wav"
+Seuls les fous pensent que la souffrance est le prix de la différence. 
+"sound/character/cheshire_cat/vo/cat045.wav"
+Seuls les sauvages considèrent la résistance à la douleur comme une mesure de la valeur.
+"sound/character/cheshire_cat/vo/cat046.wav"
+Seuls les aliénés assimilent la douleur au succès.
+"sound/character/cheshire_cat/vo/cat047.wav"
+Tu n'as qu'à te dire : "J'ai vu pire chez Rutledge". Dans ce cas, les tergiversations pourront t'aider.
+"sound/character/cheshire_cat/vo/cat011.wav"
+Ce jeu simpliste peut devenir particulièrement dangereux. N'y joue jamais seule.

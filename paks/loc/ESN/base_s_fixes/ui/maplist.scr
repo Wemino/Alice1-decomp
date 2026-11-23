@@ -1,0 +1,53 @@
+// Village of the Doomed
+1	0.9		gvillage		"Demencia" 
+1	0.9		pandemonium		"Pandemonium" 
+
+// Fortress of doors
+2	0.9		fortress1		"Fortaleza de las Puertas" 
+2	0.9		fortress2		"Más allá del Muro" 
+2	0.9		skool1			"Aturdimiento Eskolar" 
+2	0.9		skool2			"Fuera del Kolegio" 
+
+// Vale of tears
+3	0.9		potears1		"Piscina de Lágrimas" 
+3	0.9		potears2		"Falso Escondite" 
+3	0.9		potears3		"A los Postres" 
+3	0.9		utemple			"Campo Alcachofado" 
+
+// Wonderland Woods
+4	0.9		garden1			"Aterrizaje en Seco" 
+4	0.9		garden2			"Frontera Herbácea" 
+4	0.9		garden3			"Canto Rodado" 
+4	0.9		garden4			"Gélida Recepción" 
+4	0.9		centipede1		"Flora Fungosa" 
+4	0.9		centipede2		"Santuario Ciempiés"
+4	0.9		wforest			"Conspiración" 
+
+// Looking Glass Land
+5	0.9		wchess1			"Reino Pálido" 
+5	0.9		wchess2			"Enrocar" 
+5	0.9		rchess1			"Jaque Mate en Rojo" 
+5	0.9		funhouse		"La Imagen del Espejo" 
+
+// Behind the Looking Glass
+6	0.9		hatter1			"Relojería Alocada" 
+6	0.9		hatter2			"Sobre la Cara" 
+
+// Land of fire and brimstone
+7	0.9		jlair1			"Curiosidad Enfermiza" 
+7	0.9		jlair2			"Guarida de Fablistanón " 
+
+// Queen of hearts land
+8	0.9		hedge1			"Laberinto Majestuoso" 
+8	0.9		tower1			"Terror Aéreo" 
+8	0.9		hedge2			"Locura Mística" 
+8	0.9		tower2			"Aguas Navegables" 
+8	0.9		hedge3			"Venganza Laberíntica" 
+8	0.9		tower3			"Maquinaciones" 
+
+// Queensland
+9	0.9		grounds1		"Furia Real" 
+9	0.9		grounds2		"Batalla Real" 
+9	0.9		facade			"Ascensión" 
+9	0.9		keep			"Guardar el Castillo" 
+9	0.9		qlair			"Corazón de las Tinieblas"

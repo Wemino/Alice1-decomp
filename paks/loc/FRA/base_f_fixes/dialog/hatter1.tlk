@@ -1,0 +1,90 @@
+TALK
+
+// ALICE HATTER1 DIALOG
+
+"sound/character/alice/vo/alcz3012.wav"
+Avez-vous été impolis à table ? Avez-vous fait du bruit en avalant votre thé ? Confessez votre crime !
+"sound/character/alice/vo/alcz3014.wav"
+Les deux sont puissants, destructeurs et d'une cruauté aveugle. Mais le typhon ne le fait pas exprès.
+"sound/character/alice/vo/alcz3015.wav"
+Oh, je vous prie de m'excuser. Vous êtes vraiment en danger. Où se trouve votre hôte ?
+"sound/character/alice/vo/alcz3016.wav"
+Ces deux-là ne semblent pas réaliser la gravité de leur situation.
+"sound/character/alice/vo/alcz3017.wav"
+Pour le thé ?
+"sound/character/alice/vo/alcz3018.wav"
+Mais c'est horrible. A 6 heures dites-vous ?
+"sound/character/alice/vo/alcz3019.wav"
+Hmm... Il sera 6 heures un peu plus tôt aujourd'hui... 
+
+// DORMOUSE HATTER1 DIALOG
+
+"sound/character/dormouse/vo/drms001.wav"
+C'est juste une humaine. Probablement inutile.
+"sound/character/dormouse/vo/drms002.wav"
+Ou alors donnez-nous du thé, si vous préférez.
+"sound/character/dormouse/vo/drms003.wav"
+Vraiment en danger ? Ha bon ? Vraiment ? Lièvre, je veux rentrer à la maison. Il est clair que nous ne sommes plus les bienvenus ici.
+"sound/character/dormouse/vo/drms004.wav"
+Il ne rate aucune occasion de nous refuser du thé. C'est terriblement cruel. Et ses médicaments me donnent envie de dormir... 
+
+// MARCH HARE HATTER1 DIALOG
+
+"sound/character/march_hare/vo/mhare001.wav"
+Hé, le Loir, réveille-toi ! Quelqu'un est venu nous libérer.
+"sound/character/march_hare/vo/mhare002.wav"
+Je vous en prie, libérez-nous de cette machine infernale.
+"sound/character/march_hare/vo/mhare003.wav"
+Nous n'avons rien fait de la sorte. C'est le Chapelier. Il est vraiment devenu fou, si j'ose dire. Ho, à propos, "En quoi la Reine de Coeur diffère-t-elle d'un typhon ?"
+"sound/character/march_hare/vo/mhare004.wav"
+Bonne réponse. C'est faux. Mais c'est bon.
+"sound/character/march_hare/vo/mhare005.wav"
+Le Chapelier sera là à 6 heures. Précis comme une horloge. 
+
+// GRYPHON HATTER1 DIALOG
+
+"sound/character/gryphon/vo/gry001.wav"
+Ce sont de sombres idiots. Mais le Chapelier vient toujours à 6 heures pile.
+"sound/character/gryphon/vo/gry002.wav"
+Non. Pour jeter un coup d'oeil à ses cruelles expériences. Avec ses engrenages, ses ressorts, ses leviers et ses gadgets mécaniques, il cherche à atteindre une précision impossible. Comme un horloger obsédé par d'infinitésimales fractions de secondes, ou un mathématicien à la recherche de la quadrature du cercle. Il va transformer tous les habitants en automates, ou les tuer en tentant de le faire. 
+"sound/character/gryphon/vo/gry003.wav"
+6 heures précises sur cette horloge.
+
+// CSB HATTER1 DIALOG
+
+"sound/character/cheshire_cat/vo/catz314.wav"
+Même moi j'ignore où se trouve la pièce manquante du Bâton de l'Oeil. Mais si un segment était dissimulé au cur du mal et de la folie, je m'attendrais à le trouver ici.
+"sound/character/cheshire_cat/vo/catz315.wav"
+Il ne manque plus que l'oeil du Bredoulocheux pour compléter le Bâton. Bien qu'il en ait deux, j'ai cru comprendre qu'il y tenait beaucoup. Je ne pense pas qu'il change d'avis avec le temps. A propos, où est passé le Chapelier ?
+"sound/character/cheshire_cat/vo/catz316.wav"
+Rapide comme Mercure. Et accessoirement, complètement cinglé. Il est obsédé par le temps. Trouve-le. Sinon tes minutes seront comptées.
+"sound/character/cheshire_cat/vo/catz306.wav"
+Un reflet peut parfois s'avérer plus réel que l'objet dont il est l'écho.
+"sound/character/cheshire_cat/vo/cat026.wav"
+Ceux qui disent que rien ne vaut une bonne tasse de thé pour se détendre n'ont jamais bu de vrai thé.Cela fait le même effet qu'une injection d'adrénaline en plein coeur.
+
+
+// CAT IDLE DIALOG
+
+"sound/character/cheshire_cat/vo/cat037.wav"
+Toute aventure commence par un premier pas. Ca fait un peu cliché, mais c'est vrai...
+"sound/character/cheshire_cat/vo/cat038.wav"
+Lorsque le remarquable tourne au bizarre, la raison tourne au rance.
+"sound/character/cheshire_cat/vo/cat039.wav"
+On finit toujours par trouver ce qu'on cherche, si on le cherche vraiment.
+"sound/character/cheshire_cat/vo/cat040.wav"
+Rares sont ceux qui trouvent leur voie. Certains ne la reconnaissent pas, d'autres ne le veulent même pas. 
+"sound/character/cheshire_cat/vo/cat041.wav"
+Il existe un vilain nom pour qualifier ceux qui font les choses à la dure.
+"sound/character/cheshire_cat/vo/cat042.wav"
+Les personnes mal informées doivent combler leurs lacunes ou mourir.
+"sound/character/cheshire_cat/vo/cat043.wav"
+Pour la garde royale de ce royaume, nous sommes tous des victimes en sursis.
+"sound/character/cheshire_cat/vo/cat044.wav"
+Seuls les fous pensent que la souffrance est le prix de la différence. 
+"sound/character/cheshire_cat/vo/cat045.wav"
+Seuls les sauvages considèrent la résistance à la douleur comme une mesure de la valeur.
+"sound/character/cheshire_cat/vo/cat046.wav"
+Seuls les aliénés assimilent la douleur au succès.
+"sound/character/cheshire_cat/vo/cat047.wav"
+Tu n'as qu'à te dire : "J'ai vu pire chez Rutledge". Dans ce cas, les tergiversations pourront t'aider.

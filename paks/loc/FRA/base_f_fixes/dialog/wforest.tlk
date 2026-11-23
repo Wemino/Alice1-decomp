@@ -1,0 +1,107 @@
+TALK
+
+// ALICE WFOREST DIALOG
+
+"sound/character/alice/vo/alcz2031.wav"
+J'ai une des pièces du Bâton de l'Oeil. Où se trouvent les autres ?
+"sound/character/alice/vo/alcz2032.wav"
+Les allusions obscures aux échecs sont une chose, mais je suis troublée par le fait qu'un oracle anonyme en sache plus que moi sur mes affaires privées...
+"sound/character/alice/vo/alcz4001.wav"
+A l'écouter on croirait que je suis en vacances ! Je gambade, je m'amuse joyeusement. Cet oracle est un idiot.
+"sound/character/alice/vo/alcz4002.wav"
+Vous ? Perfide créature ! Et dire que vous commenciez à me plaire !
+"sound/character/alice/vo/alcz4003.wav"
+Il me manque la dernière pièce du Bâton. Sans son oeil, comment puis-je y arriver ? 
+"sound/character/alice/vo/alcz4004.wav"
+Etes-vous vraiment de mon côté ? Je suis sensée attaquer cette créature, mais je ne suis même pas sûre qu'il s'agisse de mon combat!
+"sound/character/alice/vo/alcz4005.wav"
+Me sauver ? De la mort ? Est-ce cela ? Est-ce pour cela que je suis venue ici ? Je n'ai pas peur de mourir. Je n'attends que la mort !
+"sound/character/alice/vo/alcz4006.wav"
+De quoi alors ? D'un sort pire que la mort? Je ne suis pas stupide. N'essayez pas de me faire croire que vous l'êtes.
+"sound/character/alice/vo/alcz4007.wav"
+Je commence à comprendre ce que je ressens. J'ai brisé ce monde. Et je suis la seule à pouvoir le réparer. 
+
+// CATERPILLAR WFOREST DIALOG
+
+"sound/character/caterpillar/vo/cpl007.wav"
+Pour détruire le palais empli de malice, Nous ne pouvons compter que sur la noble Alice.
+"sound/character/caterpillar/vo/cpl008.wav"
+Vous ne pourrez mettre un terme au règne de la Reine Rouge qu'après avoir écrasé sa sentinelle : le vil, le diabloféroce et cruel Bredoulocheux. Sans le bâton qui porte son nom, tenter de le détruire se soldera inévitablement par la mort.
+"sound/character/caterpillar/vo/cpl009.wav"
+Eparpillées à travers tout le pays. Lorsque vous les aurez toutes en main, l'échec et mat sera possible. Les pâles royaux pourront vous être utiles. 
+"sound/character/caterpillar/vo/cpl010.wav"
+Le grand moment est arrivé, Il n'est plus temps de reculer. Aucune excuse n'est acceptée, Ni aucun retard toléré. 
+"sound/character/caterpillar/vo/cpl011.wav"
+Aimez-moi ou ne m'aimez pas. Mais croyez-moi. Le Bredoulocheux doit être éliminé au plus vite. Enfoncez les portes et affrontez la Reine.
+"sound/character/caterpillar/vo/cpl012.wav"
+Je ne sais pas. Mais vous devez le faire. La situation est critique.
+"sound/character/caterpillar/vo/cpl013.wav"
+Ce n'est celui de personne d'autre. Vous seule pouvez vous sauver.
+"sound/character/caterpillar/vo/cpl014.wav"
+Pas la mort.
+"sound/character/caterpillar/vo/cpl015.wav"
+Sachez ceci : vous avez abandonné votre monde après l'incendie car vous ne pouviez supporter cette terrible perte. En répondant à l'appel du Lapin, vous avez commencé à émerger de votre tragédie. Restez sur cette voie. Sauvez-vous et vous sauverez le Pays des Merveilles. Vous nous guérirez tous.  
+"sound/character/caterpillar/vo/cpl016.wav"
+Continuez, Alice. Le Bredoulocheux vous attend. Avec l'aide du Gryphon, vous pouvez espérer remporter la victoire. De nous tous, il est le plus puissant.
+
+// ALICE CAT WFOREST DIALOG
+
+"sound/character/alice/vo/alcz2033.wav"
+Un tel ordre au milieu du chaos me laisse perplexe et désorientée.
+
+// CSB WFOREST DIALOG
+
+"sound/character/cheshire_cat/vo/catz222.wav"
+Les dimensions de cette étendue désolée sont inconnues de tous, sauf de ses habitants. Seul un chemin t'amènera à la conclusion.
+"sound/character/cheshire_cat/vo/catz223.wav"
+Les compliments incitent souvent à commettre des actes irréfléchis. Apprends à déchiffrer leur véritable sens. 
+"sound/character/cheshire_cat/vo/catz224.wav"
+Puisque tu sais comment bouger les pièces, autant prendre les Blancs. Ils jouent en premier...
+"sound/character/cheshire_cat/vo/catz225.wav"
+Les Chats ne voient pas les couleurs, tu sais. Les kaléidoscopes n'ont aucun intérêt pour nous.
+"sound/character/cheshire_cat/vo/catz226.wav"
+La régularité du plateau dissimule la nature prédatrice de certaines pièces.
+"sound/character/cheshire_cat/vo/catz317.wav"
+Ces bois me semblent familiers. La voix de la falaise, tu te souviens ? Je me demande s'il a fini par déguerpir...
+"sound/character/cheshire_cat/vo/cat016.wav"
+Un tromblon entre les mains d'un incapable et c'est la catastrophe assurée. Tu n'es pas une imbécile, mais sois tout de même prudente.
+
+
+// CAT WFOREST CINEMATIC DIALOG
+
+"sound/character/cheshire_cat/vo/catz221.wav"
+Le Bâton de l'Oeil du Bredoulocheux est incroyablement puissant. Mais individuellement, les pièces qui le composent ne valent pas plus qu'un cadavre de mouche.
+
+
+
+// CAT IDLE DIALOG
+
+"sound/character/cheshire_cat/vo/cat037.wav"
+Toute aventure commence par un premier pas. Ca fait un peu cliché, mais c'est vrai...
+"sound/character/cheshire_cat/vo/cat038.wav"
+Lorsque le remarquable tourne au bizarre, la raison tourne au rance.
+"sound/character/cheshire_cat/vo/cat039.wav"
+On finit toujours par trouver ce qu'on cherche, si on le cherche vraiment.
+"sound/character/cheshire_cat/vo/cat040.wav"
+Rares sont ceux qui trouvent leur voie. Certains ne la reconnaissent pas, d'autres ne le veulent même pas. 
+"sound/character/cheshire_cat/vo/cat041.wav"
+Il existe un vilain nom pour qualifier ceux qui font les choses à la dure.
+"sound/character/cheshire_cat/vo/cat042.wav"
+Les personnes mal informées doivent combler leurs lacunes ou mourir.
+"sound/character/cheshire_cat/vo/cat043.wav"
+Pour la garde royale de ce royaume, nous sommes tous des victimes en sursis.
+"sound/character/cheshire_cat/vo/cat044.wav"
+Seuls les fous pensent que la souffrance est le prix de la différence. 
+"sound/character/cheshire_cat/vo/cat045.wav"
+Seuls les sauvages considèrent la résistance à la douleur comme une mesure de la valeur.
+"sound/character/cheshire_cat/vo/cat046.wav"
+Seuls les aliénés assimilent la douleur au succès.
+"sound/character/cheshire_cat/vo/cat047.wav"
+Tu n'as qu'à te dire : "J'ai vu pire chez Rutledge". Dans ce cas, les tergiversations pourront t'aider.
+
+
+
+// DEAD GRYPHON DIALOG
+
+"sound/character/gryphon/vo/gry006a.wav"
+...seul le Bâton de l'Oeil du Bredoulocheux détient ce pouvoir...

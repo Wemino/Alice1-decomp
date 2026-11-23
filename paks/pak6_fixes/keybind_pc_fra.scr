@@ -1,0 +1,53 @@
+"KP_HOME"			"7 Num"		-1.0
+"KP_UPARROW"		"8 Num"		-1.0
+"KP_PGUP"			"9 Num"		-1.0
+"KP_LEFTARROW"		"4 Num"		-1.0
+"KP_5"				"5 Num"		-1.0
+"KP_RIGHTARROW"		"6 Num"		-1.0
+"KP_END"			"1 Num"		-1.0
+"KP_DOWNARROW"		"2 Num"		-1.0
+"KP_PGDN"			"3 Num"		-1.0
+"KP_ENTER"			"ENTRÉE"	-1.0
+"KP_INS"			"INSÉR."	-1.0
+"KP_DEL"			"SUPPR."	-1.0
+"KP_SLASH"			"/"			-1.0
+"KP_MINUS"			"-"			-1.0
+"KP_PLUS"			"+"			-1.0
+
+"KP_NUMLOCK"		"V. NUM"	-1.0
+"KP_STAR"			"*"			-1.0
+"KP_EQUALS"			"="			-1.0
+
+"MWHEELUP"			"ROUL. H"	-1.0
+"MWHEELDOWN"		"ROUL. B"	-1.0
+
+"LEFTARROW"			"LEFT"		-1.0
+"UPARROW"			"UP"		-1.0
+"DOWNARROW"			"DOWN"		-1.0
+"RIGHTARROW"		"RIGHT"		-1.0
+
+"CAPSLOCK"			"V. MAJ"	-1.0
+
+"MOUSE1"			"SOURIS1"	-1.0
+"MOUSE2"			"SOURIS2"	-1.0
+"MOUSE3"			"SOURIS3"	-1.0
+
+"BACKSPACE"			"RETOUR"	-1.0
+"INS"				"INSÉR."	-1.0
+"DEL"				"SUPPR."	-1.0
+"HOME"				"DÉBUT"		-1.0
+"END"				"FIN"		-1.0
+"PGUP"				"H PAGE"	-1.0
+"PGDN"				"B PAGE"	-1.0
+"SPACE"				"ESPACE"	-1.0
+"NONE"				"SANS"		-1.0
+"ENTER"				"ENTRÉE"	-1.0
+
+TAB					TAB			-1.0
+ESCAPE				ÉCHAP		-1.0
+COMMAND				COMMANDES	-1.0
+//SEMICOLON			";"			-1.0
+
+ALT					ALT			-1.0
+CTRL				CTRL			-1.0
+SHIFT				MAJ			-1.0
