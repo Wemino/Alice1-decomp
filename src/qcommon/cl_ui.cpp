@@ -813,7 +813,7 @@ void CL_BeginRegistration( void ) {
 
 	re.BeginRegistration( &cls.glconfig );
 	maxfps = Cvar_Get( "com_maxfps", "85", CVAR_ARCHIVE );
-	if ( !strcmp( maxfps->string, maxfps->resetString ) && ( cls.glconfig.displayFrequency > maxfps->integer ) && ( cls.glconfig.displayFrequency <= 360 ) ) {
+	if ( !strcmp( maxfps->string, maxfps->resetString ) && Cvar_VariableIntegerValue( "r_swapInterval" ) && ( cls.glconfig.displayFrequency > maxfps->integer ) && ( cls.glconfig.displayFrequency <= 360 ) ) {
 		Cvar_SetValue( "com_maxfps", cls.glconfig.displayFrequency );
 	}
 	CL_UpdateLoadingScreen();
