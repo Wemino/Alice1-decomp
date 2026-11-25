@@ -962,15 +962,6 @@ void RB_ResolveSupersample( void ) {
 
 	qglDisable( GL_SCISSOR_TEST );
 	qglBindFramebuffer( GL_READ_FRAMEBUFFER, glState.supersampleFramebuffer );
-
-	if ( glState.supersampleHalfFramebuffer ) {
-		qglBindFramebuffer( GL_DRAW_FRAMEBUFFER, glState.supersampleHalfFramebuffer );
-		qglBlitFramebuffer( 0, 0, width, height, 0, 0, width / 2, height / 2, GL_COLOR_BUFFER_BIT, GL_LINEAR );
-		qglBindFramebuffer( GL_READ_FRAMEBUFFER, glState.supersampleHalfFramebuffer );
-		width /= 2;
-		height /= 2;
-	}
-
 	qglBindFramebuffer( GL_DRAW_FRAMEBUFFER, 0 );
 	qglBlitFramebuffer( 0, 0, width, height, 0, 0, glConfig.vidWidth, glConfig.vidHeight, GL_COLOR_BUFFER_BIT, GL_LINEAR );
 	qglBindFramebuffer( GL_FRAMEBUFFER, 0 );

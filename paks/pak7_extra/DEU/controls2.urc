@@ -1956,7 +1956,6 @@ List
 	linkcvar		"r_supersample"
 	additem			1 "Deaktiviert"
 	additem			2 "2x SSAA"
-	additem			4 "4x SSAA"
 }
 
 // FPS LIMIT

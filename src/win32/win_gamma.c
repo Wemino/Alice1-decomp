@@ -264,7 +264,7 @@ void WG_ApplyGamma( void )
 */
 void WG_RestoreFrame( void )
 {
-	if ( !s_gammaProgram )
+	if ( !s_gammaProgram || glState.supersampleFramebuffer )
 	{
 		return;
 	}

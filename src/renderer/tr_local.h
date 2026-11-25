@@ -420,7 +420,6 @@ typedef struct {
 	int           forcedStateBits;
 	int           supersample;
 	GLuint        supersampleFramebuffer;
-	GLuint        supersampleHalfFramebuffer;
 } glstate_t;
 
 /*

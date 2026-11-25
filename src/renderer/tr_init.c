@@ -1075,7 +1075,7 @@ void RE_GetRenderTime( int *time, int *floatTime ) {
 /*
 ** R_CreateFramebuffer
 */
-static GLuint R_CreateFramebuffer( int width, int height, qboolean depthStencil )
+static GLuint R_CreateFramebuffer( int width, int height )
 {
 	GLuint	framebuffer;
 	GLuint	renderbuffer;
@@ -1088,13 +1088,10 @@ static GLuint R_CreateFramebuffer( int width, int height, qboolean depthStencil 
 	qglRenderbufferStorage( GL_RENDERBUFFER, GL_RGB8, width, height );
 	qglFramebufferRenderbuffer( GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, renderbuffer );
 
-	if ( depthStencil )
-	{
-		qglGenRenderbuffers( 1, &renderbuffer );
-		qglBindRenderbuffer( GL_RENDERBUFFER, renderbuffer );
-		qglRenderbufferStorage( GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height );
-		qglFramebufferRenderbuffer( GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderbuffer );
-	}
+	qglGenRenderbuffers( 1, &renderbuffer );
+	qglBindRenderbuffer( GL_RENDERBUFFER, renderbuffer );
+	qglRenderbufferStorage( GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height );
+	qglFramebufferRenderbuffer( GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, renderbuffer );
 
 	qglBindRenderbuffer( GL_RENDERBUFFER, 0 );
 
@@ -1115,40 +1112,32 @@ static void R_InitSupersample( void )
 
 	glState.supersample = 1;
 	glState.supersampleFramebuffer = 0;
-	glState.supersampleHalfFramebuffer = 0;
 
 	if ( r_supersample->integer < 2 || !qglBindFramebuffer )
 	{
 		return;
 	}
 
+	if ( r_supersample->integer > 2 )
+	{
+		ri.Cvar_Set( "r_supersample", "2" );
+	}
+
 	qglGetIntegerv( GL_MAX_RENDERBUFFER_SIZE, &maxSize );
 
-	glState.supersample = ( r_supersample->integer < 4 ) ? 2 : 4;
-	while ( glState.supersample > 1 && ( glConfig.vidWidth * glState.supersample > maxSize || glConfig.vidHeight * glState.supersample > maxSize ) )
+	if ( glConfig.vidWidth * 2 <= maxSize && glConfig.vidHeight * 2 <= maxSize )
 	{
-		glState.supersample /= 2;
+		glState.supersampleFramebuffer = R_CreateFramebuffer( glConfig.vidWidth * 2, glConfig.vidHeight * 2 );
 	}
 
-	if ( glState.supersample == 4 )
-	{
-		glState.supersampleHalfFramebuffer = R_CreateFramebuffer( glConfig.vidWidth * 2, glConfig.vidHeight * 2, qfalse );
-	}
-	if ( glState.supersample > 1 )
-	{
-		glState.supersampleFramebuffer = R_CreateFramebuffer( glConfig.vidWidth * glState.supersample, glConfig.vidHeight * glState.supersample, qtrue );
-	}
-
-	if ( !glState.supersampleFramebuffer || ( glState.supersample == 4 && !glState.supersampleHalfFramebuffer ) )
+	if ( !glState.supersampleFramebuffer )
 	{
 		qglBindFramebuffer( GL_FRAMEBUFFER, 0 );
-		glState.supersample = 1;
-		glState.supersampleFramebuffer = 0;
-		glState.supersampleHalfFramebuffer = 0;
 		ri.Printf( PRINT_ALL, "...not using supersampling\n" );
 		return;
 	}
 
+	glState.supersample = 2;
 	ri.Printf( PRINT_ALL, "...using %ix supersampling\n", glState.supersample );
 }
 
