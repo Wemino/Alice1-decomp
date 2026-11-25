@@ -501,7 +501,7 @@ animations
 			//blood spurt from tag_02 on frame 47.
 			exit removeattachedmodel tag_ball_linked
 			exit removeattachedmodel tag_01
-			exit removeattachedmodel tag_head
+			exit removeattachedmodel tag_head 0 models/w_card_loose.tik
 		}
 		client
 		{
@@ -590,7 +590,7 @@ animations
 		{
 			30 attachmodel prj_jackball.tik tag_03
 			64 removeattachedmodel tag_03
-			exit removeattachedmodel tag_03
+			exit removeattachedmodel tag_03 0 models/prj_jackball.tik
 		}
 		client
 		{

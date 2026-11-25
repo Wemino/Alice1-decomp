@@ -157,7 +157,8 @@ state STAND_IDLE_PLAY
 		removeattachedmodel tag_shoulder02
 		removeattachedmodel tag_01
 		removeattachedmodel tag_02
-		removeattachedmodel tag_03
+		removeattachedmodel tag_03 0 models/prj_jackball.tik
+		removeattachedmodel tag_03 0 models/w_jackbomb.tik
 		removeattachedmodel tag_ball_linked
 		hideweapon 0
 	}
