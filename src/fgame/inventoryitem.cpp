@@ -80,6 +80,7 @@ void InventoryItem::UseEvent( Event *ev ) {
 	Event *event;
 
 	owner = (Sentient *)ev->GetEntity( 1 );
+	owner->ProcessEvent( EV_Sentient_StopOnFire );
 
 	event = new Event( EV_Player_PowerupTimer );
 	event->AddInteger( poweruptimer );

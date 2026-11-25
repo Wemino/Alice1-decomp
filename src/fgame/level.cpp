@@ -685,12 +685,12 @@ void Level::DeadTime( float time ) {
 	for ( edict = active_edicts.next; edict != &active_edicts; edict = edict->next ) {
 		if ( edict->entity->allowDeadTime() && edict->entity->isSubclassOf( Animate ) ) {
 			animate = (Animate *)edict->entity;
-			if ( edict->s.anim >= 0 ) {
+			if ( ( edict->s.anim >= 0 ) && !( edict->s.frame & FRAME_EXPLICIT ) ) {
 				edict->s.frame = animate->CurrentFrame( legs ) | FRAME_EXPLICIT;
 				animate->PostEvent( EV_EndDeadTime_Legs, 0 );
 			}
 
-			if ( edict->s.torso_anim >= 0 ) {
+			if ( ( edict->s.torso_anim >= 0 ) && !( edict->s.torso_frame & FRAME_EXPLICIT ) ) {
 				edict->s.torso_frame = animate->CurrentFrame( torso ) | FRAME_EXPLICIT;
 				animate->PostEvent( EV_EndDeadTime_Torso, 0 );
 			}

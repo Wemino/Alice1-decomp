@@ -294,10 +294,13 @@ static void CG_InterpolateView( void ) {
 	vec3_t target_position;
 	vec3_t delta_angles;
 	vec3_t delta_position;
+	qboolean reset;
+
+	reset = ( cg.lastCameraTime == -1 );
 
 	// if we just started out, or there is a camera cut, cut!
 	if (
-		( cg.lastCameraTime == -1 ) ||
+		reset ||
 		( ( cg.predicted_player_state.camera_flags & CF_CAMERA_CUT_BIT ) !=
 			( cg.lastCameraFlags & CF_CAMERA_CUT_BIT ) ) ) {
 		// if we reset just set scale to 1
@@ -326,7 +329,9 @@ static void CG_InterpolateView( void ) {
 		if ( !cg.inCameraView ) {
 			// we just entered camera view
 			cg.inCameraView = qtrue;
-			cg.lerpCameraTime = cg.predicted_player_state.camera_time;
+			if ( !reset ) {
+				cg.lerpCameraTime = cg.predicted_player_state.camera_time;
+			}
 		}
 		// copy off target_angles and target_origin
 		VectorCopy( cg.camera_origin, target_position );
