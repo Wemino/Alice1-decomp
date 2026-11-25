@@ -14,6 +14,7 @@
 #include "weaputils.h"
 #include "beam.h"
 #include "decals.h"
+#include "doors.h"
 #include "spawners.h"
 
 Event EV_Behavior_Args
@@ -92,7 +93,9 @@ void Idle::Begin( Actor &self ) {
 	if ( self.target.length() && self.HasAnim( "walk" ) ) {
 		current_target = G_FindTarget( NULL, self.target.c_str() );
 
-		if ( current_target )
+		if ( current_target && current_target->isSubclassOf( Door ) )
+			current_target = NULL;
+		else if ( current_target )
 			self.SetAnim( "walk" );
 		else
 			gi.DPrintf( "Target with name '%s' not found.\n", self.target.c_str() );
