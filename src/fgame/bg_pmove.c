@@ -567,7 +567,7 @@ qboolean PM_CheckWaterJump( void ) {
 
 	spot[2] += 48;
 	cont = pm->pointcontents( spot, pm->ps->clientNum );
-	if ( cont ) {
+	if ( cont & ( pm->tracemask | MASK_WATER ) ) {
 		return qfalse;
 	}
 

@@ -1927,8 +1927,22 @@ qboolean Player::checkledgeheight( Conditional &condition ) {
 		deltaleft = deltaright;
 	}
 
-	return (qboolean)( ( deltaleft > minclimbheight ) && ( deltaleft <= maxclimbheight ) &&
-		( deltaright > minclimbheight ) && ( deltaright <= maxclimbheight ) );
+	if ( ( deltaleft > minclimbheight ) && ( deltaleft <= maxclimbheight ) &&
+		( deltaright > minclimbheight ) && ( deltaright <= maxclimbheight ) ) {
+		trace_t trace;
+		Vector  end( origin + yaw_forward * 24.0f );
+
+		trace = G_Trace( origin, mins, maxs, end, this, MASK_DEADSOLID, qtrue, "Player::checkledgeheight" );
+
+		Vector start( trace.endpos );
+		end = start;
+		end.z = min( ledgeheight_left, ledgeheight_right );
+
+		trace = G_Trace( start, mins, maxs, end, this, MASK_DEADSOLID, qtrue, "Player::checkledgeheight" );
+		return (qboolean)( trace.fraction == 1.0f );
+	}
+
+	return qfalse;
 }
 
 qboolean Player::checkcangrabpipe( Conditional &condition ) {
@@ -7862,6 +7876,9 @@ void Player::ClientMove( usercmd_t *ucmd ) {
 		}
 
 		if ( total_delta != vec_zero ) {
+			if ( movecontrol == MOVECONTROL_STEPUP ) {
+				total_delta.y = 0;
+			}
 			MatrixTransformVector( total_delta, orientation, move );
 			if ( ( movecontrol == MOVECONTROL_PUSH ) && atobject &&
 				checkInheritance( &PushObject::ClassInfo, atobject->classinfo() ) ) {
