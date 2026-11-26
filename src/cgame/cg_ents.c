@@ -468,6 +468,11 @@ void CG_CalcEntityLerpPositions( centity_t *cent ) {
 		if ( cent->currentState.number == cg.snap->ps.clientNum ) {
 			// if the player, take position from prediction
 			VectorCopy( cg.predicted_player_state.origin, cent->lerpOrigin );
+			if ( !cent->interpolate ) {
+				VectorCopy( cent->currentState.angles, cent->lerpAngles );
+				return;
+			}
+
 			for ( i = 0; i < 3; i++ ) {
 				cent->lerpAngles[i] = LerpAngle( cent->currentState.angles[i], cent->nextState.angles[i], f );
 			}
