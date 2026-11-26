@@ -1385,14 +1385,16 @@ void Player::StealthToggle( Event *ev ) {
 	} else {
 		stealth_toggle_time = 0;
 		edict->s.renderfx2 &= ~RF2_STEALTH;
-		level.m_fade_time_start = 0.5f;
-		level.m_fade_time = 0.5f;
-		level.m_fade_color[0] = 1;
-		level.m_fade_color[1] = 1;
-		level.m_fade_color[2] = 1;
-		level.m_fade_alpha = 1;
-		level.m_fade_type = fadein;
-		level.m_fade_style = alphablend;
+		if ( !level.cinematic ) {
+			level.m_fade_time_start = 0.5f;
+			level.m_fade_time = 0.5f;
+			level.m_fade_color[0] = 1;
+			level.m_fade_color[1] = 1;
+			level.m_fade_color[2] = 1;
+			level.m_fade_alpha = 1;
+			level.m_fade_type = fadein;
+			level.m_fade_style = alphablend;
+		}
 
 		effect = new Animate;
 		effect->setModel( "fx_lookingglass.tik" );
@@ -6847,8 +6849,12 @@ void Player::GotKill( Event *ev ) {
 void Player::SetPowerupTimer( Event *ev ) {
 	Event *event;
 
+	CancelEventsOfType( EV_Player_UpdatePowerupTimer );
+	edict->s.renderfx2 &= ~RF2_RAGE;
+
 	poweruptimer = ev->GetInteger( 1 );
 	poweruptype = ev->GetInteger( 2 );
+	new_powerup = qtrue;
 	if ( poweruptimer ) {
 		switch ( skill->integer ) {
 		case 2:
@@ -6882,6 +6888,7 @@ void Player::UpdatePowerupTimer( Event *ev ) {
 
 		poweruptype = 0;
 		new_powerup = qtrue;
+		CancelEventsOfType( EV_Sentient_DoBlink );
 		PostEvent( EV_Sentient_DoBlink, 2 );
 	}
 }
@@ -7035,7 +7042,7 @@ void Player::StartFakePlayer( void ) {
 	fake = fakePlayer;
 
 	CloneEntity( fake, this );
-	fake->edict->s.renderfx2 &= ~RF2_FROZEN;
+	fake->edict->s.renderfx2 &= ~( RF2_FROZEN | RF2_STEALTH );
 
 	fake->SetTargetName( "fakeplayer" );
 	fake->ProcessEvent( EV_Actor_AIOff );
