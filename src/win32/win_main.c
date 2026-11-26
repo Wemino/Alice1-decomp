@@ -688,7 +688,9 @@ sysEvent_t Sys_GetEvent( void ) {
 		// save the msg time, because wndprocs don't have access to the timestamp
 		g_wv.sysMsgTime = msg.time;
 
-		TranslateMessage (&msg);
+		if ( msg.message != WM_KEYDOWN || ( ( msg.lParam >> 16 ) & 0xff ) != 0x29 ) {
+			TranslateMessage (&msg);
+		}
       	DispatchMessage (&msg);
 	}
 
