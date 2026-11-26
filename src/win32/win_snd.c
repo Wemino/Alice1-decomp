@@ -309,6 +309,10 @@ qboolean S_NeedFullRestart( void ) {
 		return qtrue;
 	}
 
+	if ( s_loadas8bit->latchedString ) {
+		return qtrue;
+	}
+
 	if ( cv->integer ) {
 		return qfalse;
 	}

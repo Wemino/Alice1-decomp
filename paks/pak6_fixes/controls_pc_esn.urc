@@ -1162,8 +1162,8 @@ List
 	linkcvar		"s_speaker_type"
 	additem			0 "Normal"
 	additem			1 "Auriculares"
-	additem			3 "Sonido envolvente"
-	additem			4 "Altavoces 4 posiciones"
+	additem			2 "Sonido envolvente"
+	additem			3 "Altavoces 4 posiciones"
 
 	highlighttextwidget "SpeakerTxt"
 	ordernumber		18

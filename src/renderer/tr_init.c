@@ -1113,8 +1113,14 @@ static void R_InitSupersample( void )
 	glState.supersample = 1;
 	glState.supersampleFramebuffer = 0;
 
-	if ( r_supersample->integer < 2 || !qglBindFramebuffer )
+	if ( r_supersample->integer < 2 )
 	{
+		return;
+	}
+
+	if ( !qglBindFramebuffer )
+	{
+		ri.Cvar_Set( "r_supersample", "1" );
 		return;
 	}
 
@@ -1134,6 +1140,7 @@ static void R_InitSupersample( void )
 	{
 		qglBindFramebuffer( GL_FRAMEBUFFER, 0 );
 		ri.Printf( PRINT_ALL, "...not using supersampling\n" );
+		ri.Cvar_Set( "r_supersample", "1" );
 		return;
 	}
 

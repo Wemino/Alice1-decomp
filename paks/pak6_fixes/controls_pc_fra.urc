@@ -1136,8 +1136,8 @@ List
 	linkcvar		"s_speaker_type"
 	additem			0 "Normal"
 	additem			1 "Casque"
-	additem			3 "Son Surround"
-	additem			4 "4 haut-parleurs"
+	additem			2 "Son Surround"
+	additem			3 "4 haut-parleurs"
 
 	highlighttextwidget "SpeakerTxt"
 	ordernumber		18
