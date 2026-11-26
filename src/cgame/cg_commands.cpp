@@ -5175,7 +5175,9 @@ void CG_ClientCommands( int tikihandle, int new_frame, int new_anim, animstate_t
 		frame = 0;
 
 		// Reset the tiki looping sound if changing animation
-		cent->tikiLoopSound = NULL;
+		if ( state == &cent->am ) {
+			cent->tikiLoopSound = NULL;
+		}
 	}
 
 	if ( state->has_commands ) {

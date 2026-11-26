@@ -1326,7 +1326,7 @@ qboolean MUSIC_PlaySong( const char *name ) {
 				ch->fade_start = cls.realtime;
 			} else {
 				ch->fading = 0;
-				AIL_set_sample_volume( ch->handle, s_musicVolume->value * s->volume * 127.0 );
+				AIL_set_sample_volume( ch->handle, s_musicVolume->value * s->volume * 127.0 * music_volume );
 			}
 
 			AIL_resume_sample( ch->handle );

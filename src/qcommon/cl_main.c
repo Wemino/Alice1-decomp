@@ -1967,6 +1967,8 @@ void CL_MapLoading( qboolean flush ) {
 			CL_CheckForResend();
 		}
 		CL_FlushMemory();
+	} else {
+		S_StopAllSounds( qfalse );
 	}
 }
 
