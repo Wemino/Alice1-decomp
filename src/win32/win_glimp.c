@@ -929,6 +929,7 @@ static rserr_t GLW_SetMode( const char *drivername,
 	const char *win_fs[] = { "W", "FS" };
 	int		cdsRet;
 	DEVMODE dm;
+	MONITORINFOEX mi;
 
 	//
 	// print out informational messages
@@ -1131,9 +1132,11 @@ static rserr_t GLW_SetMode( const char *drivername,
 	//
 	// success, now check display frequency, although this won't be valid on Voodoo(2)
 	//
+	mi.cbSize = sizeof( mi );
+	GetMonitorInfo( MonitorFromWindow( g_wv.hWnd, MONITOR_DEFAULTTOPRIMARY ), (LPMONITORINFO)&mi );
 	memset( &dm, 0, sizeof( dm ) );
 	dm.dmSize = sizeof( dm );
-	if ( EnumDisplaySettings( NULL, ENUM_CURRENT_SETTINGS, &dm ) )
+	if ( EnumDisplaySettings( mi.szDevice, ENUM_CURRENT_SETTINGS, &dm ) )
 	{
 		glConfig.displayFrequency = dm.dmDisplayFrequency;
 	}
