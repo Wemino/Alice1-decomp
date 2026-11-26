@@ -131,4 +131,26 @@ Button
 	clicksound		sound/ui/loadsave_c.wav
 }
 
+// RETURN BUTTON
+resource
+Button
+{
+	title			"Zurück"
+	name			"Default"
+	rect			0 455 75 25
+	fgcolor			0.199 0.043 0.043 1.00
+	bgcolor			0.00 0.00 0.00 0.00
+	borderstyle		"NONE"
+	shader			ui/buttons/tab
+	hovershader		ui/buttons/tab_hover
+	stuffcommand	"popmenu\n"
+	groupid			"group_main"
+	font			"asrafel"
+	fontjustify		center center
+	fontpos			25 5
+	fontscale		0.8
+	direction		from_bottom 0.5
+	allowactivate	false
+}
+
 end.

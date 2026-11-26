@@ -131,4 +131,19 @@ Button
 	clicksound		sound/ui/loadsave_c.wav
 }
 
+// RETURN BUTTON
+resource
+Button
+{
+	name			"Default"
+	rect			0 456 80 24
+	fgcolor			1.00 1.00 1.00 1.00
+	bgcolor			0.00 0.00 0.00 0.00
+	borderstyle		"NONE"
+	shader			ui/back_button
+	hovershader		ui/back_button_hover
+	stuffcommand	"popmenu"
+	allowactivate	false
+}
+
 end.

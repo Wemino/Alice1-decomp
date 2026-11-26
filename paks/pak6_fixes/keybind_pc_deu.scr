@@ -1,0 +1,55 @@
+"KP_HOME"			"ZB 7"			0.8
+"KP_UPARROW"		"ZB 8"			0.8
+"KP_PGUP"			"ZB 9"			0.8
+"KP_LEFTARROW"		"ZB 4"			0.8
+"KP_5"				"ZB 5"			0.8
+"KP_RIGHTARROW"		"ZB 6"			0.8
+"KP_END"			"ZB 1"			0.8
+"KP_DOWNARROW"		"ZB 2"			0.8
+"KP_PGDN"			"ZB 3"			0.8
+"KP_ENTER"			"ZB ENTER"		0.8
+"KP_INS"			"ZB EINF"		0.8
+"KP_DEL"			"ZB ENTF"		0.8
+"KP_SLASH"			"ZB /"			0.8
+"KP_MINUS"			"ZB -"			0.8
+"KP_PLUS"			"ZB +"			0.8
+
+"KP_NUMLOCK"		"ZB NUM"		0.8
+"KP_STAR"			"ZB *"			0.8
+"KP_EQUALS"			"ZB ="			0.8
+
+"MWHEELUP"			"RAD AUF"		0.80
+"MWHEELDOWN"		"RAD AB"		0.80
+
+"LEFTARROW"			"LEFT"			0.8
+"UPARROW"			"UP"			0.8
+"DOWNARROW"			"DOWN"			0.8
+"RIGHTARROW"		"RIGHT"			0.8
+
+"CAPSLOCK"			"Feststelltaste"	0.8
+
+"MOUSE1"			"MAUS1"			-1.0
+"MOUSE2"			"MAUS2"			-1.0
+"MOUSE3"			"MAUS3"			-1.0
+"MOUSE4"			"MAUS4"			-1.0
+"MOUSE5"			"MAUS5"			-1.0
+
+INS					EINF			0.8
+DEL					ENTF			0.8
+PGDN				"BILD AB"		0.8
+PGUP				"BILD AUF"		0.8
+HOME				"POS 1"			0.8
+END					ENDE			0.8
+ENTER				ENTER			-1.0
+ESCAPE				ESCAPE			-1.0
+TAB					"Tabulator"		0.9
+
+ALT					ALT				-1.0
+CTRL				STRG			-1.0
+SHIFT				Umschalttaste	0.8
+COMMAND				BEFEHL			-1.0
+
+SPACE				"LEERT."		-1.0
+BACKSPACE			"r‹ckt."		-1.0
+
+NONE				"KEINE"			-1.0
