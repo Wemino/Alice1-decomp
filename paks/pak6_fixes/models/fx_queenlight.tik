@@ -1,0 +1,134 @@
+TIKI
+
+setup
+{
+	scale 1.2
+	path models/fx/fx_queenlight
+	surface all shader temp.tga
+}
+
+init
+{
+	server
+	{
+//		anim idle
+//		attachmodel fx_alicehalo1.tik tag_halo1 1 h1 1 
+//		attachmodel fx_alicehalo1.tik tag_halo2 1 h2 1 
+	}
+	client
+	{
+		
+		originemitter manableed
+		(
+			spawnrate 30
+			model meta.spr 
+			velocity 0
+			randvel crandom 10 crandom 10 crandom 10
+        		accel 0 0 90
+        		life 1.3
+        		scalemin .30
+        		scalemax 1.0
+        		scalerate 1
+        		offset crandom 8 crandom 8  0
+        		fade
+			startoff
+		)
+		tagemitter tag_01 halo1
+		(
+			spawnrate 1
+			dlight	.7 1 0.9 300
+			startoff
+		)
+		tagemitter tag_02 halo2
+		(
+			spawnrate 1
+			dlight	.7 .7 1 300
+			startoff
+		)
+		tagemitter tag_01 sparkle_drip
+		(
+			spawnrate 100
+			model bam_t.spr
+			scale .3
+			scalerate .1
+			fade		
+			offset crandom 3 crandom 3 crandom 3
+			life .7 random 0.35		
+			accel 0 0 -100
+			startoff
+		)
+		tagemitter tag_02 sparkle_drip2
+		(
+			spawnrate 100
+			model supra.spr
+			scale .3
+			scalerate .1
+			fade		
+			offset crandom 3 crandom 3 crandom 3
+			life .7 random 0.35		
+			accel 0 0 -100
+			startoff
+		)
+		tagemitter tag_04 sparkle_drip3
+		(
+			spawnrate 100
+			model meta.spr bam_t.spr
+			scale .6
+			scalerate 1
+			fade		
+			offset crandom 3 crandom 3 crandom 3
+			life .8 random 0.35		
+			accel 0 0 -100
+			startoff
+		)
+		tagemitter tag_03 sparkle_drip4
+		(
+			spawnrate 100
+			model meta.spr supra.spr
+			scale .6
+			scalerate 1
+			fade		
+			offset crandom 3 crandom 3 crandom 3
+			life .8 random 0.35		
+			accel 0 0 -100
+			startoff
+		)
+		cache sound/ambience/special/queen_light.wav
+	}
+}
+
+animations
+{	
+	idle	 	notmoving.tan
+	rise		rise.tan
+	{
+		server
+		{
+			last anim idle
+		}
+		client
+		{
+			first emitteron manableed
+			first emitteron halo1
+			first emitteron halo2
+			first emitteron sparkle_drip
+			first emitteron sparkle_drip2
+			first emitteron sparkle_drip3
+			first emitteron sparkle_drip4
+			0 sound sound/ambience/special/queen_light.wav 0 1 512
+			60 emitteroff sparkle_drip3
+			60 emitteroff sparkle_drip4
+			60 emitteroff manableed
+			exit emitteroff halo1
+			exit emitteroff halo2
+			exit emitteroff sparkle_drip
+			exit emitteroff sparkle_drip2		
+		}
+	}
+}
+
+/*QUAKED queen_magic_light (1 0.5 0) (-8 -8 0) (8 8 24)
+
+Magic light for queen
+
+*/
