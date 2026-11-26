@@ -245,6 +245,7 @@ public:
 	void                CycleWeapon( Event *ev );
 	void                SetReticleType( Event *ev );
 	void                DeadTimeWatch( Event *ev );
+	void                WeaponShowModel( Event *ev );
 	virtual bool        allowDeadTime( void );
 	void                Archive( Archiver &arc );
 };

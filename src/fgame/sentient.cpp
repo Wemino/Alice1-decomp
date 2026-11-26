@@ -3088,7 +3088,7 @@ void Sentient::WeaponHideEvent( Event *ev ) {
 	if ( weapon ) {
 		if ( hide )
 			weapon->hideModel();
-		else
+		else if ( !weapon->EventPending( EV_Show ) )
 			weapon->showModel();
 	}
 }

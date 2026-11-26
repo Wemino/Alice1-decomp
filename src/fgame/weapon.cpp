@@ -580,6 +580,7 @@ CLASS_DECLARATION( Item, Weapon, "weapon" ) {
 	{ &EV_Weapon_CycleWeapon, &Weapon::CycleWeapon },
 	{ &EV_Weapon_SetReticleType, &Weapon::SetReticleType },
 	{ &EV_Weapon_DeadTimeWatch, &Weapon::DeadTimeWatch },
+	{ &EV_Show, &Weapon::WeaponShowModel },
 	{ NULL, NULL }
 };
 float Weapon::GetTorsoAim( void ) {
@@ -788,6 +789,20 @@ void Weapon::DeadTimeWatch( Event *ev ) {
 	if ( owner ) {
 		( (Player *)(Sentient *)owner )->DeadTimeWatch( NULL );
 	}
+}
+
+void Weapon::WeaponShowModel( Event *ev ) {
+	if ( owner ) {
+		if ( !attached ) {
+			return;
+		}
+
+		if ( owner->isSubclassOf( Player ) && ( level.cinematic || ( (Player *)(Sentient *)owner )->useitem_in_use ) ) {
+			return;
+		}
+	}
+
+	showModel();
 }
 
 void Weapon::CycleWeapon( Event *ev ) {
@@ -1553,7 +1568,6 @@ void Weapon::PutAway( void ) {
 	// set the putaway flag to true, so the state machine know to put this weapon away
 	putaway = qtrue;
 	CancelEventsOfType( EV_Resize );
-	CancelEventsOfType( EV_Show );
 }
 
 //======================
@@ -1829,7 +1843,9 @@ void Weapon::AttachGun( weaponhand_t hand, qboolean holstering ) {
 	if ( tag_num >= 0 ) {
 		attached = qtrue;
 		attach( owner->entnum, tag_num );
-		showModel();
+		if ( !EventPending( EV_Show ) ) {
+			showModel();
+		}
 		setOrigin();
 	} else {
 		warning( "Weapon::AttachGun", "Attachment of weapon to tag \"%s\": Tag Not Found\n", this->current_attachToTag.c_str() );

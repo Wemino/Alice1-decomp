@@ -539,6 +539,9 @@ void Player::JacksAttackEvent( Event *ev ) {
 			if ( right_arm_target ) {
 				jacks->enemy = right_arm_target;
 			} else {
+				v_angle.AngleVectors( &forward );
+				trace = G_Trace( EyePosition(), vec_zero, vec_zero, EyePosition() + forward * 640, this, MASK_PLAYERSOLID, qfalse, "player:jacksattack" );
+				jump_reticule->setOrigin( trace.endpos );
 				jacks->enemy = jump_reticule;
 			}
 
