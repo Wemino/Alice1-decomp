@@ -197,6 +197,37 @@ int CG_PointContents( const vec3_t point, int passEntityNum ) {
 }
 
 /*
+================
+CG_PlayerPointContents
+================
+*/
+static int CG_PlayerPointContents( const vec3_t point, int passEntityNum ) {
+	int            i;
+	entityState_t *ent;
+	clipHandle_t   cmodel;
+	int            contents;
+
+	contents = CG_PointContents( point, passEntityNum );
+
+	for ( i = 0; i < cg.snap->numEntities; i++ ) {
+		ent = &cg_entities[cg.snap->entities[i].number].currentState;
+
+		if ( ent->number == passEntityNum || ent->solid || !ent->modelindex || ent->modelindex >= cgs.numInlineModels ) {
+			continue;
+		}
+
+		cmodel = cgi.CM_InlineModel( ent->modelindex );
+		if ( !cmodel ) {
+			continue;
+		}
+
+		contents |= cgi.CM_TransformedPointContents( point, cmodel, ent->origin, ent->angles ) & MASK_WATER;
+	}
+
+	return contents;
+}
+
+/*
 ========================
 CG_InterpolatePlayerStateCamera
 
@@ -380,7 +411,7 @@ void CG_PredictPlayerState( void ) {
 	// prepare for pmove
 	cg_pmove.ps = &cg.predicted_player_state;
 	cg_pmove.trace = CG_PlayerTrace;
-	cg_pmove.pointcontents = CG_PointContents;
+	cg_pmove.pointcontents = CG_PlayerPointContents;
 	cg_pmove.trypush = NULL;
 
 	if ( cg_pmove.ps->pm_type == PM_DEAD ) {
