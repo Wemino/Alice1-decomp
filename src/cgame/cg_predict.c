@@ -203,14 +203,21 @@ CG_PlayerPointContents
 */
 static int CG_PlayerPointContents( const vec3_t point, int passEntityNum ) {
 	int            i;
+	snapshot_t    *snap;
 	entityState_t *ent;
 	clipHandle_t   cmodel;
 	int            contents;
 
 	contents = CG_PointContents( point, passEntityNum );
 
-	for ( i = 0; i < cg.snap->numEntities; i++ ) {
-		ent = &cg_entities[cg.snap->entities[i].number].currentState;
+	if ( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport && !cg.nextFrameCameraCut ) {
+		snap = cg.nextSnap;
+	} else {
+		snap = cg.snap;
+	}
+
+	for ( i = 0; i < snap->numEntities; i++ ) {
+		ent = &snap->entities[i];
 
 		if ( ent->number == passEntityNum || ent->solid || !ent->modelindex || ent->modelindex >= cgs.numInlineModels ) {
 			continue;
@@ -393,8 +400,11 @@ void CG_PredictPlayerState( void ) {
 	if (
 		cg.demoPlayback ||
 		( cg.snap->ps.pm_flags & PMF_NO_PREDICTION ) ||
-		( cg.snap->ps.pm_flags & PMF_FROZEN ) ) {
-		CG_InterpolatePlayerState( (qboolean)( !cg.demoPlayback && ( cg.snap->ps.pm_flags & PMF_PREDICT_ANGLES ) ) );
+		( cg.snap->ps.pm_flags & PMF_FROZEN ) ||
+		( cg.nextSnap && !cg.nextFrameTeleport && !cg.thisFrameTeleport && !cg.nextFrameCameraCut &&
+			( cg.nextSnap->ps.pm_flags & ( PMF_NO_PREDICTION | PMF_FROZEN ) ) ) ) {
+		CG_InterpolatePlayerState( (qboolean)( !cg.demoPlayback && ( ( cg.snap->ps.pm_flags & PMF_PREDICT_ANGLES ) ||
+			!( cg.snap->ps.pm_flags & ( PMF_NO_PREDICTION | PMF_FROZEN ) ) ) ) );
 		cg.numSmoothOrigins = 0;
 		return;
 	}
@@ -563,7 +573,7 @@ void CG_PredictPlayerState( void ) {
 	// fire events and other transition triggered things
 	CG_TransitionPlayerState( &cg.predicted_player_state, &oldPlayerState );
 
-	if ( cg.snap->ps.camera_flags & CF_CAMERA_CUT_BIT ) {
+	if ( ( cg.predicted_player_state.camera_flags ^ oldPlayerState.camera_flags ) & CF_CAMERA_CUT_BIT ) {
 		cg.numSmoothOrigins = 0;
 	}
 

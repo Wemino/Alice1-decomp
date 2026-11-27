@@ -679,7 +679,7 @@ void Teleporter::Teleport( Event *ev ) {
 
 		// clear the velocity and hold them in place briefly
 		client->ps.pm_time = 100;
-		client->ps.pm_flags |= PMF_TIME_TELEPORT;
+		client->ps.pm_flags |= PMF_TIME_TELEPORT | PMF_NO_PREDICTION | PMF_PREDICT_ANGLES;
 
 		// cut the camera on the client
 		( (Player *)other )->CameraCut();

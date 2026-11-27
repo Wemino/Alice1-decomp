@@ -420,6 +420,11 @@ void CG_AdjustPositionForMover( const vec3_t in, int moverNum, int fromTime, int
 	if ( cent->currentState.pos.trType == TR_LERP ) {
 		int i;
 
+		if ( cent->currentState.solid != SOLID_BMODEL ) {
+			VectorCopy( in, out );
+			return;
+		}
+
 		if ( cent->interpolate ) {
 			// we calculate lerpOrigin so we have always have the latest info.  It is possible to call this before lerpOrigin
 			// is updated by AddEntities
