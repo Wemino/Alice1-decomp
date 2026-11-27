@@ -619,7 +619,9 @@ inline void Entity::Archive( Archiver &arc ) {
 
 	arc.ArchiveString( &model );
 	if ( arc.Loading() && model.length() ) {
+		tempInt = getContents();
 		setModel( model );
+		setContents( tempInt );
 	}
 
 	arc.ArchiveBool( &allow_deadtime );
