@@ -490,7 +490,7 @@ LONG WINAPI MainWndProc(
 			wParam = MapVirtualKey( ( lParam >> 16 ) & 0xff, MAPVK_VSC_TO_VK );
 		}
 		key = MapKey( wParam );
-		if ( key == K_ESCAPE && ( lParam & ( 1 << 30 ) ) ) {
+		if ( ( key == K_ESCAPE || key == K_ENTER ) && ( lParam & ( 1 << 30 ) ) ) {
 			break;
 		}
 		if ( key ) {
