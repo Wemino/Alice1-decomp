@@ -3531,7 +3531,8 @@ qboolean Investigate::Evaluate( Actor &self ) {
 		break;
 	case INVESTIGATE_MODE_TURN2:
 
-		self.SetAnim( "idle" );
+		if ( self.animname != "idle" )
+			self.SetAnim( "idle" );
 
 		// Turn back to our original direction
 

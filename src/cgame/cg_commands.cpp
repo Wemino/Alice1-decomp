@@ -5160,6 +5160,10 @@ void CG_ClientCommands( int tikihandle, int new_frame, int new_anim, animstate_t
 	anim = state->last_cmd_anim - 1;
 	frame = state->last_cmd_frame;
 
+	if ( !state->last_cmd_anim && ( ( ( state == &cent->am ) ? cent->currentState.frame : cent->currentState.torso_frame ) & FRAME_EXPLICIT ) ) {
+		frame = new_frame;
+	}
+
 	// if we had a last anim and it it wasn't same as ours then
 	// we need to run any exit commands from the last animation
 	if ( ( anim != new_anim ) && ( anim >= 0 ) ) {
