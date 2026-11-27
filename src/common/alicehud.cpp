@@ -235,6 +235,7 @@ void HUD_WeaponFoldout::Draw( void ) {
 			setModelName( weaponBinds[weapon].model );
 			setAnim( "idle", 0, 0 );
 			m_animFrame = frame;
+			m_diceValue = 0;
 		}
 
 		if ( shared && ( weapon == WEAPONBIND_DEMONDICE ) && shared->demonDice ) {
