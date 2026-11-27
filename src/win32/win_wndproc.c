@@ -473,7 +473,7 @@ LONG WINAPI MainWndProc(
 
 	case WM_SYSKEYDOWN:
 		if ( wParam == 13 ) {
-			if ( r_fullscreen ) {
+			if ( r_fullscreen && !( lParam & ( 1 << 30 ) ) ) {
 				Cvar_SetValue( "r_fullscreen", !r_fullscreen->integer );
 				Cbuf_AddText( "vid_restart\n" );
 			}
@@ -490,7 +490,7 @@ LONG WINAPI MainWndProc(
 			wParam = MapVirtualKey( ( lParam >> 16 ) & 0xff, MAPVK_VSC_TO_VK );
 		}
 		key = MapKey( wParam );
-		if ( ( key == K_ESCAPE || key == K_ENTER ) && ( lParam & ( 1 << 30 ) ) ) {
+		if ( ( key == K_ESCAPE || key == K_ENTER || key == K_SPACE ) && ( lParam & ( 1 << 30 ) ) ) {
 			break;
 		}
 		if ( key ) {

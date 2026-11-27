@@ -26,7 +26,7 @@ UICheckBox::UICheckBox() {
 }
 
 int UICheckBox::KeyEvent( int key, int time ) {
-	if ( key == K_ENTER ) {
+	if ( ( key == K_ENTER ) || ( key == K_SPACE ) ) {
 		Released( NULL );
 		return 1;
 	}
@@ -129,12 +129,6 @@ void UICheckBox::Draw( void ) {
 
 	x = m_indent + m_indent + m_checkWidth;
 	DrawTitle( x, ( m_frame.size.height - getTitleHeight() ) * 0.5 - 1.0 );
-}
-
-void UICheckBox::CharEvent( int ch ) {
-	if ( ch == ' ' ) {
-		Released( NULL );
-	}
 }
 
 CLASS_DECLARATION( UIWidget, UICheckBox, NULL ) {

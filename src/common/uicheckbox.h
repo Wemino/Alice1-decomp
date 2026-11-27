@@ -21,7 +21,6 @@ public:
 	virtual void Draw( void );
 	virtual int  KeyEvent( int key, int time );
 	virtual void UpdateData( void );
-	void         CharEvent( int ch );
 	void         Pressed( Event *ev );
 	void         MouseExited( Event *ev );
 	void         MouseEntered( Event *ev );
