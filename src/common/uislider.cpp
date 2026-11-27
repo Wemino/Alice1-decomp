@@ -377,14 +377,16 @@ UISlider::UISlider() : m_sliderRegion( 0, 0, 0, 0 ), m_prevRegion( 0, 0, 0, 0 ),
 }
 
 void UISlider::MouseEntered( Event *ev ) {
-	int pressed;
+	int  pressed;
+	bool active;
 
 	pressed = ev->GetInteger( 3 );
+	active = uWinMan.ActiveControl() == this;
 
 	uWinMan.ActivateControl( this );
 	m_mouseOver = true;
 
-	if ( pressed & 1 ) {
+	if ( ( pressed & 1 ) && active ) {
 		Pressed( ev );
 	}
 }

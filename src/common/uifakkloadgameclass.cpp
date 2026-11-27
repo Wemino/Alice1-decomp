@@ -465,9 +465,8 @@ void UIFAKKLoadGameClass::LoadGame( Event *ev ) {
 
 			Com_sprintf( command, sizeof( command ), "loadgame \"%s\"\n", name.c_str() );
 			Cbuf_AddText( command );
+			S_StopAllSounds( qfalse );
 		}
-
-		S_StopAllSounds( qfalse );
 	}
 }
 

@@ -53,20 +53,12 @@ int UIFakkBindList::KeyEvent( int key, int time ) {
 
 	if ( key == K_MWHEELUP ) {
 		m_vertScroll->AttemptScrollTo( m_vertScroll->m_topItem - 1 );
-		if ( m_activeRow >= m_vertScroll->m_topItem + m_vertScroll->m_pageHeight ) {
-			m_activeRow = m_vertScroll->m_topItem + m_vertScroll->m_pageHeight - 1;
-		}
-
 		uii.StartLocalSound( m_bind->changesound.c_str() );
 		return 1;
 	}
 
 	if ( key == K_MWHEELDOWN ) {
 		m_vertScroll->AttemptScrollTo( m_vertScroll->m_topItem + 1 );
-		if ( m_activeRow < m_vertScroll->m_topItem ) {
-			m_activeRow = m_vertScroll->m_topItem;
-		}
-
 		uii.StartLocalSound( m_bind->changesound.c_str() );
 		return 1;
 	}
@@ -196,6 +188,14 @@ void UIFakkBindList::Draw( void ) {
 
 	if ( m_bind ) {
 		top = m_vertScroll->m_topItem;
+
+		if ( !uWinMan.m_bindactive ) {
+			if ( m_activeRow < top ) {
+				m_activeRow = top;
+			} else if ( m_activeRow > top + m_vertScroll->m_pageHeight ) {
+				m_activeRow = top + m_vertScroll->m_pageHeight - 1;
+			}
+		}
 
 		if ( m_pressKeyLabel ) {
 			m_pressKeyLabel->setShow( false );
