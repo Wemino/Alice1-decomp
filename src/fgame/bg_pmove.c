@@ -133,6 +133,8 @@ qboolean PM_SlideMove( qboolean gravity ) {
 	float   into;
 	vec3_t  endVelocity;
 	vec3_t  endClipVelocity;
+	vec3_t  wallVelocity;
+	vec3_t  wallClipVelocity;
 
 	numbumps = 4;
 
@@ -141,6 +143,7 @@ qboolean PM_SlideMove( qboolean gravity ) {
 	if ( gravity ) {
 		VectorCopy( pm->ps->velocity, endVelocity );
 		endVelocity[2] -= pm->ps->gravity * pml.frametime;
+		VectorCopy( endVelocity, wallVelocity );
 		pm->ps->velocity[2] = ( pm->ps->velocity[2] + endVelocity[2] ) * 0.5;
 		primal_velocity[2] = endVelocity[2];
 		if ( pml.groundPlane ) {
@@ -252,6 +255,11 @@ qboolean PM_SlideMove( qboolean gravity ) {
 
 			// slide along the plane
 			PM_ClipVelocity( endVelocity, planes[i], endClipVelocity, OVERCLIP );
+			if ( i || !pml.walking ) {
+				PM_ClipVelocity( wallVelocity, planes[i], wallClipVelocity, OVERCLIP );
+			} else {
+				VectorCopy( wallVelocity, wallClipVelocity );
+			}
 
 			// see if there is a second plane that the new move enters
 			for ( j = 0; j < numplanes; j++ ) {
@@ -265,6 +273,9 @@ qboolean PM_SlideMove( qboolean gravity ) {
 				// try clipping the move to the plane
 				PM_ClipVelocity( clipVelocity, planes[j], clipVelocity, OVERCLIP );
 				PM_ClipVelocity( endClipVelocity, planes[j], endClipVelocity, OVERCLIP );
+				if ( j || !pml.walking ) {
+					PM_ClipVelocity( wallClipVelocity, planes[j], wallClipVelocity, OVERCLIP );
+				}
 
 				// see if it goes back into the first clip plane
 				if ( DotProduct( clipVelocity, planes[i] ) >= 0 ) {
@@ -281,6 +292,10 @@ qboolean PM_SlideMove( qboolean gravity ) {
 				VectorNormalize( dir );
 				d = DotProduct( dir, endVelocity );
 				VectorScale( dir, d, endClipVelocity );
+				if ( ( i && j ) || !pml.walking ) {
+					d = DotProduct( dir, wallVelocity );
+					VectorScale( dir, d, wallClipVelocity );
+				}
 
 				// see if there is a third plane the the new move enters
 				for ( k = 0; k < numplanes; k++ ) {
@@ -300,11 +315,16 @@ qboolean PM_SlideMove( qboolean gravity ) {
 			// if we have fixed all interactions, try another move
 			VectorCopy( clipVelocity, pm->ps->velocity );
 			VectorCopy( endClipVelocity, endVelocity );
+			VectorCopy( wallClipVelocity, wallVelocity );
 			break;
 		}
 	}
 
 	if ( gravity ) {
+		if ( pml.walking && ( pml.msec < 16 ) ) {
+			endVelocity[0] = wallVelocity[0] + ( endVelocity[0] - wallVelocity[0] ) * pml.msec / 16.0f;
+			endVelocity[1] = wallVelocity[1] + ( endVelocity[1] - wallVelocity[1] ) * pml.msec / 16.0f;
+		}
 		VectorCopy( endVelocity, pm->ps->velocity );
 	}
 
