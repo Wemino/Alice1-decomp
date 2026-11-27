@@ -28,15 +28,15 @@ init
 		turnspeed 15
 		maxmouthangle 30
 
-		alias gibseed1 531794099
-		alias gibseed2 658627341
-		alias gibseed3 780694382
-		alias gibseed4 291400610
-		alias gibseed5 764892252
-		alias gibseed6 1007529492
-		alias gibseed7 809861109
-		alias gibseed8 703602491
-		alias gibseed9 864744669
+		alias gibseed01 531794099
+		alias gibseed02 658627341
+		alias gibseed03 780694382
+		alias gibseed04 291400610
+		alias gibseed05 764892252
+		alias gibseed06 1007529492
+		alias gibseed07 809861109
+		alias gibseed08 703602491
+		alias gibseed09 864744669
 		alias gibseed10 744824873
 		alias gibseed11 693167873
 		alias gibseed12 983185777
