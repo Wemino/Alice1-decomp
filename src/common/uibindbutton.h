@@ -79,6 +79,7 @@ public:
 
 	UIBindButton *getBindButton( void );
 	void          Pressed( Event *ev );
+	void          MouseEntered( Event *ev );
 	void          setBindButton( UIBindButton *button );
 	CLASS_PROTOTYPE( UIFakkBindListLabel );
 };

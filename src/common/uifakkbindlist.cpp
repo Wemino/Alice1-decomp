@@ -41,7 +41,7 @@ int UIFakkBindList::KeyEvent( int key, int time ) {
 	}
 
 	if ( key == K_BACKSPACE || key == K_DEL ) {
-		widget = m_bindWidgets.ObjectAt( m_activeColumn + 2 * m_activeRow );
+		widget = m_bindWidgets.ObjectAt( 2 + 2 * m_activeRow );
 		if ( !widget->isSubclassOf( UIBindButton ) ) {
 			return 1;
 		}
@@ -53,12 +53,20 @@ int UIFakkBindList::KeyEvent( int key, int time ) {
 
 	if ( key == K_MWHEELUP ) {
 		m_vertScroll->AttemptScrollTo( m_vertScroll->m_topItem - 1 );
+		if ( m_activeRow >= m_vertScroll->m_topItem + m_vertScroll->m_pageHeight ) {
+			m_activeRow = m_vertScroll->m_topItem + m_vertScroll->m_pageHeight - 1;
+		}
+
 		uii.StartLocalSound( m_bind->changesound.c_str() );
 		return 1;
 	}
 
 	if ( key == K_MWHEELDOWN ) {
 		m_vertScroll->AttemptScrollTo( m_vertScroll->m_topItem + 1 );
+		if ( m_activeRow < m_vertScroll->m_topItem ) {
+			m_activeRow = m_vertScroll->m_topItem;
+		}
+
 		uii.StartLocalSound( m_bind->changesound.c_str() );
 		return 1;
 	}
@@ -106,7 +114,7 @@ int UIFakkBindList::KeyEvent( int key, int time ) {
 		top = m_vertScroll->m_topItem;
 		num = m_vertScroll->m_pageHeight;
 		if ( row - top + 1 >= num ) {
-			if ( m_vertScroll->AttemptScrollTo( row + 1 ) ) {
+			if ( m_vertScroll->AttemptScrollTo( row - num + 2 ) ) {
 				m_activeRow++;
 			}
 
@@ -294,6 +302,7 @@ void UIFakkBindList::DrawPressKey( UIRect2D rect ) {
 
 CLASS_DECLARATION( UILabel, UIFakkBindListLabel, NULL ) {
 	{ &W_LeftMouseDown, &UIFakkBindListLabel::Pressed },
+	{ &W_MouseEntered, &UIFakkBindListLabel::MouseEntered },
 	{ NULL, NULL }
 };
 UIFakkBindListLabel::UIFakkBindListLabel() {
@@ -421,5 +430,12 @@ void UIFakkBindListLabel::Pressed( Event *ev ) {
 		}
 
 		m_bindList->Highlight( this );
+	}
+}
+
+void UIFakkBindListLabel::MouseEntered( Event *ev ) {
+	UILabel::MouseEntered( ev );
+	if ( m_bindList ) {
+		uWinMan.ActivateControl( m_bindList );
 	}
 }
