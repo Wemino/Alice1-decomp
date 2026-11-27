@@ -69,6 +69,7 @@ public:
 	void LayoutAddListItem( Event *ev );
 	void Released( Event *ev );
 	void Pressed( Event *ev );
+	void MouseEntered( Event *ev );
 };
 
 class UIListIndex : public UIList {

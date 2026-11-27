@@ -554,6 +554,9 @@ void UIFAKKLoadGameClass::RemoveGame( Event *ev ) {
 			str name = GetItem( index )->getListItemString( 3 );
 
 			Com_WipeSavegame( name.c_str() );
+			if ( index < getNumItems() ) {
+				m_lastNumItems = getNumItems() - 1;
+			}
 			SetupFiles();
 		}
 	}

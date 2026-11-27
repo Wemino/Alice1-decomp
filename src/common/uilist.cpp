@@ -241,6 +241,7 @@ UIList::~UIList() {
 CLASS_DECLARATION( UIWidget, UIList, NULL ) {
 	{ &W_LeftMouseDown, &UIList::Pressed },
 	{ &W_LeftMouseUp, &UIList::Released },
+	{ &W_MouseEntered, &UIList::MouseEntered },
 	{ &EV_Layout_AddListItem, &UIList::LayoutAddListItem },
 	{ NULL, NULL }
 };
@@ -261,5 +262,9 @@ void UIList::Released( Event *ev ) {
 	m_pressed = false;
 	m_prevPressed = false;
 	m_nextPressed = false;
+}
+
+void UIList::MouseEntered( Event *ev ) {
+	uWinMan.ActivateControl( this );
 }
 

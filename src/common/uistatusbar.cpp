@@ -148,8 +148,8 @@ void UIWindowSizer::MouseDragged( Event *ev ) {
 				size.width = 32;
 			}
 
-			if ( size.height < 16 ) {
-				size.height = 16;
+			if ( size.height < 42 ) {
+				size.height = 42;
 			}
 
 			m_targetWidget->setSize( size );

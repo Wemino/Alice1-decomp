@@ -61,6 +61,10 @@ void UICheckBox::UpdateCvar( void ) {
 }
 
 void UICheckBox::Released( Event *ev ) {
+	if ( ev && !m_pressed ) {
+		return;
+	}
+
 	m_checked = !m_checked;
 	if ( m_checked ) {
 		uii.Cbuf_AddText( m_checkedCommand.c_str() );
@@ -73,13 +77,7 @@ void UICheckBox::Released( Event *ev ) {
 }
 
 void UICheckBox::MouseEntered( Event *ev ) {
-	int buttons;
-
-	buttons = ev->GetInteger( 3 );
 	uWinMan.ActivateControl( this );
-	if ( buttons & 1 ) {
-		m_pressed = true;
-	}
 }
 
 void UICheckBox::SetCheckedShader( Event *ev ) {
