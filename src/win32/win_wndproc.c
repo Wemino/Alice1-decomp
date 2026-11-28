@@ -485,7 +485,6 @@ LONG WINAPI MainWndProc(
 		}
 		// fall through
 	case WM_KEYDOWN:
-		UI_SetControllerMenus( qfalse );
 		if ( wParam == VK_PROCESSKEY ) {
 			wParam = MapVirtualKey( ( lParam >> 16 ) & 0xff, MAPVK_VSC_TO_VK );
 		}
@@ -494,6 +493,7 @@ LONG WINAPI MainWndProc(
 			break;
 		}
 		if ( key ) {
+			UI_SetControllerMenus( qfalse );
 			Sys_QueEvent( g_wv.sysMsgTime, SE_KEY, key, qtrue, 0, NULL );
 		}
 		break;

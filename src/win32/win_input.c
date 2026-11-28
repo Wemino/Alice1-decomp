@@ -1047,7 +1047,6 @@ static qboolean IN_XInputGetState( XINPUT_STATE *state ) {
 	if ( xinputUser >= 0 && !XInputGetState( xinputUser, state ) ) {
 		return qtrue;
 	}
-	xinputUser = -1;
 
 	if ( Sys_Milliseconds() >= xinputScanTime ) {
 		xinputScanTime = Sys_Milliseconds() + 1000;
@@ -1059,6 +1058,11 @@ static qboolean IN_XInputGetState( XINPUT_STATE *state ) {
 		}
 	}
 
+	if ( xinputUser >= 0 ) {
+		xinputUser = -1;
+		UI_SetControllerMenus( qfalse );
+	}
+
 	memset( state, 0, sizeof( *state ) );
 	return memcmp( state, &xinputOldState, sizeof( *state ) ) != 0;
 }
@@ -1066,6 +1070,7 @@ static qboolean IN_XInputGetState( XINPUT_STATE *state ) {
 int IN_XInputMove( void ) {
 	XINPUT_STATE state;
 	int          enter, escape;
+	int          vertical, horizontal;
 	int          x, y;
 	float        fx, fy;
 	float        lx, ly;
@@ -1168,35 +1173,44 @@ int IN_XInputMove( void ) {
 			}
 
 			if ( UI_MenuUp() ) {
-				if ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) ) ||
-					( state.Gamepad.sThumbLY > 20000 && xinputOldState.Gamepad.sThumbLY <= 20000 ) ) {
+				vertical = ( state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN ) ) || abs( state.Gamepad.sThumbLY ) > 20000;
+				horizontal = ( state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT ) ) || abs( state.Gamepad.sThumbLX ) > 20000;
+				if ( !horizontal && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) ) ||
+					( state.Gamepad.sThumbLY > 20000 && xinputOldState.Gamepad.sThumbLY <= 20000 ) ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_UPARROW, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_UPARROW, qfalse, 0, NULL );
 				}
-				if ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) ) ||
-					( state.Gamepad.sThumbLY < -20000 && xinputOldState.Gamepad.sThumbLY >= -20000 ) ) {
+				if ( !horizontal && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) ) ||
+					( state.Gamepad.sThumbLY < -20000 && xinputOldState.Gamepad.sThumbLY >= -20000 ) ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_DOWNARROW, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_DOWNARROW, qfalse, 0, NULL );
 				}
-				if ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) ) ||
-					( state.Gamepad.sThumbLX < -20000 && xinputOldState.Gamepad.sThumbLX >= -20000 ) ) {
+				if ( !vertical && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) ) ||
+					( state.Gamepad.sThumbLX < -20000 && xinputOldState.Gamepad.sThumbLX >= -20000 ) ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_LEFTARROW, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_LEFTARROW, qfalse, 0, NULL );
 				}
-				if ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) ) ||
-					( state.Gamepad.sThumbLX > 20000 && xinputOldState.Gamepad.sThumbLX <= 20000 ) ) {
+				if ( !vertical && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) ) ||
+					( state.Gamepad.sThumbLX > 20000 && xinputOldState.Gamepad.sThumbLX <= 20000 ) ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_RIGHTARROW, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_RIGHTARROW, qfalse, 0, NULL );
 				}
 				if ( enter ) {
 					Sys_QueEvent( 0, SE_KEY, K_ENTER, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_ENTER, qfalse, 0, NULL );
 				}
 				if ( escape ) {
 					Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qtrue, 0, NULL );
+					Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qfalse, 0, NULL );
 				}
 			}
 
 			if ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_START ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_START ) ) {
 				Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qtrue, 0, NULL );
+				Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qfalse, 0, NULL );
 			}
 
-			if ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) ) {
+			if ( !( com_sv_running->integer && paused->integer ) && !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_THUMB ) ) {
 				Cbuf_AddText( "centerview\n" );
 			}
 
