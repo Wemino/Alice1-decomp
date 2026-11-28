@@ -4262,7 +4262,7 @@ void ClientGameCommandManager::EmitterOn( Event *ev ) {
 	for ( i = 1; i <= m_emitters.NumObjects(); i++ ) {
 		spawnthing_t *st = m_emitters.ObjectAt( i );
 
-		if ( st->emittername == name ) {
+		if ( ( st->emittername == name ) && ( st->cgd.tikihandle == current_tiki ) ) {
 			emittertime_t *et;
 
 			et = st->GetEmitTime( current_entity_number );
@@ -4287,7 +4287,7 @@ void ClientGameCommandManager::EmitterOff( Event *ev ) {
 	for ( i = 1; i <= m_emitters.NumObjects(); i++ ) {
 		spawnthing_t *st = m_emitters.ObjectAt( i );
 
-		if ( st->emittername == name ) {
+		if ( ( st->emittername == name ) && ( st->cgd.tikihandle == current_tiki ) ) {
 			emittertime_t *et;
 
 			et = st->GetEmitTime( current_entity_number );
