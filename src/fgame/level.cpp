@@ -664,13 +664,19 @@ void Level::DeadTime( float time ) {
 	Event     *next;
 	gentity_t *edict;
 	Animate   *animate;
+	float      delay;
+
+	delay = time;
+	if ( level.dead_time_end > level.time ) {
+		delay = level.time + time - level.dead_time_end;
+	}
 
 	level.dead_time_end = level.time + time;
 
 	for ( event = EventQueue->prev; event != EventQueue; event = next ) {
 		next = event->prev;
 		if ( event->GetSourceObject()->allowDeadTime() ) {
-			event->time += time;
+			event->time += delay;
 
 			node = event->next;
 			while ( ( node != EventQueue ) && ( event->time >= node->time ) ) {
