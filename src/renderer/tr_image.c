@@ -862,7 +862,9 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 		return;
 	}
 	if ( length < 18 ) {
-		ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
+		ri.Printf( PRINT_WARNING, "LoadTGA: file '%s' is too short\n", name );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	buf_p = buffer;
@@ -891,17 +893,23 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 		&& targa_header.image_type!=10
 		&& targa_header.image_type != 3 )
 	{
-		ri.Error (ERR_DROP, "LoadTGA: Only type 2 (RGB), 3 (gray), and 10 (RGB) TGA images supported\n");
+		ri.Printf( PRINT_WARNING, "LoadTGA: Only type 2 (RGB), 3 (gray), and 10 (RGB) TGA images supported\n" );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	if ( targa_header.colormap_type != 0 )
 	{
-		ri.Error( ERR_DROP, "LoadTGA: colormaps not supported\n" );
+		ri.Printf( PRINT_WARNING, "LoadTGA: colormaps not supported\n" );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	if ( ( targa_header.pixel_size != 32 && targa_header.pixel_size != 24 ) && targa_header.image_type != 3 )
 	{
-		ri.Error (ERR_DROP, "LoadTGA: Only 32 or 24 bit images supported (no colormaps)\n");
+		ri.Printf( PRINT_WARNING, "LoadTGA: Only 32 or 24 bit images supported (no colormaps)\n" );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	if ( targa_header.pixel_size == 32 )
@@ -914,11 +922,15 @@ static void LoadTGA ( const char *name, byte **pic, int *width, int *height, qbo
 	numPixels = columns * rows;
 
 	if ( columns <= 0 || rows <= 0 || rows > 0x7fffffff / 4 / columns ) {
-		ri.Error( ERR_DROP, "LoadTGA: bad image size %ix%i in file '%s'\n", columns, rows, name );
+		ri.Printf( PRINT_WARNING, "LoadTGA: bad image size %ix%i in file '%s'\n", columns, rows, name );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	if ( ( targa_header.image_type == 2 || targa_header.image_type == 3 ) && 18 + targa_header.id_length + numPixels * ( targa_header.pixel_size / 8 ) > length ) {
-		ri.Error( ERR_DROP, "LoadTGA: file '%s' is too short\n", name );
+		ri.Printf( PRINT_WARNING, "LoadTGA: file '%s' is too short\n", name );
+		ri.FS_FreeFile( buffer );
+		return;
 	}
 
 	if (width)

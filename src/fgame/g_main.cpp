@@ -586,6 +586,23 @@ qboolean G_ArchiveLevel( const char *filename, qboolean autosave, qboolean loadi
 		arc.ArchiveObject( &level );
 
 		if ( arc.Loading() ) {
+			const char *themapname;
+			const char *spawnpos;
+			str         mapname;
+
+			themapname = gi.cvar( "mapname", "", 0 )->string;
+			spawnpos = strchr( themapname, '$' );
+			if ( spawnpos ) {
+				mapname = str( themapname, 0, spawnpos - themapname );
+			} else {
+				mapname = themapname;
+			}
+			if ( level.mapname.icmp( mapname ) ) {
+				arc.FileError( "Archive is from map %s.", level.mapname.c_str() );
+			}
+		}
+
+		if ( arc.Loading() ) {
 			gi.UpdateLoadingScreen();
 			// Set up for a new map
 			PathManager.Init( level.mapname.c_str() );
@@ -768,7 +785,7 @@ qboolean G_LevelArchiveValid( const char *filename ) {
 
 		Archiver arc;
 
-		if ( !arc.Read( filename ) ) {
+		if ( !arc.Read( filename, qfalse ) ) {
 			return qfalse;
 		}
 

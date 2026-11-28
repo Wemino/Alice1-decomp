@@ -511,10 +511,14 @@ qboolean SV_ArchiveServerFile( qboolean loading, qboolean autosave ) {
 			return qfalse;
 		}
 
-		FS_Read( &save, sizeof( save ), f );
+		if ( FS_Read( &save, sizeof( save ), f ) != (int)sizeof( save ) ) {
+			FS_FCloseFile( f );
+			Com_Printf( "Couldn't read %s\n", filename );
+			return qfalse;
+		}
 		FS_FCloseFile( f );
 		save.mapName[sizeof( save.mapName ) - 1] = 0;
-		if ( strpbrk( save.mapName, "\";\r\n" ) ) {
+		if ( !save.mapName[0] || strpbrk( save.mapName, "\";\r\n" ) ) {
 			Com_Printf( "Couldn't read %s\n", filename );
 			return qfalse;
 		}
@@ -598,7 +602,7 @@ void SV_Loadgame_f( void ) {
 	}
 
 	if ( !ge->LevelArchiveValid( filename ) ) {
-		Com_sprintf( text, sizeof( text ), "dialog \"\" \"\" \"loadbrokengame %s\" 260 150 textures\\menu\\invalid textures\\menu\\okbutton textures\\menu\\cancelbutton\n", name );
+		Com_sprintf( text, sizeof( text ), "dialog \"\" \"\" \"loadbrokengame %s\" 260 150\n", name );
 		Cbuf_ExecuteText( EXEC_NOW, text );
 		return;
 	}

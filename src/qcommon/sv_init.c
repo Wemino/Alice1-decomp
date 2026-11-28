@@ -414,6 +414,13 @@ void SV_SpawnServer( char *server, qboolean loadgame, qboolean restart ) {
 		loadgame = SV_ArchiveLevelFile( qtrue );
 		if ( !loadgame ) {
 			sv.restarting = qfalse;
+			if ( ge->error_message ) {
+				const char *msg;
+
+				msg = ge->error_message;
+				ge->error_message = NULL;
+				Com_Error( ERR_DROP, "%s", msg );
+			}
 		}
 	}
 
