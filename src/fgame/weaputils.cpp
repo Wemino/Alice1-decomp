@@ -1607,6 +1607,10 @@ static void FlashPlayers( Vector org, float r, float g, float b, float a, float 
 	Entity    *ent;
 	float      newa = 1;
 
+	if ( level.died_already ) {
+		return;
+	}
+
 	for ( i = 0; i < game.maxclients; i++ ) {
 		ed = &g_entities[i];
 		if ( !ed->inuse || !ed->entity )

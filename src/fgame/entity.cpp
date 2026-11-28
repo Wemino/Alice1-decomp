@@ -1484,6 +1484,10 @@ void Entity::Electrocute( Event *ev ) {
 }
 
 void Entity::CamFade( Event *ev ) {
+	if ( level.died_already ) {
+		return;
+	}
+
 	level.m_fade_time_start = ev->GetFloat( 1 );
 	level.m_fade_time = ev->GetFloat( 1 );
 	level.m_fade_color[0] = ev->GetFloat( 2 );

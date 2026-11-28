@@ -931,6 +931,10 @@ void CThread::FadeIn( Event *ev ) {
 	float alpha;
 	int   style;
 
+	if ( level.died_already ) {
+		return;
+	}
+
 	time = ev->GetFloat( 1 );
 	r = ev->GetFloat( 2 );
 	g = ev->GetFloat( 3 );
@@ -1414,6 +1418,10 @@ void CThread::RemoveFakePlayer( Event *ev ) {
 }
 
 void CThread::ClearFade( Event *ev ) {
+	if ( level.died_already ) {
+		return;
+	}
+
 	level.m_fade_time = -1;
 	level.m_fade_type = fadein;
 }
