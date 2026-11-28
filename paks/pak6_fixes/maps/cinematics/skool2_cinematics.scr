@@ -1,0 +1,850 @@
+// GLOBALS
+
+float potion_ingredients = 0;
+float kill_counter = 0;
+float boojum_dead = 0;
+float end_count = 0;
+
+void Skool2_Cinematic_Fakeplayer()
+	{
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+	}
+
+void OG2_Grow()
+	{
+		$old_gnome_2.anim( "vanish01" );
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "vanish02" );
+		float og2_growcount = 0;
+
+		for( og2_growcount = 0; og2_growcount < 1.04; og2_growcount = og2_growcount + 0.04)
+			{
+				$old_gnome_2.scale(og2_growcount);
+				wait( .1 );
+			}
+		$old_gnome_2.anim( "idle" );
+		$old_gnome_2.notsolid();
+	}
+
+void OG1_Warp()
+	{
+		skipthread( "Null" );
+		Skool2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$lollypop_watch1.follow( $skool2_gnomew2 );
+		$lollypop_watch1.cut();
+		cuecamera( $lollypop_watch1, 0 );
+		$old_gnome_2.ai_off();
+		$old_gnome_2.show();
+		$old_gnome_2.scale( 0 );
+		$old_gnome_2.warpto( "$gnome_killpos1" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread OG2_Grow();
+		wait( .2 );
+		$gnome_fire2.show();
+		$gnome_fire2.anim( "on" );
+		wait( 3.8 );
+		$gnome_fire2.hide();
+		$old_gnome_2.walkto_pathnode( "$gnome_pos1" );
+		waitfor( $old_gnome_2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		trigger( "$b_spawn1" );
+		trigger( "$b_spawn2" );
+	}
+
+void Boojum_Killed()
+	{
+		skipthread( "Null" );
+		boojum_dead += 1;
+		if( boojum_dead == 3 )
+			{
+				wait( 2 );
+				thread OG1_Warp();
+				$boojum_d1_trigger.triggerable();
+				$boojum_d2_trigger.triggerable();
+			}
+	}
+
+void OG2_Disappear( )
+	{
+		$old_gnome_2.anim( "vanish01" );
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "vanish02" );
+		float og2_shrinkcount = 1;
+
+		for( og2_shrinkcount = 1; og2_shrinkcount > 0; og2_shrinkcount = og2_shrinkcount - 0.04)
+			{
+				$old_gnome_2.scale(og2_shrinkcount);
+				wait( .1 );
+			}
+		$old_gnome_2.notsolid();
+	}
+
+void OG1_Disappear( )
+	{
+		$old_gnome_1.anim( "vanish01" );
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "vanish02" );
+		float og1_shrinkcount = 1;
+
+		for( og1_shrinkcount = 1; og1_shrinkcount > 0; og1_shrinkcount = og1_shrinkcount - 0.04)
+			{
+				$old_gnome_1.scale(og1_shrinkcount);
+				wait( .1 );
+			}
+	}
+
+void Skool2_Cinematics_Init()
+	{
+		// INITIALIZE DIALOG WINDOWS
+		Init_Dialog();
+
+		// SETUP CAMERA PATHS
+		cam.load( "skool2_path1" );
+		cam.load( "skool2_path2" );
+		cam.load( "skool2_path3" );
+		cam.load( "skool2_path4" );
+		cam.load( "skool2_path5" );
+		cam.load( "skool2_path5a" );
+		cam.load( "skool2_path1b" );
+		cam.load( "skool2_path7" );
+		cam.load( "skool2_path7a" );
+		cam.load( "skool1_bleach_p1" );
+		cam.load( "skool2_gnomew1" );
+		cam.load( "skool2_gnomew2" );
+		cam.load( "skool2_dicep1" );
+
+		// SETUP ACTORS
+		$lolly_jg_beaker.hide();
+		$lolly_jg_beaker.notsolid();
+		//$lolly_jg_beaker.altardetach();
+		$lolly_jg_beaker.alpha( 0.0 );
+		$boojum_clip.notsolid();
+		$boojum_push.nottriggerable();
+		$gnome_fire1.hide();
+		$gnome_fire2.hide();
+		$gnome_fire3.hide();
+		$jumbo_shelf1.altardetach();
+		$jumbo_shelf1.hide();
+		$jumbo_shelf1.notsolid();
+		$old_gnome_1.maxmouthangle( 45 );
+		$old_gnome_2.maxmouthangle( 45 );
+		$gnome_condenser.anim( "idle" );
+		$kill_diamond.name( "Hold" );
+		$gnome_killer1.ai_off();
+		$gnome_killer2.ai_off();
+		$gnome_killer1.killthread( "KillGnome_Increment" );
+		$gnome_killer2.killthread( "KillGnome_Increment" );
+		$gnome_killer1.hide();
+		$gnome_killer1.notsolid();
+		$gnome_killer2.hide();
+		$gnome_killer2.notsolid();
+		$old_gnome_1.ai_off();
+		$old_gnome_2.ai_off();
+		$old_gnome_1.anim( "idle" );
+		$old_gnome_2.anim( "idle" );
+		$old_gnome_2.health( 10000 );
+		$old_gnome_2.hide();
+		$old_gnome_2.notsolid();
+		$ig_mushroom.altardetach();
+		$ig_mushroom.attach( $old_gnome_1, "tag_pipe" );
+		$ig_mushroom.hide();
+		$ig_spicedrops.altardetach();
+		$ig_spicedrops.attach( $old_gnome_2, "tag_pipe" );
+		$ig_spicedrops.hide();
+		$ig_lollypop.altardetach();
+		$ig_lollypop.hide();
+		$ig_lollypop.notsolid();
+		$ig_lollypop.setsize( '0 0 0', '0 0 0' );
+		$shrink_potion.altardetach();
+		$shrink_potion.hide();
+		$shrink_potion.notsolid();
+		$shrink_potion.setsize( '0 0 0', '0 0 0' );
+		$shrink_potion.alpha( 0.0 );
+		$lucky_star.notsolid();
+		$lucky_star.altardetach();
+		$lucky_star.hide();
+
+		// SETUP EVENTS
+		$boojum_d1_trigger.triggerable();
+		$boojum_d2_trigger.triggerable();
+		$lastgnome_trigger.nottriggerable();
+		$remove_gnome1.nottriggerable();
+		$killgnome_trigger.nottriggerable();
+	}
+
+void Skool2_SetupCinema2()
+	{
+		$old_gnome_1.remove();
+		$killgnome_trigger.triggerable();
+	}
+
+void Kill_The_Gnome()
+	{
+		$old_gnome_2.ai_on();
+		$gnome_killer1.ai_on();
+		$gnome_killer2.ai_on();
+		wait( .1 );
+		$old_gnome_2.show();
+		$old_gnome_2.solid();
+		wait( .1 );
+		$gnome_killer1.show();
+		$gnome_killer1.solid();
+		wait( .1 );
+		$gnome_killer2.show();
+		$gnome_killer2.solid();
+		wait( .2 );
+		$old_gnome_2.attack( $gnome_killer1 );
+		$gnome_killer1.attack( $old_gnome_2 );
+		$gnome_killer2.attack( $old_gnome_2 );
+		wait( .2 );
+		$gnome_killer1.ai_dumb();
+		$gnome_killer2.ai_dumb();
+	}
+
+void Shrink_Potion_Grow()
+	{
+		$shrink_potion.altarattach();
+		$shrink_potion.show();
+		float shrink_count = 1;
+		$shrink_potion.fadein( 2.0, 1.0 );
+		for( shrink_count = .01; shrink_count < 1; shrink_count = shrink_count + .02)
+			{
+				$shrink_potion.scale(shrink_count);
+				$shrink_potion.setsize( '0 0 0', '0 0 0' );
+				wait( .1 );
+			}
+		$shrink_potion.solid();
+		$shrink_potion.setsize( '-40 -40 0', '40 40 32 ' );
+	}
+
+void OG_Last_Anims()
+	{
+		$old_gnome_2.anim( "idle" );
+		wait( 6 );
+		$old_gnome_2.anim( "talk" );
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "idle" );
+	}
+
+void Old_Gnome_LastDialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_2.playdialog( "sound/character/gnome/elder/vo/go1016.wav" );
+		waitForDialog( $old_gnome_2, 1 );
+		$gnome_condenser.anim( "change" );
+		$old_gnome_2.anim( "mixing" );
+		waitfor( $old_gnome_2 );
+		wait( 2 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$lastalice_cam.follow( $skool2_path5a );
+		$lastalice_cam.cut();
+		cuecamera( $lastalice_cam, 0 );
+		$old_gnome_2.warpto( "$gnome_star_pos1" );
+		$old_gnome_2.anim( "idle" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread Shrink_Potion_Grow();
+		$lucky_star.show();
+		$lucky_star.attach( $old_gnome_2, "tag_pipe" );
+		thread OG_Last_Anims();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_2.playdialog( "sound/character/gnome/elder/vo/go1017.wav" );
+		waitForDialog( $old_gnome_2, .2 );
+		$lucky_star.altarattach();
+		$lucky_star.detach();
+		$lucky_star.solid();
+		$lucky_star.scale( 1 );
+		$lucky_star.setsize( '-40 -40 0', '40 40 32 ' );
+		$gnome_fire3.show();
+		$gnome_fire3.anim( "on" );
+		thread OG2_Disappear();
+		wait( 4 );
+		$gnome_fire3.remove();
+		$old_gnome_2.remove();
+	}
+
+void Alice_Last_Anims()
+	{
+	}
+
+void Unlock_End_Doors()
+	{
+		$exit_portal.show();
+		$exit_portal.solid();
+		$exit_trigger.triggerable();
+		$t57.openportal();
+		$t57.remove();
+
+		$exit_portal.playsound( "sound/ambience/special/door_flip.wav", 8, .6, "levelwide" );
+		//$exit_door_trigger.triggerable();
+	}
+
+
+void skool2_end_counter()
+	{
+		end_count = end_count + 1;
+
+		if( end_count == 2 )
+			{
+				Unlock_End_Doors();
+			}
+	}
+
+void OG3_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$portal_door_remove2.remove();
+		$portal_door_remove1.remove();
+		$lucky_star.show();
+		$lucky_star.solid();
+		$lucky_star.attach( $old_gnome_2, "tag_pipe" );
+		//thread Shrink_Potion_Grow();
+		$fakeplayer.warpto( "$alice_last_pos1" );
+		$gnome_condenser.anim( "change" );
+		level_ai( 1 );
+		$shrink_potion.altarattach();
+		$shrink_potion.show();
+		$shrink_potion.fadein( 2.0, 1.0 );
+		$shrink_potion.scale( 1 );
+		$shrink_potion.solid();
+		$shrink_potion.setsize( '-40 -40 0', '40 40 32 ' );
+		$lucky_star.detach();
+		$lucky_star.solid();
+		$lucky_star.scale( 1 );
+		$lucky_star.altarattach();
+		$lucky_star.show();
+		$lucky_star.setsize( '-40 -40 0', '40 40 32 ' );
+		$gnome_fire3.show();
+		$gnome_fire3.anim( "on" );
+		thread OG2_Disappear();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( 4 );
+		$gnome_fire3.remove();
+		$old_gnome_2.remove();
+	}
+
+void Skipthread_OG3()
+	{
+		skipthread( "Null" );
+		killthread( "Skool2_LastGnome_Cinema" );
+		killthread( "Alice_Last_Anims" );
+		killthread( "Old_Gnome_LastDialog" );
+		killthread( "Shrink_Potion_Grow" );
+		killthread( "OG_Last_Anims" );
+		thread OG3_End();
+	}
+
+void Skool2_LastGnome_Cinema()
+	{
+		Skool2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		skipthread( "Skipthread_OG3" );
+		level_ai( 0 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_last_pos1" );
+		$lastalice_cam.follow( $skool2_path5 );
+		$lastalice_cam.cut();
+		cuecamera( $lastalice_cam, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread Alice_Last_Anims();
+		Old_Gnome_LastDialog();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void LOL_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		level_ai( 0 );
+		$lolly_jg_beaker.remove();
+		$fakeplayer.warpto( "$alice_pop1" );
+		$ig_lollypop.scale( 4 );
+		$ig_lollypop.setsize( '-16 -16 0', '16 16 32 ' );
+		$ig_lollypop.altarattach();
+		$ig_lollypop.show();
+		$ig_lollypop.solid();
+		$end_die1.remove();
+		$end_die2.remove();
+		$kill_diamond.remove();
+		$old_gnome_2.warpto( "$gnome_pos1" );
+		$old_gnome_2.scale( 1 );
+		$old_gnome_2.solid();
+		$old_gnome_2.show();
+		$lastgnome_trigger.triggerable();
+		$player.take( "beaker01.tik" );
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_Lollypop()
+	{
+		skipthread( "Null" );
+		killthread( "Skool2_GrowLollypop" );
+		thread LOL_End();
+	}
+
+void Skool2_GrowLollypop()
+	{
+		$old_gnome_2.show();
+		trigger( "$b_spawn3" );
+		trigger( "$cgd_spawn1" );
+		trigger( "$b_spawn4" );
+		Skool2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		level_ai( 0 );
+		skipthread( "Skipthread_Lollypop" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_pop1" );
+		$ig_lollypop.solid();
+		$fakeplayer.headwatch( $ig_lollypop, 4 );
+		$lollypop_watch1.follow( $skool2_path4 );
+		$lollypop_watch1.cut();
+		cuecamera( $lollypop_watch1, 0 );
+		$lolly_jg_beaker.show();
+		$lolly_jg_beaker.fadein(2.0, 1.0 );
+		$lolly_jg_beaker.playsound( "sound/character/gnome/elder/vanish.wav" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$ig_lollypop.altarattach();
+		$ig_lollypop.show();
+		wait( 1 );
+		$lolly_jg_beaker.moveNorth( 8 );
+		$lolly_jg_beaker.moveUp( 64 );
+		$lolly_jg_beaker.rotateZupto( 135 );
+		$lolly_jg_beaker.time( 4 );
+		wait( 2.5 );
+		$lolly_jg_beaker.fade(2.0, 0.0 );
+		float growcount = 1;
+		for( growcount = .07; growcount < 3.8; growcount = growcount + .07)
+			{
+				$ig_lollypop.scale(growcount);
+				$ig_lollypop.setsize( '-16 -16 0', '16 16 32 ' );
+				wait( .1 );
+				if( growcount == .70 )
+					{
+						$ig_lollypop.playsound( "sound/ambience/special/lollipop_grow.wav", 8, .6, "levelwide" );
+					}
+			}
+		$lolly_jg_beaker.remove();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		$end_die1.remove();
+		$end_die2.remove();
+		$kill_diamond.remove();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$old_gnome_2.warpto( "$gnome_pos1" );
+		$old_gnome_2.scale( 1 );
+		$old_gnome_2.solid();
+		$old_gnome_2.show();
+		$lastgnome_trigger.triggerable();
+		$player.take( "beaker01.tik" );
+	}
+
+void Show_Sideboard()
+	{
+		$jumbo_shelf1.altarattach();
+		$jumbo_shelf1.show();
+		$jumbo_shelf1.solid();
+		$jumbo_shelf1.setsize( '-32 -32 0', '32 32 64' );
+		$lastgnome_cam.follow( $skool2_path7 );
+		$lastgnome_cam.cut();
+		cuecamera( $lastgnome_cam, 0 );
+		wait( .5 );
+		$jumbo_door1.playsound( "sound/world/door/door wood open 02.wav", 8, 1, "levelwide" );
+		$jumbo_door1.rotateYdownto( -75 );
+		$jumbo_door1.time( 3 );
+		wait( .5 );
+		$jumbo_door2.playsound( "sound/world/door/door wood open 02.wav", 8, 1, "levelwide" );
+		$jumbo_door2.rotateYupto( 70 );
+		$jumbo_door2.time( 3.2 );
+		wait( 5 );
+		$oldgnomecam.follow( $skool2_path7a );
+		$oldgnomecam.cut();
+		cuecamera( $oldgnomecam, 0 );
+		$fakeplayer.headwatch( $old_gnome_2, 5 );
+	}
+
+
+void Old_Gnome_SpiceDropsDialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1024.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_2.playdialog( "sound/character/gnome/elder/vo/go1014.wav" );
+		waitForDialog( $old_gnome_2, 1 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1025.wav" );
+		waitForDialog( $fakeplayer, 1 );
+		thread Show_Sideboard();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_2.playdialog( "sound/character/gnome/elder/vo/go1015.wav" );
+		waitForDialog( $old_gnome_2, 1 );
+	}
+
+void OG_SpiceDrops_Anims()
+	{
+		$old_gnome_2.anim( "idle" );
+		wait( 8 );
+		$old_gnome_2.anim( "talk" );
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "idle" );
+		wait( 2 );
+		$old_gnome_2.anim( "handout" );
+		wait( 1 );
+		$ig_spicedrops.show();
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "idle" );
+		wait( 6 );
+		$old_gnome_2.headwatch( $jumbo_door2, 4 );
+		wait( .5 );
+		$fakeplayer.headwatch( $jumbo_door2,2 );
+		wait( 5.5 );
+		$old_gnome_2.anim( "talk" );
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.setenemy( $fakeplayer );
+		$old_gnome_2.watchenemy( 1 );
+		$old_gnome_2.anim( "handout" );
+		wait( 1 );
+		$ig_spicedrops.hide();
+		waitfor( $old_gnome_2 );
+		$old_gnome_2.anim( "idle" );
+		$jumbo_shelf1.setsize( '-16 -16 0', '32 32 48' );
+	}
+
+void Alice_SpiceDrops_Anims()
+	{
+		$fakeplayer.anim( "idle_stand" );
+		wait( 6 );
+		$fakeplayer.anim( "idle_stand_tiptoes" );
+		waitfor( $fakeplayer );
+		$fakeplayer.anim( "idle_stand" );
+	}
+
+void OG2_SP_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$jumbo_door1.rotateYdownto( -75 );
+		$jumbo_door1.time( .1 );
+		$jumbo_door2.rotateYupto( 70 );
+		$jumbo_door2.time( .1);
+		$ig_spicedrops.hide();
+		$jumbo_shelf1.altarattach();
+		$jumbo_shelf1.show();
+		$jumbo_shelf1.solid();
+		$jumbo_shelf1.setsize( '-16 -16 0', '32 32 48' );
+		level_ai( 1 );
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread OG2_Disappear();
+		$gnome_fire2.show();
+		$gnome_fire2.anim( "on" );
+		wait( 4 );
+		//$gnome_fire2.anim( "off" );
+		$gnome_fire2.remove();
+		$old_gnome_2.anim( "idle" );
+		$old_gnome_2.hide();
+	}
+
+void Skipthread_Old_Gnome_SpiceDrops()
+	{
+		skipthread( "Null" );
+		killthread( "Old_Gnome_SpiceDrops" );
+		killthread( "OG_SpiceDrops_Anims" );
+		killthread( "Alice_SpiceDrops_Anims" );
+		killthread( "Old_Gnome_SpiceDropsDialog" );
+		killthread( "Show_Sideboard" );
+		thread OG2_SP_End();
+	}
+
+void Old_Gnome_SpiceDrops()
+	{
+		level_ai( 0 );
+		$player.hideweapon( 1 );
+		fakeplayer();
+		$fakeplayer.rendereffects( "+betterlighting" );
+		Start_Cinematic();
+		$old_gnome_2.ai_off();
+		skipthread( "Skipthread_Old_Gnome_SpiceDrops" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$oldgnomecam.follow( $skool2_path3 );
+		$oldgnomecam.cut();
+		cuecamera( $oldgnomecam, 0 );
+		$old_gnome_2.warpto( "$gnome_killpos1" );
+		$fakeplayer.warpto( "$alice_killpos1" );
+		$fakeplayer.setenemy( $old_gnome_2 );
+		$fakeplayer.watchenemy( 1 );
+		wait( .1 );
+		thread OG_SpiceDrops_Anims();
+		thread Alice_SpiceDrops_Anims();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		wait( .1 );
+		Old_Gnome_SpiceDropsDialog();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+		level_ai( 1 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread OG2_Disappear();
+		$gnome_fire2.show();
+		$gnome_fire2.anim( "on" );
+		wait( 4 );
+		//$gnome_fire2.anim( "off" );
+		$gnome_fire2.remove();
+		$old_gnome_2.anim( "idle" );
+		$old_gnome_2.hide();
+	}
+
+void OG1_BoojumSpawn()
+	{
+
+		trigger( "$get_booj1" );
+		wait( .1 );
+		$booj1.anim( "fly" );
+		$booj1.ai_off();
+		//$booj1.killthread( "Boojum_Killed" );
+		$booj1.followspline( "$booj_path1", "loop", "normalangles" );
+		wait( .1 );
+		$booj1.ai_on();
+		wait( 1 );
+		trigger( "$get_booj2" );
+		wait( .1 );
+		$booj2.anim( "fly" );
+		$booj2.ai_off();
+		//$booj2.killthread( "Boojum_Killed" );
+		$booj2.followspline( "$booj_path1", "loop", "normalangles" );
+		wait( .1 );
+		$booj2.ai_on();
+		wait( 1 );
+		trigger( "$get_booj3" );
+		wait( .1 );
+		$booj3.anim( "fly" );
+		$booj3.ai_off();
+		//$booj3.killthread( "Boojum_Killed" );
+		$booj3.followspline( "$booj_path1", "loop", "normalangles" );
+		wait( .1 );
+		$booj3.ai_on();
+		wait( 1 );
+	}
+
+void Old_Gnome_MushroomDialog()
+	{
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_1.playdialog( "sound/character/gnome/elder/vo/go1012.wav" );
+		waitForDialog( $old_gnome_1, .3 );
+		$boojumcam.follow( $skool2_path1b );
+		$boojumcam.cut();
+		cuecamera( $boojumcam, 0 );
+		$boojumcam.stop();
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$fakeplayer.playdialog( "sound/character/alice/vo/alcz1023.wav" );
+		waitForDialog( $fakeplayer, .4 );
+		dialogtext.dt_clear();
+		dialogtext.dt_fadetime(4);
+		$old_gnome_1.playdialog( "sound/character/gnome/elder/vo/go1013.wav" );
+		wait( 8.5 );
+		level_ai( 0 );
+		$old_gnome_1.setenemy( $get_booj1 );
+		$old_gnome_1.watchenemy( 1 );
+		wait( .5 );
+		$fakeplayer.headwatch( $get_booj1, 2 );
+		$boojumcam.continue();
+		wait( 1 );
+		OG1_BoojumSpawn();
+		$remove_gnome1.triggerable();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+	}
+
+void OG_Mushroom_Anims()
+	{
+		$old_gnome_1.anim( "idle" );
+		wait( 3 );
+		$old_gnome_1.anim( "talk" );
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "idle" );
+		wait( 9 );
+		$old_gnome_1.anim( "handout" );
+		wait( 1 );
+		$ig_mushroom.show();
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "idle" );
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "talk" );
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "idle" );
+	}
+
+void Alice_Mushroom_Anims()
+	{
+		$fakeplayer.anim( "idle_stand" );
+		wait( 7 );
+		$fakeplayer.anim( "idle_stand_rocktoes" );
+		wait( 3 );
+		$fakeplayer.anim( "idle_stand" );
+
+	}
+
+void OG1_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		trigger( "$boojumspawn" );
+		wait( .1 );
+		$remove_gnome1.triggerable();
+		$booj1.remove();
+		$booj2.remove();
+		$booj3.remove();
+		$boojum_d1_trigger.nottriggerable();
+		$boojum_d2_trigger.nottriggerable();
+		trigger( "$spawn_newbooj1" );
+		trigger( "$spawn_newbooj2" );
+		trigger( "$spawn_newbooj3" );
+		wait( .1 );
+		$newbooj1.killthread( "Boojum_Killed" );
+		$newbooj2.killthread( "Boojum_Killed" );
+		$newbooj3.killthread( "Boojum_Killed" );
+		$newbooj1.solid();
+		$newbooj2.solid();
+		$newbooj3.solid();
+		$newbooj1.solidmask();
+		$newbooj2.solidmask();
+		$newbooj3.solidmask();
+		$newbooj1.playerclip( 0 );
+		$newbooj2.playerclip( 0 );
+		$newbooj3.playerclip( 0 );
+		$boojum_clip.solid();
+		$boojum_push.triggerable();
+		End_Cinematic_Fast();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+		wait( .2 );
+		thread OG1_Disappear();
+		$gnome_fire1.show();
+		$gnome_fire1.anim( "on" );
+		wait( 4 );
+		$gnome_fire1.remove();
+	}
+
+void Skipthread_OG1()
+	{
+
+		skipthread( "Null" );
+		killthread( "Old_Gnome_Mushroom" );
+		killthread( "OG_Mushroom_Anims" );
+		killthread( "Alice_Mushroom_Anims" );
+		killthread( "Old_Gnome_MushroomDialog" );
+		killthread( "OG1_BoojumSpawn" );
+		thread OG1_End();
+	}
+
+void Old_Gnome_Mushroom()
+	{
+		level_ai( 0 );
+		skipthread( "Skipthread_OG1" );
+		Skool2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		$fakeplayer.setenemy( $old_gnome_1 );
+		$fakeplayer.watchenemy( 1 );
+		$old_gnome_1.setenemy( $fakeplayer );
+		$old_gnome_1.watchenemy( 1 );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$fakeplayer.warpto( "$alice_mush1" );
+		$oldgnomecam.follow( $skool2_path1 );
+		$oldgnomecam.cut();
+		cuecamera( $oldgnomecam, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		thread OG_Mushroom_Anims();
+		thread Alice_Mushroom_Anims();
+		Old_Gnome_MushroomDialog();
+		trigger( "$boojumspawn" );
+
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$booj1.remove();
+		$booj2.remove();
+		$booj3.remove();
+		trigger( "$spawn_newbooj1" );
+		trigger( "$spawn_newbooj2" );
+		trigger( "$spawn_newbooj3" );
+		wait( .1 );
+		$newbooj1.killthread( "Boojum_Killed" );
+		$newbooj2.killthread( "Boojum_Killed" );
+		$newbooj3.killthread( "Boojum_Killed" );
+		$newbooj1.solid();
+		$newbooj2.solid();
+		$newbooj3.solid();
+		$newbooj1.solidmask();
+		$newbooj2.solidmask();
+		$newbooj3.solidmask();
+		$newbooj1.playerclip( 0 );
+		$newbooj2.playerclip( 0 );
+		$newbooj3.playerclip( 0 );
+		$boojum_clip.solid();
+		$boojum_push.triggerable();
+		End_Cinematic_Fast();
+		$boojum_d1_trigger.nottriggerable();
+		$boojum_d2_trigger.nottriggerable();
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+		$booj1.ai_on();
+		$booj2.ai_on();
+		$booj3.ai_on();
+		level_ai( 1 );
+		wait( .2 );
+		thread OG1_Disappear();
+		$gnome_fire1.show();
+		$gnome_fire1.anim( "on" );
+		wait( 4 );
+		//$gnome_fire1.anim( "off" );
+		$gnome_fire1.remove();
+	}
+
+void KilledGnome_CheckCinema()
+	{
+	float alicehealth;
+
+		if( kill_counter == 2 )
+			{
+				alicehealth = $player.gethealth();
+
+				if ( alicehealth > 0 )
+					thread Old_Gnome_SpiceDrops();
+			}
+	}
+
+void KillGnome_Increment()
+	{
+		kill_counter += 1;
+		thread KilledGnome_CheckCinema();
+	}
