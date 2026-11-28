@@ -346,6 +346,7 @@ void Funhouse_Hatter_Cinema1()
 		$fakeplayer.playdialog( "sound/character/alice/vo/alcz3011.wav" );
 		waitForDialog( $fakeplayer, .2 );
 		wait( 2 );
+		skipthread( "Null" );
 		$alice_watch1.follow( $funhouse_end1 );
 		$alice_watch1.cut();
 		cuecamera( $alice_watch1, 0 );

@@ -316,6 +316,7 @@ void cwit_End()
 
 	// Actors
 	$rook_guard1.warpto( "$rook_guard1_cinema_dest1b" );
+	$rook_guard1.anim( "idle" );
 	
 	// Clear letterbox and return player control
 	End_Cinematic_Fast();
@@ -1018,6 +1019,7 @@ void crbt_End()
 
 	// Actors
 	$rook_guard1.warpto( "$rook_guard1_dest2" );
+	$rook_guard1.anim( "idle" );
 	
 	// Clear letterbox and return player control
 	End_Cinematic_Fast();
@@ -1267,6 +1269,7 @@ void ckst_End()
 	
 	// Actors
 	$knight_instructor1.warpto( "$knight_instructor1_dest2" );
+	$knight_instructor1.anim( "idle" );
 	$knight_grow.hide();
 	$knight_effect.hide();
 	
