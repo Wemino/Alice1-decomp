@@ -1983,6 +1983,8 @@ doesn't know what graphics to reload
 =================
 */
 void CL_Vid_Restart_f( void ) {
+	cls.restartPaused = paused->integer && cls.state == CA_ACTIVE && !UI_MenuUp();
+
 	// don't let them loop during the restart
 	S_StopAllSounds( qtrue );
 	S_BeginRegistration();

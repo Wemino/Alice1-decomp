@@ -667,6 +667,10 @@ void CL_FirstSnapshot( void ) {
 	}
 	cls.state = CA_ACTIVE;
 	UI_ServerLoaded();
+	if ( cls.restartPaused ) {
+		cls.restartPaused = qfalse;
+		Com_Pause_f();
+	}
 
 	// set the timedelta so we are exactly on this first frame
 	cl.serverTimeDelta = CL_ServerTimeDelta();

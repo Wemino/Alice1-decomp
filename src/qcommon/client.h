@@ -199,6 +199,7 @@ typedef struct {
 	qboolean	cddialog;			// bring up the cd needed dialog next frame
 
 	qboolean	takingScreenshot;
+	qboolean	restartPaused;
 
 	char		servername[MAX_OSPATH];		// name of server from original connect (used by reconnect)
 
