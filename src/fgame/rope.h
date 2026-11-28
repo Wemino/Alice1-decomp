@@ -48,6 +48,10 @@ public:
 inline void Rope::Archive( Archiver &arc ) {
 	ScriptSlave::Archive( arc );
 
+	if ( arc.Loading() && ( getSolidType() == SOLID_TRIGGER ) ) {
+		setContents( 0 );
+	}
+
 	arc.ArchiveVector( &rope_top );
 	arc.ArchiveVector( &rope_bottom );
 	arc.ArchiveFloat( &rope_length );

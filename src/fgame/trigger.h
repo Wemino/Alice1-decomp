@@ -100,6 +100,10 @@ public:
 inline void Trigger::Archive( Archiver &arc ) {
 	Animate::Archive( arc );
 
+	if ( arc.Loading() && ( getSolidType() == SOLID_TRIGGER ) ) {
+		setContents( 0 );
+	}
+
 	arc.ArchiveFloat( &wait );
 	arc.ArchiveFloat( &delay );
 	arc.ArchiveFloat( &trigger_time );
