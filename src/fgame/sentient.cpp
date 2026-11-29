@@ -19,6 +19,7 @@
 #include "decals.h"
 #include "weaputils.h"
 #include "actor.h"
+#include "globalcmd.h"
 
 // FIXME
 // remove this when actor gets checked back in
@@ -1346,6 +1347,7 @@ void Sentient::ArmorDamage( Event *ev ) {
 	float     damage_green;
 	float     damage_time;
 	qboolean  set_means_of_death;
+	CThread  *thread;
 
 	damage = ev->GetFloat( 1 );
 	inflictor = ev->GetEntity( 2 );
@@ -1483,8 +1485,13 @@ void Sentient::ArmorDamage( Event *ev ) {
 		PostEvent( event, 0 );
 	}
 
-	if ( isSubclassOf( Player ) && meansofdeath == MOD_POISON )
-		ExecuteThread( "DrugFade", qtrue );
+	if ( isSubclassOf( Player ) && meansofdeath == MOD_POISON ) {
+		thread = ExecuteThread( "DrugFade", qfalse );
+		if ( thread ) {
+			thread->allow_deadtime = false;
+			thread->Start();
+		}
+	}
 
 	// Do the kick
 	if ( !( dflags & DAMAGE_NO_KNOCKBACK ) && knockback ) {
