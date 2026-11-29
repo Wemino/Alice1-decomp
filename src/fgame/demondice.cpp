@@ -392,7 +392,7 @@ qboolean DemonDice::SpawnDemon( str name, Vector pos, Vector ang ) {
 void DemonDice::DemonSpawnEvent( Event *ev ) {
 	Vector pos( rift->origin + Vector( 0, 0, rift_scale * 60 ) );
 
-	if ( !SpawnDemon( demon_model, pos, rift->angles ) ) {
+	if ( level.cinematic || !SpawnDemon( demon_model, pos, rift->angles ) ) {
 		TransformDice( "smoke.tik", "" );
 		RefundManaEvent( NULL );
 		thrown_dice[0]->RandomAnimate( "smoke", NULL, all );
