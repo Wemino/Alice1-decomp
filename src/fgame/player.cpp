@@ -1385,7 +1385,7 @@ void Player::StealthToggle( Event *ev ) {
 	} else {
 		stealth_toggle_time = 0;
 		edict->s.renderfx2 &= ~RF2_STEALTH;
-		if ( !level.cinematic && !level.died_already ) {
+		if ( !level.cinematic && !level.died_already && !level.intermissiontime ) {
 			level.m_fade_time_start = 0.5f;
 			level.m_fade_time = 0.5f;
 			level.m_fade_color[0] = 1;

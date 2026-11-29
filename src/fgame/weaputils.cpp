@@ -1607,7 +1607,7 @@ static void FlashPlayers( Vector org, float r, float g, float b, float a, float 
 	Entity    *ent;
 	float      newa = 1;
 
-	if ( level.died_already ) {
+	if ( level.died_already || level.intermissiontime ) {
 		return;
 	}
 

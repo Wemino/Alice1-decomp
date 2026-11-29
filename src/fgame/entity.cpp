@@ -1484,7 +1484,7 @@ void Entity::Electrocute( Event *ev ) {
 }
 
 void Entity::CamFade( Event *ev ) {
-	if ( level.died_already ) {
+	if ( level.died_already || level.cinematic || level.intermissiontime ) {
 		return;
 	}
 
