@@ -386,7 +386,9 @@ void UISlider::MouseEntered( Event *ev ) {
 	uWinMan.ActivateControl( this );
 	m_mouseOver = true;
 
-	if ( ( pressed & 1 ) && active ) {
+	if ( !( pressed & 1 ) ) {
+		Released( NULL );
+	} else if ( active ) {
 		Pressed( ev );
 	}
 }
