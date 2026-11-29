@@ -463,45 +463,45 @@ R_GridInsertColumn
 ===============
 */
 srfGridMesh_t *R_GridInsertColumn( srfGridMesh_t *grid, int column, int row, vec3_t point, float loderror ) {
-	int i, j;
-	int width, height, oldwidth;
-	drawVert_t ctrl[MAX_GRID_SIZE][MAX_GRID_SIZE];
-	float errorTable[2][MAX_GRID_SIZE];
-	float lodRadius;
-	vec3_t lodOrigin;
+	int			i, j;
+	int			width, height, oldwidth;
+	drawVert_t	ctrl[MAX_GRID_SIZE][MAX_GRID_SIZE];
+	float		errorTable[2][MAX_GRID_SIZE];
+	float		lodRadius;
+	vec3_t		lodOrigin;
 
 	oldwidth = 0;
 	width = grid->width + 1;
-	if (width > MAX_GRID_SIZE)
+	if ( width > MAX_GRID_SIZE )
 		return NULL;
 	height = grid->height;
-	for (i = 0; i < width; i++) {
-		if (i == column) {
-			for (j = 0; j < grid->height; j++) {
+	for ( i = 0 ; i < width ; i++ ) {
+		if ( i == column ) {
+			for ( j = 0 ; j < grid->height ; j++ ) {
 				LerpDrawVert( &grid->verts[j * grid->width + i-1], &grid->verts[j * grid->width + i], &ctrl[j][i] );
-				if (j == row)
-					VectorCopy(point, ctrl[j][i].xyz);
+				if ( j == row )
+					VectorCopy( point, ctrl[j][i].xyz );
 			}
 			errorTable[0][i] = loderror;
 			continue;
 		}
 		errorTable[0][i] = grid->widthLodError[oldwidth];
-		for (j = 0; j < grid->height; j++) {
+		for ( j = 0 ; j < grid->height ; j++ ) {
 			ctrl[j][i] = grid->verts[j * grid->width + oldwidth];
 		}
 		oldwidth++;
 	}
-	for (j = 0; j < grid->height; j++) {
+	for ( j = 0 ; j < grid->height ; j++ ) {
 		errorTable[1][j] = grid->heightLodError[j];
 	}
 	MakeMeshNormals( width, height, ctrl );
 
-	VectorCopy(grid->lodOrigin, lodOrigin);
+	VectorCopy( grid->lodOrigin, lodOrigin );
 	lodRadius = grid->lodRadius;
-	R_FreeSurfaceGridMesh(grid);
+	R_FreeSurfaceGridMesh( grid );
 	grid = R_CreateSurfaceGridMesh( width, height, ctrl, errorTable );
 	grid->lodRadius = lodRadius;
-	VectorCopy(lodOrigin, grid->lodOrigin);
+	VectorCopy( lodOrigin, grid->lodOrigin );
 	return grid;
 }
 
@@ -511,44 +511,44 @@ R_GridInsertRow
 ===============
 */
 srfGridMesh_t *R_GridInsertRow( srfGridMesh_t *grid, int row, int column, vec3_t point, float loderror ) {
-	int i, j;
-	int width, height, oldheight;
-	drawVert_t ctrl[MAX_GRID_SIZE][MAX_GRID_SIZE];
-	float errorTable[2][MAX_GRID_SIZE];
-	float lodRadius;
-	vec3_t lodOrigin;
+	int			i, j;
+	int			width, height, oldheight;
+	drawVert_t	ctrl[MAX_GRID_SIZE][MAX_GRID_SIZE];
+	float		errorTable[2][MAX_GRID_SIZE];
+	float		lodRadius;
+	vec3_t		lodOrigin;
 
 	oldheight = 0;
 	width = grid->width;
 	height = grid->height + 1;
-	if (height > MAX_GRID_SIZE)
+	if ( height > MAX_GRID_SIZE )
 		return NULL;
-	for (i = 0; i < height; i++) {
-		if (i == row) {
-			for (j = 0; j < grid->width; j++) {
+	for ( i = 0 ; i < height ; i++ ) {
+		if ( i == row ) {
+			for ( j = 0 ; j < grid->width ; j++ ) {
 				LerpDrawVert( &grid->verts[(i-1) * grid->width + j], &grid->verts[i * grid->width + j], &ctrl[i][j] );
-				if (j == column)
-					VectorCopy(point, ctrl[i][j].xyz);
+				if ( j == column )
+					VectorCopy( point, ctrl[i][j].xyz );
 			}
 			errorTable[1][i] = loderror;
 			continue;
 		}
 		errorTable[1][i] = grid->heightLodError[oldheight];
-		for (j = 0; j < grid->width; j++) {
+		for ( j = 0 ; j < grid->width ; j++ ) {
 			ctrl[i][j] = grid->verts[oldheight * grid->width + j];
 		}
 		oldheight++;
 	}
-	for (j = 0; j < grid->width; j++) {
+	for ( j = 0 ; j < grid->width ; j++ ) {
 		errorTable[0][j] = grid->widthLodError[j];
 	}
 	MakeMeshNormals( width, height, ctrl );
 
-	VectorCopy(grid->lodOrigin, lodOrigin);
+	VectorCopy( grid->lodOrigin, lodOrigin );
 	lodRadius = grid->lodRadius;
-	R_FreeSurfaceGridMesh(grid);
+	R_FreeSurfaceGridMesh( grid );
 	grid = R_CreateSurfaceGridMesh( width, height, ctrl, errorTable );
 	grid->lodRadius = lodRadius;
-	VectorCopy(lodOrigin, grid->lodOrigin);
+	VectorCopy( lodOrigin, grid->lodOrigin );
 	return grid;
 }

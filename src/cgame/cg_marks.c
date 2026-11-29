@@ -223,9 +223,7 @@ void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir,
 				vec3_t delta;
 
 				VectorSubtract( v->xyz, entityOrigin, delta );
-				v->xyz[0] = DotProduct( delta, entityAxis[0] );
-				v->xyz[1] = DotProduct( delta, entityAxis[1] );
-				v->xyz[2] = DotProduct( delta, entityAxis[2] );
+				VectorRotate( delta, entityAxis, v->xyz );
 			}
 		}
 

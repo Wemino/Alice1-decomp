@@ -478,11 +478,6 @@ static tikiSurface_t *TIKI_SplitTwoSidedSurface( tikiHeader_t *pheader, tikiSurf
 
 	tris = (int *)( (byte *)surf + surf->ofsTriangles );
 	collapse = (int *)( (byte *)surf + surf->ofsCollapseMap );
-	for ( i = 0; i < surf->numTriangles * 3; i++ ) {
-		if ( tris[i] < 0 || tris[i] >= surf->numVerts ) {
-			return NULL;
-		}
-	}
 
 	start = (int *)Z_Malloc( ( surf->numVerts + 1 ) * sizeof( int ) );
 	list = (int *)Z_Malloc( surf->numTriangles * 3 * sizeof( int ) );
