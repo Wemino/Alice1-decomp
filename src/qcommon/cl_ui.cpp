@@ -828,6 +828,10 @@ void CL_EndRegistration( void ) {
 
 static int ui_paused;
 
+qboolean UI_MenuPaused( void ) {
+	return (qboolean)( ui_paused == 1 );
+}
+
 void UI_ServerLoaded( void ) {
 	ui_paused = 0;
 	if ( paused->integer ) {

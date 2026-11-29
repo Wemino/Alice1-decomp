@@ -395,6 +395,7 @@ void	UI_KeyEvent( int key, unsigned int time );
 void	UI_CharEvent( int ch );
 void	UI_ActivateView3D( void );
 qboolean	UI_MenuUp( void );
+qboolean	UI_MenuPaused( void );
 qboolean	UI_BindActive( void );
 void		UI_MouseEvent( int dx, int dy );
 qboolean	UI_TitleMenuActive( void );
