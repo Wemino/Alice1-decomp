@@ -889,6 +889,7 @@ void G_BeginIntermission( const char *map ) {
 		level.intermissiontime = level.time + 1.0f;
 		G_FadeOut( 1 );
 		G_FadeSound( 1 );
+		Director.KillThread( "DrugFade" );
 	}
 
 	gi.SetSaveDisabled( (int)level.intermissiontime );
