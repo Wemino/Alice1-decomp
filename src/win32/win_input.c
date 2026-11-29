@@ -58,6 +58,7 @@ typedef struct {
 static joystickInfo_t joy;
 
 static XINPUT_STATE xinputOldState;
+static int          xinputMenuHeld;
 static byte         xinputButtonState[64];
 static int          xinputUser = -1;
 static int          xinputScanTime;
@@ -1172,28 +1173,42 @@ int IN_XInputMove( void ) {
 				Sys_QueEvent( 0, SE_KEY, K_JOY10, qfalse, 0, NULL );
 			}
 
+			vertical = state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN );
+			if ( state.Gamepad.sThumbLY > 20000 ) {
+				vertical |= XINPUT_GAMEPAD_DPAD_UP;
+			} else if ( state.Gamepad.sThumbLY < -20000 ) {
+				vertical |= XINPUT_GAMEPAD_DPAD_DOWN;
+			}
+			horizontal = state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT );
+			if ( state.Gamepad.sThumbLX < -20000 ) {
+				horizontal |= XINPUT_GAMEPAD_DPAD_LEFT;
+			} else if ( state.Gamepad.sThumbLX > 20000 ) {
+				horizontal |= XINPUT_GAMEPAD_DPAD_RIGHT;
+			}
+			xinputMenuHeld &= vertical | horizontal;
+
 			if ( UI_MenuUp() ) {
-				vertical = ( state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN ) ) || abs( state.Gamepad.sThumbLY ) > 20000;
-				horizontal = ( state.Gamepad.wButtons & ( XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT ) ) || abs( state.Gamepad.sThumbLX ) > 20000;
-				if ( !horizontal && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP ) ) ||
-					( state.Gamepad.sThumbLY > 20000 && xinputOldState.Gamepad.sThumbLY <= 20000 ) ) ) {
+				if ( !horizontal && ( vertical & ~xinputMenuHeld & XINPUT_GAMEPAD_DPAD_UP ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_UPARROW, qtrue, 0, NULL );
 					Sys_QueEvent( 0, SE_KEY, K_UPARROW, qfalse, 0, NULL );
 				}
-				if ( !horizontal && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN ) ) ||
-					( state.Gamepad.sThumbLY < -20000 && xinputOldState.Gamepad.sThumbLY >= -20000 ) ) ) {
+				if ( !horizontal && ( vertical & ~xinputMenuHeld & XINPUT_GAMEPAD_DPAD_DOWN ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_DOWNARROW, qtrue, 0, NULL );
 					Sys_QueEvent( 0, SE_KEY, K_DOWNARROW, qfalse, 0, NULL );
 				}
-				if ( !vertical && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT ) ) ||
-					( state.Gamepad.sThumbLX < -20000 && xinputOldState.Gamepad.sThumbLX >= -20000 ) ) ) {
+				if ( !vertical && ( horizontal & ~xinputMenuHeld & XINPUT_GAMEPAD_DPAD_LEFT ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_LEFTARROW, qtrue, 0, NULL );
 					Sys_QueEvent( 0, SE_KEY, K_LEFTARROW, qfalse, 0, NULL );
 				}
-				if ( !vertical && ( ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT ) ) ||
-					( state.Gamepad.sThumbLX > 20000 && xinputOldState.Gamepad.sThumbLX <= 20000 ) ) ) {
+				if ( !vertical && ( horizontal & ~xinputMenuHeld & XINPUT_GAMEPAD_DPAD_RIGHT ) ) {
 					Sys_QueEvent( 0, SE_KEY, K_RIGHTARROW, qtrue, 0, NULL );
 					Sys_QueEvent( 0, SE_KEY, K_RIGHTARROW, qfalse, 0, NULL );
+				}
+				if ( !horizontal ) {
+					xinputMenuHeld |= vertical;
+				}
+				if ( !vertical ) {
+					xinputMenuHeld |= horizontal;
 				}
 				if ( enter ) {
 					Sys_QueEvent( 0, SE_KEY, K_ENTER, qtrue, 0, NULL );
@@ -1203,6 +1218,8 @@ int IN_XInputMove( void ) {
 					Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qtrue, 0, NULL );
 					Sys_QueEvent( 0, SE_KEY, K_ESCAPE, qfalse, 0, NULL );
 				}
+			} else {
+				xinputMenuHeld = vertical | horizontal;
 			}
 
 			if ( !( xinputOldState.Gamepad.wButtons & XINPUT_GAMEPAD_START ) && ( state.Gamepad.wButtons & XINPUT_GAMEPAD_START ) ) {
