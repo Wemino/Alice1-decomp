@@ -72,7 +72,7 @@ void UISlider::LayoutSetType( Event *ev ) {
 
 void UISlider::AutoIncrement( Event *ev ) {
 	if ( m_nextPressed ) {
-		if ( !m_nextRegion.contains( TransformPtX( uii.mouseX ), TransformPtY( uii.mouseY ) ) ) {
+		if ( !isEnabled() || !m_nextRegion.contains( TransformPtX( uii.mouseX ), TransformPtY( uii.mouseY ) ) ) {
 			Released( NULL );
 		} else {
 			Increment();
@@ -83,7 +83,7 @@ void UISlider::AutoIncrement( Event *ev ) {
 
 void UISlider::AutoDecrement( Event *ev ) {
 	if ( m_prevPressed ) {
-		if ( !m_prevRegion.contains( TransformPtX( uii.mouseX ), TransformPtY( uii.mouseY ) ) ) {
+		if ( !isEnabled() || !m_prevRegion.contains( TransformPtX( uii.mouseX ), TransformPtY( uii.mouseY ) ) ) {
 			Released( NULL );
 		} else {
 			Decrement();

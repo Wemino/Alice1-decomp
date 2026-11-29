@@ -242,6 +242,7 @@ CLASS_DECLARATION( UIWidget, UIList, NULL ) {
 	{ &W_LeftMouseDown, &UIList::Pressed },
 	{ &W_LeftMouseUp, &UIList::Released },
 	{ &W_MouseEntered, &UIList::MouseEntered },
+	{ &W_MouseExited, &UIList::Released },
 	{ &EV_Layout_AddListItem, &UIList::LayoutAddListItem },
 	{ NULL, NULL }
 };
