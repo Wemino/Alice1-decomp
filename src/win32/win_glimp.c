@@ -846,6 +846,11 @@ static qboolean GLW_CreateWindow( const char *drivername, int width, int height,
 				if ( y + h > mi.rcWork.bottom )
 					y = ( mi.rcWork.bottom - h );
 			}
+
+			if ( x + w / 2 >= mi.rcWork.right )
+				x = mi.rcWork.left;
+			if ( y + h / 2 >= mi.rcWork.bottom )
+				y = mi.rcWork.top;
 		}
 
 		g_wv.hWnd = CreateWindowEx (

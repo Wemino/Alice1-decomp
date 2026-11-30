@@ -423,6 +423,7 @@ LONG WINAPI MainWndProc(
 			vid_ypos->modified = qfalse;
 			if ( g_wv.activeApp ) {
 				IN_Activate( qtrue );
+				IN_ChangeResolution();
 			}
 		}
 	}

@@ -206,7 +206,6 @@ int s_reverbRoomType;
 float s_reverbLevel;
 int s_reverbApplied;
 HINSTANCE s_milesLibrary;
-float s_lastMasterVolume;
 float s_defaultMinDistance;
 float s_defaultMaxDistance;
 float s_defaultConeAngle;
@@ -1860,22 +1859,16 @@ void S_MILES_StartSound( vec3_t origin, int entnum, int entchannel, int sfxHandl
 	ch->max_dist = dist * 64.0;
 	AIL_set_3D_sample_distances( handle, ch->max_dist / 52.49, dist / 52.49 );
 
-	if ( entchannel == CHAN_MENU ) {
-		if ( volume < 0 ) {
-			ch->master_vol = s_volume->value * info->volume;
-		} else {
-			ch->master_vol = volume * s_volume->value;
-		}
-	} else if ( volume < 0 ) {
-		ch->master_vol = S_MILES_GetMasterVolume() * info->volume;
+	if ( volume < 0 ) {
+		ch->master_vol = info->volume;
 	} else {
-		ch->master_vol = S_MILES_GetMasterVolume() * volume;
+		ch->master_vol = volume;
 	}
 
-	AIL_set_3D_sample_volume( handle, ch->master_vol * 127.0 );
-
-	if ( ch->master_vol == 0 ) {
-		ch->master_vol = 0.8f;
+	if ( entchannel == CHAN_MENU ) {
+		AIL_set_3D_sample_volume( handle, s_volume->value * ch->master_vol * 127.0 );
+	} else {
+		AIL_set_3D_sample_volume( handle, S_MILES_GetMasterVolume() * ch->master_vol * 127.0 );
 	}
 
 	if ( s_show_sounds->integer > 0 ) {
@@ -2387,7 +2380,6 @@ void S_MILES_Update( void ) {
 	int					count;
 	qboolean			found;
 	milesChannel_t		*slots;
-	float				vol;
 
 	slots = s_milesChannels;
 
@@ -2417,17 +2409,11 @@ void S_MILES_Update( void ) {
 		s_volume->modified = qfalse;
 		music_volume_changed = 1;
 
-		if ( s_lastMasterVolume ) {
-			for ( i = 0; i < MAX_MILES_CHANNELS; i++ ) {
-				if ( AIL_3D_sample_status( slots[ i ].handle ) == SMP_PLAYING || slots[ i ].state == 1 || slots[ i ].state == 3 ) {
-					vol = S_MILES_GetMasterVolume() / s_lastMasterVolume * slots[ i ].master_vol;
-					slots[ i ].master_vol = vol;
-					AIL_set_3D_sample_volume( slots[ i ].handle, vol * 127.0 );
-				}
+		for ( i = 0; i < MAX_MILES_CHANNELS; i++ ) {
+			if ( !slots[ i ].looping && ( AIL_3D_sample_status( slots[ i ].handle ) == SMP_PLAYING || slots[ i ].state == 1 || slots[ i ].state == 3 ) ) {
+				AIL_set_3D_sample_volume( slots[ i ].handle, S_MILES_GetMasterVolume() * slots[ i ].master_vol * 127.0 );
 			}
 		}
-
-		s_lastMasterVolume = S_MILES_GetMasterVolume();
 	}
 
 	if ( s_speaker_type->modified ) {
@@ -2553,8 +2539,6 @@ qboolean SNDDMA_Init(void) {
 			Com_Printf( "Could not open a sound driver\n" );
 			return qfalse;
 		}
-
-		s_lastMasterVolume = s_volume->value;
 
 		S_MILES_Select3DProvider( s_milesdriver->string, &s_milesProvider );
 		if ( !s_milesProvider.handle ) {
