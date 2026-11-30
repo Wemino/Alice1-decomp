@@ -1494,10 +1494,13 @@ void CloneEntity( Entity *dest, Entity *src ) {
 		Entity *child;
 
 		// duplicate the children
-		if ( !src->children[i] ) {
+		if ( src->children[i] == ENTITYNUM_NONE ) {
 			continue;
 		}
 		child = G_GetEntity( src->children[i] );
+		if ( child && child->EventPending( EV_Remove ) && child->ProcessPendingEvents() ) {
+			child = G_GetEntity( src->children[i] );
+		}
 		if ( child ) {
 			clone = new Animate;
 			CloneEntity( clone, child );

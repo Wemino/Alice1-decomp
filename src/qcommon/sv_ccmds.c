@@ -137,6 +137,7 @@ static void SV_Map_f( void ) {
 	}
 
 	Com_WipeSavegame( "current" );
+	strcpy( svs.gameName, "current" );
 	Cvar_Set( "nextmap", "" );
 	SCR_StopCinematic();
 

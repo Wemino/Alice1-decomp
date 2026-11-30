@@ -7041,8 +7041,10 @@ void Player::StartFakePlayer( void ) {
 
 	fake = fakePlayer;
 
+	ProcessEvent( EV_Sentient_StopOnFire );
 	CloneEntity( fake, this );
-	fake->edict->s.renderfx2 &= ~( RF2_FROZEN | RF2_STEALTH );
+	fake->edict->s.renderfx &= ~RF_LIGHTOFFSET;
+	fake->edict->s.renderfx2 &= ~( RF2_FROZEN | RF2_SHOCK | RF2_STEALTH );
 
 	fake->SetTargetName( "fakeplayer" );
 	fake->ProcessEvent( EV_Actor_AIOff );
