@@ -2696,25 +2696,22 @@ void Sentient::OnFire( Event *ev ) {
 }
 
 void Sentient::StopOnFire( Event *ev ) {
-	int         i;
-	const char *tag_name;
-	Event      *event;
-	char        model_name[40];
+	int     i;
+	Entity *ent;
 
+	for ( i = 0; i < MAX_MODEL_CHILDREN; i++ ) {
+		if ( children[i] == ENTITYNUM_NONE ) {
+			continue;
+		}
+
+		ent = G_GetEntity( children[i] );
+		if ( ent && ( ( ent->model == "models/fx_eyebeamfire.tik" ) || ( ent->model == "models/fx_catchfire.tik" ) ) ) {
+			ent->ProcessEvent( EV_Remove );
+		}
+	}
 
 	for ( i = 0; i < 3; i++ ) {
-		if ( on_fire_tagnums[i] >= 0 ) {
-			tag_name = gi.Tag_NameForNum( edict->s.modelindex, on_fire_tagnums[i] );
-
-			event = new Event( EV_RemoveAttachedModel );
-			event->AddString( tag_name );
-			event->AddFloat( 0 );
-			sprintf( model_name, "models/%s", fire_model );
-			event->AddString( model_name );
-			ProcessEvent( event );
-
-			on_fire_tagnums[i] = -1;
-		}
+		on_fire_tagnums[i] = -1;
 	}
 
 	on_fire = qfalse;

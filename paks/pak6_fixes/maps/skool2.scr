@@ -1,0 +1,331 @@
+#include "scripts/utils.scr"
+#include "scripts/cinematics.scr"
+#include "maps/cinematics/skool2_cinematics.scr"
+
+// GLOBALS
+
+void trigger_cat_rage()
+{
+
+	$rage_cat.fadein(2.0, 1.0);
+	$rage_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$rage_cat.headwatch( $player );
+	//wait(1);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+
+	$rage_cat.playdialog( "sound/character/cheshire_cat/vo/cat028.wav" );
+	//waitForDialog( $rage_cat, 1 );
+	wait(1);
+	$rage_cat.fade(2.0, 0.0 );
+	$rage_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+	$rage_cat.hide();
+	$rage_cat.remove();
+}
+
+void mallet_cat()
+{
+	$mallet_cat.anim( "sit_idle1" );
+	$mallet_cat.fadein(2.0, 1.0 );
+	$mallet_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$mallet_cat.headwatch( $player );
+	wait(2);
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+
+	$mallet_cat.playdialog( "sound/character/cheshire_cat/vo/cat018.wav" );
+	waitForDialog( $mallet_cat, 1 );
+	$mallet_cat.fade(2.0, 0.0 );
+	$mallet_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(2);
+
+	$mallet_cat.remove();
+}
+
+void Dice_Cat_Anims()
+	{
+		$dice_cat.anim( "sit_idle1" );
+		waitfor( $dice_cat );
+		$dice_cat.anim( "sit_talk1" );
+		waitfor( $dice_cat );
+		$dice_cat.anim( "sit_smile_open" );
+		waitfor( $dice_cat );
+		$dice_cat.anim( "sit_smile_shut" );
+		waitfor( $dice_cat );
+		$dice_cat.anim( "sit_idle1" );
+	}
+
+void dice_cat()
+{
+		skipthread( "Null" );
+		Skool2_Cinematic_Fakeplayer();
+		Start_Cinematic();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		$lastalice_cam.follow( $skool2_dicep1 );
+		$lastalice_cam.cut();
+		cuecamera( $lastalice_cam, 0 );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+	$dice_cat.fadein(2.0, 1.0 );
+	$dice_cat.playsound( "sound/character/cheshire_cat/appear.wav" );
+	$dice_cat.headwatch( $player );
+	wait(1);
+	thread Dice_Cat_Anims();
+	dialogtext.dt_clear();
+	dialogtext.dt_fadetime( 4.0 );
+
+	$dice_cat.playdialog( "sound/character/cheshire_cat/vo/cat015.wav" );
+	waitForDialog( $dice_cat, 1 );
+	$dice_cat.fade(2.0, 0.0 );
+	$dice_cat.playsound( "sound/character/cheshire_cat/disappear.wav" );
+	wait(1);
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
+		End_Cinematic_Fast();
+	$dice_cat.remove();
+	trigger( "$dice_boojum" );
+	trigger( "$club_spawn1" );
+	trigger( "$club_spawn2" );
+	trigger( "$club_spawn3" );
+	trigger( "$club_spawn4" );
+		cam_fadein( .5, 1, 1, 1, 1, 0 );
+}
+
+
+
+void flying_boojum_attack()
+{
+
+	$flying_boojum1.ai_on();
+}
+
+void Slamming_Door1()
+	{
+	while(1)
+		{
+			$slamming_door1.rotateYdownto( -32 );
+			$slamming_door1.time( .4 );
+			waitfor( $slamming_door1 );
+			$slamming_door1.rotateYupto( 0 );
+			$slamming_door1.time( .3 );
+			waitfor( $slamming_door1 );
+		}
+	}
+
+void Slamming_Door2()
+	{
+	while(1)
+		{
+			$slamming_door2.rotateYupto( 26 );
+			$slamming_door2.time( .2 );
+			waitfor( $slamming_door2 );
+			$slamming_door2.rotateYdownto( 0 );
+			$slamming_door2.time( .4 );
+			waitfor( $slamming_door2 );
+		}
+	}
+
+
+void Bleacher_Movement()
+	{
+		wait( 1 );
+		trigger( "$bleacherquake" );
+		trigger( "$sound_bleachers" );
+		$bleach2.time(.5);
+		$bleach3.time(1);
+		$bleach4.time(1.5);
+		$bleach5.time(2);
+		$bleach6.time(2.5);
+		$bleach7.time(3);
+		$bleach8.time(3.5);
+		$bleach9.time(4);
+		$bleach10.time(4.5);
+		$bleach11.time(5);
+		$bleach12.time(5.5);
+
+		$bleach2.moveWest(20);
+		$bleach3.moveWest(40);
+		$bleach4.moveWest(60);
+		$bleach5.moveWest(80);
+		$bleach6.moveWest(100);
+		$bleach7.moveWest(120);
+		$bleach8.moveWest(140);
+		$bleach9.moveWest(160);
+		$bleach10.moveWest(180);
+		$bleach11.moveWest(200);
+		$bleach12.moveWest(220);
+	}
+
+void Bleacher_End()
+	{
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( 0.5 );
+		End_Cinematic_Fast();
+		cam_fadein( 0.5, 1, 1, 1, 1, 0 );
+	}
+
+void Skipthread_Bleachers()
+	{
+		skipthread( "Null" );
+		killthread( "extendBleachers" );
+		thread Bleacher_End();
+	}
+
+
+void extendBleachers()
+	{
+		level_ai( 0 );
+		Start_Cinematic();
+		$boojumcam.follow( $skool1_bleach_p1 );
+		$boojumcam.cut();
+		cuecamera( $boojumcam, 1 );
+		wait( 1.5 );
+		thread Bleacher_Movement();
+		skipthread( "Skipthread_Bleachers" );
+		wait( 1 );
+		fakeplayer();
+		$fakeplayer.setenemy( $bleach8 );
+		$fakeplayer.watchenemy( 1 );
+		$old_gnome_1.headwatch( $fakeplayer, 4 );
+		wait( 6.5 );
+		$lollypop_watch1.follow( $skool2_gnomew1 );
+		$lollypop_watch1.cut();
+		cuecamera( $lollypop_watch1, 0 );
+		$old_gnome_1.anim( "idle" );
+		wait( 2.3 );
+		$old_gnome_1.anim( "letsgo" );
+		waitfor( $old_gnome_1 );
+		$old_gnome_1.anim( "idle" );
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( 0.5 );
+		End_Cinematic_Fast();
+		cam_fadein( 0.5, 1, 1, 1, 1, 0 );
+		level_ai( 1 );
+	}
+
+void Skool2_World_Init()
+	{
+		// SETUP TRIGGERS
+
+		$s2_changelevel.nottriggerable();
+
+		// SETUP DYNAMIC LIGHTS
+
+		$gym_light1.bind( $gym_pend1 );
+		$gym_light2.bind( $gym_pend2 );
+		$gym_light3.bind( $gym_pend3 );
+		$gym_dynamic1.bind( $gym_pend1 );
+		$gym_dynamic2.bind( $gym_pend2 );
+		$gym_dynamic3.bind( $gym_pend3 );
+		$meta1.bind( $gym_pend2 );
+
+
+		setlightstyle( 1,
+         	"Rrrrrrrzrrrrrrrrzrrrrrzrzrrrrrrz" +
+         	"Grrrrrrzrrrrrrrrzrrrrrzrzrrrrrrz" +
+		"Brrrrrrzrrrrrrrrzrrrrrzrzrrrrrrz" );
+
+		$gym_dynamic1.rendereffects( "+lightstyledynamiclight" );
+
+      		$gym_dynamic1.lightRadius( 400 );
+      		$gym_dynamic1.lightStyle( 1 );
+      		$gym_dynamic1.model( "null.tik" );
+
+		$gym_dynamic2.rendereffects( "+lightstyledynamiclight" );
+
+      		$gym_dynamic2.lightRadius( 400 );
+      		$gym_dynamic2.lightStyle( 1 );
+      		$gym_dynamic2.model( "null.tik" );
+
+		$gym_dynamic3.rendereffects( "+lightstyledynamiclight" );
+
+      		$gym_dynamic3.lightRadius( 400 );
+      		$gym_dynamic3.lightStyle( 1 );
+      		$gym_dynamic3.model( "null.tik" );
+      		$skymojo.rendereffects( "+skyorigin" );
+      		$book_stack.anim( "sway" );
+
+		$gym_pend1.pendulum( '25 0 0', 16, 0, 5 );
+		$gym_pend2.pendulum( '0 0 25', 4, 0, 3 );
+		$gym_pend3.pendulum( '25 0 0', 12, 0, 4 );
+	}
+
+void Skool2_Pre_Init()
+	{
+		// SETUP OBJECT ROTATION
+
+		$floating_books1.rotateY( 15 );
+		$floating_books1.rotateZ( 22 );
+		$floating_books1.rotateX( 8 );
+		//$floating_plat1.rotateYdownto( -4 );
+		//$floating_plat1.rotateZdownto( -4 );
+		//$floating_plat1.rotateXdownto( -4 );
+		//$floating_plat1.time( .1 );
+
+		// SETUP EXIT
+
+		$exit_trigger.nottriggerable();
+		$exit_portal.hide();
+		$exit_portal.notsolid();
+	}
+
+void Skool2_Move_Movers()
+	{
+		// SETUP OBJECT PATHS
+		$flying_boojum1.ai_dumb();
+		$floating_books1.followpath( $fb_path1, "loop", "ignoreangles" );
+		$floating_cabinet1.followpath( $fc_path1, "loop", "ignoreangles" );
+	}
+
+void main()
+	{
+		//thread Skool2_Enemies_Init();
+		Func_Sound_Init();
+		thread Skool2_Cinematics_Init();
+		thread Skool2_Pre_Init();
+		thread Skool2_World_Init();
+		soundtrack( "sound/music/skool2.mus" );
+		waitForPlayer();
+		$flying_boojum1.ai_off();
+		$flying_boojum1.anim( "fly" );
+		$flying_boojum1.followspline( "$t40", "loop", "normalangles" );
+
+
+
+		$dice_cat.alpha(0);
+		$dice_cat.notsolid();
+		$dice_cat.ai_off();
+
+		$mallet_cat.alpha(0);
+		$mallet_cat.notsolid();
+		$mallet_cat.ai_off();
+
+
+		$rage_cat.alpha(0);
+		$rage_cat.notsolid();
+		$rage_cat.ai_off();
+
+		$dice_boojum.ai_off();
+		$dice_boojum.hide();
+
+
+
+
+		$flying_boojum2.ai_off();
+		$flying_boojum2.anim( "fly" );
+		$flying_boojum2.followspline( "$t51", "loop", "normalangles" );
+
+		$clock1.anim("ticking");
+		$clock2.anim("ticking");
+
+		thread Skool2_Move_Movers();
+		thread Slamming_Door1();
+		thread Slamming_Door2();
+		//thread Skool2_Move_Enemies();
+		music( "normal", "normal" );
+	}
+
+
+
+

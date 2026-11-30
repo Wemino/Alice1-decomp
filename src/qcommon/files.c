@@ -116,7 +116,7 @@ static void FS_WriteMemoryFile( fileHandleData_t *fh, const void *buffer, int le
 	extend = fh->memoryPos - fh->memoryLength + len;
 	grow = fh->memoryPos - fh->memorySize + len;
 	if ( grow > 0 ) {
-		fh->memorySize = ( grow + fh->memorySize + 0x1fff ) & ~0xfff;
+		fh->memorySize = ( grow + fh->memorySize * 2 + 0x1fff ) & ~0xfff;
 		fh->memoryBuffer = realloc( fh->memoryBuffer, fh->memorySize );
 	}
 	if ( extend > 0 ) {

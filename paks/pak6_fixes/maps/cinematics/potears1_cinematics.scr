@@ -459,10 +459,10 @@ void Tears1_Turtle_Cinema1()
 
 void Tears1_End_Cinematic()
 	{
-		cam_fadeout( .5, 1, 1, 1, 1, 0 );
-		wait( .5 );
 		Tears1_Cinematic_Fakeplayer();
 		Start_Cinematic();
+		cam_fadeout( .5, 1, 1, 1, 1, 0 );
+		wait( .5 );
 		$fakeplayer.warpto( "$alice_jumptoend" );
 		$alice_end_cam.follow( $tears1_path3 );
 		$alice_end_cam.cut();
