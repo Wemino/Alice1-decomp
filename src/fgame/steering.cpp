@@ -23,6 +23,7 @@ Steering::Steering() {
 #define CHASE_MODE_DIRECT    0
 #define CHASE_MODE_USE_PATH  1
 #define CHASE_MODE_WANDER    2
+#define CHASE_MODE_WAIT      3
 
 #define CHASE_WANDER_MODE_START   0
 #define CHASE_WANDER_MODE_WANDER  1
@@ -411,7 +412,7 @@ qboolean FollowPath::Evaluate( Actor &self ) {
 		if ( !jump.Evaluate( self ) ) {
 			jump.End( self );
 			jumping = qfalse;
-			self.SetAnim( old_anim );
+			self.SetAnim( old_anim, EV_Anim_Done );
 		}
 		return qtrue;
 	}
@@ -623,7 +624,11 @@ qboolean Chase::Evaluate( Actor &self ) {
 		}
 
 		blocked_by_door = qfalse;
-		self.SetAnim( old_anim );
+		self.SetAnim( old_anim, EV_Anim_Done );
+	}
+
+	if ( ( mode == CHASE_MODE_WAIT ) && ( nextpathtime >= level.time ) ) {
+		return qtrue;
 	}
 
 	if ( mode != CHASE_MODE_WANDER ) {
@@ -706,6 +711,20 @@ qboolean Chase::Evaluate( Actor &self ) {
 		target_entnum = ENTITYNUM_NONE;
 	}
 
+	if ( mode == CHASE_MODE_WAIT ) {
+		nextpathtime = level.time + newpathrate;
+
+		path = follow.SetPath( self, self.origin, target );
+		if ( path && ( path->Start()->nodeflags & AI_JUMP ) && !self.CanWalkTo( path->GetNode( 2 )->origin ) ) {
+			path = NULL;
+			return qtrue;
+		}
+
+		self.SetAnim( old_anim, EV_Anim_Done );
+		mode = CHASE_MODE_USE_PATH;
+		nextpathtime = 0;
+	}
+
 	if ( mode == CHASE_MODE_DIRECT ) {
 		// See if we should stop direct mode
 
@@ -747,6 +766,14 @@ qboolean Chase::Evaluate( Actor &self ) {
 				nextpathtime = level.time + newpathrate;
 
 				path = follow.SetPath( self, self.origin, target );
+
+				if ( path && ( self.lastmove == STEPMOVE_BLOCKED_BY_FALL ) && ( path->Start()->nodeflags & AI_JUMP ) && !self.CanWalkTo( path->GetNode( 2 )->origin ) ) {
+					mode = CHASE_MODE_WAIT;
+					old_anim = self.animname;
+					self.SetAnim( "idle", EV_Anim_Done );
+					path = NULL;
+					return qtrue;
+				}
 
 				if ( !path ) {
 					Vector    trace_end_pos;
