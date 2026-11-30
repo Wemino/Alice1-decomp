@@ -1,0 +1,560 @@
+TIKI
+$define hatterworkdir sound/character/mad_hatter
+setup
+{
+	scale 2
+	radius 50
+	path models/characters/madhatter
+	surface material1 shader skin01.tga
+	surface material2 shader skin01.tga
+	surface material3 shader hatgizmo.tga
+	surface material4 shader hatgizmo.tga	
+	skelmodel madhatter_baseframe.skb
+}
+
+init
+{
+	server
+	{
+		classname Actor
+		setsize "-16 -16 0" "16 16 265"
+		statemap ai/c_madhatter.st
+		name "MadHatter"
+		manatype super
+		reticlesize 64
+		visiondistance 500
+		health 2600
+// was 2100
+		fov 320
+		mass 2000
+//		only_shootable
+		painthreshold 75
+		enemy
+		turnspeed 6
+
+		cache models/w_hattercane.tik
+		cache models/blood_spray.tik
+		cache models/prj_queen1_blaster1.tik
+		cache models/prj_syringe.tik
+		cache models/prj_teacup.tik
+		cache models/hatterhat.tik
+		cache models/fx_hatterheadsplode.tik
+
+		attachmodel w_hattercane.tik tag_hand_right 1 "" 0
+//		attachmodel fx_hatterbodybox.tik origin 1 "" 0
+		deathshrink
+		bloodmodel blood_spray.tik
+		surface material4 +nodraw
+		addboundingbox origin "-36 -36 0" "36 36 248" target
+	}
+	client
+	{
+		tagemitter tag_elbow_left left_elbow_smoke
+		(
+			model detailsmoke.spr
+			spawnrate 25
+			accel 0 0 50
+			scalemin 0.10
+			scalemax 0.60
+			scalerate 1.2
+			life .9
+			velocity 80
+			randvel crandom 20 crandom 20 crandom 20
+			fade
+			startoff
+		)
+		tagemitter tag_elbow_left left_elbow_sparks
+		(
+			model spark2.spr
+			spawnrate 50
+			accel 0 0 -100
+			scalemin 0.1
+			scalemax 0.5
+			scalerate 1.2
+			life 0.3
+			velocity 150
+			fade
+			randvel crandom 20 crandom 20 crandom 20
+			startoff
+		)
+		tagemitter tag_elbow_right right_elbow_smoke
+		(
+			model detailsmoke.spr
+			spawnrate 25
+			accel 0 0 50
+			scalemin 0.10
+			scalemax 0.60
+			scalerate 1.2
+			life .9
+			velocity 80
+			randvel crandom 20 crandom 20 crandom 20
+			fade
+			startoff
+		)
+		tagemitter tag_kneegear_left left_kneegear_smoke
+		(
+			model detailsmoke.spr
+			spawnrate 25
+			accel 0 0 50
+			scalemin 0.10
+			scalemax 0.60
+			scalerate 1.2
+			life .9
+			velocity 80
+			randvel crandom 20 crandom 20 crandom 20
+			fade
+			startoff
+		)
+		tagemitter tag_kneegear_right right_kneegear_smoke
+		(
+			model detailsmoke.spr
+			spawnrate 25
+			accel 0 0 50
+			scalemin 0.10
+			scalemax 0.60
+			scalerate 1.2
+			life .9
+			velocity 80
+			randvel crandom 20 crandom 20 crandom 20
+			fade
+			startoff
+		)
+		tagemitter tag_neck neck_sparks
+		(
+
+			model spark1.spr
+			spawnrate 150
+			accel 0 0 50
+			scalemin 0.10
+			scalemax 1
+			scalerate 1.2
+			life .2
+			randvel crandom 180 crandom 180 crandom 180
+			fade
+			startoff
+		)
+		tagemitter tag_neck more_neck_sparks
+	        (
+			spawnrate 200
+		       model spark1.spr
+			randvel crandom 51 crandom 51 crandom 51
+			bouncefactor 0.4
+			collision
+			scalemin 0.1
+			offset crandom 5 crandom 5 crandom 30
+			scalemax 1
+			 accel 0 0 -500
+		       life 1 random
+			 fade
+			no_deadtime
+			startoff
+	        )
+		tagemitter tag_neck neck_comets
+		(
+			spawnrate 3
+			model models/prj_queen1_blaster1.tik
+			bouncefactor 1.0
+			offset 0 0 random -100
+			accel 0 0 -800
+			randvel crandom 300 crandom 300 crandom 300
+			fade
+			life 1 random
+			startoff
+		)
+
+		cache $hatterworkdir$/attack_bitchslap.wav
+		cache $hatterworkdir$/attack_cane.wav
+		cache $hatterworkdir$/attack_rockets_draw.wav
+		cache $hatterworkdir$/attack_rockets_fire.wav
+		cache $hatterworkdir$/attack_rockets_return.wav
+		cache $hatterworkdir$/attack_saucer_close.wav
+		cache $hatterworkdir$/attack_saucer_fire.wav
+		cache $hatterworkdir$/attack_saucer_open.wav
+		
+		cache $hatterworkdir$/death_end.wav
+		cache $hatterworkdir$/death_malfunction.wav
+		cache $hatterworkdir$/death_start.wav
+		
+		cache $hatterworkdir$/jump.wav
+		cache $hatterworkdir$/pain_front.wav
+		cache $hatterworkdir$/pain_left.wav
+		cache $hatterworkdir$/pain_right.wav
+		
+		cache $hatterworkdir$/runstep1.wav
+		cache $hatterworkdir$/runstep2.wav
+		cache $hatterworkdir$/stand_alert01.wav
+		cache $hatterworkdir$/stand_alert02.wav
+		cache $hatterworkdir$/stomp_yo_ass.wav
+		
+		cache $hatterworkdir$/step1.wav
+		cache $hatterworkdir$/step2.wav
+		cache $hatterworkdir$/walk_cane.wav
+		cache $hatterworkdir$/runstep1.wav
+		cache $hatterworkdir$/runstep2.wav
+	}
+}
+
+animations
+{
+	talk_truth		talk_truth.ska
+	talk_badtiming		talk_badtiming.ska
+	talk_countme		talk_countme.ska	
+	stomp_yo_ass		stomp_yo_ass.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/stomp_yo_ass.wav 0 .7 384
+		}
+	}
+	stand_base		stand_base.ska
+	stand_base_2_look_right	stand_base_2_look_right.ska
+	stand_looking_right	stand_looking_right.ska
+	stand_look_right_2_base	stand_look_right_2_base.ska
+	stand_2_ready		stand_2_ready.ska
+	{
+		client
+		{
+			12 sound $hatterworkdir$/step2.wav 0 .7 384
+		}
+	}
+	stand_alert01		stand_alert01.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/stand_alert01.wav 0 .7 384
+		}
+	}
+	stand_alert02		stand_alert02.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/stand_alert02.wav 0 .7 384
+		}
+	}
+	ready				ready.ska
+	ready_2_stand		ready_2_stand.ska
+	{
+		client
+		{
+			12 sound $hatterworkdir$/step1.wav 0 .7 384
+		}
+	}
+	walk				walk.ska
+	{
+		client
+		{
+			0  sound $hatterworkdir$/step1.wav 0 .7 384
+			15 sound $hatterworkdir$/step2.wav 0 .7 384
+		}
+	}
+	walk_fast			walk_fast.ska
+	{
+		client
+		{
+			0  sound $hatterworkdir$/step1.wav 0 .7 384
+			10 sound $hatterworkdir$/step2.wav 0 .7 384
+		}
+	}
+	walk_cane			walk_cane.ska
+	{
+		client
+		{
+			0  sound $hatterworkdir$/walk_cane.wav 0 .7 384
+		}
+	}
+	run				run.ska
+	{
+		client
+		{
+			4  sound $hatterworkdir$/runstep1.wav 0 .7 384
+			14 sound $hatterworkdir$/runstep2.wav 0 .7 384
+		}
+	}
+	jump				jump.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/jump.wav 0 .7 384
+		}
+	}
+	attack_cane			attack_cane.ska
+	{
+		server
+		{
+			12 melee 15 "" "" "96 128 64" 300 1
+		}
+		client
+		{
+			8 sound $hatterworkdir$/attack_cane.wav 0 .7 384
+		}
+	}
+
+	attack_rockets_draw	attack_rockets_draw.ska
+	{
+		client
+		{
+			15 sound $hatterworkdir$/attack_rockets_draw.wav 0 .7 384
+		}
+	}
+	// * projectile fires from tag_finger on frame 1.
+	attack_rockets_fire	attack_rockets_fire.ska
+	{
+		server
+		{
+			1 proj tag_finger prj_syringe.tik
+		}
+		client
+		{
+			0 tagspawn tag_finger
+			(
+				count 7
+				model detailsmoke.spr
+				avelocity 0 0 0
+				randvel random 50 crandom 75 crandom 75
+				randomroll 1
+				accel -50 0 50
+				dietouch
+				fade
+				life 1.5
+				scale 0.5
+				scalerate 1.7
+			)
+			0 sound $hatterworkdir$/attack_rockets_fire.wav 0 .7 384
+		}
+	}
+	attack_rockets_return	attack_rockets_return.ska
+	{
+		client
+		{
+			6 sound $hatterworkdir$/attack_rockets_return.wav 0 .7 384
+		}
+	}
+	attack_bitchslap		attack_bitchslap.ska
+	{
+		server
+		{
+			14 melee 15 "" "" "48 48 48" 300 1
+		}
+		client
+		{
+			12 sound $hatterworkdir$/attack_bitchslap.wav 0 .7 384
+		}
+	}
+
+	attack_saucer_open	attack_saucer_open.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/attack_saucer_open.wav 0 .7 384
+		}
+	}
+	// * projectile fires from tag_saucer on frame 6.
+	attack_saucer_fire	attack_saucer_fire.ska
+	{
+		server
+		{
+			6 proj tag_saucer prj_teacup.tik 1 1
+		}
+		client
+		{
+			0 sound $hatterworkdir$/attack_saucer_fire.wav 0 .7 384
+		}
+	}
+	attack_saucer_close	attack_saucer_close.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/attack_saucer_close.wav 0 .7 384
+		}
+	}	
+	pain_front			pain_front.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/pain_front.wav 0 .7 384
+		}
+	}
+	pain_right			pain_right.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/pain_right.wav 0 .7 384
+		}
+	}
+	pain_left			pain_left.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/pain_left.wav 0 .7 384
+		}
+	}
+
+	// * play once then play death_malfunction
+	death_start			death_start.ska
+	{
+		client
+		{
+			0 sound $hatterworkdir$/death_start.wav 0 .7 384
+		}
+	}
+	// * play twice then play death_end
+	death_malfunction		death_malfunction.ska
+	{
+		client
+		{
+			entry loopsound $hatterworkdir$/death_malfunction.wav .7 384
+			1 tagspawn tag_neck
+		        (
+			       count 30
+			       model spark1.spr
+				randvel crandom 51 crandom 51 crandom 51
+				bouncefactor 0.8
+				collision
+				scalemin 0.25
+				scalemax 1
+				 accel 0 0 -500
+			       life 3 random 2
+				 fade
+				no_deadtime
+		        )
+			1  emitteron left_elbow_smoke
+			6 emitteron neck_comets
+			8  emitteron right_kneegear_smoke
+			10 tagspawn tag_neck 
+			(
+				count 1 const 1 1
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+				velocity 200
+				randvel crandom 200 crandom 200 crandom 200
+				fade
+				life 3 random 2
+			)
+			16 emitteroff left_elbow_smoke
+			16 emitteron left_elbow_sparks
+			17 emitteroff right_kneegear_smoke
+			18 tagspawn tag_neck 
+			(
+				count 1 const 1 1
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+				velocity 200
+				randvel crandom 200 crandom 200 crandom 200
+				fade
+				life 3 random 2
+			)
+			18 emitteron right_elbow_smoke
+			20 emitteron left_kneegear_smoke
+			25 tagspawn tag_neck
+		        (
+			       count 50
+			       model spark1.spr
+				randvel crandom 210 crandom 210 crandom 210
+				bouncefactor 0.8
+				collision
+				scalemin 0.25
+				scalemax 1
+				 accel 0 0 -500
+			       life 1 random
+				 fade
+				no_deadtime
+		        )
+			27 emitteroff left_elbow_sparks
+			28 emitteroff right_elbow_smoke
+			32 emitteroff left_kneegear_smoke
+		}
+	}
+	death_end			death_end.ska
+	{
+		server
+		{
+			7 removeattachedmodel tag_hand_right
+			7 attachmodel w_hattercane.tik tag_hand_right_loose 1 "" 0
+			54 surface material2 +nodraw
+			54 surface material3 +nodraw
+			54 attachmodel hatterhat.tik tag_hat 1 "" 0
+//			54 attachmodel fx_kingball_exp.tik tag_neck 1 "" 0
+			116 setframe 116
+		}
+		client
+		{
+			0 emitteroff neck_comets
+			0 sound $hatterworkdir$/death_end.wav 0 .7 384
+			0  emitteron neck_sparks
+			10 tagspawn tag_neck 
+			(
+				count 1 const 1 1
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+				velocity 200
+				randvel crandom 200 crandom 200 crandom 200
+				fade
+				life 3 random 2
+			)
+			15 tagspawn tag_neck 
+			(
+				count 1 const 1 1
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+				velocity 200
+				randvel crandom 200 crandom 200 crandom 200
+				fade
+				life 3 random 2
+			)
+
+			30 emitteron more_neck_sparks
+			30 emitteroff neck_sparks
+			40 tagspawn tag_neck 
+			(
+				count 1 const 1 1
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+				velocity 200
+				randvel crandom 200 crandom 200 crandom 200
+				fade
+				life 3 random 2
+			)
+			50 tagspawn tag_neck 
+			(
+				count 10
+				model models/prj_queen1_blaster1.tik
+				bouncefactor 1.0
+				accel 0 0 -800
+//				velocity 500
+				randvel crandom 500 crandom 500 crandom 500
+				fade
+				life 3 random 2
+			)
+			54 tagspawn tag_neck
+			(
+				angles 0 90 0
+				count 1 min 1 1
+				model models/fx_hatterheadsplode.tik
+				scale 6
+				scalerate 3.5
+				life 0.9
+				fade
+			)
+
+			116 emitteron more_neck_sparks
+		}
+	}
+
+	// * detach w_cane.tik from tag_hand_right on frame 7, 
+	// * attach to tag_hand_right_loose.
+	// * hatter's head explodes on frame 54
+	// * (sub in explosion effect at tag_neck and 
+	// * nodraw head/hat polys(material2)) 
+	// * attach a_hatterhat.tik to tag_hat.
+}
+
+/*QUAKED Enemies_MadHatter (1 0.5 0) (-32 -32 0) (32 32 64) x x x x x x TRIGGER_SPAWNED
+The Mad Hatter!
+
+He's crazy, He's Mad, He's the Hatter!
+*/

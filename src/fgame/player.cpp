@@ -2531,7 +2531,7 @@ qboolean Player::checkswimsinwater( Conditional &condition ) {
 }
 
 qboolean Player::checkInThermal( Conditional &condition ) {
-	return (qboolean)( ( client->ps.pm_flags & PMF_THERMAL ) != 0 );
+	return (qboolean)( ( client->ps.pm_flags & PMF_THERMAL ) && !client->ps.walking );
 }
 
 qboolean Player::checkSliding( Conditional &condition ) {

@@ -1485,7 +1485,7 @@ void Sentient::ArmorDamage( Event *ev ) {
 		PostEvent( event, 0 );
 	}
 
-	if ( isSubclassOf( Player ) && meansofdeath == MOD_POISON ) {
+	if ( isSubclassOf( Player ) && meansofdeath == MOD_POISON && !level.cinematic ) {
 		thread = ExecuteThread( "DrugFade", qfalse );
 		if ( thread ) {
 			thread->allow_deadtime = false;
