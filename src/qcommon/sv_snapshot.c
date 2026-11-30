@@ -273,6 +273,7 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 	int		leafnum;
 	byte	*clientpvs;
 	byte	*camerapvs;
+	byte	*viewpvs;
 	byte	*bitvector;
 
 	skyent = NULL;
@@ -411,12 +412,13 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 		}
 
 		bitvector = clientpvs;
+		viewpvs = ( ent->s.loopSound && !ent->s.modelindex ) ? clientpvs : camerapvs;
 
 		// check individual leafs
 		l = 0;
 		for ( i=0 ; i < pvsEnt->numClusters ; i++ ) {
 			l = pvsEnt->clusternums[i];
-			if ( ( bitvector[l >> 3] | camerapvs[l >> 3] ) & (1 << (l&7) ) ) {
+			if ( ( bitvector[l >> 3] | viewpvs[l >> 3] ) & (1 << (l&7) ) ) {
 				break;
 			}
 		}
@@ -426,7 +428,7 @@ static void SV_AddEntitiesVisibleFromPoint( vec3_t origin, clientSnapshot_t *fra
 		if ( i == pvsEnt->numClusters ) {
 			if ( pvsEnt->lastCluster ) {
 				for ( ; l <= svEnt->lastCluster ; l++ ) {
-					if ( ( bitvector[l >> 3] | camerapvs[l >> 3] ) & (1 << (l&7) ) ) {
+					if ( ( bitvector[l >> 3] | viewpvs[l >> 3] ) & (1 << (l&7) ) ) {
 						break;
 					}
 				}

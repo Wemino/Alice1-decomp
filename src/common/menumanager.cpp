@@ -227,11 +227,13 @@ Menu *MenuManager::SwapMenu( Menu *menu, bool visible ) {
 	Menu *swap;
 
 	swap = FindMenu( menu->m_name );
-	if ( visible && swap != menu ) {
-		menu->ForceHide();
+	if ( swap != menu ) {
 		swap->SaveCVars( NULL );
 		swap->CopyCVars( menu );
-		swap->ProcessEvent( new Event( "showmenu" ) );
+		if ( visible ) {
+			menu->ForceHide();
+			swap->ProcessEvent( new Event( "showmenu" ) );
+		}
 	}
 
 	return swap;
