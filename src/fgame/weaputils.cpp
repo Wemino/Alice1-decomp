@@ -1643,6 +1643,9 @@ static void FlashPlayers( Vector org, float r, float g, float b, float a, float 
 		level.m_fade_time = time;
 		level.m_fade_time_start = time;
 
+		if ( level.m_fade_style == drug )
+			level.m_fade_type = fadein;
+
 		if ( type == 1 )
 			level.m_fade_style = additive;
 		else

@@ -450,7 +450,7 @@ void UI_ClearBackground( void ) {
 }
 
 void UI_ActivateView3D( void ) {
-	if ( view3d ) {
+	if ( view3d && !UI_MenuActive() ) {
 		view3d->setShow( true );
 		uWinMan.ActivateControl( view3d );
 	}

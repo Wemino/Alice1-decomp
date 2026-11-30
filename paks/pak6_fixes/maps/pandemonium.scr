@@ -1724,6 +1724,8 @@ void Minecart_Skipthread()
 		}
 
 	$minecart_alice.hide();
+	$minecart_wheels1.remove();
+	$minecart_wheels2.remove();
 	$minecart.remove();
 
 	$minecart_fake.show();
