@@ -1722,8 +1722,14 @@ void PM_GroundTrace( void ) {
 		PM_SlideMove( qfalse );
 
 		d = VectorLength( pm->ps->velocity );
+		if ( -pm->ps->velocity[2] > d * sqrt( 1 - REAL_min_walk_normal * REAL_min_walk_normal ) ) {
+			VectorCopy( oldorg, pm->ps->origin );
+			if ( !( pml.groundTrace.surfaceFlags & SURF_SLIDE ) ) {
+				VectorSet( pm->ps->velocity, 0, 0, -60 );
+				PM_SlideMove( qfalse );
+			}
+		}
 		VectorCopy( oldvel, pm->ps->velocity );
-		VectorCopy( oldorg, pm->ps->origin );
 
 		if ( d > ( 0.1f / pml.frametime ) ) {
 			pm->ps->groundEntityNum = ENTITYNUM_NONE;
