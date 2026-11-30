@@ -1706,9 +1706,10 @@ void PM_GroundTrace( void ) {
 
 	// slopes that are too steep will not be considered onground
 	if ( trace.plane.normal[2] < REAL_min_walk_normal ) {
-		vec3_t oldvel;
-		vec3_t oldorg;
-		float  d;
+		vec3_t  oldvel;
+		vec3_t  oldorg;
+		trace_t floorTrace;
+		float   d;
 
 		if ( pm->debugLevel ) {
 			Com_Printf( "%i:steep\n", c_pmove );
@@ -1722,11 +1723,16 @@ void PM_GroundTrace( void ) {
 		PM_SlideMove( qfalse );
 
 		d = VectorLength( pm->ps->velocity );
-		if ( -pm->ps->velocity[2] > d * sqrt( 1 - REAL_min_walk_normal * REAL_min_walk_normal ) ) {
-			VectorCopy( oldorg, pm->ps->origin );
-			if ( !( pml.groundTrace.surfaceFlags & SURF_SLIDE ) ) {
-				VectorSet( pm->ps->velocity, 0, 0, -60 );
-				PM_SlideMove( qfalse );
+		if ( d > ( 0.1f / pml.frametime ) ) {
+			VectorCopy( pm->ps->origin, point );
+			point[2] -= 0.25;
+			pm->trace( &floorTrace, pm->ps->origin, pm->mins, pm->maxs, point, pm->ps->clientNum, pm->tracemask, qtrue );
+			if ( ( floorTrace.fraction == 1.0 ) || ( floorTrace.plane.normal[2] < REAL_min_walk_normal ) ) {
+				VectorCopy( oldorg, pm->ps->origin );
+				if ( !( pml.groundTrace.surfaceFlags & SURF_SLIDE ) ) {
+					VectorSet( pm->ps->velocity, 0, 0, -60 );
+					PM_SlideMove( qfalse );
+				}
 			}
 		}
 		VectorCopy( oldvel, pm->ps->velocity );
