@@ -3099,9 +3099,9 @@ qhandle_t RE_RefreshStaticShaderNoMip( const char *name, const char *newimage ) 
 		sh = currentShader->shader;
 		image = sh->stages[0]->bundle[0].image[0];
 		currentShader = NULL;
+		Q_strncpyz( fileName, newimage, sizeof( fileName ) );
+		COM_DefaultExtension( fileName, sizeof( fileName ), ".tga" );
 		if ( image ) {
-			Q_strncpyz( fileName, newimage, sizeof( fileName ) );
-			COM_DefaultExtension( fileName, sizeof( fileName ), ".tga" );
 			if ( !Q_stricmp( image->imgName, fileName ) ) {
 				return sh->index;
 			}

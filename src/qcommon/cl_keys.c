@@ -784,7 +784,7 @@ void CL_KeyEvent (int key, qboolean down, unsigned time) {
 		}
 	}
 
-	if ( down && UI_TitleMenuActive() ) {
+	if ( down && UI_TitleMenuActive() && !UI_ConsoleActive() ) {
 		UI_MenuEscape( "main" );
 		return;
 	}

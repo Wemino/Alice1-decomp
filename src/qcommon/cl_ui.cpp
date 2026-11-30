@@ -607,7 +607,7 @@ qboolean UI_TitleMenuActive( void ) {
 }
 
 qboolean UI_IsPlayerAlive( void ) {
-	return (qboolean)( cls.state >= CA_ACTIVE && cl.snap.ps.stats[STAT_HEALTH] > 0 );
+	return (qboolean)( cls.state >= CA_ACTIVE && ( cl.snap.ps.stats[STAT_HEALTH] > 0 || cl.snap.ps.pm_type != PM_DEAD ) );
 }
 
 void UI_UpdateConnectionString( void ) {
@@ -1651,7 +1651,7 @@ void UI_MenuEscape( const char *name ) {
 		return;
 	}
 
-	if ( ( cls.state == CA_ACTIVE ) && ( menuManager.CurrentMenu() == menuManager.FindMenu( s_mainmenuname ) ) && ( cl.snap.ps.stats[STAT_HEALTH] <= 0 ) ) {
+	if ( ( cls.state == CA_ACTIVE ) && ( menuManager.CurrentMenu() == menuManager.FindMenu( s_mainmenuname ) ) && !UI_IsPlayerAlive() ) {
 		return;
 	}
 
