@@ -71,7 +71,10 @@ bool Menu::RestoreCVars( const char *name ) {
 		widget = m_widgets.ObjectAt( i );
 		if ( widget->m_cvarName.length() ) {
 			cvar = uii.Cvar_Find( widget->m_cvarName.c_str() );
-			if ( cvar && ( cvar->flags & ( CVAR_LATCH | CVAR_SOUND_LATCH ) ) && !cvar->latchedString ) {
+			if ( cvar && ( cvar->flags & ( CVAR_LATCH | CVAR_SOUND_LATCH ) ) ) {
+				if ( cvar->latchedString && ( !name || ( widget->m_groupId == name ) ) ) {
+					uii.Cvar_Set( widget->m_cvarName.c_str(), cvar->string );
+				}
 				continue;
 			}
 
@@ -105,7 +108,7 @@ void Menu::CheckRestart( void ) {
 		if ( widget->m_cvarName.length() ) {
 			cvar = uii.Cvar_Find( widget->m_cvarName.c_str() );
 			if ( cvar && cvar->latchedString &&
-				widget->m_cvarValue.icmp( cvar->latchedString ) ) {
+				str::icmp( cvar->string, cvar->latchedString ) ) {
 				if ( cvar->flags & CVAR_LATCH ) {
 					vid_restart = qtrue;
 				} else if ( cvar->flags & CVAR_SOUND_LATCH ) {

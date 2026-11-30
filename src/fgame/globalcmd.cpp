@@ -1066,10 +1066,11 @@ void CThread::SetCinematic( Event *ev ) {
 	player = (Player *)G_GetEntity( 0 );
 	player->ForceState( "STAND", "STAND" );
 	if ( Director.KillThread( "DrugFade" ) ) {
-		player->client->ps.pm_flags &= ~PMF_DRUGVIEW;
-		if ( level.m_fade_style == drug ) {
+		if ( ( level.m_fade_style == drug ) ||
+			( !( player->client->ps.pm_flags & PMF_DRUGVIEW ) && ( level.m_fade_type == fadeout ) && ( level.m_fade_color == vec_zero ) ) ) {
 			G_ClearFade();
 		}
+		player->client->ps.pm_flags &= ~PMF_DRUGVIEW;
 	}
 	level.dead_time_end = 0;
 	level.cinematic = qtrue;

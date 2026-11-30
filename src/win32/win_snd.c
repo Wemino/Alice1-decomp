@@ -309,7 +309,7 @@ qboolean S_NeedFullRestart( void ) {
 		return qtrue;
 	}
 
-	if ( s_loadas8bit->latchedString ) {
+	if ( s_loadas8bit->latchedString && strcmp( s_loadas8bit->latchedString, s_loadas8bit->string ) ) {
 		return qtrue;
 	}
 

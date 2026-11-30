@@ -383,7 +383,7 @@ void Fulcrum::Touched( Event *ev ) {
 	if ( other->groundentity != this->edict )
 		return;
 
-	if ( moving )
+	if ( moving && EventPending( EV_MoveDone ) )
 		return;
 
 	if ( movesound.length() ) {
@@ -442,7 +442,7 @@ void Fulcrum::Touched( Event *ev ) {
 }
 
 void Fulcrum::Adjust( Event *ev ) {
-	if ( moving ) {
+	if ( moving && EventPending( EV_MoveDone ) ) {
 		return;
 	}
 

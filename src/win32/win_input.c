@@ -642,6 +642,10 @@ void IN_RawMouse( int *mx, int *my ) {
 	*my = raw_mouse_y;
 	raw_mouse_x = 0;
 	raw_mouse_y = 0;
+
+	if ( *mx || *my ) {
+		SetCursorPos( window_center_x, window_center_y );
+	}
 }
 
 /*
