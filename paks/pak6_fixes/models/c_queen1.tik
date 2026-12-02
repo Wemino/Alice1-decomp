@@ -832,6 +832,12 @@ animations
 		}
 	}
 	death_idle					death_idle.ska
+	{
+		server
+		{
+			0 removeattachedmodel tag_mask
+		}
+	}
 	death_pullthrough				death_pullthrough.ska
 	{
 		client
