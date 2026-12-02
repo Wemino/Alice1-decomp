@@ -777,7 +777,7 @@ void knight_11_13_thread()
 
 	hide_knight_arrows();
 	player_move_to_knight_position( "e", 12 );
-	controls_move_to_knight_position( 10 );
+	controls_move_to_knight_position( 12 );
 	init_knight_controls();
 }
 
