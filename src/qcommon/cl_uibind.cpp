@@ -532,9 +532,9 @@ void AliceDialogText::Draw( void ) {
 	} else {
 		lines = floor( ( num - m_maxlines ) * ( time / m_fadetime ) ) + 1.0;
 		last = lines + m_maxlines - 1;
-		if ( last > num ) {
-			last = num;
-			lines = num - m_maxlines + 1;
+		if ( last >= num ) {
+			last = num - 1;
+			lines = num - m_maxlines;
 		}
 
 		y = 0 - ( lines - 1 ) * lineheight;

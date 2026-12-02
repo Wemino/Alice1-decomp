@@ -784,6 +784,7 @@ void main()
 	$loco_hatter.hide();
 	$loco_hatter.notsolid();
 	$loco_hatter.nodamage();
+	$loco_hatter.targetable( 0 );
 
 	$mirror_cat.alpha(0);
 	$mirror_cat.ai_off();

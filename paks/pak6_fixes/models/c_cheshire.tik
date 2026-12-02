@@ -25,6 +25,7 @@ init
 		ignore_deadtime
 		enemy
 		nodamage
+		targetable 0
 		turnspeed 15
 		maxmouthangle 30
 
