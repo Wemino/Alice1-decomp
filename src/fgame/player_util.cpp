@@ -538,6 +538,10 @@ void Player::CheshireCatHelp( Event *ev ) {
 			ent->setSolidType( SOLID_NOT );
 			ent->ProcessEvent( EV_Actor_AIOff );
 
+			event = new Event( EV_Actor_SetTargetable );
+			event->AddInteger( 0 );
+			ent->ProcessEvent( event );
+
 			event = new Event( EV_Actor_HeadWatch );
 			event->AddEntity( this );
 			ent->PostEvent( event, level.fixedframetime );

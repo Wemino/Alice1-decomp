@@ -1404,7 +1404,6 @@ void Player::StealthToggle( Event *ev ) {
 		event = new Event( EV_Anim );
 		event->AddString( "endsplash" );
 		effect->PostEvent( event, FRAMETIME );
-		effect->PostEvent( EV_Detach, FRAMETIME * 8 );
 		effect->PostEvent( EV_Remove, FRAMETIME * 9 );
 	}
 }
