@@ -1470,6 +1470,11 @@ qboolean Player::checkuse( Conditional &condition ) {
 	if ( rope_grabbed ) {
 		return (qboolean)( ( last_ucmd.buttons & BUTTON_ATTACKLEFT ) != 0 );
 	}
+
+	if ( level.playerfrozen || ( flags & FL_IMMOBILE ) ) {
+		return qfalse;
+	}
+
 	return (qboolean)( ( last_ucmd.buttons & BUTTON_USE ) != 0 );
 }
 

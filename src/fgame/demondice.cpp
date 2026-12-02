@@ -160,7 +160,7 @@ void DemonDice::CheckAllegience( Actor *act ) {
 
 	for ( i = 1; i <= ActiveList.NumObjects(); i++ ) {
 		other = ActiveList.ObjectAt( i );
-		if ( other->movetype && ( act != other ) && ( other->health > 0 ) && ( other->min_health <= 0 ) &&
+		if ( other->movetype && ( act != other ) && ( other->health > 0 ) && ( other->min_health <= 0 ) && ( other->takedamage != DAMAGE_NO ) &&
 			!( other->flags & FL_NOTARGET ) && other->Hates( owner ) && other->CanTarget() ) {
 			delta = act->origin - other->centroid;
 			dist = delta * delta;
@@ -173,7 +173,7 @@ void DemonDice::CheckAllegience( Actor *act ) {
 
 	for ( i = 1; i <= SleepList.NumObjects(); i++ ) {
 		other = SleepList.ObjectAt( i );
-		if ( other->movetype && ( act != other ) && ( other->health > 0 ) && ( other->min_health <= 0 ) &&
+		if ( other->movetype && ( act != other ) && ( other->health > 0 ) && ( other->min_health <= 0 ) && ( other->takedamage != DAMAGE_NO ) &&
 			!( other->flags & FL_NOTARGET ) && other->Hates( owner ) && other->CanTarget() ) {
 			delta = act->origin - other->centroid;
 			dist = delta * delta;
