@@ -820,14 +820,40 @@ void RB_CalcAlphaFogFarPlaneDensities( void )
 	USES_CLAMP_ZERO;
 
 	ooend = tr.viewParms.farplane_invDistance;
+	tess.numFarplaneFoggedVertexes = 0;
 
 	xyz = tess.xyz[0];
 	for ( i = 0; i < tess.numVertexes; i++, xyz += 4 ) {
 		VectorSubtract( xyz, backEnd.or.viewOrigin, diff );
 		dist = DotProduct( diff, diff );
 		a = dist * Q_rsqrt( dist ) * ooend;
+		if ( a >= 1.0f ) {
+			tess.numFarplaneFoggedVertexes++;
+		}
 		SetHighestFloat( a, 1.0 );
 		tess.alphaFogDensities[i] = a;
+	}
+}
+
+void RB_CalcFarplaneFogTexCoords( float *st, int bundle )
+{
+	int		i;
+	vec3_t	diff;
+	float	scale;
+	float	*xyz;
+
+	scale = tr.viewParms.farplane_invDistance * 0.25f;
+
+	xyz = tess.xyz[0];
+	for ( i = 0; i < tess.numVertexes; i++, xyz += 4, st += 2 ) {
+		VectorSubtract( xyz, backEnd.or.viewOrigin, diff );
+		if ( bundle ) {
+			st[0] = 0.5f + diff[2] * scale;
+			st[1] = 0.5f;
+		} else {
+			st[0] = 0.5f + diff[0] * scale;
+			st[1] = 0.5f + diff[1] * scale;
+		}
 	}
 }
 

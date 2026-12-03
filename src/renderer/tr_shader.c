@@ -2707,6 +2707,20 @@ static shader_t *FinishShader( void ) {
 		}
 	}
 
+	if ( !shader.isSky && qglActiveTextureARB && shader.numNoGlFogPasses > stage && stage + 1 < MAX_SHADER_STAGES ) {
+		alphaFoggedStages[stage + 1].active = qtrue;
+		alphaFoggedStages[stage + 1].rgbGen = CGEN_ALPHA_FOG;
+		alphaFoggedStages[stage + 1].alphaGen = AGEN_IDENTITY;
+		alphaFoggedStages[stage + 1].stateBits = ( alphaFoggedStages[stage].stateBits & ~( GLS_SRCBLEND_BITS | GLS_DSTBLEND_BITS | GLS_DEPTHMASK_TRUE ) ) |
+			( ATEST_FUNC_LESS << GLS_ATEST_FUNC_SHIFT ) | ( 128 << GLS_ATEST_REF_SHIFT );
+		alphaFoggedStages[stage + 1].multitextureEnv = MTENV_MODULATE;
+		alphaFoggedStages[stage + 1].bundle[0].image[0] = tr.farplaneFogImage;
+		alphaFoggedStages[stage + 1].bundle[0].tcGen = TCGEN_FARPLANE_FOG;
+		alphaFoggedStages[stage + 1].bundle[1].image[0] = tr.farplaneFogImage;
+		alphaFoggedStages[stage + 1].bundle[1].tcGen = TCGEN_FARPLANE_FOG;
+		shader.numNoGlFogPasses++;
+	}
+
 	shader.fogPassFlags = 0;
 	for ( i = 0; i < MAX_SHADER_STAGES; i++ ) {
 		if ( alphaFoggedStages[i].active ) {

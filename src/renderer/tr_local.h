@@ -18,6 +18,7 @@ typedef unsigned int glIndex_t;
 long myftol( float f );
 
 #define	FOG_TABLE_SIZE		256
+#define	FARPLANE_FOG_S		256
 
 #define	MAX_SHADER_DEFORMS	3
 #define	SHADER_FROM_ENTITY	1234567.0f
@@ -115,6 +116,7 @@ typedef enum {
 	TCGEN_TEXTURE,
 	TCGEN_ENVIRONMENT_MAPPED,
 	TCGEN_FOG,
+	TCGEN_FARPLANE_FOG,
 	TCGEN_VECTOR // S and T from world coordinates
 } texCoordGen_t;
 
@@ -893,6 +895,7 @@ typedef struct {
 	image_t  *defaultImage;
 	image_t  *scratchImage;
 	image_t  *fogImage;
+	image_t  *farplaneFogImage;
 	image_t  *dlightImage; // inverse-quare highlight for projective adding
 	image_t  *flareImage;
 	image_t  *whiteImage;         // full of 0xff
@@ -1337,6 +1340,7 @@ typedef struct shaderCommands_s {
 
 	color4ub_t constantColor255[SHADER_MAX_VERTEXES];
 	float      alphaFogDensities[SHADER_MAX_VERTEXES];
+	int        numFarplaneFoggedVertexes;
 
 	shader_t *shader;
 	int       fogNum;
@@ -1546,6 +1550,7 @@ void RB_CalcDeformWaveNormals( deformStage_t *ds );
 
 void RB_CalcEnvironmentTexCoords( float *dstTexCoords );
 void RB_CalcFogTexCoords( float *dstTexCoords );
+void RB_CalcFarplaneFogTexCoords( float *dstTexCoords, int bundle );
 void RB_CalcScrollTexCoords( const float scroll[2], float *dstTexCoords );
 void RB_CalcRotateTexCoords( float rotSpeed, float *dstTexCoords );
 void RB_CalcScaleTexCoords( const float scale[2], float *dstTexCoords );

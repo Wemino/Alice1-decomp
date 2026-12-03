@@ -1324,6 +1324,36 @@ static void R_CreateFogImage( void ) {
 }
 
 /*
+================
+R_CreateFarplaneFogImage
+================
+*/
+static void R_CreateFarplaneFogImage( void ) {
+	int		x, y;
+	byte	*data;
+	float	s, t;
+	int		index;
+
+	data = ri.Hunk_AllocateTempMemory( FARPLANE_FOG_S * FARPLANE_FOG_S * 4 );
+
+	for ( x = 0; x < FARPLANE_FOG_S; x++ ) {
+		for ( y = 0; y < FARPLANE_FOG_S; y++ ) {
+			s = ( x + 0.5f ) * 4.0f / FARPLANE_FOG_S - 2.0f;
+			t = ( y + 0.5f ) * 4.0f / FARPLANE_FOG_S - 2.0f;
+
+			index = ( y * FARPLANE_FOG_S + x ) * 4;
+			data[index+0] =
+			data[index+1] =
+			data[index+2] = 255;
+			data[index+3] = 255 * pow( 2.0f, -( s * s + t * t ) ) + 0.5f;
+		}
+	}
+	tr.farplaneFogImage = R_CreateImage( "*farplanefog", (byte *)data, FARPLANE_FOG_S, FARPLANE_FOG_S, qfalse, qfalse, qtrue, qtrue, GL_CLAMP_TO_EDGE );
+	tr.farplaneFogImage->r_sequence = -1;
+	ri.Hunk_FreeTempMemory( data );
+}
+
+/*
 ==================
 R_CreateDefaultImage
 ==================
@@ -1396,6 +1426,7 @@ void R_CreateBuiltinImages( void ) {
 
 	R_CreateDlightImage();
 	R_CreateFogImage();
+	R_CreateFarplaneFogImage();
 }
 
 

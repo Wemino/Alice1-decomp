@@ -910,6 +910,9 @@ static void ComputeTexCoords( shaderStage_t *pStage ) {
 		case TCGEN_FOG:
 			RB_CalcFogTexCoords( (float *)tess.svars.texcoords[b] );
 			break;
+		case TCGEN_FARPLANE_FOG:
+			RB_CalcFarplaneFogTexCoords( (float *)tess.svars.texcoords[b], b );
+			break;
 		case TCGEN_ENVIRONMENT_MAPPED:
 			RB_CalcEnvironmentTexCoords( (float *)tess.svars.texcoords[b] );
 			break;
@@ -1016,6 +1019,10 @@ static void RB_IterateStagesGeneric( shaderCommands_t *input ) {
 		}
 
 		if ( pStage->alphaGen == AGEN_ONE_MINUS_SKYALPHA && tr.refdef.sky_alpha > 0.99f ) {
+			continue;
+		}
+
+		if ( pStage->bundle[0].tcGen == TCGEN_FARPLANE_FOG && ( !tess.numFarplaneFoggedVertexes || tess.numFarplaneFoggedVertexes == tess.numVertexes ) ) {
 			continue;
 		}
 
