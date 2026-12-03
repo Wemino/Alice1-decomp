@@ -918,18 +918,18 @@ void battle3_r_piece_killed_thread()
 
 void enemy_group4a_thread()
 {
-	trigger( "$enemy_group4a" );
+	trigger( "$spawn_enemy_group4a" );
 	wait( 0.1 );
-	$spawn_enemy_group4a.attackplayer();
+	$enemy_group4a.attackplayer();
 
 	$enemy_group4b_trigger.remove();
 }
 
 void enemy_group4b_thread()
 {
-	trigger( "$enemy_group4b" );
+	trigger( "$spawn_enemy_group4b" );
 	wait( 0.1 );
-	$spawn_enemy_group4b.attackplayer();
+	$enemy_group4b.attackplayer();
 
 	$enemy_group4a_trigger.remove();
 }
